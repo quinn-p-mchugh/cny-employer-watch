@@ -1,0 +1,253 @@
+"""Assemble the newsletter draft for one edition."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+from cew.compare import Comparison
+from cew.knowledge import Track
+from cew.models import Edition, Section
+from cew.newsletter import openrouter
+from cew.newsletter.config import Audience, Settings
+from cew.newsletter.select import choose_items, item_line, model_data
+from cew.newsletter.writer import Writer, fill
+from cew.site import SiteInfo
+from cew.stats import edition_stats
+
+PASTE_NOTE = (
+    "<!-- Paste-ready draft. To use it: open this file on GitHub (or the issue that links it), "
+    "select the rendered text from the title down, copy, and paste into a new Substack post. "
+    "Review it, then publish or schedule. -->"
+)
+
+
+@dataclass(frozen=True)
+class NewsletterInput:
+    """Everything one newsletter is built from.
+
+    Attributes:
+        edition: The edition.
+        previous: The edition before it, or None.
+        comparison: How they differ.
+        tracks: Company history by current entry key.
+        site: Site locations, for links.
+        report_url: Link to the full report for this edition.
+        pdf_url: Link to the original PDF.
+    """
+
+    edition: Edition
+    previous: Edition | None
+    comparison: Comparison
+    tracks: dict[str, Track]
+    site: SiteInfo
+    report_url: str
+    pdf_url: str
+
+
+def glance(inp: NewsletterInput) -> list[str]:
+    """The fixed "At a glance" lines, from counts alone.
+
+    Args:
+        inp: Newsletter input.
+
+    Returns:
+        Markdown lines.
+    """
+    s = edition_stats(inp.edition)
+    lines = [
+        "## At a glance",
+        "",
+        f"- {s.count(Section.EXPANSIONS)} openings, expansions and recalls; "
+        f"{s.count(Section.LAYOFFS)} layoffs and closings.",
+        f"- {s.layoff_workers_stated} workers affected by layoffs, where the report gives a number "
+        f"({s.layoff_entries_with_number} of {s.layoff_entries} entries).",
+        f"- {s.warn_notices} WARN notices (the state's advance notice of large layoffs).",
+    ]
+    c = inp.comparison
+    if not c.baseline:
+        counts = f"{len(c.added)} new, {len(c.changed)} updated, {len(c.removed)} dropped"
+        lines.append(f"- Since the last edition: {counts}.")
+    return [*lines, ""]
+
+
+def make_writer(settings: Settings, site: SiteInfo) -> Writer:
+    """Set up the model writer, or one that writes nothing.
+
+    Args:
+        settings: Newsletter settings.
+        site: Site locations, sent to OpenRouter as the app's URL.
+
+    Returns:
+        A writer. Its notes say why it writes nothing, if so.
+    """
+    writer = Writer(settings, None, [])
+    if not settings.llm.enabled:
+        writer.notes.append("AI paragraphs are turned off in newsletter.toml.")
+        return writer
+    key = os.environ.get(settings.llm.api_key_env, "")
+    if not key:
+        writer.notes.append(f"No {settings.llm.api_key_env} secret is set, so no AI paragraphs were written.")
+        return writer
+    try:
+        models = openrouter.choose_free_models(
+            openrouter.fetch_models(), settings.llm.preferred_models, settings.llm.min_context_tokens
+        )
+    except Exception as e:  # any network or format failure means: no paragraphs, not no draft
+        writer.notes.append(f"Could not list OpenRouter models ({type(e).__name__}: {e}).")
+        return writer
+    if not models:
+        writer.notes.append("OpenRouter listed no free models.")
+    writer.client = openrouter.Client(
+        api_key=key,
+        site_url=site.url,
+        app_name=settings.name,
+        max_requests=settings.llm.max_requests,
+        timeout=settings.llm.timeout_seconds,
+        temperature=settings.llm.temperature,
+    )
+    writer.models = models
+    return writer
+
+
+def audience_section(
+    inp: NewsletterInput, audience: Audience, settings: Settings, writer: Writer, listed: set[str]
+) -> list[str]:
+    """One audience's heading, paragraph and list.
+
+    Args:
+        inp: Newsletter input.
+        audience: The audience.
+        settings: Newsletter settings.
+        writer: Model writer.
+        listed: Keys listed under earlier audiences; updated in place.
+
+    Returns:
+        Markdown lines, or none if no entry matches.
+    """
+    items = choose_items(inp.edition, inp.comparison, audience, settings, inp.tracks, listed)
+    if not items:
+        return []
+    prompt = fill(
+        settings.read_prompt(audience.prompt),
+        title=audience.title,
+        title_lower=audience.title[:1].lower() + audience.title[1:],
+        focus=audience.focus,
+        edition_month=inp.edition.edition_month,
+    )
+    paragraph = writer.paragraph(audience.id, prompt, [model_data(i) for i in items], audience.words)
+    lines = [f"## {audience.title}", ""]
+    if paragraph:
+        lines += [paragraph, ""]
+    lines += [item_line(i, audience, inp.edition.edition_date, settings.max_figures) for i in items]
+    return [*lines, ""]
+
+
+def intro(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
+    """The AI-written opening paragraph, if enabled and it succeeds.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+        writer: Model writer.
+
+    Returns:
+        Markdown lines.
+    """
+    if not settings.intro_enabled:
+        return []
+    s, c = edition_stats(inp.edition), inp.comparison
+    data = {
+        "openings_and_expansions": s.count(Section.EXPANSIONS),
+        "layoffs_and_closings": s.count(Section.LAYOFFS),
+        "workers_affected_by_layoffs_as_stated": s.layoff_workers_stated,
+        "warn_notices": s.warn_notices,
+        "first_edition_compared": c.baseline,
+        "new_entries": [inp.edition.by_key()[k].company for k in c.added][:15] if not c.baseline else [],
+        "largest_items": _largest(inp),
+    }
+    prompt = fill(
+        settings.read_prompt(settings.intro_prompt),
+        edition_month=inp.edition.edition_month,
+        edition_date=inp.edition.edition_date,
+    )
+    text = writer.paragraph("intro", prompt, data, settings.intro_words)
+    return [text, ""] if text else []
+
+
+LARGEST_COUNT = 5
+
+
+def _largest(inp: NewsletterInput) -> list[dict]:
+    """The entries with the biggest jobs figures, for the intro."""
+
+    def size(e):
+        return max((f.value_max or f.value or 0 for f in e.facts if f.is_jobs), default=0)
+
+    top = sorted(inp.edition.entries, key=size, reverse=True)[:LARGEST_COUNT]
+    return [{"company": e.company, "section": e.section.title, "figures": e.job_mentions} for e in top if size(e)]
+
+
+def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
+    """Sources, method note and the AI disclosure.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+        writer: Model writer, for which models were used.
+
+    Returns:
+        Markdown lines.
+    """
+    lines = ["---", "", fill(settings.footer, site_url=inp.site.url), ""]
+    lines.append(f"[Full report for this edition]({inp.report_url}) · [Original DOL PDF]({inp.pdf_url})")
+    if writer.used_models:
+        lines += [
+            "",
+            f"*The short summaries were drafted by an AI model ({', '.join(sorted(writer.used_models))}) "
+            "from the report's figures and checked automatically; the lists come straight from the report.*",
+        ]
+    if settings.subscribe_line:
+        lines += ["", settings.subscribe_line]
+    return [*lines, ""]
+
+
+def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, list[str]]:
+    """Build the draft.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+
+    Returns:
+        The Markdown draft and notes on what the AI step did.
+    """
+    writer = make_writer(settings, inp.site)
+    lines = [
+        PASTE_NOTE,
+        "",
+        f"# {settings.name}: {inp.edition.edition_month}",
+        "",
+        f"*{settings.tagline} Report updated {inp.edition.edition_date}.*",
+        "",
+    ]
+    lines += intro(inp, settings, writer) + glance(inp)
+    listed: set[str] = set()
+    for audience in settings.audiences:
+        lines += audience_section(inp, audience, settings, writer, listed)
+    lines += footer(inp, settings, writer)
+    if writer.client:
+        writer.notes.append(f"{writer.client.requests_made} model requests used.")
+    return "\n".join(lines), writer.notes
+
+
+def write_newsletter(path: Path, text: str) -> None:
+    """Save a draft.
+
+    Args:
+        path: Output file; parent folders are created.
+        text: The draft.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")

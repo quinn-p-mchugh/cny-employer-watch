@@ -5,6 +5,7 @@ Usage:
     python pipeline.py fetch   # download DOL's current PDF; archive it if new
     python pipeline.py inbox   # move PDFs dropped in inbox/ into archive/
     python pipeline.py build   # parse every archived edition; write data/, reports/, docs/
+    python pipeline.py newsletter [--edition ID]   # write newsletter/<ID>.md (default: latest)
 
 `fetch` and `inbox` set the GitHub Actions step outputs `new` ("true" or
 "false") and `editions` (space-separated new edition ids).
@@ -13,6 +14,9 @@ Any command that finds something a person should look at (a rejected
 upload, a PDF that will not parse, an edition that fails the sanity checks)
 writes it to `problems.md` and sets the step output `problems=true`; the
 workflow turns that file into an issue.
+
+`newsletter` writes notes on the AI step (which models answered, what was
+rejected) to `newsletter-notes.md` for the workflow to add to the issue.
 """
 
 from __future__ import annotations
@@ -30,7 +34,10 @@ from cew.checks import edition_problems
 from cew.compare import compare_editions
 from cew.fetch import download_current
 from cew.history import build_history, write_history_csv
+from cew.knowledge import track_companies, write_knowledge
 from cew.models import Edition
+from cew.newsletter.config import load_settings
+from cew.newsletter.render import NewsletterInput, render_newsletter, write_newsletter
 from cew.parse import NotTheReportError, parse_pdf
 from cew.report import ReportContext, render_report
 from cew.site import SiteInfo, write_site
@@ -74,6 +81,16 @@ class Paths:
     def rejected(self) -> Path:
         """Uploads that were not the report, kept for a person to look at."""
         return self.inbox / "rejected"
+
+    @property
+    def newsletter(self) -> Path:
+        """Newsletter drafts, one per edition."""
+        return self.root / "newsletter"
+
+    @property
+    def newsletter_notes(self) -> Path:
+        """Notes from the last newsletter run, for the workflow; never committed."""
+        return self.root / "newsletter-notes.md"
 
     @property
     def problems(self) -> Path:
@@ -251,8 +268,49 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
     reports, summaries = write_reports(paths, site, editions)
     write_history_csv(build_history(editions), paths.data / "entries.csv")
     write_site(paths.root, site, editions, reports, summaries)
+    write_knowledge(paths.root, site, editions)
     shutil.copy(paths.data / "entries.csv", paths.root / "docs" / "data" / "entries.csv")
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
+
+
+def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path | None:
+    """Write the newsletter draft for one edition.
+
+    Args:
+        paths: Repository folders.
+        site: Site locations.
+        edition_id: The edition, or None for the latest.
+
+    Returns:
+        The draft's path, or None if the edition is missing or held back.
+    """
+    editions, problems = parse_archive(paths)
+    report_problems(paths, problems)
+    ids = [e.edition_id for e in editions]
+    target = edition_id or (ids[-1] if ids else None)
+    if target not in ids:
+        print(f"No publishable edition {target!r}; no newsletter written.")
+        return None
+    index = ids.index(target)
+    edition, previous = editions[index], editions[index - 1] if index else None
+    tracks = {t.latest.key: t for t in track_companies(editions[: index + 1]) if t.last_seen == target}
+    inp = NewsletterInput(
+        edition=edition,
+        previous=previous,
+        comparison=compare_editions(previous, edition),
+        tracks=tracks,
+        site=site,
+        report_url=f"{site.url}/editions/{target}.html",
+        pdf_url=site.pdf_url(target),
+    )
+    text, notes = render_newsletter(inp, load_settings(paths.root / "newsletter.toml"))
+    out = paths.newsletter / f"{target}.md"
+    write_newsletter(out, text)
+    paths.newsletter_notes.write_text("".join(f"- {n}\n" for n in notes), encoding="utf-8")
+    for note in notes:
+        print(f"NOTE: {note}")
+    print(f"Wrote {out.relative_to(paths.root)}.")
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -265,12 +323,16 @@ def main(argv: list[str] | None = None) -> int:
         A process exit code.
     """
     parser = argparse.ArgumentParser(description="CNY Employer Watch pipeline.")
-    parser.add_argument("command", choices=["fetch", "inbox", "build"])
+    parser.add_argument("command", choices=["fetch", "inbox", "build", "newsletter"])
+    parser.add_argument("--edition", help="Edition id for `newsletter` (default: the latest).")
     args = parser.parse_args(argv)
     paths = Paths(Path(__file__).resolve().parent)
     site = SiteInfo(os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO))
     if args.command == "build":
         cmd_build(paths, site)
+        return 0
+    if args.command == "newsletter":
+        cmd_newsletter(paths, site, args.edition)
         return 0
     new = cmd_fetch(paths) if args.command == "fetch" else cmd_inbox(paths)
     set_github_output(new="true" if new else "false", editions=" ".join(new))

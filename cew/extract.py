@@ -7,6 +7,9 @@ tested on a single sentence.
 from __future__ import annotations
 
 import re
+import tomllib
+from functools import cache
+from pathlib import Path
 
 COUNTIES = ("Cayuga", "Cortland", "Madison", "Onondaga", "Oswego")
 """Counties in DOL's Central New York region."""
@@ -34,10 +37,6 @@ _ONES = (
     "fourteen fifteen sixteen seventeen eighteen nineteen"
 ).split()
 _TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
-_NUMBER = (
-    r"(\d[\d,]*|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:-[a-z]+)?|" + "|".join(_ONES[1:]) + ")"
-)
-
 _CAPS_TOKEN = re.compile(r"^[A-Z0-9][A-Z0-9&.,’'\-]*$")
 
 _UNION_PATTERNS = (
@@ -50,14 +49,26 @@ _COUNTY_IN_PARENS = re.compile(r"\(([^()]*?)\b(" + "|".join(COUNTIES) + r")\s+C[
 _COUNTY_PLAIN = re.compile(r"\b(" + "|".join(COUNTIES) + r")\s+County\b")
 _NAME_WORD = r"[A-Z][\w.'’-]*"
 _TOWN_BEFORE_COUNTY = re.compile(
-    r"\b(?:in|of|at|near)\s+(?:downtown\s+|the\s+)?(?:(?:Town|Village|City)\s+of\s+)?"
-    rf"({_NAME_WORD}(?:\s+{_NAME_WORD}){{0,3}})\s+\((?:[^()]*?\s)?(?:{'|'.join(COUNTIES)})\s+C[a-z]*nty\)"
+    r"\b(?:in|of|at|near|to)\s+(?:downtown\s+|the\s+)?(?:(?i:town|village|city|hamlet)\s+of\s+)?"
+    rf"({_NAME_WORD}(?:\s+{_NAME_WORD}){{0,3}})\s+\((?:[^()]*?\s)?({'|'.join(COUNTIES)})\s+C[a-z]*nty\)"
 )
-NOT_TOWNS = frozenset({
-    *COUNTIES, "New York", "New York State", "NYS", "NY", "Central New York", "CNY", "U.S.", "US",
-    "United States", "America", "Syracuse University",
-})  # fmt: skip
-"""Place names spaCy may tag that are not a town, village or city."""
+PLACES_CONFIG = Path(__file__).resolve().parents[1] / "config" / "places.toml"
+
+
+@cache
+def place_rules(path: Path = PLACES_CONFIG) -> tuple[frozenset[str], frozenset[str]]:
+    """Read the words that rule out a place name, and names that are never towns.
+
+    Args:
+        path: The TOML file.
+
+    Returns:
+        (not_place_words, not_places). Counties are not in `not_places`:
+        Oswego and Cortland are also cities.
+    """
+    raw = tomllib.loads(path.read_text(encoding="utf-8"))["places"]
+    return frozenset(raw["not_place_words"]), frozenset(raw["not_places"])
+
 
 _STREET_TYPE = (
     r"(?:Street|St\.|Road|Rd\.|Avenue|Ave\.|Boulevard|Blvd\.|Drive|Dr\.|Lane|Ln\.|Parkway|Pkwy\.?|Way|"
@@ -258,7 +269,7 @@ def find_county(text: str) -> str:
     return match.group(1) if match else ""
 
 
-def find_town(text: str) -> str:
+def find_town(text: str, county: str = "") -> str:
     """Find the town, village or city an entry is in.
 
     DOL usually writes "in Cicero (Onondaga County)". When it does not,
@@ -266,6 +277,8 @@ def find_town(text: str) -> str:
 
     Args:
         text: Entry text.
+        county: The entry's county. When given, only "(County)" mentions
+            of that county are used, so the town and county agree.
 
     Returns:
         The place name, or "" if none is found.
@@ -276,18 +289,40 @@ def find_town(text: str) -> str:
         >>> find_town("in downtown Syracuse (Onondaga County)")
         'Syracuse'
     """
-    match = _TOWN_BEFORE_COUNTY.search(text)
-    if match:
-        return match.group(1)
+    for match in _TOWN_BEFORE_COUNTY.finditer(text):
+        if county and match.group(2) != county:
+            continue
+        place = clean_place(match.group(1))
+        if place:
+            return place
     from cew.nlp import parse  # spaCy loads slowly; only load it when needed
 
-    places = (e.text for e in parse(text).ents if e.label_ == "GPE")
-    return next((p.removeprefix("downtown ") for p in places if _is_town(p)), "")
+    places = (clean_place(e.text) for e in parse(text).ents if e.label_ == "GPE")
+    return next((p for p in places if p), "")
 
 
-def _is_town(place: str) -> bool:
-    """Reject place names that are counties, states, countries or company names."""
-    return place not in NOT_TOWNS and not place.isupper() and not place.endswith(("County", "Cunty"))
+def clean_place(name: str) -> str:
+    """Tidy a candidate place name, or reject it.
+
+    Args:
+        name: Words that may name a town.
+
+    Returns:
+        The name without "the", "downtown" or a possessive, or "" if it
+        names a building, office or region (see `config/places.toml`).
+
+    Examples:
+        >>> clean_place("Syracuse's")
+        'Syracuse'
+        >>> clean_place("the Hills Building")
+        ''
+    """
+    bad_words, not_places = place_rules()
+    name = re.sub(r"^(?:the\s+|downtown\s+|(?:town|village|city|hamlet)\s+of\s+)+", "", name, flags=re.IGNORECASE)
+    name = re.sub(r"['’]s$", "", name)
+    if name in not_places or name.isupper() or set(name.split()) & bad_words:
+        return ""
+    return name
 
 
 def find_addresses(text: str) -> list[str]:

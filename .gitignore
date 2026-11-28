@@ -224,3 +224,7 @@ __marimo__/
 
 # Written by pipeline.py for the workflow; never committed.
 problems.md
+newsletter-notes.md
+notes-*.md
+body.md
+issue.md

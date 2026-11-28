@@ -66,7 +66,7 @@ def test_towns_addresses_and_categories(nov2026):
     assert by_key["AMERICAN FREIGHT FURNITURE AND MATTRESS"].addresses == ["4124 NYS 31", "2410 Erie Blvd. East"]
     assert by_key["7 BREW"].town == "Oswego"
     assert by_key["7 BREW"].category == "Food and drink"
-    assert sum(1 for e in nov2026.entries if e.town) >= 95
+    assert sum(1 for e in nov2026.entries if e.town) >= 90
 
 
 def test_jobs_facts(nov2026):

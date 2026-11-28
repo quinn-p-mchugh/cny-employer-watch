@@ -69,12 +69,23 @@ jobs:
         if: steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
         run: python pipeline.py build
 
+      - name: Write newsletter drafts for new editions
+        if: steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true'
+        env:
+          # Optional. Without it, drafts are written without AI paragraphs.
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          for id in ${{ steps.fetch.outputs.editions }} ${{ steps.inbox.outputs.editions }}; do
+            python pipeline.py newsletter --edition "$id"
+            [ -f newsletter-notes.md ] && mv newsletter-notes.md "notes-$id.md"
+          done
+
       - name: Commit
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A archive inbox data reports docs
+          git add -A archive inbox data reports docs newsletter
           if git diff --cached --quiet; then
             echo "committed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -99,13 +110,33 @@ jobs:
           } > issue.md
           gh issue create --title "Pipeline needs a look ($(date -u +%Y-%m-%d))" --body-file issue.md
 
-      - name: Open an issue for each new edition
+      - name: Open an issue with the newsletter draft for each new edition
         if: steps.commit.outputs.committed == 'true' && (steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true')
         run: |
           for id in ${{ steps.fetch.outputs.editions }} ${{ steps.inbox.outputs.editions }}; do
-            # Held-back editions have no report; the problems issue covers them.
-            [ -f "reports/$id.md" ] || continue
-            gh issue create --title "New edition: $id" --body-file "reports/$id.md"
+            # Held-back editions have no draft; the problems issue covers them.
+            [ -f "newsletter/$id.md" ] || continue
+            {
+              echo "**Newsletter draft below.** Copy everything from the title down to the line before \"Notes\", paste it into a new Substack post, review, then publish or schedule."
+              echo
+              echo "Full comparison report: [reports/$id.md](${{ github.server_url }}/${{ github.repository }}/blob/main/reports/$id.md)"
+              echo
+              echo "---"
+              echo
+              grep -v '^<!-- Paste-ready' "newsletter/$id.md"
+              echo
+              echo "<details><summary>Notes (not part of the newsletter)</summary>"
+              echo
+              cat "notes-$id.md" 2>/dev/null || echo "- No notes."
+              echo
+              echo "</details>"
+            } > body.md
+            # GitHub issue bodies are limited to 65,536 characters.
+            if [ "$(wc -c < body.md)" -gt 65000 ]; then
+              head -c 64000 body.md > body.tmp && mv body.tmp body.md
+              echo -e "\n\n(Draft cut short here; see newsletter/$id.md for the rest.)" >> body.md
+            fi
+            gh issue create --title "Newsletter draft: $id" --body-file body.md
           done
 
       - name: Warn when no new edition has arrived for 45 days
