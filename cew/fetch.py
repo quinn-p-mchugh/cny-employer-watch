@@ -9,10 +9,14 @@ import urllib.request
 from dataclasses import dataclass
 from urllib.parse import urljoin
 
+from cew import __version__
+
 REPORT_PAGE = "https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes"
 """DOL's report page. It usually redirects straight to the current PDF."""
 
-USER_AGENT = "Mozilla/5.0 (compatible; cny-employer-watch/0.1; +https://github.com/quinn-p-mchugh/cny-employer-watch)"
+USER_AGENT = (
+    f"Mozilla/5.0 (compatible; cny-employer-watch/{__version__}; +https://github.com/quinn-p-mchugh/cny-employer-watch)"
+)
 TIMEOUT_SECONDS = 60
 RETRY_DELAYS_SECONDS = (10, 60)
 """Waits before the second and third attempts. DOL's site has brief outages."""

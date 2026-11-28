@@ -1,6 +1,6 @@
 # CNY Employer Watch
 
-An open archive of NYS DOL's **Central New York Expansions, Contractions and Labor Disputes** report, with a plain record of what changed between editions: who is opening, expanding, closing and laying off in Cayuga, Cortland, Madison, Onondaga and Oswego counties.
+An open archive of NYS DOL's **Central New York Expansions, Contractions and Labor Disputes** report, a plain record of what changed between editions, and a ready-to-paste newsletter for each new edition. It covers who is opening, expanding, closing and laying off in Cayuga, Cortland, Madison, Onondaga and Oswego counties.
 
 DOL's website keeps only the current edition. This repo keeps every one.
 
@@ -10,41 +10,118 @@ A GitHub Actions workflow runs twice each weekday afternoon:
 
 1. **Fetch** the current PDF from [DOL's report page](https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes). If it matches an archived file, stop.
 2. **Archive** a new PDF as `archive/<latest-update-date>.pdf`.
-3. **Parse** every archived edition into entries (company, section, county, workers affected, WARN notices, unions, job and dollar figures) in `data/editions/*.json`.
-4. **Compare** each edition with the one before it: new, removed and changed entries (with a word-level diff), section moves, county counts, the stated-layoff total, and sentences that promise a date that has already passed.
-5. **Publish** reports to `reports/`, a cumulative `data/entries.csv`, and a GitHub Pages site in `docs/` with an RSS feed.
-6. **Open an issue** for each new edition, so watchers get it by email.
+3. **Parse** every archived edition into entries in `data/editions/*.json`: company, section, town, county, street addresses, industry, WARN notices, unions, promised dates, and every number in the text with what it counts (new jobs, jobs lost, pay, dollars, square feet and so on).
+4. **Check** each edition looks sane. One that does not (far too few entries, an empty section) is held back and an issue is opened, so a broken parse is never published.
+5. **Compare** each edition with the one before it: new, removed, changed and renamed entries (with a word-level diff), section moves, county counts, the stated-layoff total, and promises whose date has passed.
+6. **Publish** reports to `reports/`, a cumulative `data/entries.csv`, company profiles, a knowledge graph, and a GitHub Pages site in `docs/` with an RSS feed.
+7. **Draft the newsletter** for each new edition in `newsletter/`, and open an issue containing it, so it arrives by email ready to paste into Substack.
 
-No AI is involved. Everything is pattern matching on DOL's own wording.
+The facts and lists come only from DOL's own wording. A free AI model writes just the short summary paragraphs in the newsletter, and the workflow throws out any paragraph that uses a number not in the report. Without an AI key, or if every model fails, the draft goes out without those paragraphs.
 
-## Setup (one time)
+## Who the newsletter is for
+
+One newsletter, with a section for each reader. Each section's filters, fields and order are set in `newsletter.toml`:
+
+| Section | What it lists |
+|---|---|
+| Job seekers | Employers hiring, how many, pay when stated, when |
+| Recruiters and staffing firms | Layoffs and closings, WARN notices, unions |
+| Real estate and property owners | Sites being built, expanded or emptied, with addresses and project sizes |
+| Contractors and the building trades | Projects with square footage, acreage, dollars and timing |
+| Businesses that sell to businesses | New and growing businesses that will need suppliers |
+| Career centers, colleges and workforce boards | Workers needing retraining, and what growing employers want |
+
+## Setup (one time, about 15 minutes)
 
 1. **Settings > Actions > General > Workflow permissions:** choose **Read and write permissions**.
 2. **Settings > Pages:** Source **Deploy from a branch**, branch `main`, folder `/docs`.
-3. **Actions > Watch DOL report > Run workflow** to test the download from GitHub.
-4. To get emails for new editions, **Watch** the repo (Custom > Issues).
+3. **AI summaries (optional, free):**
+   1. Make an account at [openrouter.ai](https://openrouter.ai) and create an API key. No payment is needed for free models.
+   2. In this repo, go to **Settings > Secrets and variables > Actions > New repository secret**. Name it `OPENROUTER_API_KEY` and paste the key.
+4. **Actions > Watch DOL report > Run workflow** to test the download from GitHub.
+5. To get emails, **Watch** the repo (Custom > Issues).
 
-## If the automatic download fails
+## Each new edition (about 5 minutes)
 
-DOL's site may block GitHub's servers. When a download fails, the workflow opens an issue. To add an edition by hand:
+1. You get an email for a **"Newsletter draft: <date>"** issue.
+2. Open the issue on GitHub, select the draft from its title down to the line before "Notes", and copy it.
+3. In Substack, start a new post and paste. Copying the rendered issue (not the raw Markdown) should keep headings, bold text, lists and links. Check this on your first edition.
+4. Read it over, then publish or schedule it.
+5. Close the issue.
 
-1. Download the PDF from DOL's report page (in a browser, use Download, not Share).
-2. In this repo, open the `inbox/` folder, then **Add file > Upload files**, and commit.
+Substack has no official way to post through code, so this last step stays manual. Unofficial tools that log in with your browser cookies exist, but they break often and risk your account.
 
-The workflow names, archives and processes it within a few minutes. Any file name works.
+## What needs you, and when
+
+The workflow only opens an issue when something needs a person:
+
+| Issue | What to do |
+|---|---|
+| Newsletter draft | Paste it into Substack (above). |
+| Download from DOL failed | DOL's site blocked GitHub or was down. Download the PDF in a browser and upload it to `inbox/` (Add file > Upload files). Any file name works. |
+| Pipeline needs a look | An upload was not the report, a PDF would not parse, or an edition failed the sanity checks. The issue says which. If DOL changed the layout, see [CONTRIBUTING.md](CONTRIBUTING.md). |
+| No new DOL edition in 45 days | GitHub turns off scheduled workflows after 60 days without a commit. Check DOL's page; upload a PDF to `inbox/` if there is a new one. |
+
+Each report also lists **Unclassified numbers**: figures the parser could not label. If one should have been a jobs figure, add its noun or verb to `config/facts.toml`. No code changes are needed.
+
+## Customizing
+
+Everything below is plain text. Edit it on GitHub and the next run uses it.
+
+| File | Controls |
+|---|---|
+| `newsletter.toml` | Name, tagline, footer, counties, items per section, which sections appear and in what order, what each list line shows, AI settings, tone, banned phrases |
+| `prompts/*.md` | What the AI is asked to write. `system.md` holds the rules for every paragraph. |
+| `config/facts.toml` | Which nouns and verbs make a number a jobs figure, money, pay, square feet and so on |
+| `config/categories.toml` | Industry categories and their keywords |
+| `config/places.toml` | Words that mean a name is a building or office, not a town |
+
+To make a section for a new audience, copy an `[[audience]]` block in `newsletter.toml` and change its title, focus and filters.
+
+### About the AI step
+
+- **Models.** Each run asks OpenRouter's public model list which models are free right now. Models in `preferred_models` go first; any other free model is the fallback, so a retired model never breaks the run.
+- **Limits.** Free OpenRouter accounts get 50 requests a day, and failed requests count. A newsletter uses about 7 to 20. `max_requests` caps it.
+- **Checks.** A paragraph is rejected and the next model tried if it uses a number that is not in the data it was given, a banned phrase, Markdown, or too many words. The issue's Notes list what was rejected and why.
+- **Privacy.** Only facts already in DOL's public report are sent. Some free model providers may keep prompts.
+
+## Data for people and AI tools
+
+- `data/editions/<date>.json`: every entry with all extracted fields. See [docs/DATA.md](docs/DATA.md).
+- `data/entries.csv`: one row per company ever listed, with first and last edition.
+- `data/companies/<company>.md`: one profile per company with its history across editions.
+- `data/graph.json`: companies, towns, counties, categories, unions and editions as nodes and edges. NetworkX, Gephi and Cytoscape can read this node-link layout.
+- `docs/llms.txt`: an index of these files for AI tools ([llms.txt convention](https://llmstxt.org)).
 
 ## Running locally
 
-```
+```bash
 pip install -r requirements.txt
-python pipeline.py build     # rebuild everything from archive/
-python -m pytest -q          # unit, regression, golden-file and doctests
-ruff check . && ruff format --check .
-python pipeline.py fetch     # try a download
 ```
 
-If a change to the report is intended, refresh the golden file with
-`UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py` and review the diff before committing.
+```bash
+python pipeline.py build
+```
+
+```bash
+python pipeline.py newsletter
+```
+
+```bash
+python -m pytest -q
+```
+
+```bash
+ruff check . && ruff format --check .
+```
+
+`build` rebuilds everything from `archive/`. `newsletter` writes `newsletter/<latest>.md`, with AI paragraphs only if `OPENROUTER_API_KEY` is set. Tests include unit, regression, golden-file and doctests. `pip install -r requirements.txt` also installs spaCy's English model.
+
+If a change to the report is intended, refresh the golden file and review the diff before committing:
+
+```bash
+UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
+```
 
 ## Code layout
 
@@ -52,31 +129,37 @@ Each module does one job, in pipeline order:
 
 | Module | Job |
 |---|---|
-| `cew/fetch.py` | Download the PDF from DOL |
+| `cew/fetch.py` | Download the PDF from DOL, with retries |
 | `cew/archive.py` | Validate and store it as `archive/<update-date>.pdf` |
 | `cew/layout.py` | PDF word positions to paragraphs in reading order |
 | `cew/entries.py` | Paragraphs to entries, joining entries split across columns |
-| `cew/extract.py` | Company, county, workers, money, wages, union from entry text |
-| `cew/dates.py` | Dates and overdue promises |
+| `cew/extract.py` | Company, county, town, addresses, union |
+| `cew/nlp.py` | Loads spaCy's English model once |
+| `cew/facts.py` | Every number in an entry, and what it counts |
+| `cew/categories.py` | Industry category |
+| `cew/dates.py` | Promised dates and overdue promises |
 | `cew/parse.py` | One PDF to an `Edition` |
-| `cew/compare.py` | Added, removed, changed and moved entries |
+| `cew/checks.py` | Sanity checks that hold back a bad parse |
+| `cew/compare.py` | Added, removed, changed, renamed and moved entries |
 | `cew/stats.py` | Counts for tables and the feed |
 | `cew/report.py` | Markdown report, one function per section |
 | `cew/history.py` | `entries.csv` across all editions |
 | `cew/site.py` | GitHub Pages site and RSS feed |
+| `cew/knowledge.py` | Company profiles, graph and llms.txt |
+| `cew/newsletter/` | Settings, entry selection, OpenRouter client, paragraph checks, draft |
 | `pipeline.py` | Command line that wires them together |
 
 Shared types live in `cew/models.py`. Docstrings follow the Google style, and `ruff` enforces them.
 
 ## Limitations
 
-- The parser reads a two-column Word layout by word position. DOL edits the document by hand, so layout changes can break it. Entries it cannot name are listed under "Parser warnings" in each report, and the tests in `tests/` pin the November 2026 edition's counts.
-- Figures are what the report states, found by pattern matching. They are not official employment statistics.
+- The parser reads a two-column Word layout by word position. DOL edits the document by hand, so layout changes can break it. The sanity checks hold back an edition that parses badly, and the tests pin the November 2026 edition's counts.
+- Figures are what the report states, found by pattern matching and grammar parsing. They are not official employment statistics.
 - "Possibly stale wording" is a hint list, not a verdict.
-- GitHub turns off scheduled workflows in public repos after 60 days without repository activity. If that happens, re-enable it under **Actions**.
+- The archive starts with the November 2026 edition. "First listed" means first listed in this archive.
 
 ## Licenses
 
-- **Code:** GNU AGPL-3.0 (see `LICENSE`).
-- **Reports, data and summaries** in `reports/`, `data/` and `docs/`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit "CNY Employer Watch" and NYS DOL.
+- **Code:** GNU AGPL-3.0 (see `LICENSE`). If you run a modified version as a public service, you must share your changes.
+- **Reports, data, profiles and newsletter drafts** in `reports/`, `data/`, `docs/` and `newsletter/`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit "CNY Employer Watch" and NYS DOL.
 - **The PDFs in `archive/`** are NYS Department of Labor's publications, kept here for reference. They are not covered by the licenses above.
