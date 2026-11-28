@@ -1,0 +1,88 @@
+name: Watch DOL report
+
+on:
+  schedule:
+    # Weekdays at 3:37pm and 7:37pm New York time (one hour later during
+    # daylight saving). DOL usually posts updates in the early afternoon
+    # on press release days. Cron runs in UTC.
+    - cron: "37 20 * * 1-5"
+    - cron: "37 0 * * 2-6"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["inbox/**"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Pick up PDFs added by hand to inbox/
+        id: inbox
+        run: python pipeline.py inbox
+
+      - name: Download the current edition from DOL
+        id: fetch
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python pipeline.py fetch
+
+      - name: Report a failed download
+        if: steps.fetch.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Download from DOL failed"
+          if ! gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number' | grep -q .; then
+            gh issue create --title "$title" --body "The scheduled download failed. See the run log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+          Fallback: download the PDF from https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes and upload it to the \`inbox/\` folder (Add file > Upload files). Any file name works. Close this issue once it is processed."
+          fi
+
+      - name: Test the parser
+        if: steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
+        run: python -m pytest -q
+
+      - name: Build data, reports and site
+        if: steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
+        run: python pipeline.py build
+
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A archive inbox data reports docs
+          if git diff --cached --quiet; then
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Archive and process edition ${{ steps.fetch.outputs.editions }}${{ steps.inbox.outputs.editions }}"
+            git push
+            echo "committed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open an issue for each new edition
+        if: steps.commit.outputs.committed == 'true' && (steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in ${{ steps.fetch.outputs.editions }} ${{ steps.inbox.outputs.editions }}; do
+            gh issue create --title "New edition: $id" \
+              --body-file "reports/$id.md"
+          done

@@ -1,0 +1,119 @@
+"""Find dates in entry text and flag promises whose date has passed."""
+
+from __future__ import annotations
+
+import calendar
+import re
+from datetime import date
+
+MONTHS = {name.lower(): number for number, name in enumerate(calendar.month_name) if name}
+"""Month name (lower case) to month number."""
+
+SEASON_ENDS = {"spring": (6, 20), "summer": (9, 22), "fall": (12, 20), "autumn": (12, 20), "winter": (3, 20)}
+"""Last (month, day) of each season; winter ends in the following year."""
+
+FUTURE_CUES = re.compile(
+    r"\b(will|plans? to|plans? on|planning to|is planning|expects? to|is expected to|slated to|"
+    r"should|could|hopes to|targeted for|is closing|is looking to|by the end of)\b",
+    re.IGNORECASE,
+)
+"""Wording that promises something in the future."""
+
+REPORTED_SPEECH = re.compile(r"\b(was reported|was announced|had been|were reported)\b", re.IGNORECASE)
+"""Sentences that recount old news, whose future tense is not a promise."""
+
+DATE_PATTERN = re.compile(
+    r"\b(?:(?P<month>" + "|".join(MONTHS) + r")\s+(?:(?P<day>\d{1,2}),\s+)?(?P<month_year>20\d\d)"
+    r"|(?:(?:early|mid|late|the end of|end of)[\s-]+)?(?P<season>spring|summer|fall|autumn|winter)\s+"
+    r"(?P<season_year>20\d\d)"
+    r"|(?:(?:by|in|before|until)\s+(?:the end of\s+)?(?:mid-)?)(?P<year>20\d\d)\b)",
+    re.IGNORECASE,
+)
+"""Dates like "June 22, 2026", "March 2025", "spring 2027", "by 2025"."""
+
+_SENTENCE_BREAK = re.compile(r"(?<=[a-z0-9)][.!?])\s+(?=[A-Z])")
+
+
+def period_end(match: re.Match[str]) -> date | None:
+    """Return the last day of the period a `DATE_PATTERN` match names.
+
+    "March 2025" ends on March 31, 2025; "spring 2027" on June 20, 2027;
+    "by 2025" on December 31, 2025. A full date ends on itself.
+
+    Args:
+        match: A match from `DATE_PATTERN`.
+
+    Returns:
+        The end date, or None if the match is not a valid date.
+    """
+    try:
+        if match.group("month_year"):
+            year = int(match.group("month_year"))
+            month = MONTHS[match.group("month").lower()]
+            day = int(match.group("day")) if match.group("day") else calendar.monthrange(year, month)[1]
+            return date(year, month, day)
+        if match.group("season_year"):
+            year = int(match.group("season_year"))
+            season = match.group("season").lower()
+            month, day = SEASON_ENDS[season]
+            return date(year + (1 if season == "winter" else 0), month, day)
+        if match.group("year"):
+            return date(int(match.group("year")), 12, 31)
+    except ValueError:
+        return None
+    return None
+
+
+def split_sentences(text: str) -> list[str]:
+    """Split text into sentences without breaking on initials like "M.".
+
+    Args:
+        text: Entry text.
+
+    Returns:
+        Sentences in order.
+    """
+    return [s.strip() for s in _SENTENCE_BREAK.split(text) if s.strip()]
+
+
+def is_stale(sentence: str, as_of: date) -> bool:
+    """Check whether a sentence promises something by a date already past.
+
+    The sentence must contain future wording, and a past date must appear
+    after that wording. Reported speech ("It was reported ... will hire")
+    is ignored.
+
+    Args:
+        sentence: One sentence.
+        as_of: The edition's update date.
+
+    Returns:
+        True if the promise is overdue.
+
+    Examples:
+        >>> is_stale("The bank will open four branches by 2025.", date(2026, 11, 23))
+        True
+    """
+    if REPORTED_SPEECH.search(sentence):
+        return False
+    cue = FUTURE_CUES.search(sentence)
+    if not cue:
+        return False
+    for match in DATE_PATTERN.finditer(sentence, cue.start()):
+        end = period_end(match)
+        if end and end < as_of:
+            return True
+    return False
+
+
+def stale_sentences(text: str, as_of: date) -> list[str]:
+    """List an entry's sentences that promise a date already past.
+
+    Args:
+        text: Entry text.
+        as_of: The edition's update date.
+
+    Returns:
+        Overdue sentences in order.
+    """
+    return [s for s in split_sentences(text) if is_stale(s, as_of)]

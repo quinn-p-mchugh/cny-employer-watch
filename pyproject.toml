@@ -1,0 +1,51 @@
+[project]
+name = "cny-employer-watch"
+version = "0.1.0"
+description = "Archive and compare NYS DOL's Central NY Expansions, Contractions and Labor Disputes report."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = ["pdfplumber==0.11.10"]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4", "ruff==0.8.4"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # import order
+    "B",        # bugbear
+    "UP",       # modern syntax
+    "N",        # naming
+    "SIM",      # simplifications
+    "RUF",      # ruff-specific
+    "D",        # docstrings
+    "C90",      # complexity
+    "PL",       # pylint subset
+]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # curly quotes and ellipses are intentional in DOL text and output
+    "PLR2004",                     # magic values in comparisons are named constants where it matters
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.ruff.lint.pylint]
+max-args = 6
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "PLR0913"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "cew"]
+pythonpath = ["."]
+addopts = "--doctest-modules"
