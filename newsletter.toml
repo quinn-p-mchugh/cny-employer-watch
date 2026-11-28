@@ -56,6 +56,20 @@ banned_phrases = [
     "in today's", "buzzing", "boom", "skyrocket", "unprecedented", "stay tuned",
 ]
 
+# Capitalized words a paragraph may use even when the data it was given
+# does not contain them. Any other name not in the data gets the paragraph
+# rejected, which stops a model from inventing companies or places.
+allowed_names = [
+    "Central", "New York", "NY", "CNY", "Upstate", "Syracuse", "Onondaga", "Oswego", "Cayuga",
+    "Cortland", "Madison", "County", "Counties", "State", "DOL", "Department", "Labor", "WARN",
+    "January", "February", "March", "April", "May", "June", "July", "August", "September",
+    "October", "November", "December", "Spring", "Summer", "Fall", "Winter", "I",
+]
+
+# The order of the newsletter's parts. Remove a name to leave a part out.
+[layout]
+order = ["intro", "glance", "stories", "themes", "audiences", "promises"]
+
 [intro]
 enabled = true
 prompt = "prompts/intro.md"
@@ -145,3 +159,28 @@ fact_kinds = ["jobs_lost", "jobs_new", "jobs_existing"]
 categories = []
 fields = ["place", "category", "stage", "jobs_lost", "jobs_new", "reason", "warn", "status", "context"]
 rank_by = "jobs"
+
+[stories]
+# The edition's biggest developments, each retold in a few sentences by the
+# model from that entry's text alone. If the model fails or is rejected, DOL's
+# own first sentences are used instead, credited.
+enabled = true
+count = 4
+# Keep at least this many stories for layoffs or closings, when there are any.
+min_layoff_stories = 1
+words = 70
+prompt = "prompts/story.md"
+
+[themes]
+# One paragraph on patterns across the edition (industries, reasons given,
+# stages), above a plain list of the reasons businesses gave for closing.
+enabled = true
+prompt = "prompts/themes.md"
+words = 90
+
+[promises]
+# Dates coming up within `upcoming_days`, and promised dates already past.
+enabled = true
+upcoming_days = 180
+max_upcoming = 8
+max_overdue = 6

@@ -18,9 +18,20 @@ A GitHub Actions workflow runs twice each weekday afternoon:
 
 The facts and lists come only from DOL's own wording. A free AI model writes just the short summary paragraphs in the newsletter, and the workflow throws out any paragraph that uses a number not in the report. Without an AI key, or if every model fails, the draft goes out without those paragraphs.
 
+## What the newsletter contains
+
+In this order by default; `[layout] order` in `newsletter.toml` changes it.
+
+1. **Intro:** a short AI-written opening on the edition as a whole.
+2. **At a glance:** counts of openings, closings, workers affected and WARN notices.
+3. **Top stories:** the edition's biggest developments, each retold in two or three sentences from that entry's text, with its place, stage and main figures. If the AI step fails, DOL's own first sentences are used, credited.
+4. **Patterns this edition:** an AI paragraph on industries, stages and the reasons businesses gave, then the plain list of reasons given for layoffs and closings ("due to recent tariffs").
+5. **A section per audience** (below). Each line shows what is happening (stage, figures, dates) and DOL's own first sentence in italics.
+6. **Promises to watch:** openings and closings due in the next six months, and promised dates that have passed without the report saying what happened.
+
 ## Who the newsletter is for
 
-One newsletter, with a section for each reader. Each section's filters, fields and order are set in `newsletter.toml`:
+One newsletter, with a section for each reader. Each section's filters, fields and order are set in `newsletter.toml`. A company is listed once, under the first section it fits (`repeat_companies` changes this):
 
 | Section | What it lists |
 |---|---|
@@ -83,7 +94,7 @@ To make a section for a new audience, copy an `[[audience]]` block in `newslette
 
 - **Models.** Each run asks OpenRouter's public model list which models are free right now. Models in `preferred_models` go first; any other free model is the fallback, so a retired model never breaks the run.
 - **Limits.** Free OpenRouter accounts get 50 requests a day, and failed requests count. A newsletter uses about 7 to 20. `max_requests` caps it.
-- **Checks.** A paragraph is rejected and the next model tried if it uses a number that is not in the data it was given, a banned phrase, Markdown, or too many words. The issue's Notes list what was rejected and why.
+- **Checks.** A paragraph is rejected and the next model tried if it uses a number or a capitalized name that is not in the data it was given, a banned phrase, Markdown, or too many words. Regional names such as "Syracuse" are always allowed (`allowed_names`). The issue's Notes list which model wrote each paragraph, what was rejected and why.
 - **Privacy.** Only facts already in DOL's public report are sent. Some free model providers may keep prompts.
 
 ## Data for people and AI tools

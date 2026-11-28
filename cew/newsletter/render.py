@@ -11,6 +11,7 @@ from cew.knowledge import Track
 from cew.models import Edition, Section
 from cew.newsletter import openrouter
 from cew.newsletter.config import Audience, Settings
+from cew.newsletter.sections import promises_section, stories_section, themes_section
 from cew.newsletter.select import choose_items, item_line, model_data
 from cew.newsletter.writer import Writer, fill
 from cew.site import SiteInfo
@@ -233,14 +234,31 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         f"*{settings.tagline} Report updated {inp.edition.edition_date}.*",
         "",
     ]
-    lines += intro(inp, settings, writer) + glance(inp)
     listed: set[str] = set()
-    for audience in settings.audiences:
-        lines += audience_section(inp, audience, settings, writer, listed)
+    for part in settings.order:
+        lines += _part(part, inp, settings, writer, listed)
     lines += footer(inp, settings, writer)
     if writer.client:
         writer.notes.append(f"{writer.client.requests_made} model requests used.")
     return "\n".join(lines), writer.notes
+
+
+def _part(name: str, inp: NewsletterInput, settings: Settings, writer: Writer, listed: set[str]) -> list[str]:
+    """Render one part named in `[layout] order`."""
+    if name == "intro":
+        return intro(inp, settings, writer)
+    if name == "glance":
+        return glance(inp)
+    if name == "stories":
+        return stories_section(inp, settings, writer, listed)
+    if name == "themes":
+        return themes_section(inp, settings, writer)
+    if name == "promises":
+        return promises_section(inp, settings)
+    lines: list[str] = []
+    for audience in settings.audiences:
+        lines += audience_section(inp, audience, settings, writer, listed)
+    return lines
 
 
 def write_newsletter(path: Path, text: str) -> None:

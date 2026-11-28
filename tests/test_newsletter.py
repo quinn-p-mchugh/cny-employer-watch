@@ -52,7 +52,7 @@ def test_choose_free_models():
 
 
 def test_numbers_must_come_from_the_data():
-    data = '{"figures": ["224 new jobs", "$1,300"]}'
+    data = '{"company": "BYRNE DAIRY", "figures": ["224 new jobs", "$1,300"]}'
     assert problems_with("Byrne Dairy plans 224 new jobs.", data, 80, BANNED) == []
     assert problems_with("Byrne Dairy plans 225 new jobs.", data, 80, BANNED) == ["numbers not in the data: 225"]
     assert numbers_in("1,300") == {"1300"}
@@ -94,7 +94,8 @@ def newsletter_input(nov2026):
 def test_draft_without_a_key_has_lists_and_no_ai(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, notes = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    assert "## For job seekers" in text and "**MICRON TECHNOLOGY INC.** (Clay, Onondaga)" in text
+    assert "## For job seekers" in text and "**TRAMMELL CROW CO.** (Clay, Onondaga)" in text
+    assert "### MICRON TECHNOLOGY INC." in text and "From DOL's report: MICRON" in text
     assert "—" not in text
     assert "AI model" not in text
     assert any("OPENROUTER_API_KEY" in n for n in notes)
@@ -103,7 +104,26 @@ def test_draft_without_a_key_has_lists_and_no_ai(nov2026, monkeypatch):
 def test_draft_lists_each_company_once(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    assert text.count("**MICRON TECHNOLOGY INC.**") == 1
+    lists = text[text.index("## For job seekers") : text.index("## Promises to watch")]
+    assert "MICRON" not in lists  # already a top story
+    assert lists.count("**TRAMMELL CROW CO.**") == 1
+
+
+def test_draft_sections_follow_layout_order(nov2026, monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
+    headings = ["## At a glance", "## Top stories", "## Patterns this edition", "## For job seekers", "## Promises"]
+    assert [text.index(h) for h in headings] == sorted(text.index(h) for h in headings)
+    assert "- FULTON THERMAL CORP.: due to recent tariffs" in text
+    assert "**HIDDEN LEVEL INC.** (Syracuse, Onondaga): promised March 2025" in text
+
+
+def test_invented_names_are_rejected():
+    data = '{"company": "BYRNE DAIRY", "place": "Cortlandville, Cortland"}'
+    allowed = SETTINGS.allowed_names
+    assert problems_with("The plant in Cortlandville will grow. Byrne Dairy says so.", data, 80, BANNED, allowed) == []
+    problems = problems_with("Byrne Dairy joins Acme Foods in Syracuse.", data, 80, BANNED, allowed)
+    assert problems == ["names not in the data: Acme, Foods"]
 
 
 def test_draft_uses_good_paragraphs_and_skips_failing_models(nov2026, monkeypatch):

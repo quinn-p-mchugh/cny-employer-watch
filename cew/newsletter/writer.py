@@ -1,8 +1,8 @@
 """Ask free AI models for short paragraphs, and reject any that break the rules.
 
-A paragraph is rejected when it contains a number that is not in the data
-it was given, a banned phrase, Markdown formatting, or too many words. The
-next model is then tried. Every rejection is recorded, so the draft can say
+A paragraph is rejected when it contains a number or a capitalized name
+that is not in the data it was given, a banned phrase, Markdown
+formatting, or too many words. The next model is then tried. Every rejection is recorded, so the draft can say
 what happened.
 """
 
@@ -12,6 +12,7 @@ import json
 import re
 from dataclasses import dataclass, field
 
+from cew.dates import split_sentences
 from cew.newsletter.config import Settings
 from cew.newsletter.openrouter import BudgetExhaustedError, Client, ModelError
 
@@ -37,7 +38,41 @@ def numbers_in(text: str) -> set[str]:
     return {m.group(0).replace(",", "").rstrip(".") for m in _NUMBER.finditer(text)}
 
 
-def problems_with(paragraph: str, data_text: str, words: int, banned: tuple[str, ...]) -> list[str]:
+_WORD = re.compile(r"[A-Za-z][\w’'.-]*")
+_POSSESSIVE = re.compile(r"(?:['’]s|['’])$")
+
+
+def unknown_names(paragraph: str, data_text: str, allowed: tuple[str, ...] = ()) -> list[str]:
+    """Find capitalized words that appear nowhere in the data.
+
+    The first word of each sentence is skipped, since it is capitalized
+    anyway. Matching ignores case, so "Micron" matches "MICRON".
+
+    Args:
+        paragraph: The model's reply.
+        data_text: The data the model was given.
+        allowed: Extra names that are always fine, such as "Central New York".
+
+    Returns:
+        The unknown words, in order, without repeats.
+
+    Examples:
+        >>> unknown_names("Openings lead. Micron and Acme grow in Clay.", '{"company": "MICRON", "place": "Clay"}')
+        ['Acme']
+    """
+    known = (data_text + " " + " ".join(allowed)).lower()
+    found: list[str] = []
+    for sentence in split_sentences(paragraph):
+        for word in _WORD.findall(sentence)[1:]:
+            name = _POSSESSIVE.sub("", word.rstrip(".-"))
+            if name[:1].isupper() and name.lower() not in known and name not in found:
+                found.append(name)
+    return found
+
+
+def problems_with(
+    paragraph: str, data_text: str, words: int, banned: tuple[str, ...], allowed_names: tuple[str, ...] = ()
+) -> list[str]:
     """List the rules a paragraph breaks.
 
     Args:
@@ -45,6 +80,7 @@ def problems_with(paragraph: str, data_text: str, words: int, banned: tuple[str,
         data_text: The data the model was given.
         words: The word limit.
         banned: Phrases not allowed anywhere.
+        allowed_names: Names allowed even if not in the data.
 
     Returns:
         Problems in plain words; empty if the paragraph is usable.
@@ -53,6 +89,9 @@ def problems_with(paragraph: str, data_text: str, words: int, banned: tuple[str,
     invented = numbers_in(paragraph) - numbers_in(data_text)
     if invented:
         problems.append(f"numbers not in the data: {', '.join(sorted(invented))}")
+    names = unknown_names(paragraph, data_text, allowed_names)
+    if names:
+        problems.append(f"names not in the data: {', '.join(names)}")
     lower = paragraph.lower()
     used = [b for b in banned if b.lower() in lower]
     if used:
@@ -145,7 +184,7 @@ class Writer:
                 self.models.remove(model)
                 self.notes.append(f"{label}: {e}")
                 continue
-            problems = problems_with(text, data_text, words, self.settings.banned_phrases)
+            problems = problems_with(text, data_text, words, self.settings.banned_phrases, self.settings.allowed_names)
             if not problems:
                 self.used_models.add(model)
                 self.notes.append(f"{label}: written by {model}")

@@ -78,6 +78,46 @@ class LlmSettings:
 
 
 @dataclass(frozen=True)
+class StorySettings:
+    """Top stories: the edition's biggest developments, told in a few sentences each.
+
+    Attributes:
+        enabled: Whether to include the section.
+        count: How many stories.
+        min_layoff_stories: Stories kept for layoffs or closings, if any exist.
+        words: Word limit per story.
+        prompt: Story prompt template file.
+    """
+
+    enabled: bool = True
+    count: int = 4
+    min_layoff_stories: int = 1
+    words: int = 70
+    prompt: str = "prompts/story.md"
+
+
+@dataclass(frozen=True)
+class PromiseSettings:
+    """Promises to watch: dates coming up, and promised dates already past.
+
+    Attributes:
+        enabled: Whether to include the section.
+        upcoming_days: How far ahead "coming up" looks.
+        max_upcoming: Most upcoming items listed.
+        max_overdue: Most overdue items listed.
+    """
+
+    enabled: bool = True
+    upcoming_days: int = 180
+    max_upcoming: int = 8
+    max_overdue: int = 6
+
+
+SECTION_NAMES = ("intro", "glance", "stories", "themes", "audiences", "promises")
+"""Parts of the newsletter, for `[layout] order`."""
+
+
+@dataclass(frozen=True)
 class Settings:
     """Everything in `newsletter.toml`.
 
@@ -93,6 +133,14 @@ class Settings:
         subscribe_line: Optional line after the footer.
         tone: Tone description for the model.
         banned_phrases: Phrases that make a paragraph be rejected.
+        allowed_names: Capitalized words a paragraph may use even when the
+            data does not contain them.
+        stories: Top-story settings.
+        promises: Promises-to-watch settings.
+        themes_enabled: Whether to include the themes section.
+        themes_prompt: Themes prompt template file.
+        themes_words: Themes paragraph word limit.
+        order: Section order, from `SECTION_NAMES`.
         intro_enabled: Whether to write an intro paragraph.
         intro_prompt: Intro prompt template file.
         intro_words: Intro word limit.
@@ -111,6 +159,13 @@ class Settings:
     subscribe_line: str
     tone: str
     banned_phrases: tuple[str, ...]
+    allowed_names: tuple[str, ...]
+    stories: StorySettings
+    promises: PromiseSettings
+    themes_enabled: bool
+    themes_prompt: str
+    themes_words: int
+    order: tuple[str, ...]
     intro_enabled: bool
     intro_prompt: str
     intro_words: int
@@ -155,6 +210,11 @@ def load_settings(path: Path) -> Settings:
     """
     raw = tomllib.loads(path.read_text(encoding="utf-8"))
     news, style, intro = raw["newsletter"], raw.get("style", {}), raw.get("intro", {})
+    themes, layout = raw.get("themes", {}), raw.get("layout", {})
+    order = tuple(layout.get("order", SECTION_NAMES))
+    unknown = set(order) - set(SECTION_NAMES)
+    if unknown:
+        raise ConfigError(f"[layout] order: unknown sections {sorted(unknown)}; choose from {list(SECTION_NAMES)}.")
     llm_raw = raw.get("llm", {})
     llm = LlmSettings(**{k: tuple(v) if isinstance(v, list) else v for k, v in llm_raw.items()})
     audiences = tuple(a for a in (_audience(r) for r in raw.get("audience", [])) if a.enabled)
@@ -170,6 +230,13 @@ def load_settings(path: Path) -> Settings:
         subscribe_line=news.get("subscribe_line", ""),
         tone=style.get("tone", "plain"),
         banned_phrases=tuple(style.get("banned_phrases", ["—"])),
+        allowed_names=tuple(style.get("allowed_names", [])),
+        stories=StorySettings(**raw.get("stories", {})),
+        promises=PromiseSettings(**raw.get("promises", {})),
+        themes_enabled=themes.get("enabled", True),
+        themes_prompt=themes.get("prompt", "prompts/themes.md"),
+        themes_words=themes.get("words", 90),
+        order=order,
         intro_enabled=intro.get("enabled", True),
         intro_prompt=intro.get("prompt", "prompts/intro.md"),
         intro_words=intro.get("words", 90),
