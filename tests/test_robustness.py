@@ -62,9 +62,18 @@ def test_sanity_checks(nov2026):
     assert any("Layoffs" in p for p in problems)
 
 
-def test_leading_article_is_not_part_of_the_name():
-    assert find_company("A CHICK-FIL-A restaurant is proposed") == "CHICK-FIL-A"
-    assert find_company("THE PINK TELEGRAM opened") == "THE PINK TELEGRAM"
+@pytest.mark.parametrize(
+    ("text", "name"),
+    [
+        ("A CHICK-FIL-A restaurant is proposed", "CHICK-FIL-A"),
+        ("It opened. A STARBUCKS will follow.", "STARBUCKS"),
+        ("Diners can visit A TASTE OF ITALY on Main Street.", "A TASTE OF ITALY"),
+        ("AN OLD FASHIONED BAKERY opened", "AN OLD FASHIONED BAKERY"),
+        ("THE PINK TELEGRAM opened", "THE PINK TELEGRAM"),
+    ],
+)
+def test_sentence_initial_article_is_dropped_only_there(text, name):
+    assert find_company(text) == name
 
 
 def test_renamed_entry_counts_as_changed():

@@ -17,10 +17,14 @@ NOT_COMPANY_NAMES = frozenset({
 })  # fmt: skip
 """Upper-case tokens that are acronyms, not company names, when they come first."""
 
-LEADING_ARTICLES = frozenset({"A", "AN"})
-"""Articles DOL sometimes prints in capitals before a name ("A CHICK-FIL-A").
+SENTENCE_START_ARTICLE = "A"
+"""At the start of a sentence, the article "a" looks like an upper-case word.
 
-"THE" is left alone: it is part of names such as "THE PINK TELEGRAM"."""
+DOL writes "A CHICK-FIL-A restaurant ...", so a leading "A" is dropped only
+there. Mid-sentence, a capital "A" is part of a name and is kept, as are
+"AN" and "THE" ("THE PINK TELEGRAM"). A real name that starts with "A " at
+the very start of a sentence would lose its "A"; that only affects how the
+name is shown."""
 
 MIN_NAME_LETTERS = 3
 """A company name needs at least this many letters."""
@@ -119,13 +123,13 @@ def _is_caps(token: str) -> bool:
     return letters == "" or letters.isupper()
 
 
-def _trim_run(run: list[str]) -> list[str]:
-    """Strip leading clause-ending numbers ("18," "2026,"), dangling "&" and a leading article."""
+def _trim_run(run: list[str], at_sentence_start: bool) -> list[str]:
+    """Strip leading clause-ending numbers ("18," "2026,"), dangling "&" and a sentence-initial "A"."""
     while run and _letters(run[0]) == "" and (run[0].endswith(",") or run[0] == "&"):
         run.pop(0)
     while run and run[-1] == "&":
         run.pop()
-    if len(run) > 1 and run[0] in LEADING_ARTICLES:
+    if at_sentence_start and len(run) > 1 and run[0] == SENTENCE_START_ARTICLE:
         run.pop(0)
     return run
 
@@ -166,7 +170,8 @@ def find_company(text: str) -> str:
         j = i
         while j < len(tokens) and _is_caps(tokens[j]):
             j += 1
-        run = _trim_run(tokens[i:j])
+        at_sentence_start = i == 0 or tokens[i - 1].endswith((".", "!", "?"))
+        run = _trim_run(tokens[i:j], at_sentence_start)
         name = " ".join(run).strip(" ,")
         if _is_name(name, len(run)):
             return name
