@@ -1,0 +1,20 @@
+# Rules for recognizing a town, village or city in entry text.
+#
+# DOL usually writes "in Cicero (Onondaga County)". The words before the
+# county are taken as the place, unless they contain one of the words
+# below, in which case spaCy's place names are tried instead. Add a word
+# here when a report shows a building or office as a town.
+
+[places]
+not_place_words = [
+    "Building", "Executive", "Center", "Centre", "Plaza", "Mall", "Hall", "Office", "Campus",
+    "Complex", "Commons", "Harbor", "Square", "Street", "Road", "Avenue", "Drive", "Boulevard",
+    "Airport", "Hospital", "University", "College", "Department", "Board", "Council", "County",
+    "Cunty", "Industrial", "Park", "Site", "Farm", "Store", "Shopping", "Corporate", "School",
+    "District", "Town Center",
+]
+# Names spaCy tags as places that are never a town here.
+not_places = [
+    "New York", "New York State", "NYS", "NY", "Central New York", "CNY", "U.S.", "US",
+    "United States", "America", "Mexico", "Canada",
+]

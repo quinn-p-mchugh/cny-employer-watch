@@ -1,0 +1,57 @@
+"""Tests for company tracking, profiles, the graph and llms.txt."""
+
+import json
+
+from conftest import make_edition, make_entry
+
+from cew.knowledge import graph, llms_txt, slugify, track_companies, write_knowledge
+from cew.models import Section
+from cew.site import SiteInfo
+
+
+def three_editions():
+    text = "ACME will open a store at 12 Main Street in Cicero (Onondaga County) in March 2027."
+    return [
+        make_edition("2026-11-23", [make_entry("ACME", text, county="Onondaga", town="Cicero")]),
+        make_edition("2026-12-17", [make_entry("ACME INC", text.replace("March", "April"), county="Onondaga")]),
+        make_edition("2027-01-20", [make_entry("BETA", "BETA closed.", Section.LAYOFFS)]),
+    ]
+
+
+def test_tracks_follow_renamed_entries():
+    tracks = track_companies(three_editions())
+    assert [(t.slug, len(t.appearances), t.first_seen, t.last_seen) for t in tracks] == [
+        ("acme", 2, "2026-11-23", "2026-12-17"),
+        ("beta", 1, "2027-01-20", "2027-01-20"),
+    ]
+
+
+def test_graph_links_companies_places_and_editions():
+    g = graph(track_companies(three_editions()))
+    ids = {n["id"] for n in g["nodes"]}
+    assert {"company:acme", "county:onondaga", "edition:2026-12-17"} <= ids
+    listed = [e for e in g["edges"] if e["source"] == "company:acme" and e["type"] == "listed_in"]
+    assert len(listed) == 2
+
+
+def test_write_knowledge(tmp_path):
+    (tmp_path / "docs").mkdir()
+    editions = three_editions()
+    write_knowledge(tmp_path, SiteInfo("owner/repo"), editions)
+    profile = (tmp_path / "data" / "companies" / "acme.md").read_text()
+    assert "# ACME INC" in profile
+    assert "no (last listed 2026-12-17)" in profile
+    assert "~~March~~ **April**" in profile
+    assert json.loads((tmp_path / "data" / "graph.json").read_text())["format"] == "node-link"
+    assert "raw.githubusercontent.com/owner/repo/main/data/graph.json" in (tmp_path / "docs" / "llms.txt").read_text()
+
+
+def test_slugify_and_llms_txt():
+    assert slugify("LOCKHEED MARTIN’S") == "lockheed-martin-s"
+    assert llms_txt(SiteInfo("o/r"), three_editions()).startswith("# CNY Employer Watch\n\n> ")
+
+
+def test_real_edition_profiles(nov2026):
+    tracks = track_companies([nov2026])
+    assert len(tracks) == len(nov2026.entries)
+    assert len({t.slug for t in tracks}) == len(tracks)

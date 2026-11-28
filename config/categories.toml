@@ -1,0 +1,64 @@
+# Industry categories for entries.
+#
+# An entry gets the category whose keywords appear most often in its text
+# (whole words or phrases, any case). Ties go to the category listed first.
+# Entries that match nothing get "Other". Edit freely; the next build
+# re-categorizes every edition.
+
+[categories]
+"Food and drink" = [
+    "restaurant", "cafe", "coffee", "bakery", "bagel", "pizza", "pizzeria", "deli", "diner", "brewery",
+    "winery", "distillery", "bar", "grill", "buffet", "barbeque", "bbq", "food truck", "ice cream",
+    "drive-thru", "eatery", "tavern", "cantina", "kitchen", "dining", "beverage", "smoothie",
+]
+"Retail" = [
+    "store", "retailer", "retail", "shop", "boutique", "mall", "outlet", "supermarket", "grocery",
+    "convenience store", "pharmacy", "dealership", "clothing", "furniture", "jewelry", "jewelers",
+    "pet supplies", "sporting goods", "discount",
+]
+"Health care" = [
+    "hospital", "health", "medical", "clinic", "patient", "patients", "nursing", "laboratory",
+    "dental", "physician", "urgent care", "pharmaceutical", "behavioral", "therapy", "senior living",
+]
+"Manufacturing" = [
+    "manufacturer", "manufacturing", "plant", "factory", "fabrication", "production", "assembly",
+    "machining", "facility", "industrial", "packaging", "switches", "paper", "steel",
+]
+"Semiconductors and technology" = [
+    "semiconductor", "chip", "chips", "memory", "software", "technology", "tech", "data center",
+    "laser", "electronics", "photonics", "defense contractor", "aerospace", "radar",
+]
+"Construction and development" = [
+    "construction", "developer", "development", "renovation", "redevelopment", "apartments",
+    "apartment", "housing", "townhouses", "mixed-use", "subdivision", "planning board", "zoning",
+    "demolition", "interstate", "bridge", "infrastructure",
+]
+"Hotels and tourism" = [
+    "hotel", "inn", "suites", "lodging", "resort", "tourism", "aquarium", "museum", "venue",
+    "event center", "amphitheater", "casino",
+]
+"Logistics and transportation" = [
+    "warehouse", "distribution center", "logistics", "fulfillment", "trucking", "shipping", "freight",
+    "airline", "airport", "delivery", "transit", "rail",
+]
+"Finance and professional services" = [
+    "bank", "branch", "credit union", "insurance", "accounting", "law firm", "financial",
+    "consulting", "engineering firm", "real estate",
+]
+"Education and childcare" = [
+    "school", "college", "university", "education", "students", "child care", "childcare",
+    "daycare", "academy",
+]
+"Fitness and recreation" = [
+    "gym", "fitness", "bowling", "golf", "recreation", "sports", "trampoline", "arcade", "entertainment",
+]
+"Energy and utilities" = [
+    "solar", "wind farm", "energy", "megawatt", "megawatts", "utility", "power", "battery", "electric",
+]
+"Agriculture" = ["farm", "dairy", "milk", "nursery", "greenhouses", "agricultural", "orchard"]
+"Nonprofit and social services" = [
+    "nonprofit", "non-profit", "charity", "social services", "refugee", "food bank", "shelter",
+    "home for children", "interfaith",
+]
+"Media and communications" = ["newspaper", "journal", "media", "radio", "television", "broadcast", "publishing"]
+"Personal services" = ["salon", "barber", "spa", "funeral", "car wash", "laundromat", "tattoo"]

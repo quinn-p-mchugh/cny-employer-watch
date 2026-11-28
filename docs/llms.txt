@@ -1,0 +1,16 @@
+# CNY Employer Watch
+
+> Every edition of NYS DOL's Central New York Expansions, Contractions and Labor Disputes report, archived and compared: who is opening, expanding, closing and laying off. Figures are pulled from DOL's wording by pattern matching; check the original PDF before relying on one.
+
+## Data
+
+- [Latest edition, parsed](https://raw.githubusercontent.com/quinn-p-mchugh/cny-employer-watch/main/data/editions/2026-11-23.json): every entry with company, section, town, county, addresses, category and classified figures (jobs, money, wages, area).
+- [Latest report](https://raw.githubusercontent.com/quinn-p-mchugh/cny-employer-watch/main/reports/2026-11-23.md): what changed since the previous edition.
+- [Company profiles](https://raw.githubusercontent.com/quinn-p-mchugh/cny-employer-watch/main/data/companies/README.md): one Markdown file per company with its history across editions.
+- [Knowledge graph](https://raw.githubusercontent.com/quinn-p-mchugh/cny-employer-watch/main/data/graph.json): companies, towns, counties, categories, unions and editions as nodes and edges.
+- [All entries](https://raw.githubusercontent.com/quinn-p-mchugh/cny-employer-watch/main/data/entries.csv): one row per company ever listed.
+
+## Optional
+
+- [Field definitions](https://raw.githubusercontent.com/quinn-p-mchugh/cny-employer-watch/main/docs/DATA.md)
+- [Source code](https://github.com/quinn-p-mchugh/cny-employer-watch)

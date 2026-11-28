@@ -1,0 +1,218 @@
+"""Pick each audience's entries and format them as list lines and model data."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from cew.compare import Comparison
+from cew.knowledge import Track
+from cew.models import Edition, Entry
+from cew.newsletter.config import Audience, Settings
+
+STATUS_ORDER = {"new": 0, "changed": 1, "listed": 2}
+STATUS_LABELS = {"new": "New", "changed": "Updated"}
+SUMMARY_CHARS = 450
+"""Entry text sent to the model is cut to this length."""
+
+AREA_KINDS = ("area_sqft", "acres", "housing_units", "rooms", "feet", "floors")
+
+
+@dataclass(frozen=True)
+class Item:
+    """One entry chosen for an audience.
+
+    Attributes:
+        entry: The entry.
+        status: "new", "changed" or "listed".
+        track: The company's history, if known.
+    """
+
+    entry: Entry
+    status: str
+    track: Track | None = None
+
+
+def entry_status(entry: Entry, comparison: Comparison) -> str:
+    """Say whether an entry is new, changed or unchanged since the last edition.
+
+    Args:
+        entry: An entry in the current edition.
+        comparison: The current edition's comparison.
+
+    Returns:
+        "new", "changed" or "listed". Every entry of a first (baseline)
+        edition is "listed", since nothing is known about what came before.
+    """
+    if comparison.baseline:
+        return "listed"
+    if entry.key in comparison.added:
+        return "new"
+    return "changed" if entry.key in comparison.changed else "listed"
+
+
+def rank_value(entry: Entry, rank_by: str) -> float:
+    """The size an audience's entries are ordered by.
+
+    Args:
+        entry: An entry.
+        rank_by: "jobs", "money" or "workers_affected".
+
+    Returns:
+        The largest matching figure, or 0.
+    """
+    if rank_by == "workers_affected" and entry.workers_affected:
+        return entry.workers_affected
+    kinds = ("money",) if rank_by == "money" else ("jobs_new", "jobs_lost", "jobs_existing", "jobs_retained", "jobs")
+    values = [f.value_max or f.value or 0 for f in entry.facts_of(*kinds)]
+    return max(values, default=0)
+
+
+def matches(entry: Entry, audience: Audience, settings: Settings) -> bool:
+    """Check an entry against an audience's filters and the county filter.
+
+    Args:
+        entry: An entry.
+        audience: The audience.
+        settings: Newsletter settings.
+
+    Returns:
+        True if the entry belongs in the audience's section.
+    """
+    if entry.section.value not in audience.sections:
+        return False
+    if settings.counties and entry.county not in settings.counties:
+        return False
+    if audience.categories and entry.category not in audience.categories:
+        return False
+    return not audience.fact_kinds or bool(entry.facts_of(*audience.fact_kinds))
+
+
+def choose_items(
+    edition: Edition,
+    comparison: Comparison,
+    audience: Audience,
+    settings: Settings,
+    tracks: dict[str, Track],
+    already_listed: set[str] | None = None,
+) -> list[Item]:
+    """Pick and order an audience's entries.
+
+    New entries come first, then changed ones, then the rest, each group
+    largest first.
+
+    Args:
+        edition: The current edition.
+        comparison: Its comparison with the previous edition.
+        audience: The audience.
+        settings: Newsletter settings.
+        tracks: Company history by current entry key.
+        already_listed: Keys listed under earlier audiences; skipped unless
+            `settings.repeat_companies`. Chosen keys are added to it.
+
+    Returns:
+        At most `settings.max_items` items.
+    """
+    skip = set() if settings.repeat_companies or already_listed is None else already_listed
+    items = [
+        Item(e, entry_status(e, comparison), tracks.get(e.key))
+        for e in edition.entries
+        if e.key not in skip and matches(e, audience, settings)
+    ]
+    items.sort(key=lambda i: (STATUS_ORDER[i.status], -rank_value(i.entry, audience.rank_by)))
+    chosen = items[: settings.max_items]
+    if already_listed is not None:
+        already_listed.update(i.entry.key for i in chosen)
+    return chosen
+
+
+def _phrases(entry: Entry, kinds: tuple[str, ...], limit: int) -> str:
+    """Join the phrases of an entry's facts of some kinds, at most `limit` of them."""
+    return "; ".join(f.phrase for f in entry.facts_of(*kinds)[:limit])
+
+
+def _expected(entry: Entry, as_of: str) -> str:
+    """Describe the promised date, noting when it has passed."""
+    if not entry.expected_when:
+        return ""
+    passed = " (date has passed)" if entry.expected_date < as_of else ""
+    return f"expected {entry.expected_when}{passed}"
+
+
+def field_text(name: str, item: Item, as_of: str, limit: int) -> str:
+    """Format one field of a list line.
+
+    Args:
+        name: A field from `ITEM_FIELDS` other than "place" and "status".
+        item: The item.
+        as_of: The edition's date, to tell past promises from future ones.
+        limit: Most figures to show.
+
+    Returns:
+        The text, or "" when the entry has nothing for this field.
+    """
+    e = item.entry
+    if name == "jobs_lost" and e.workers_affected:
+        return f"{e.workers_affected} workers affected"
+    simple = {
+        "category": e.category if e.category != "Other" else "",
+        "address": "; ".join(e.addresses),
+        "expected": _expected(e, as_of),
+        "warn": "WARN notice filed" if e.warn_notice else "",
+        "union": e.union,
+        "money": _phrases(e, ("money",), limit),
+        "area": _phrases(e, AREA_KINDS, limit),
+    }
+    if name in simple:
+        return simple[name]
+    return _phrases(e, (name,), limit)
+
+
+def item_line(item: Item, audience: Audience, as_of: str, limit: int = 3) -> str:
+    """Format an item as a Markdown list line.
+
+    Args:
+        item: The item.
+        audience: Its audience, for the fields to show.
+        as_of: The edition's date.
+        limit: Most figures per field.
+
+    Returns:
+        For example "- New: **CARVANA** (Liverpool, Onondaga): 200 full-time jobs; $17 to $35 an hour".
+    """
+    e = item.entry
+    label = STATUS_LABELS.get(item.status) if "status" in audience.fields else None
+    line = "- " + (f"{label}: " if label else "") + f"**{e.company}**"
+    place = ", ".join(p for p in (e.town, e.county) if p)
+    if "place" in audience.fields and place:
+        line += f" ({place})"
+    details = [field_text(f, item, as_of, limit) for f in audience.fields if f not in ("place", "status")]
+    details = [d for d in details if d]
+    return line + (": " + "; ".join(details) if details else "")
+
+
+def model_data(item: Item) -> dict:
+    """Describe an item for the model, with only facts from the report.
+
+    Args:
+        item: The item.
+
+    Returns:
+        A JSON-ready dict.
+    """
+    e = item.entry
+    data = {
+        "company": e.company,
+        "status": item.status,
+        "section": e.section.title,
+        "place": ", ".join(p for p in (e.town, e.county) if p),
+        "category": e.category,
+        "figures": [f.phrase for f in e.facts if f.kind not in ("other", "durations")],
+        "promised_date": e.expected_when,
+        "warn_notice": e.warn_notice,
+        "union": e.union,
+        "text": e.text[:SUMMARY_CHARS],
+    }
+    if item.track:
+        data["first_listed_in_archive"] = item.track.first_seen
+        data["editions_listed_in"] = len(item.track.appearances)
+    return {k: v for k, v in data.items() if v not in ("", [], False, None)}

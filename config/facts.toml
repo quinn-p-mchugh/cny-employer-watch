@@ -1,0 +1,80 @@
+# How numbers in report entries are classified.
+#
+# Every number in an entry becomes a "fact". cew/facts.py finds the noun the
+# number counts (with spaCy's grammar parse) and the verb that governs it,
+# then looks both up here. Numbers that match nothing are listed under
+# "Unclassified numbers" in each report: when one of those should have been
+# caught, add the missing word below. No code change is needed.
+#
+# Words are lemmas (dictionary forms): "worker", not "workers"; "hire", not
+# "hired". Lower case.
+
+[nouns]
+# A number counting one of these nouns is a jobs figure.
+jobs = [
+    "job", "worker", "employee", "people", "person", "position", "staff", "driver",
+    "professional", "associate", "hire", "opening", "technician", "nurse", "teacher",
+    "engineer", "operator", "manager", "workforce", "employment", "personnel", "laborer",
+    "contractor", "tradesperson", "caregiver", "aide", "clerk", "cashier", "server",
+]
+# Other countable things worth reporting. The key becomes the fact's kind.
+rooms = ["room"]
+housing_units = ["unit", "apartment", "home", "townhouse", "condo", "condominium"]
+locations = [
+    "store", "location", "branch", "restaurant", "shop", "outlet", "site", "facility",
+    "plant", "factory", "office", "center", "hotel", "clinic", "school", "warehouse", "greenhouse",
+]
+floors = ["floor", "story"]
+contracts = ["contract", "grant", "award"]
+durations = ["year", "month", "week", "day", "decade", "hour"]
+
+[verbs]
+# The verb governing a jobs figure decides what kind of jobs figure it is.
+jobs_new = [
+    "hire", "add", "create", "bring", "recruit", "fill", "result", "lead", "generate",
+    "advertise", "post", "seek", "need", "come", "support", "open", "expand", "grow", "increase",
+]
+jobs_lost = [
+    "lay", "cut", "eliminate", "impact", "affect", "lose", "displace", "terminate",
+    "transfer", "furlough", "reduce", "close", "let",
+]
+jobs_retained = ["retain", "preserve", "keep", "save", "maintain"]
+jobs_existing = ["employ", "have", "work", "operate", "staff", "be", "include", "number", "total"]
+
+[people_verbs]
+# Verbs whose object is always people, so the number is a jobs figure even
+# when the noun is not in the jobs list ("hired 12 welders").
+words = ["hire", "recruit", "lay", "furlough", "employ", "staff", "displace", "terminate", "rehire", "recall"]
+
+[modifiers]
+# An adjective on the counted noun that settles the kind: "40 new jobs".
+jobs_new = ["new", "additional", "more", "construction", "spin-off", "open"]
+
+[quantities]
+# Units of measure, matched on the words right after the number.
+area_sqft = ["square feet", "square foot", "square-foot", "sq. ft.", "sq ft"]
+acres = ["acre", "acres"]
+power_mw = ["megawatt", "megawatts", "mw"]
+percent = ["percent", "%"]
+# "feet" alone is ambiguous (floor area or length), so it is its own kind.
+feet = ["feet", "foot"]
+
+[wages]
+# Words after a dollar amount that make it a pay rate.
+after = ["an hour", "per hour", "a year", "per year", "hourly", "annually", "a week", "per week"]
+# Words before a dollar amount that make it a pay rate.
+before = ["salary", "salaries", "wage", "wages", "pay", "paying", "earn", "earning", "starting at"]
+
+[skip]
+# A number right after one of these words is a name or a route, not a quantity.
+before = [
+    "route", "interstate", "i-", "suite", "local", "exit", "phase", "unit", "no.", "number", "#",
+    "building", "township", "lot", "pier", "gate", "hangar", "nys", "ny", "us", "highway",
+]
+# A number followed within a few words by one of these is a street address.
+street_words = [
+    "street", "st.", "st", "road", "rd.", "rd", "avenue", "ave.", "ave", "boulevard", "blvd.", "blvd",
+    "drive", "dr.", "lane", "ln.", "parkway", "pkwy", "way", "place", "pl.", "court", "ct.", "circle",
+    "highway", "hwy", "route", "turnpike", "plaza", "terrace", "square", "trail", "pike", "row",
+    "nys", "ny",
+]
