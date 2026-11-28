@@ -24,6 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from cew.compare import compare_editions, same_text
+from cew.events import stage_label
 from cew.models import Edition, Entry
 from cew.report import entry_line, word_diff
 from cew.site import SITE_DESCRIPTION, SITE_TITLE, SiteInfo
@@ -168,6 +169,8 @@ def company_profile(track: Track, latest_edition: str) -> str:
         ("County", e.county),
         ("Addresses", "; ".join(e.addresses)),
         ("Section", e.section.title),
+        ("Stage", stage_label(e.stage)),
+        ("Reason given", e.reason),
         ("Union", e.union),
         ("Workers affected (as stated)", str(e.workers_affected or "")),
         ("Promised date", e.expected_when),

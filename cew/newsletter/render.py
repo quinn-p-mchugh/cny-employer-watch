@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
+from cew.charts import ChartInfo
 from cew.compare import Comparison
 from cew.knowledge import Track
 from cew.models import Edition, Section
 from cew.newsletter import openrouter
 from cew.newsletter.config import Audience, Settings
+from cew.newsletter.sections import promises_section, stories_section, themes_section
 from cew.newsletter.select import choose_items, item_line, model_data
 from cew.newsletter.writer import Writer, fill
 from cew.site import SiteInfo
@@ -35,6 +37,7 @@ class NewsletterInput:
         site: Site locations, for links.
         report_url: Link to the full report for this edition.
         pdf_url: Link to the original PDF.
+        charts: Charts written for this edition.
     """
 
     edition: Edition
@@ -44,6 +47,7 @@ class NewsletterInput:
     site: SiteInfo
     report_url: str
     pdf_url: str
+    charts: list[ChartInfo] = field(default_factory=list)
 
 
 def glance(inp: NewsletterInput) -> list[str]:
@@ -91,9 +95,8 @@ def make_writer(settings: Settings, site: SiteInfo) -> Writer:
         writer.notes.append(f"No {settings.llm.api_key_env} secret is set, so no AI paragraphs were written.")
         return writer
     try:
-        models = openrouter.choose_free_models(
-            openrouter.fetch_models(), settings.llm.preferred_models, settings.llm.min_context_tokens
-        )
+        listed = openrouter.fetch_models()
+        models = openrouter.choose_free_models(listed, settings.llm.preferred_models, settings.llm.min_context_tokens)
     except Exception as e:  # any network or format failure means: no paragraphs, not no draft
         writer.notes.append(f"Could not list OpenRouter models ({type(e).__name__}: {e}).")
         return writer
@@ -106,8 +109,10 @@ def make_writer(settings: Settings, site: SiteInfo) -> Writer:
         max_requests=settings.llm.max_requests,
         timeout=settings.llm.timeout_seconds,
         temperature=settings.llm.temperature,
+        reasoning_models=openrouter.reasoning_ids(listed),
     )
     writer.models = models
+    writer.notes.append(f"{len(models)} free models available; trying in this order: {', '.join(models[:8])}.")
     return writer
 
 
@@ -232,14 +237,53 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         f"*{settings.tagline} Report updated {inp.edition.edition_date}.*",
         "",
     ]
-    lines += intro(inp, settings, writer) + glance(inp)
     listed: set[str] = set()
-    for audience in settings.audiences:
-        lines += audience_section(inp, audience, settings, writer, listed)
+    for part in settings.order:
+        lines += _part(part, inp, settings, writer, listed)
     lines += footer(inp, settings, writer)
     if writer.client:
         writer.notes.append(f"{writer.client.requests_made} model requests used.")
     return "\n".join(lines), writer.notes
+
+
+def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
+    """Chart images with alt text, their numbers in words, and interactive links.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+
+    Returns:
+        Markdown lines.
+    """
+    lines: list[str] = []
+    for chart in (c for c in inp.charts if c.name in settings.charts):
+        png = chart.files["png"]
+        rel = png.as_posix()[png.as_posix().index("docs/charts/") :]
+        page = f"{inp.site.url}/{rel.removeprefix('docs/').removesuffix('.png')}.html"
+        lines += [
+            f"![{chart.short_alt}]({inp.site.raw_url(rel)})",
+            "",
+            f"*In numbers: {' '.join(chart.lines)}* [Interactive version]({page})",
+            "",
+        ]
+    return lines
+
+
+def _part(name: str, inp: NewsletterInput, settings: Settings, writer: Writer, listed: set[str]) -> list[str]:
+    """Render one part named in `[layout] order`."""
+    parts = {
+        "intro": lambda: intro(inp, settings, writer),
+        "glance": lambda: glance(inp),
+        "charts": lambda: charts_section(inp, settings),
+        "stories": lambda: stories_section(inp, settings, writer, listed),
+        "themes": lambda: themes_section(inp, settings, writer),
+        "promises": lambda: promises_section(inp, settings),
+        "audiences": lambda: [
+            line for a in settings.audiences for line in audience_section(inp, a, settings, writer, listed)
+        ],
+    }
+    return parts[name]()
 
 
 def write_newsletter(path: Path, text: str) -> None:

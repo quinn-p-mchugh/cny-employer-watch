@@ -7,9 +7,10 @@ Summary line: **HOLIDAY INN EXPRESS** (Salina, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 3705 Brewerton Road
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Proposed
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Figures in the latest entry
 
@@ -18,12 +19,8 @@ Summary line: **HOLIDAY INN EXPRESS** (Salina, Onondaga)
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
-
-A new 92-room HOLIDAY INN EXPRESS hotel is being proposed at 3705 Brewerton Road (Route 11) in the town of Salina (Onondaga County). The hotel would have four floors and plans for the hotel will be presented to the town soon.
-
 ### 2026-11-23 (November 2026), Expansions, Openings, Recalls
 
-Unchanged.
+A new 92-room HOLIDAY INN EXPRESS hotel is being proposed at 3705 Brewerton Road (Route 11) in the town of Salina (Onondaga County). The hotel would have four floors and plans for the hotel will be presented to the town soon.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

@@ -7,9 +7,10 @@ Summary line: **POINT PLACE CASINO** (Bridgeport, Madison)
 - **County:** Madison
 - **Addresses:** 450 State Route 31
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Completed
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Figures in the latest entry
 
@@ -18,12 +19,8 @@ Summary line: **POINT PLACE CASINO** (Bridgeport, Madison)
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
-
-The Oneida Indian Nation-owned POINT PLACE CASINO at 450 State Route 31 in Bridgeport (Madison County) has undergone a $50 million expansion. The expansion includes a new 100-room hotel, a larger gaming floor and a new restaurant.
-
 ### 2026-11-23 (November 2026), Expansions, Openings, Recalls
 
-Unchanged.
+The Oneida Indian Nation-owned POINT PLACE CASINO at 450 State Route 31 in Bridgeport (Madison County) has undergone a $50 million expansion. The expansion includes a new 100-room hotel, a larger gaming floor and a new restaurant.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

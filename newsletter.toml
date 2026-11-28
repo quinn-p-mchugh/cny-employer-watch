@@ -33,20 +33,16 @@ enabled = true
 api_key_env = "OPENROUTER_API_KEY"
 # Tried first, in this order, if OpenRouter lists them as free when the
 # newsletter is built. Any other free model is tried after these, so
-# nothing breaks when these are retired.
-preferred_models = [
-    "meta-llama/llama-3.3-70b-instruct:free",
-    "google/gemma-3-27b-it:free",
-    "mistralai/mistral-small-3.2-24b-instruct:free",
-    "qwen/qwen3-235b-a22b:free",
-]
+# nothing breaks when these are retired. Each draft issue's Notes say
+# which model wrote each paragraph; copy ones that work well into here.
+preferred_models = []
 # Skip models with a smaller context window than this (tokens).
 min_context_tokens = 16000
 # Models to try for each paragraph before giving up on it.
-attempts_per_paragraph = 3
+attempts_per_paragraph = 5
 # Hard cap on requests per run. Free accounts get 50 a day, and failed
 # requests count.
-max_requests = 30
+max_requests = 40
 temperature = 0.3
 timeout_seconds = 90
 system_prompt = "prompts/system.md"
@@ -60,6 +56,26 @@ banned_phrases = [
     "in today's", "buzzing", "boom", "skyrocket", "unprecedented", "stay tuned",
 ]
 
+# Capitalized words a paragraph may use even when the data it was given
+# does not contain them. Any other name not in the data gets the paragraph
+# rejected, which stops a model from inventing companies or places.
+allowed_names = [
+    "Central", "New York", "NY", "CNY", "Upstate", "Syracuse", "Onondaga", "Oswego", "Cayuga",
+    "Cortland", "Madison", "County", "Counties", "State", "DOL", "Department", "Labor", "WARN",
+    "January", "February", "March", "April", "May", "June", "July", "August", "September",
+    "October", "November", "December", "Spring", "Summer", "Fall", "Winter", "I",
+]
+
+# The order of the newsletter's parts. Remove a name to leave a part out.
+[layout]
+order = ["intro", "glance", "charts", "stories", "themes", "audiences", "promises"]
+
+[charts]
+# Charts to show, in order. "trend" appears once there are 3 or more
+# editions. Each image has alt text, its numbers in words underneath, and
+# a link to an interactive version on the site.
+include = ["counties", "industries", "pipeline", "trend"]
+
 [intro]
 enabled = true
 prompt = "prompts/intro.md"
@@ -72,8 +88,10 @@ words = 90
 #               docs/DATA.md for kinds). Leave empty for no filter.
 #   categories: only these industry categories. Leave empty for all.
 #   fields:     what each list line shows, in order. Choices: place,
-#               category, jobs_new, jobs_lost, jobs_existing, jobs_retained,
-#               wage, money, area, address, expected, warn, union, status.
+#               category, stage, reason, jobs_new, jobs_lost, jobs_existing,
+#               jobs_retained, wage, money, area, address, expected, warn,
+#               union, status, and context (DOL's own first sentence, shown
+#               in italics under the line).
 #   rank_by:    "jobs", "money" or "workers_affected", largest first.
 
 [[audience]]
@@ -85,7 +103,7 @@ focus = "who is hiring, how many people, the pay when stated, and when hiring st
 sections = ["expansions"]
 fact_kinds = ["jobs_new", "wage"]
 categories = []
-fields = ["place", "jobs_new", "wage", "expected", "status"]
+fields = ["place", "stage", "jobs_new", "wage", "expected", "status", "context"]
 rank_by = "jobs"
 
 [[audience]]
@@ -97,7 +115,7 @@ focus = "experienced workers becoming available from layoffs and closings, and e
 sections = ["layoffs"]
 fact_kinds = []
 categories = []
-fields = ["place", "category", "jobs_lost", "warn", "union", "expected", "status"]
+fields = ["place", "category", "stage", "jobs_lost", "reason", "warn", "union", "expected", "status", "context"]
 rank_by = "workers_affected"
 
 [[audience]]
@@ -109,7 +127,7 @@ focus = "sites being built, expanded or left empty, with addresses and project s
 sections = ["expansions", "layoffs"]
 fact_kinds = ["area_sqft", "acres", "housing_units", "rooms", "locations", "money", "feet"]
 categories = []
-fields = ["place", "address", "area", "money", "expected", "status"]
+fields = ["place", "stage", "address", "area", "money", "expected", "status", "context"]
 rank_by = "money"
 
 [[audience]]
@@ -121,7 +139,7 @@ focus = "projects that need building, renovating or fitting out, their size and 
 sections = ["expansions"]
 fact_kinds = ["area_sqft", "acres", "money", "housing_units", "rooms", "floors"]
 categories = ["Construction and development", "Manufacturing", "Semiconductors and technology", "Hotels and tourism", "Health care"]
-fields = ["place", "area", "money", "jobs_new", "expected", "status"]
+fields = ["place", "stage", "area", "money", "jobs_new", "expected", "status", "context"]
 rank_by = "money"
 
 [[audience]]
@@ -133,7 +151,7 @@ focus = "new and growing businesses that will need suppliers and services such a
 sections = ["expansions"]
 fact_kinds = []
 categories = []
-fields = ["place", "category", "jobs_new", "expected", "status"]
+fields = ["place", "category", "stage", "jobs_new", "expected", "status", "context"]
 rank_by = "jobs"
 
 [[audience]]
@@ -145,5 +163,30 @@ focus = "workers who need retraining or placement after layoffs, and the skills 
 sections = ["layoffs", "expansions"]
 fact_kinds = ["jobs_lost", "jobs_new", "jobs_existing"]
 categories = []
-fields = ["place", "category", "jobs_lost", "jobs_new", "warn", "status"]
+fields = ["place", "category", "stage", "jobs_lost", "jobs_new", "reason", "warn", "status", "context"]
 rank_by = "jobs"
+
+[stories]
+# The edition's biggest developments, each retold in a few sentences by the
+# model from that entry's text alone. If the model fails or is rejected, DOL's
+# own first sentences are used instead, credited.
+enabled = true
+count = 4
+# Keep at least this many stories for layoffs or closings, when there are any.
+min_layoff_stories = 1
+words = 70
+prompt = "prompts/story.md"
+
+[themes]
+# One paragraph on patterns across the edition (industries, reasons given,
+# stages), above a plain list of the reasons businesses gave for closing.
+enabled = true
+prompt = "prompts/themes.md"
+words = 90
+
+[promises]
+# Dates coming up within `upcoming_days`, and promised dates already past.
+enabled = true
+upcoming_days = 180
+max_upcoming = 8
+max_overdue = 6

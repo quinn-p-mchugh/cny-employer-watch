@@ -6,9 +6,10 @@ Summary line: **CLINTON’S DITCH CO-OPERATIVE CO.** (Cicero, Onondaga): 15 new 
 - **Town:** Cicero
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Figures in the latest entry
 
@@ -18,12 +19,8 @@ Summary line: **CLINTON’S DITCH CO-OPERATIVE CO.** (Cicero, Onondaga): 15 new 
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
-
-CLINTON'S DITCH CO-OPERATIVE CO. on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.
-
 ### 2026-11-23 (November 2026), Expansions, Openings, Recalls
 
-Unchanged.
+CLINTON'S DITCH CO-OPERATIVE CO. on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

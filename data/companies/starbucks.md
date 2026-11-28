@@ -7,18 +7,15 @@ Summary line: **STARBUCKS** (North Syracuse, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 5357 W. Taft Road
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Proposed
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
-
-A STARBUCKS coffee shop with a drive-thru is being proposed at 5357 W. Taft Road in North Syracuse (Onondaga County). North Syracuse village planners are reviewing the site plan.
-
 ### 2026-11-23 (November 2026), Expansions, Openings, Recalls
 
-Unchanged.
+A STARBUCKS coffee shop with a drive-thru is being proposed at 5357 W. Taft Road in North Syracuse (Onondaga County). North Syracuse village planners are reviewing the site plan.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

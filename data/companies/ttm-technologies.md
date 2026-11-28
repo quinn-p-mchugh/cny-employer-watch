@@ -7,9 +7,10 @@ Summary line: **TTM TECHNOLOGIES** (DeWitt, Onondaga): 400 new jobs; over 500 lo
 - **County:** Onondaga
 - **Addresses:** 6635 Kirkville Road
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opened
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Figures in the latest entry
 
@@ -23,12 +24,8 @@ Summary line: **TTM TECHNOLOGIES** (DeWitt, Onondaga): 400 new jobs; over 500 lo
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
-
-TTM TECHNOLOGIES opened a $130 million expansion on June 22, 2026, of a new electronics plant next to its existing manufacturing plant at 6635 Kirkville Road in DeWitt (Onondaga County) that will add 400 new jobs. The expansion allows the company to produce cutting-edge printed circuit boards that will be used by the U.S. military. TTM will hire a variety of manufacturing and engineering jobs in the new plant. The new jobs will range from production operators to engineers paying from $53,000 to $112,000 a year. The company currently employs over 500 local workers. New York State is providing the company with up to $17 million in tax credits from the Excelsior Jobs program. Empire State Development plans to award the company a $5 million grant from the Upstate Revitalization Initiative to reimburse them for some equipment costs. The company is also receiving a $30 million grant from the U.S. Department of Defense for the expansion.
-
 ### 2026-11-23 (November 2026), Expansions, Openings, Recalls
 
-Unchanged.
+TTM TECHNOLOGIES opened a $130 million expansion on June 22, 2026, of a new electronics plant next to its existing manufacturing plant at 6635 Kirkville Road in DeWitt (Onondaga County) that will add 400 new jobs. The expansion allows the company to produce cutting-edge printed circuit boards that will be used by the U.S. military. TTM will hire a variety of manufacturing and engineering jobs in the new plant. The new jobs will range from production operators to engineers paying from $53,000 to $112,000 a year. The company currently employs over 500 local workers. New York State is providing the company with up to $17 million in tax credits from the Excelsior Jobs program. Empire State Development plans to award the company a $5 million grant from the Upstate Revitalization Initiative to reimburse them for some equipment costs. The company is also receiving a $30 million grant from the U.S. Department of Defense for the expansion.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

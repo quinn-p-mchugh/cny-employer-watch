@@ -6,10 +6,11 @@ Summary line: **IMPEL** (Syracuse, Onondaga): 200 people; 80 of those employees
 - **Town:** Syracuse
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **Promised date:** by 2025
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Figures in the latest entry
 
@@ -18,12 +19,8 @@ Summary line: **IMPEL** (Syracuse, Onondaga): 200 people; 80 of those employees
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
-
-IMPEL, a company that creates digital engagement software for car dealers, expects to double its workforce by 2025. The company employs 200 people with 80 of those employees at its headquarters in Icon Tower in downtown Syracuse (Onondaga County).
-
 ### 2026-11-23 (November 2026), Expansions, Openings, Recalls
 
-Unchanged.
+IMPEL, a company that creates digital engagement software for car dealers, expects to double its workforce by 2025. The company employs 200 people with 80 of those employees at its headquarters in Icon Tower in downtown Syracuse (Onondaga County).
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

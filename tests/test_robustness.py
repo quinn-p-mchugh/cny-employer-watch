@@ -99,3 +99,14 @@ def test_unrelated_entries_are_not_matched():
     new = make_edition("2", [make_entry("B", "B will build a 200-unit apartment complex.")])
     cmp = compare_editions(old, new)
     assert (cmp.added, cmp.removed) == (["B"], ["A"])
+
+
+def test_build_removes_files_of_editions_no_longer_archived(tmp_path):
+    paths = pipeline.Paths(tmp_path)
+    for folder, name in ((paths.data / "editions", "gone.json"), (paths.reports, "gone.md")):
+        folder.mkdir(parents=True)
+        (folder / name).write_text("x")
+    paths.archive.mkdir()
+    pipeline.remove_orphans(paths)
+    assert not (paths.data / "editions" / "gone.json").exists()
+    assert not (paths.reports / "gone.md").exists()

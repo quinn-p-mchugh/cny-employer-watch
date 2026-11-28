@@ -18,9 +18,21 @@ A GitHub Actions workflow runs twice each weekday afternoon:
 
 The facts and lists come only from DOL's own wording. A free AI model writes just the short summary paragraphs in the newsletter, and the workflow throws out any paragraph that uses a number not in the report. Without an AI key, or if every model fails, the draft goes out without those paragraphs.
 
+## What the newsletter contains
+
+In this order by default; `[layout] order` in `newsletter.toml` changes it.
+
+1. **Intro:** a short AI-written opening on the edition as a whole.
+2. **At a glance:** counts of openings, closings, workers affected and WARN notices.
+3. **Charts:** openings and closings by county and by industry, and projects by stage from proposal to open (plus a trend once there are three editions). Each chart has alt text, its numbers written out underneath, and a link to an interactive version on the site.
+4. **Top stories:** the edition's biggest developments, each retold in two or three sentences from that entry's text, with its place, stage and main figures. If the AI step fails, DOL's own first sentences are used, credited.
+5. **Patterns this edition:** an AI paragraph on industries, stages and the reasons businesses gave, then the plain list of reasons given for layoffs and closings ("due to recent tariffs").
+6. **A section per audience** (below). Each line shows what is happening (stage, figures, dates) and DOL's own first sentence in italics.
+7. **Promises to watch:** openings and closings due in the next six months, and promised dates that have passed without the report saying what happened.
+
 ## Who the newsletter is for
 
-One newsletter, with a section for each reader. Each section's filters, fields and order are set in `newsletter.toml`:
+One newsletter, with a section for each reader. Each section's filters, fields and order are set in `newsletter.toml`. A company is listed once, under the first section it fits (`repeat_companies` changes this):
 
 | Section | What it lists |
 |---|---|
@@ -64,16 +76,28 @@ The workflow only opens an issue when something needs a person:
 
 Each report also lists **Unclassified numbers**: figures the parser could not label. If one should have been a jobs figure, add its noun or verb to `config/facts.toml`. No code changes are needed.
 
+## Charts and accessibility
+
+Charts are made with [Altair](https://altair-viz.github.io/) (Vega-Lite) and saved three ways in `docs/charts/<edition>/`: a PNG for the newsletter, an interactive page for the site, and the chart's data as JSON. They are built to be readable by everyone:
+
+- Openings and closings sit in separate side-by-side panels, so position, not only color, tells them apart.
+- Every bar is labeled with its number. The blue and orange pair was checked for colorblind readers.
+- Large text on a solid white background, readable on a phone and in dark-mode email.
+- Each bar has its own screen-reader label ("Onondaga: 69 openings"), and every chart's numbers are also written out as text in the newsletter and on the site.
+
+Substack may not carry images over when you paste. If a chart is missing, drag its PNG from `docs/charts/<edition>/` into the post, and paste the "In numbers" line as its caption.
+
 ## Customizing
 
 Everything below is plain text. Edit it on GitHub and the next run uses it.
 
 | File | Controls |
 |---|---|
-| `newsletter.toml` | Name, tagline, footer, counties, items per section, which sections appear and in what order, what each list line shows, AI settings, tone, banned phrases |
+| `newsletter.toml` | Name, tagline, footer, counties, items per section, which parts and charts appear and in what order, top stories, what each list line shows, AI settings, tone, banned phrases, allowed names |
 | `prompts/*.md` | What the AI is asked to write. `system.md` holds the rules for every paragraph. |
 | `config/facts.toml` | Which nouns and verbs make a number a jobs figure, money, pay, square feet and so on |
 | `config/categories.toml` | Industry categories and their keywords |
+| `config/events.toml` | Stages (proposed, opened, closing and so on), the words that start a stated reason, and reason themes |
 | `config/places.toml` | Words that mean a name is a building or office, not a town |
 
 To make a section for a new audience, copy an `[[audience]]` block in `newsletter.toml` and change its title, focus and filters.
@@ -82,7 +106,7 @@ To make a section for a new audience, copy an `[[audience]]` block in `newslette
 
 - **Models.** Each run asks OpenRouter's public model list which models are free right now. Models in `preferred_models` go first; any other free model is the fallback, so a retired model never breaks the run.
 - **Limits.** Free OpenRouter accounts get 50 requests a day, and failed requests count. A newsletter uses about 7 to 20. `max_requests` caps it.
-- **Checks.** A paragraph is rejected and the next model tried if it uses a number that is not in the data it was given, a banned phrase, Markdown, or too many words. The issue's Notes list what was rejected and why.
+- **Checks.** A paragraph is rejected and the next model tried if it uses a number or a capitalized name that is not in the data it was given, a banned phrase, Markdown, or too many words. Regional names such as "Syracuse" are always allowed (`allowed_names`). The issue's Notes list which model wrote each paragraph, what was rejected and why.
 - **Privacy.** Only facts already in DOL's public report are sent. Some free model providers may keep prompts.
 
 ## Data for people and AI tools
@@ -145,6 +169,8 @@ Each module does one job, in pipeline order:
 | `cew/report.py` | Markdown report, one function per section |
 | `cew/history.py` | `entries.csv` across all editions |
 | `cew/site.py` | GitHub Pages site and RSS feed |
+| `cew/events.py` | Stage and stated reason |
+| `cew/charts.py` | Accessible charts: PNG, interactive HTML and spec |
 | `cew/knowledge.py` | Company profiles, graph and llms.txt |
 | `cew/newsletter/` | Settings, entry selection, OpenRouter client, paragraph checks, draft |
 | `pipeline.py` | Command line that wires them together |

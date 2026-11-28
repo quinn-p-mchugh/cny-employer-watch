@@ -1,0 +1,121 @@
+# What is happening in each entry: its stage, and the reason given.
+#
+# Stages are checked in the order listed. The first stage with a phrase in
+# the entry's first sentence wins; if none matches there, the whole entry is
+# checked the same way. Phrases match whole words, any case. Edit freely;
+# the next build re-reads every edition.
+#
+# `pipeline` stages form the development pipeline shown to real estate and
+# construction readers, in this order: proposed, planned, approved,
+# under_construction, opening_soon, opened.
+
+[[stage]]
+id = "completed"
+label = "Completed"
+section = "expansions"
+pipeline = true
+phrases = ["completed a", "completed its", "has completed", "has undergone", "opened a $", "finished"]
+
+[[stage]]
+id = "under_construction"
+label = "Under construction"
+section = "expansions"
+pipeline = true
+phrases = ["under construction", "broken ground", "broke ground", "is building", "construction began", "construction has begun", "groundbreaking"]
+
+[[stage]]
+id = "opened"
+label = "Opened"
+section = "expansions"
+pipeline = true
+phrases = ["opened", "has opened", "officially opened", "grand opening", "is now open", "is located at"]
+
+[[stage]]
+id = "approved"
+label = "Approved"
+section = "expansions"
+pipeline = true
+phrases = ["approved", "received final approval", "received approval", "siting permit", "received its final", "selected to redevelop"]
+
+[[stage]]
+id = "proposed"
+label = "Proposed"
+section = "expansions"
+pipeline = true
+phrases = ["is proposing", "proposed", "is being proposed", "wants to build", "submitted plans", "is seeking approval", "has requested", "requested a connection"]
+
+[[stage]]
+id = "opening_soon"
+label = "Opening soon"
+section = "expansions"
+pipeline = true
+phrases = ["will open", "plans to open", "plan to open", "plans on opening", "is opening", "set to open", "will be coming", "will move"]
+
+[[stage]]
+id = "planned"
+label = "Planned"
+section = "expansions"
+pipeline = true
+phrases = ["is planning", "plans to build", "plan to build", "is being planned", "plans a", "announced plans", "plans to turn", "plan to turn", "will build", "memorandum of understanding", "plans to increase", "expects to"]
+
+[[stage]]
+id = "acquired"
+label = "Bought or sold"
+section = "expansions"
+phrases = ["bought", "has purchased", "purchased", "acquired", "contract to purchase"]
+
+[[stage]]
+id = "funded"
+label = "Funding or contract"
+section = "expansions"
+phrases = ["grant", "tax credits", "has been awarded", "have been awarded", "awarded", "contract worth"]
+
+[[stage]]
+id = "expanding"
+label = "Expanding"
+section = "expansions"
+phrases = ["expansion", "expand", "expanding", "doubling", "invested", "investment", "increase its employment"]
+
+[[stage]]
+id = "hiring"
+label = "Hiring"
+section = "expansions"
+phrases = ["is hiring", "looking to hire", "job fair", "recruiting", "hiring"]
+
+[[stage]]
+id = "closed"
+label = "Closed"
+section = "layoffs"
+phrases = ["closed", "has closed", "ceased", "shut down"]
+
+[[stage]]
+id = "laid_off"
+label = "Layoffs"
+section = "layoffs"
+phrases = ["laid off", "lay off", "layoffs", "will transfer", "warn notice"]
+
+[[stage]]
+id = "closing"
+label = "Closing"
+section = "layoffs"
+phrases = ["is closing", "will close", "closing", "going out of business", "closure"]
+
+[reasons]
+# Words that start a stated reason. The reason runs to the end of the
+# clause, cut before an address, a date or a place in parentheses.
+starters = ["due to", "because of", "as a result of", "citing", "amid", "in response to", "attributed to", "blamed on", "owing to"]
+# Most words kept from a reason.
+max_words = 14
+
+# Broad themes for reasons, for the newsletter's themes paragraph and chart.
+# A reason gets the first theme with a matching word, so specific themes
+# come before the catch-all "Costs and the economy".
+[reasons.themes]
+"Tariffs and trade" = ["tariff", "tariffs", "trade"]
+"Owner retirement" = ["retirement", "retiring", "retire"]
+"Sale or relocation" = ["sale", "sold", "relocation", "relocating", "acquisition", "merger"]
+"Lost contracts or funding" = ["contract", "funding", "aid", "grant", "cuts"]
+"Staffing" = ["staffing", "workforce", "labor shortage", "hiring"]
+"Site problems" = ["access", "parking", "deliveries", "lease", "rent"]
+"Demand" = ["demand", "growth", "customers"]
+"Costs and the economy" = ["cost", "costs", "inflation", "economic", "macroeconomic", "prices"]

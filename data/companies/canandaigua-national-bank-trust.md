@@ -7,9 +7,10 @@ Summary line: **CANANDAIGUA NATIONAL BANK & TRUST** (DeWitt, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 6805 E. Genesee Street; 7507 Oswego Road; 333 W. Washington St.; 8065 Brewerton Road
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Proposed
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Figures in the latest entry
 
@@ -17,12 +18,8 @@ Summary line: **CANANDAIGUA NATIONAL BANK & TRUST** (DeWitt, Onondaga)
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
-
-CANANDAIGUA NATIONAL BANK & TRUST is proposing building a 5,100-square-foot bank at 6805 E. Genesee Street in DeWitt (Onondaga Cunty). They are also looking to build a branch at 7507 Oswego Road in Clay (Onondaga County), 333 W. Washington St., Suite 130 in Syracuse (Onondaga County) and 8065 Brewerton Road in Cicero (Onondaga County). The downtown Syracuse branch is the first one to open in January 2026.
-
 ### 2026-11-23 (November 2026), Expansions, Openings, Recalls
 
-Unchanged.
+CANANDAIGUA NATIONAL BANK & TRUST is proposing building a 5,100-square-foot bank at 6805 E. Genesee Street in DeWitt (Onondaga Cunty). They are also looking to build a branch at 7507 Oswego Road in Clay (Onondaga County), 333 W. Washington St., Suite 130 in Syracuse (Onondaga County) and 8065 Brewerton Road in Cicero (Onondaga County). The downtown Syracuse branch is the first one to open in January 2026.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

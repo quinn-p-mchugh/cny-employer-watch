@@ -6,9 +6,10 @@ Summary line: **FAIRFIELD INN & SUITES** (Clay, Onondaga)
 - **Town:** Clay
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Figures in the latest entry
 
@@ -19,12 +20,8 @@ Summary line: **FAIRFIELD INN & SUITES** (Clay, Onondaga)
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
-
-Liverpool Lodging Ventures LLC is planning to build a 162-room, dual-branded Marriott hotel in Clay (Onondaga County). The hotel would be two hotels in one, including a FAIRFIELD INN & SUITES and a RESIDENCE INN. The company has applied to the Onondaga County Industrial Development Agency for $2.5 million in tax breaks for the $24.1 million project.
-
 ### 2026-11-23 (November 2026), Expansions, Openings, Recalls
 
-Unchanged.
+Liverpool Lodging Ventures LLC is planning to build a 162-room, dual-branded Marriott hotel in Clay (Onondaga County). The hotel would be two hotels in one, including a FAIRFIELD INN & SUITES and a RESIDENCE INN. The company has applied to the Onondaga County Industrial Development Agency for $2.5 million in tax breaks for the $24.1 million project.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

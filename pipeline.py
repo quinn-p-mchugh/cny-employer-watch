@@ -29,7 +29,8 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from cew.archive import archive_pdf
+from cew.archive import archive_pdf, archived_pdfs
+from cew.charts import site_markdown, write_charts
 from cew.checks import edition_problems
 from cew.compare import compare_editions
 from cew.fetch import download_current
@@ -81,6 +82,11 @@ class Paths:
     def rejected(self) -> Path:
         """Uploads that were not the report, kept for a person to look at."""
         return self.inbox / "rejected"
+
+    @property
+    def charts(self) -> Path:
+        """Chart images, interactive pages and specs, one folder per edition."""
+        return self.root / "docs" / "charts"
 
     @property
     def newsletter(self) -> Path:
@@ -200,7 +206,7 @@ def parse_archive(paths: Paths) -> tuple[list[Edition], list[str]]:
     out_dir.mkdir(parents=True, exist_ok=True)
     editions: list[Edition] = []
     problems: list[str] = []
-    for pdf in sorted(paths.archive.glob("*.pdf")):
+    for pdf in archived_pdfs(paths.archive):
         try:
             edition = parse_pdf(pdf)
         except Exception as e:  # any parser failure is reported, not fatal
@@ -253,6 +259,30 @@ def write_reports(paths: Paths, site: SiteInfo, editions: list[Edition]) -> tupl
     return reports, summaries
 
 
+def remove_orphans(paths: Paths) -> None:
+    """Delete derived files for editions no longer in the archive.
+
+    Newsletter drafts are kept: they record what was sent.
+
+    Args:
+        paths: Repository folders.
+    """
+    archived = {p.stem for p in archived_pdfs(paths.archive)}
+    derived = [
+        *(paths.data / "editions").glob("*.json"),
+        *paths.reports.glob("*.md"),
+        *(paths.root / "docs" / "editions").glob("*.md"),
+    ]
+    for folder in paths.charts.glob("*") if paths.charts.exists() else []:
+        if folder.is_dir() and folder.name not in archived:
+            print(f"Removing {folder.relative_to(paths.root)}: its PDF is no longer archived.")
+            shutil.rmtree(folder)
+    for path in derived:
+        if path.stem not in archived:
+            print(f"Removing {path.relative_to(paths.root)}: its PDF is no longer archived.")
+            path.unlink()
+
+
 def cmd_build(paths: Paths, site: SiteInfo) -> None:
     """Rebuild all derived files from the archive.
 
@@ -260,6 +290,7 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         paths: Repository folders.
         site: Site locations.
     """
+    remove_orphans(paths)
     editions, problems = parse_archive(paths)
     report_problems(paths, problems)
     if not editions:
@@ -267,7 +298,11 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         return
     reports, summaries = write_reports(paths, site, editions)
     write_history_csv(build_history(editions), paths.data / "entries.csv")
-    write_site(paths.root, site, editions, reports, summaries)
+    charts = {
+        ed.edition_id: site_markdown(write_charts(paths.charts / ed.edition_id, editions[: i + 1]), ed.edition_id)
+        for i, ed in enumerate(editions)
+    }
+    write_site(paths.root, site, editions, reports, summaries, charts)
     write_knowledge(paths.root, site, editions)
     shutil.copy(paths.data / "entries.csv", paths.root / "docs" / "data" / "entries.csv")
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
@@ -294,6 +329,7 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
     index = ids.index(target)
     edition, previous = editions[index], editions[index - 1] if index else None
     tracks = {t.latest.key: t for t in track_companies(editions[: index + 1]) if t.last_seen == target}
+    charts = write_charts(paths.charts / target, editions[: index + 1])
     inp = NewsletterInput(
         edition=edition,
         previous=previous,
@@ -302,6 +338,7 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
         site=site,
         report_url=f"{site.url}/editions/{target}.html",
         pdf_url=site.pdf_url(target),
+        charts=charts,
     )
     text, notes = render_newsletter(inp, load_settings(paths.root / "newsletter.toml"))
     out = paths.newsletter / f"{target}.md"

@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 import pytest
 from conftest import NOV_2026_PDF, make_edition, make_entry
 
-from cew.archive import archive_pdf, next_edition_id
+from cew.archive import archive_pdf, archived_pdfs, next_edition_id
 from cew.fetch import find_pdf_link
 from cew.history import build_history, write_history_csv
 from cew.models import Edition
@@ -62,3 +62,17 @@ def test_site_index_and_feed():
     feed = feed_xml(site, eds, {"2026-12-17": "summary & more"}, datetime(2026, 12, 17, tzinfo=UTC))
     assert "https://owner.github.io/repo/editions/2026-12-17.html" in feed
     assert "summary &amp; more" in feed
+
+
+def test_same_text_with_different_bytes_is_not_a_new_edition(tmp_path):
+    data = NOV_2026_PDF.read_bytes()
+    assert archive_pdf(data, "first", tmp_path) == "2026-11-23"
+    # Same document, different bytes: an extra comment after the end marker.
+    assert archive_pdf(data + b"\n% re-encoded\n", "second", tmp_path) is None
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["2026-11-23.pdf", "fingerprints.json"]
+
+
+def test_reissues_sort_after_the_original(tmp_path):
+    for name in ("2026-11-23-2", "2026-12-17", "2026-11-23"):
+        (tmp_path / f"{name}.pdf").write_bytes(b"x")
+    assert [p.stem for p in archived_pdfs(tmp_path)] == ["2026-11-23", "2026-11-23-2", "2026-12-17"]

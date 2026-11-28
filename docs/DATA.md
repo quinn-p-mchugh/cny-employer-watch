@@ -35,6 +35,9 @@ One file per edition. The edition id is the "Latest update on" date, with `-2`, 
 | `expected_date` | Last day of the first promised period (ISO): "spring 2027" is `2027-06-20`, "by 2025" is `2025-12-31` |
 | `expected_when` | That promise as printed, such as `spring 2027` |
 | `facts` | Every number in the entry (below) |
+| `stage` | What is happening, from `config/events.toml`: `proposed`, `planned`, `approved`, `under_construction`, `opening_soon`, `opened`, `completed`, `acquired`, `funded`, `expanding`, `hiring`, `closing`, `closed`, `laid_off`, or empty |
+| `reason` | The reason given, from "due to", "because of" and similar words, such as `due to recent tariffs` |
+| `reason_theme` | The reason's broad theme, such as `Tariffs and trade` |
 | `workers_affected` | Layoff entries only: the first jobs-lost figure, else the first count of current staff |
 | `job_mentions`, `money_mentions`, `wage_mentions` | Phrases of the jobs, money and pay facts |
 | `warn_notice` | `true` if the entry mentions a WARN notice (New York's advance notice of large layoffs and closings) |
@@ -82,14 +85,14 @@ One row per company ever listed, built from every edition. Values come from the 
 
 | Column | Meaning |
 |---|---|
-| `key`, `company`, `section`, `category`, `town`, `county` | As above |
+| `key`, `company`, `section`, `stage`, `category`, `town`, `county` | As above |
 | `addresses` | Addresses separated by `; ` |
 | `first_seen`, `last_seen` | First and last edition ids with the entry |
 | `in_latest` | Whether the newest edition lists it |
 | `editions` | How many editions list it |
 | `workers_affected` | As above |
 | `jobs_new` | Largest new-jobs figure stated (largest, not total, since entries often restate totals) |
-| `expected_date` | As above |
+| `expected_date`, `reason` | As above |
 | `warn_notice`, `text` | As above |
 
 ## `data/companies/<slug>.md`

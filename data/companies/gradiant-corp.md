@@ -7,10 +7,11 @@ Summary line: **GRADIANT CORP.** (Syracuse, Onondaga): 75 employees
 - **County:** Onondaga
 - **Addresses:** 250 S. Clinton Street
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opened
 - **Promised date:** spring 2027
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Figures in the latest entry
 
@@ -18,12 +19,8 @@ Summary line: **GRADIANT CORP.** (Syracuse, Onondaga): 75 employees
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
-
-GRADIANT CORP. has opened a new office in downtown Syracuse (Onondaga County) at 250 S. Clinton Street. The company deploys machines, such as an advanced membrane system, to purify and recycle water for semiconductor fabs and data centers. The company will have 75 employees in Syracuse by spring 2027. Positions at the company include technical sales, engineers and operations staff.
-
 ### 2026-11-23 (November 2026), Expansions, Openings, Recalls
 
-Unchanged.
+GRADIANT CORP. has opened a new office in downtown Syracuse (Onondaga County) at 250 S. Clinton Street. The company deploys machines, such as an advanced membrane system, to purify and recycle water for semiconductor fabs and data centers. The company will have 75 employees in Syracuse by spring 2027. Positions at the company include technical sales, engineers and operations staff.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

@@ -6,10 +6,11 @@ Summary line: **SUPER IMPERIAL MARKET** (Syracuse, Onondaga): around 35 employee
 - **Town:** Syracuse
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** spring 2027
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Figures in the latest entry
 
@@ -17,12 +18,8 @@ Summary line: **SUPER IMPERIAL MARKET** (Syracuse, Onondaga): around 35 employee
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
-
-SUPER IMPERIAL MARKET grocery store will open in spring 2027 in the Valley Plaza on South Salina Street in Syracuse (Onondaga County) with around 35 employees.
-
 ### 2026-11-23 (November 2026), Expansions, Openings, Recalls
 
-Unchanged.
+SUPER IMPERIAL MARKET grocery store will open in spring 2027 in the Valley Plaza on South Salina Street in Syracuse (Onondaga County) with around 35 employees.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

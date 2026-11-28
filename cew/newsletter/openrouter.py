@@ -20,8 +20,19 @@ from typing import Any
 
 MODELS_URL = "https://openrouter.ai/api/v1/models"
 CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
-MAX_OUTPUT_TOKENS = 600
-"""Paragraphs are under 150 words; this leaves room for models that think aloud first."""
+MAX_OUTPUT_TOKENS = 3000
+"""Paragraphs are under 150 words, but reasoning models spend tokens thinking first.
+
+With too low a cap they run out before writing anything and return an
+empty reply."""
+
+REASONING_SETTINGS = {"effort": "low", "exclude": True}
+"""Sent to models that list "reasoning" as a parameter: think briefly, and
+leave the thinking out of the reply."""
+
+ROUTER_PREFIX = "openrouter/"
+"""OpenRouter's own routers, such as "openrouter/free", which pick a model
+for you. They are skipped so each attempt is a known, different model."""
 
 
 class ModelError(RuntimeError):
@@ -56,10 +67,50 @@ def is_free(model: dict[str, Any]) -> bool:
         return False
 
 
-def _outputs_text(model: dict[str, Any]) -> bool:
-    """True unless the model says it outputs no text (image models, for example)."""
-    outputs = (model.get("architecture") or {}).get("output_modalities")
-    return not outputs or "text" in outputs
+def _text_only(model: dict[str, Any]) -> bool:
+    """True if the model takes and returns text only.
+
+    Music, image and speech models (such as "lyria") also list text, so a
+    model that outputs anything besides text is skipped.
+    """
+    architecture = model.get("architecture") or {}
+    outputs = architecture.get("output_modalities") or ["text"]
+    inputs = architecture.get("input_modalities") or ["text"]
+    return set(outputs) == {"text"} and "text" in inputs
+
+
+def is_reasoning(model: dict[str, Any]) -> bool:
+    """Check whether a model thinks before answering.
+
+    Args:
+        model: One item of the models list.
+
+    Returns:
+        True if it lists "reasoning" or "include_reasoning" as a parameter.
+    """
+    params = model.get("supported_parameters") or []
+    return "reasoning" in params or "include_reasoning" in params
+
+
+def usable_models(models: list[dict[str, Any]], min_context: int) -> list[dict[str, Any]]:
+    """Keep free, text-only, non-router models with a big enough context window.
+
+    Args:
+        models: The endpoint's "data" list.
+        min_context: Smallest context window to accept.
+
+    Returns:
+        The usable models, in the endpoint's order.
+    """
+    return [
+        m
+        for m in models
+        if m.get("id")
+        and not str(m["id"]).startswith(ROUTER_PREFIX)
+        and is_free(m)
+        and _text_only(m)
+        and int(m.get("context_length") or 0) >= min_context
+    ]
 
 
 def choose_free_models(models: list[dict[str, Any]], preferred: tuple[str, ...], min_context: int) -> list[str]:
@@ -71,22 +122,31 @@ def choose_free_models(models: list[dict[str, Any]], preferred: tuple[str, ...],
         min_context: Smallest context window to accept.
 
     Returns:
-        Model ids: preferred ones first, then the rest by context window,
-        largest first, then newest.
+        Model ids: preferred ones first; then models that answer directly
+        before reasoning models (which are slower and more often return
+        nothing); each group newest first, then by context window.
     """
-    usable = [
-        m
-        for m in models
-        if is_free(m) and _outputs_text(m) and int(m.get("context_length") or 0) >= min_context and m.get("id")
-    ]
+    usable = usable_models(models, min_context)
     ids = {m["id"] for m in usable}
     first = [m for m in preferred if m in ids]
     rest = sorted(
         (m for m in usable if m["id"] not in first),
-        key=lambda m: (int(m.get("context_length") or 0), int(m.get("created") or 0)),
+        key=lambda m: (not is_reasoning(m), int(m.get("created") or 0), int(m.get("context_length") or 0)),
         reverse=True,
     )
     return first + [m["id"] for m in rest]
+
+
+def reasoning_ids(models: list[dict[str, Any]]) -> set[str]:
+    """Ids of the models that think before answering.
+
+    Args:
+        models: The endpoint's "data" list.
+
+    Returns:
+        Model ids.
+    """
+    return {m["id"] for m in models if m.get("id") and is_reasoning(m)}
 
 
 def _post_json(url: str, body: dict, headers: dict[str, str], timeout: float) -> dict:
@@ -96,6 +156,16 @@ def _post_json(url: str, body: dict, headers: dict[str, str], timeout: float) ->
     )
     with urllib.request.urlopen(request, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8"))
+
+
+def _error_detail(error: urllib.error.HTTPError) -> str:
+    """Pull OpenRouter's error message out of an HTTP error, if it sent one."""
+    try:
+        body = json.loads(error.read().decode("utf-8"))
+        message = str((body.get("error") or {}).get("message", ""))[:160]
+    except (ValueError, AttributeError, OSError):
+        return ""
+    return f" ({message})" if message else ""
 
 
 def fetch_models(timeout: float = 30) -> list[dict[str, Any]]:
@@ -122,6 +192,7 @@ class Client:
         max_requests: Requests allowed this run.
         timeout: Seconds per request.
         temperature: Sampling temperature.
+        reasoning_models: Ids to send `REASONING_SETTINGS` to.
         requests_made: Requests sent so far.
         log: One line per request, for the draft's notes.
     """
@@ -132,6 +203,7 @@ class Client:
     max_requests: int = 30
     timeout: float = 90
     temperature: float = 0.3
+    reasoning_models: set[str] = field(default_factory=set)
     requests_made: int = 0
     log: list[str] = field(default_factory=list)
 
@@ -159,12 +231,15 @@ class Client:
             "temperature": self.temperature,
             "max_tokens": MAX_OUTPUT_TOKENS,
         }
+        if model in self.reasoning_models:
+            body["reasoning"] = REASONING_SETTINGS
         headers = {"Authorization": f"Bearer {self.api_key}", "HTTP-Referer": self.site_url, "X-Title": self.app_name}
         try:
             reply = _post_json(CHAT_URL, body, headers, self.timeout)
         except urllib.error.HTTPError as e:
-            self.log.append(f"{model}: HTTP {e.code}")
-            raise ModelError(f"{model}: HTTP {e.code}") from e
+            detail = _error_detail(e)
+            self.log.append(f"{model}: HTTP {e.code}{detail}")
+            raise ModelError(f"{model}: HTTP {e.code}{detail}") from e
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
             self.log.append(f"{model}: {type(e).__name__}")
             raise ModelError(f"{model}: {e}") from e
@@ -177,12 +252,15 @@ class Client:
             self.log.append(f"{model}: {message}")
             raise ModelError(f"{model}: {message}")
         try:
-            content = reply["choices"][0]["message"]["content"] or ""
+            choice = reply["choices"][0]
+            content = choice["message"]["content"] or ""
         except (KeyError, IndexError, TypeError) as e:
             self.log.append(f"{model}: unexpected reply")
             raise ModelError(f"{model}: unexpected reply") from e
         if not content.strip():
-            self.log.append(f"{model}: empty reply")
-            raise ModelError(f"{model}: empty reply")
+            reason = choice.get("finish_reason") or "unknown"
+            hint = " (ran out of tokens, probably while reasoning)" if reason == "length" else ""
+            self.log.append(f"{model}: empty reply, finish_reason={reason}{hint}")
+            raise ModelError(f"{model}: empty reply, finish_reason={reason}{hint}")
         self.log.append(f"{model}: ok")
         return content.strip()

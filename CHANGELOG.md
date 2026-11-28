@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0 (2026-11-28)
+
+### Added
+
+- Newsletter parts: charts, top stories, patterns this edition (with the reasons given for layoffs and closings) and promises to watch. `[layout] order` sets which appear and where.
+- Accessible charts with Altair: openings and closings by county and industry, projects by stage, and a trend once there are three editions. PNG for the newsletter, interactive pages on the site, screen-reader labels on every bar, and the numbers written out as text.
+- Each entry's stage (proposed, opened, closing and so on), stated reason and reason theme, from `config/events.toml`.
+- List lines can show DOL's own first sentence, so each says what happened.
+- AI paragraphs are also rejected for names not in their data.
+
+### Changed
+
+- Free model choice: text-only models, no routers, direct-answer models before reasoning models, reasoning kept short, up to 5 tries per paragraph. Notes say which model wrote what and why others failed.
+
+### Fixed
+
+- A reissued PDF with the same text was archived as a new edition and, because of name sorting, treated as the older one. PDFs are now compared by text too, and reissues sort after the original.
+
 ## 0.2.0 (2026-11-28)
 
 ### Added
