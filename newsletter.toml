@@ -68,7 +68,13 @@ allowed_names = [
 
 # The order of the newsletter's parts. Remove a name to leave a part out.
 [layout]
-order = ["intro", "glance", "stories", "themes", "audiences", "promises"]
+order = ["intro", "glance", "charts", "stories", "themes", "audiences", "promises"]
+
+[charts]
+# Charts to show, in order. "trend" appears once there are 3 or more
+# editions. Each image has alt text, its numbers in words underneath, and
+# a link to an interactive version on the site.
+include = ["counties", "industries", "pipeline", "trend"]
 
 [intro]
 enabled = true

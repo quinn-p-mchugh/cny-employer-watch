@@ -35,6 +35,17 @@ class SiteInfo:
         owner, _, name = self.repo.partition("/")
         return f"https://{owner}.github.io/{name}"
 
+    def raw_url(self, path: str) -> str:
+        """Direct link to a file on the main branch, usable as an image source.
+
+        Args:
+            path: Repository-relative path.
+
+        Returns:
+            The URL.
+        """
+        return f"https://raw.githubusercontent.com/{self.repo}/main/{path}"
+
     def pdf_url(self, edition_id: str) -> str:
         """Raw download link for an archived PDF.
 
@@ -59,20 +70,25 @@ def write_config(docs: Path) -> None:
     )
 
 
-def write_edition_pages(docs: Path, editions: list[Edition], reports: dict[str, str]) -> None:
+def write_edition_pages(
+    docs: Path, editions: list[Edition], reports: dict[str, str], extras: dict[str, str] | None = None
+) -> None:
     """Write one page per edition from its report.
 
     Args:
         docs: The `docs/` folder.
         editions: All editions.
         reports: Report Markdown by edition id.
+        extras: Markdown to add after the report, by edition id (charts).
     """
+    extras = extras or {}
     folder = docs / "editions"
     folder.mkdir(parents=True, exist_ok=True)
     for ed in editions:
         front_matter = f'---\ntitle: "{ed.edition_month} edition (updated {ed.edition_date})"\n---\n\n'
         (folder / f"{ed.edition_id}.md").write_text(
-            front_matter + reports[ed.edition_id] + "\n\n[All editions](../)\n", encoding="utf-8"
+            front_matter + reports[ed.edition_id] + "\n\n" + extras.get(ed.edition_id, "") + "\n[All editions](../)\n",
+            encoding="utf-8",
         )
 
 
@@ -157,7 +173,12 @@ def feed_xml(site: SiteInfo, editions: list[Edition], summaries: dict[str, str],
 
 
 def write_site(
-    root: Path, site: SiteInfo, editions: list[Edition], reports: dict[str, str], summaries: dict[str, str]
+    root: Path,
+    site: SiteInfo,
+    editions: list[Edition],
+    reports: dict[str, str],
+    summaries: dict[str, str],
+    extras: dict[str, str] | None = None,
 ) -> None:
     """Write every site file under `root/docs`.
 
@@ -167,11 +188,12 @@ def write_site(
         editions: All editions, oldest first.
         reports: Report Markdown by edition id.
         summaries: One-line summary by edition id.
+        extras: Markdown to add to each edition's page, by edition id.
     """
     docs = root / "docs"
     (docs / "data").mkdir(parents=True, exist_ok=True)
     write_config(docs)
-    write_edition_pages(docs, editions, reports)
+    write_edition_pages(docs, editions, reports, extras)
     (docs / "index.md").write_text(index_markdown(site, editions), encoding="utf-8")
     latest = datetime.fromisoformat(editions[-1].edition_date).replace(tzinfo=UTC)
     (docs / "feed.xml").write_text(feed_xml(site, editions, summaries, latest), encoding="utf-8")

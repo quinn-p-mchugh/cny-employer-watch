@@ -113,7 +113,7 @@ class PromiseSettings:
     max_overdue: int = 6
 
 
-SECTION_NAMES = ("intro", "glance", "stories", "themes", "audiences", "promises")
+SECTION_NAMES = ("intro", "glance", "charts", "stories", "themes", "audiences", "promises")
 """Parts of the newsletter, for `[layout] order`."""
 
 
@@ -141,6 +141,8 @@ class Settings:
         themes_prompt: Themes prompt template file.
         themes_words: Themes paragraph word limit.
         order: Section order, from `SECTION_NAMES`.
+        charts: Chart names to include, in order: "counties", "industries",
+            "pipeline", "trend".
         intro_enabled: Whether to write an intro paragraph.
         intro_prompt: Intro prompt template file.
         intro_words: Intro word limit.
@@ -166,6 +168,7 @@ class Settings:
     themes_prompt: str
     themes_words: int
     order: tuple[str, ...]
+    charts: tuple[str, ...]
     intro_enabled: bool
     intro_prompt: str
     intro_words: int
@@ -237,6 +240,7 @@ def load_settings(path: Path) -> Settings:
         themes_prompt=themes.get("prompt", "prompts/themes.md"),
         themes_words=themes.get("words", 90),
         order=order,
+        charts=tuple(raw.get("charts", {}).get("include", ["counties", "industries", "pipeline", "trend"])),
         intro_enabled=intro.get("enabled", True),
         intro_prompt=intro.get("prompt", "prompts/intro.md"),
         intro_words=intro.get("words", 90),

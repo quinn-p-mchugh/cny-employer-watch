@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
+from cew.charts import ChartInfo
 from cew.compare import Comparison
 from cew.knowledge import Track
 from cew.models import Edition, Section
@@ -36,6 +37,7 @@ class NewsletterInput:
         site: Site locations, for links.
         report_url: Link to the full report for this edition.
         pdf_url: Link to the original PDF.
+        charts: Charts written for this edition.
     """
 
     edition: Edition
@@ -45,6 +47,7 @@ class NewsletterInput:
     site: SiteInfo
     report_url: str
     pdf_url: str
+    charts: list[ChartInfo] = field(default_factory=list)
 
 
 def glance(inp: NewsletterInput) -> list[str]:
@@ -243,22 +246,44 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
     return "\n".join(lines), writer.notes
 
 
+def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
+    """Chart images with alt text, their numbers in words, and interactive links.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+
+    Returns:
+        Markdown lines.
+    """
+    lines: list[str] = []
+    for chart in (c for c in inp.charts if c.name in settings.charts):
+        png = chart.files["png"]
+        rel = png.as_posix()[png.as_posix().index("docs/charts/") :]
+        page = f"{inp.site.url}/{rel.removeprefix('docs/').removesuffix('.png')}.html"
+        lines += [
+            f"![{chart.short_alt}]({inp.site.raw_url(rel)})",
+            "",
+            f"*In numbers: {' '.join(chart.lines)}* [Interactive version]({page})",
+            "",
+        ]
+    return lines
+
+
 def _part(name: str, inp: NewsletterInput, settings: Settings, writer: Writer, listed: set[str]) -> list[str]:
     """Render one part named in `[layout] order`."""
-    if name == "intro":
-        return intro(inp, settings, writer)
-    if name == "glance":
-        return glance(inp)
-    if name == "stories":
-        return stories_section(inp, settings, writer, listed)
-    if name == "themes":
-        return themes_section(inp, settings, writer)
-    if name == "promises":
-        return promises_section(inp, settings)
-    lines: list[str] = []
-    for audience in settings.audiences:
-        lines += audience_section(inp, audience, settings, writer, listed)
-    return lines
+    parts = {
+        "intro": lambda: intro(inp, settings, writer),
+        "glance": lambda: glance(inp),
+        "charts": lambda: charts_section(inp, settings),
+        "stories": lambda: stories_section(inp, settings, writer, listed),
+        "themes": lambda: themes_section(inp, settings, writer),
+        "promises": lambda: promises_section(inp, settings),
+        "audiences": lambda: [
+            line for a in settings.audiences for line in audience_section(inp, a, settings, writer, listed)
+        ],
+    }
+    return parts[name]()
 
 
 def write_newsletter(path: Path, text: str) -> None:
