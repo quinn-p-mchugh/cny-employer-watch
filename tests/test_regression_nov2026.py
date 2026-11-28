@@ -1,6 +1,8 @@
 """Regression tests against the November 2026 edition (archive/2026-11-23.pdf).
 
 Expected values were counted by hand from the PDF on 2026-11-28.
+Workers affected rose from 528 to 538 when number classification moved to
+spaCy, which reads ZERRILLO GARDENS' "operates with 10 staff members".
 """
 
 from cew.models import Section
@@ -23,8 +25,8 @@ def test_section_counts(nov2026):
 
 def test_layoff_totals(nov2026):
     stats = edition_stats(nov2026)
-    assert stats.layoff_workers_stated == 528
-    assert stats.layoff_entries_with_number == 11
+    assert stats.layoff_workers_stated == 538
+    assert stats.layoff_entries_with_number == 12
     assert stats.warn_notices == 6
 
 
@@ -55,3 +57,21 @@ def test_unions(nov2026):
     by_key = nov2026.by_key()
     assert by_key["OSWEGO BEVERAGE COMPANY"].union == "Teamsters Local 1149"
     assert by_key["PIEDMONT AIRLINES"].union.startswith("Communications Workers of America")
+
+
+def test_towns_addresses_and_categories(nov2026):
+    by_key = nov2026.by_key()
+    zerrillo = by_key["ZERRILLO GARDENS"]
+    assert (zerrillo.town, zerrillo.workers_affected, zerrillo.category) == ("East Syracuse", 10, "Agriculture")
+    assert by_key["AMERICAN FREIGHT FURNITURE AND MATTRESS"].addresses == ["4124 NYS 31", "2410 Erie Blvd. East"]
+    assert by_key["7 BREW"].town == "Oswego"
+    assert by_key["7 BREW"].category == "Food and drink"
+    assert sum(1 for e in nov2026.entries if e.town) >= 95
+
+
+def test_jobs_facts(nov2026):
+    by_key = nov2026.by_key()
+    assert [(f.kind, f.value) for f in by_key["BYRNE DAIRY"].facts_of("jobs_new")] == [("jobs_new", 224)]
+    assert by_key["MARQUARDT SWITCHES"].facts_of("jobs_retained")[0].value == 60
+    unclassified = [f for e in nov2026.entries for f in e.facts_of("other")]
+    assert len(unclassified) <= 3

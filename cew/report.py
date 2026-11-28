@@ -99,11 +99,12 @@ def entry_line(entry: Entry) -> str:
         entry: The entry.
 
     Returns:
-        For example "**FEDEX** (Onondaga): 22 workers affected; WARN notice".
+        For example "**FEDEX** (Clay, Onondaga): 22 workers affected; WARN notice".
     """
     line = f"**{entry.company}**"
-    if entry.county:
-        line += f" ({entry.county})"
+    place = ", ".join(p for p in (entry.town, entry.county) if p)
+    if place:
+        line += f" ({place})"
     details: list[str] = []
     if entry.workers_affected:
         details.append(f"{entry.workers_affected} workers affected")
@@ -316,6 +317,31 @@ def section_all_entries(ctx: ReportContext) -> list[str]:
     return lines
 
 
+def section_unclassified(ctx: ReportContext) -> list[str]:
+    """Numbers that no rule in `config/facts.toml` classified.
+
+    A number here that should have been caught means a word is missing
+    from that file.
+
+    Args:
+        ctx: Report context.
+
+    Returns:
+        Markdown lines, or none if every number was classified.
+    """
+    rows = [(e, f) for e in ctx.current.entries for f in e.facts_of("other")]
+    if not rows:
+        return []
+    lines = [
+        f"## Unclassified numbers ({len(rows)})",
+        "",
+        "Numbers the parser could not label. If one is a jobs figure, add its noun or verb to `config/facts.toml`.",
+        "",
+    ]
+    lines += [f'- **{e.company}**: "{f.phrase}" in: {f.sentence}' for e, f in rows]
+    return [*lines, ""]
+
+
 def section_warnings(ctx: ReportContext) -> list[str]:
     """Parser warnings and low-confidence entries.
 
@@ -351,5 +377,5 @@ def render_report(ctx: ReportContext) -> str:
     lines += section_layoffs(ctx) + section_counties(ctx) + section_stale(ctx)
     if ctx.comparison.baseline:
         lines += section_all_entries(ctx)
-    lines += section_warnings(ctx)
+    lines += section_unclassified(ctx) + section_warnings(ctx)
     return "\n".join(lines)

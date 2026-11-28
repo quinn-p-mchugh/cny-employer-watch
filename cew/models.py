@@ -33,6 +33,41 @@ SECTION_TITLES: dict[Section, str] = {
 
 
 @dataclass
+class Fact:
+    """One number in an entry, with what it counts.
+
+    Attributes:
+        kind: What the number is. Jobs figures are "jobs_new",
+            "jobs_lost", "jobs_retained", "jobs_existing" or "jobs" (kind
+            unclear). Others: "money", "wage", "area_sqft", "acres",
+            "power_mw", "percent", the noun groups in `config/facts.toml`
+            (such as "rooms" or "locations"), or "other" when nothing matched.
+        value: The number; dollar amounts in dollars ("$13 million" is
+            13000000).
+        value_max: Upper end of a range ("80 to 100"), or None.
+        qualifier: Words before the number, such as "at least" or "about".
+        unit: Counted noun (lemma), "USD", or the quantity kind.
+        verb: Governing verb (lemma), for counts.
+        phrase: The words as printed, for example "40 new jobs".
+        sentence: The sentence the number is in.
+    """
+
+    kind: str
+    value: float | None
+    value_max: float | None = None
+    qualifier: str = ""
+    unit: str = ""
+    verb: str = ""
+    phrase: str = ""
+    sentence: str = ""
+
+    @property
+    def is_jobs(self) -> bool:
+        """Whether this is a jobs figure of any kind."""
+        return self.kind.startswith("jobs")
+
+
+@dataclass
 class Entry:
     """One company paragraph from the report.
 
@@ -43,11 +78,18 @@ class Entry:
         section: Report section the entry appears in.
         text: Full paragraph text, normalized.
         county: County named in the entry, or "" when none is stated.
+        town: Town, village or city named with the county, or "".
+        addresses: Street addresses in the entry, as printed.
+        category: Industry, from `config/categories.toml`.
+        expected_date: ISO end of the first promised date ("spring 2027"
+            is "2027-06-20"), or "".
+        expected_when: That date as printed, for example "spring 2027".
+        facts: Every number in the entry, classified.
         workers_affected: Workers affected by a layoff or closing, when the
             entry states a number. Only set for layoff entries.
-        job_mentions: Phrases that mention job or worker counts.
-        money_mentions: Dollar amounts mentioned.
-        wage_mentions: Pay rates mentioned.
+        job_mentions: Phrases of the entry's jobs facts.
+        money_mentions: Phrases of its dollar-amount facts.
+        wage_mentions: Phrases of its pay-rate facts.
         warn_notice: Whether the entry mentions a WARN notice.
         union: Union named in the entry, or "".
         stale_flags: Sentences that promise a date already past.
@@ -59,6 +101,12 @@ class Entry:
     section: Section
     text: str
     county: str = ""
+    town: str = ""
+    addresses: list[str] = field(default_factory=list)
+    category: str = ""
+    expected_date: str = ""
+    expected_when: str = ""
+    facts: list[Fact] = field(default_factory=list)
     workers_affected: int | None = None
     job_mentions: list[str] = field(default_factory=list)
     money_mentions: list[str] = field(default_factory=list)
@@ -78,6 +126,17 @@ class Entry:
         d["section"] = self.section.value
         return d
 
+    def facts_of(self, *kinds: str) -> list[Fact]:
+        """Return the entry's facts of the given kinds, in reading order.
+
+        Args:
+            *kinds: Fact kinds.
+
+        Returns:
+            Matching facts.
+        """
+        return [f for f in self.facts if f.kind in kinds]
+
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Entry:
         """Rebuild an entry from `to_dict` output.
@@ -88,7 +147,8 @@ class Entry:
         Returns:
             The reconstructed entry.
         """
-        return cls(**{**d, "section": Section(d["section"])})
+        facts = [Fact(**f) for f in d.get("facts", [])]
+        return cls(**{**d, "section": Section(d["section"]), "facts": facts})
 
 
 @dataclass

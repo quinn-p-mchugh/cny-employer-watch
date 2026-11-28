@@ -106,6 +106,36 @@ def is_stale(sentence: str, as_of: date) -> bool:
     return False
 
 
+def promised_date(text: str) -> tuple[str, str]:
+    """Find the first date an entry promises something by.
+
+    Uses the same rules as `is_stale`: future wording, then a date after it,
+    outside reported speech. The date may be past or future.
+
+    Args:
+        text: Entry text.
+
+    Returns:
+        The period's last day as an ISO date and the date as printed, or
+        ("", "") if no promise is found.
+
+    Examples:
+        >>> promised_date("Work began in 2024. The store will open in spring 2027.")
+        ('2027-06-20', 'spring 2027')
+    """
+    for sentence in split_sentences(text):
+        if REPORTED_SPEECH.search(sentence):
+            continue
+        cue = FUTURE_CUES.search(sentence)
+        if not cue:
+            continue
+        for match in DATE_PATTERN.finditer(sentence, cue.start()):
+            end = period_end(match)
+            if end:
+                return end.isoformat(), match.group(0)
+    return "", ""
+
+
 def stale_sentences(text: str, as_of: date) -> list[str]:
     """List an entry's sentences that promise a date already past.
 

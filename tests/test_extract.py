@@ -51,30 +51,31 @@ def test_word_to_int(token, number):
 
 
 @pytest.mark.parametrize(
-    ("text", "number"),
+    ("text", "town"),
     [
-        ("Forty-nine workers will be impacted between", 49),
-        ("A total of 59 workers will be impacted at the site.", 59),
-        ("will transfer 180 of its local jobs", 180),
-        ("The company employed eight people.", 8),
-        ("has laid off 19 employees due to cuts", 19),
-        ("will lay off 14 employees on June 30", 14),
-        ("is closing its store", None),
+        ("at 5671 Circle Drive East in Cicero (Onondaga County) on", "Cicero"),
+        ("in downtown Syracuse (Onondaga County)", "Syracuse"),
+        ("in the Town of Clay (Onondaga County)", "Clay"),
+        ("in North Syracuse (Onondaga County) on May 21", "North Syracuse"),
+        ("Penn Yan-based (Yates County) company in Geddes (Onondaga County)", "Geddes"),
     ],
 )
-def test_find_workers_affected(text, number):
-    assert extract.find_workers_affected(text) == number
+def test_find_town(text, town):
+    assert extract.find_town(text) == town
 
 
-def test_find_job_mentions():
-    text = "will add 400 new jobs and employs over 500 local workers"
-    assert extract.find_job_mentions(text) == ["400 new jobs", "over 500 local workers"]
-
-
-def test_find_money_and_wages():
-    text = "a $13 million investment; pay starts at $17 to $35 an hour"
-    assert extract.find_money_mentions(text)[0] == "$13 million"
-    assert extract.find_wage_mentions(text) == ["$17 to $35 an hour"]
+@pytest.mark.parametrize(
+    ("text", "addresses"),
+    [
+        ("at 240 Route 104 East in Oswego", ["240 Route 104 East"]),
+        ("at 300 S. Warren Street in downtown Syracuse", ["300 S. Warren Street"]),
+        ("at 4124 NYS 31 in Clay and at 2410 Erie Blvd. East", ["4124 NYS 31", "2410 Erie Blvd. East"]),
+        ("at 7526 and 7546 Morgan Road in Clay", ["7526 and 7546 Morgan Road"]),
+        ("will hire 40 people in Salina", []),
+    ],
+)
+def test_find_addresses(text, addresses):
+    assert extract.find_addresses(text) == addresses
 
 
 @pytest.mark.parametrize(

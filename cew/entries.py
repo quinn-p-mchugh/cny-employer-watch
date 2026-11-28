@@ -6,7 +6,9 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from cew import extract
-from cew.dates import stale_sentences
+from cew.categories import categorize
+from cew.dates import promised_date, stale_sentences
+from cew.facts import extract_facts
 from cew.layout import join_lines
 from cew.models import Entry, Section
 
@@ -171,11 +173,36 @@ def enrich(entry: Entry, as_of: date) -> None:
     """
     entry.text = extract.normalize(entry.text)
     entry.county = extract.find_county(entry.text)
-    entry.job_mentions = extract.find_job_mentions(entry.text)
-    entry.money_mentions = extract.find_money_mentions(entry.text)
-    entry.wage_mentions = extract.find_wage_mentions(entry.text)
+    entry.town = extract.find_town(entry.text)
+    entry.addresses = extract.find_addresses(entry.text)
+    entry.category = categorize(entry.text)
+    entry.expected_date, entry.expected_when = promised_date(entry.text)
+    entry.facts = extract_facts(entry.text, entry.section, entry.company)
+    entry.job_mentions = [f.phrase for f in entry.facts if f.is_jobs]
+    entry.money_mentions = [f.phrase for f in entry.facts_of("money")]
+    entry.wage_mentions = [f.phrase for f in entry.facts_of("wage")]
     entry.warn_notice = extract.has_warn_notice(entry.text)
     entry.union = extract.find_union(entry.text)
     if entry.section is Section.LAYOFFS:
-        entry.workers_affected = extract.find_workers_affected(entry.text)
+        entry.workers_affected = workers_affected(entry)
     entry.stale_flags = stale_sentences(entry.text, as_of)
+
+
+def workers_affected(entry: Entry) -> int | None:
+    """Pick the number of workers a layoff or closing affects.
+
+    The first jobs-lost figure wins ("49 workers will be impacted"); then
+    the first count of current staff ("the store employed eight people"),
+    since a closing affects everyone it employs.
+
+    Args:
+        entry: A layoff entry with `facts` set.
+
+    Returns:
+        The number, or None if the entry states none.
+    """
+    for kinds in (("jobs_lost",), ("jobs_existing", "jobs")):
+        found = entry.facts_of(*kinds)
+        if found and found[0].value is not None:
+            return int(found[0].value)
+    return None

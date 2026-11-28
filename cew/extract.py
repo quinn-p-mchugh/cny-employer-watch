@@ -40,25 +40,6 @@ _NUMBER = (
 
 _CAPS_TOKEN = re.compile(r"^[A-Z0-9][A-Z0-9&.,’'\-]*$")
 
-_WORKERS_PATTERNS = (
-    re.compile(r"(?:lay off|laid off|layoffs? of)\s+" + _NUMBER),
-    re.compile(
-        r"(?:a total of\s+)?" + _NUMBER + r"\s+(?:of its\s+)?(?:local\s+)?(?:workers|employees|people)\s+"
-        r"(?:will be|are|were|is)\s+(?:impacted|affected)"
-    ),
-    re.compile(r"transfer\s+" + _NUMBER + r"\s+of its"),
-    re.compile(r"employed\s+(?:around|about|approximately)?\s*" + _NUMBER + r"\s+(?:workers|people|employees)"),
-)
-_JOBS_RE = re.compile(
-    r"(?:(?:at least|about|around|more than|over|up to|an additional|another|nearly)\s+)?"
-    r"\d[\d,]*(?:\s+to\s+\d[\d,]*)?\s+"
-    r"(?:(?:new|full-time|part-time|local|permanent|construction|direct|spin-off|more|additional|"
-    r"skilled-trade|high-paying|existing)\s+)*"
-    r"(?:jobs|workers|employees|people|positions|staff(?: members)?)\b",
-    re.IGNORECASE,
-)
-_MONEY_RE = re.compile(r"\$\d[\d,.]*(?:\s+(?:million|billion))?", re.IGNORECASE)
-_WAGE_RE = re.compile(r"\$\d[\d,.]*(?:\s+to\s+\$\d[\d,.]*)?\s+(?:an hour|a year|per hour|per year)", re.IGNORECASE)
 _UNION_PATTERNS = (
     re.compile(r"Teamsters Local \d+"),
     re.compile(r"Communications Workers of America(?: \(CWA\))?"),
@@ -67,6 +48,27 @@ _UNION_PATTERNS = (
 )
 _COUNTY_IN_PARENS = re.compile(r"\(([^()]*?)\b(" + "|".join(COUNTIES) + r")\s+C[a-z]*nty\)")
 _COUNTY_PLAIN = re.compile(r"\b(" + "|".join(COUNTIES) + r")\s+County\b")
+_NAME_WORD = r"[A-Z][\w.'’-]*"
+_TOWN_BEFORE_COUNTY = re.compile(
+    r"\b(?:in|of|at|near)\s+(?:downtown\s+|the\s+)?(?:(?:Town|Village|City)\s+of\s+)?"
+    rf"({_NAME_WORD}(?:\s+{_NAME_WORD}){{0,3}})\s+\((?:[^()]*?\s)?(?:{'|'.join(COUNTIES)})\s+C[a-z]*nty\)"
+)
+NOT_TOWNS = frozenset({
+    *COUNTIES, "New York", "New York State", "NYS", "NY", "Central New York", "CNY", "U.S.", "US",
+    "United States", "America", "Syracuse University",
+})  # fmt: skip
+"""Place names spaCy may tag that are not a town, village or city."""
+
+_STREET_TYPE = (
+    r"(?:Street|St\.|Road|Rd\.|Avenue|Ave\.|Boulevard|Blvd\.|Drive|Dr\.|Lane|Ln\.|Parkway|Pkwy\.?|Way|"
+    r"Place|Pl\.|Court|Ct\.|Circle|Highway|Hwy\.?|Turnpike|Plaza|Terrace|Trail|Pike|Row|Square)"
+)
+_ADDRESS = re.compile(
+    r"\b\d{1,6}[A-Z]?(?:-\d+)?(?:\s+(?:and|&)\s+\d{1,6}[A-Z]?)?\s+"
+    r"(?:(?:NYS|NY|State|US|U\.S\.)\s+(?:Route\s+)?\d+[A-Z]?|Route\s+\d+[A-Z]?"
+    rf"|(?:[NSEW]\.?\s+)?(?:[A-Z0-9][\w.'’-]*\s+){{0,4}}?{_STREET_TYPE})"
+    r"(?:\s+(?:East|West|North|South|Extension))?(?![\w])"
+)
 
 
 def normalize(text: str) -> str:
@@ -82,8 +84,54 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+SCALES = {"hundred": 100, "thousand": 1_000, "million": 1_000_000, "billion": 1_000_000_000}
+"""Number words that multiply what comes before them."""
+
+_SMALL_NUMBERS = {**{w: n for n, w in enumerate(_ONES)}, **_TENS}
+_MULTIPLY_CURRENT = {"dozen": 12, "hundred": 100}
+"""Words that multiply only the number just before them ("two hundred thousand")."""
+
+NUMBER_WORDS = frozenset({*_SMALL_NUMBERS, *SCALES, "dozen"})
+"""Every word `words_to_number` understands, besides "a" and "and"."""
+
+
+def words_to_number(words: list[str]) -> int | None:
+    """Convert English number words to an int.
+
+    Handles "eight", "forty-nine", "one hundred twenty-five", "two
+    thousand", "a dozen" and "three million". Hyphens may be split out as
+    separate words or left in.
+
+    Args:
+        words: The words in order.
+
+    Returns:
+        The number, or None if any word is not a number word.
+
+    Examples:
+        >>> words_to_number(["one", "hundred", "and", "twenty-five"])
+        125
+        >>> words_to_number(["a", "dozen"])
+        12
+    """
+    parts = [p for w in words for p in w.lower().replace("-", " ").split()]
+    if not parts or not any(p in NUMBER_WORDS for p in parts):
+        return None
+    total = current = 0
+    for i, part in enumerate(parts):
+        if part in _SMALL_NUMBERS:
+            current += _SMALL_NUMBERS[part]
+        elif part in _MULTIPLY_CURRENT:
+            current = (current or 1) * _MULTIPLY_CURRENT[part]
+        elif part in SCALES:
+            total, current = total + (current or 1) * SCALES[part], 0
+        elif not (part == "and" and i) and not (part == "a" and i == 0):
+            return None
+    return total + current
+
+
 def word_to_int(token: str) -> int | None:
-    """Convert a numeral or an English number word (to 99) to an int.
+    """Convert a numeral or a single number word to an int.
 
     Args:
         token: For example "45", "1,300", "eight" or "forty-nine".
@@ -98,14 +146,7 @@ def word_to_int(token: str) -> int | None:
     t = token.lower().replace(",", "")
     if t.isdigit():
         return int(t)
-    if t in _ONES:
-        return _ONES.index(t)
-    if t in _TENS:
-        return _TENS[t]
-    tens, _, ones = t.partition("-")
-    if tens in _TENS and ones in _ONES and 0 < _ONES.index(ones) < 10:
-        return _TENS[tens] + _ONES.index(ones)
-    return None
+    return words_to_number([t])
 
 
 def _letters(token: str) -> str:
@@ -217,66 +258,52 @@ def find_county(text: str) -> str:
     return match.group(1) if match else ""
 
 
-def find_workers_affected(text: str) -> int | None:
-    """Find the number of workers a layoff or closing affects.
+def find_town(text: str) -> str:
+    """Find the town, village or city an entry is in.
 
-    Patterns are tried in order of reliability: "laid off N", "N workers
-    will be impacted", "transfer N of its jobs", "employed N people".
+    DOL usually writes "in Cicero (Onondaga County)". When it does not,
+    the first place name spaCy finds is used ("in Syracuse").
 
     Args:
         text: Entry text.
 
     Returns:
-        The stated number, or None if no pattern matches.
+        The place name, or "" if none is found.
 
     Examples:
-        >>> find_workers_affected("Forty-nine workers will be impacted")
-        49
+        >>> find_town("at 5671 Circle Drive East in Cicero (Onondaga County) on")
+        'Cicero'
+        >>> find_town("in downtown Syracuse (Onondaga County)")
+        'Syracuse'
     """
-    lower = text.lower()
-    for pattern in _WORKERS_PATTERNS:
-        match = pattern.search(lower)
-        if match:
-            number = word_to_int(match.group(1))
-            if number is not None:
-                return number
-    return None
+    match = _TOWN_BEFORE_COUNTY.search(text)
+    if match:
+        return match.group(1)
+    from cew.nlp import parse  # spaCy loads slowly; only load it when needed
+
+    places = (e.text for e in parse(text).ents if e.label_ == "GPE")
+    return next((p.removeprefix("downtown ") for p in places if _is_town(p)), "")
 
 
-def find_job_mentions(text: str) -> list[str]:
-    """Find phrases that mention numbers of jobs, workers or people.
+def _is_town(place: str) -> bool:
+    """Reject place names that are counties, states, countries or company names."""
+    return place not in NOT_TOWNS and not place.isupper() and not place.endswith(("County", "Cunty"))
+
+
+def find_addresses(text: str) -> list[str]:
+    """Find street addresses.
 
     Args:
         text: Entry text.
 
     Returns:
-        Matching phrases in order, for example "400 new jobs".
+        Addresses as printed, in order, without repeats.
+
+    Examples:
+        >>> find_addresses("at 4124 NYS 31 in Clay and at 2410 Erie Blvd. East in Syracuse")
+        ['4124 NYS 31', '2410 Erie Blvd. East']
     """
-    return [normalize(m.group(0)) for m in _JOBS_RE.finditer(text)]
-
-
-def find_money_mentions(text: str) -> list[str]:
-    """Find dollar amounts.
-
-    Args:
-        text: Entry text.
-
-    Returns:
-        Matching amounts in order, for example "$13 million".
-    """
-    return [m.group(0) for m in _MONEY_RE.finditer(text)]
-
-
-def find_wage_mentions(text: str) -> list[str]:
-    """Find pay rates.
-
-    Args:
-        text: Entry text.
-
-    Returns:
-        Matching rates in order, for example "$17 to $35 an hour".
-    """
-    return [m.group(0) for m in _WAGE_RE.finditer(text)]
+    return list(dict.fromkeys(m.group(0) for m in _ADDRESS.finditer(text)))
 
 
 def has_warn_notice(text: str) -> bool:
