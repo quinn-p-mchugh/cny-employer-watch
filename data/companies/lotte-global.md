@@ -7,8 +7,8 @@ Summary line: **LOTTE GLOBAL** (East Syracuse, Onondaga): about 70 jobs; 450-per
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **First listed in this archive:** 2026-11-23-2
+- **Editions listed in:** 2
 
 ## Figures in the latest entry
 
@@ -19,8 +19,12 @@ Summary line: **LOTTE GLOBAL** (East Syracuse, Onondaga): about 70 jobs; 450-per
 
 ## Timeline
 
-### 2026-11-23 (November 2026), Expansions, Openings, Recalls
+### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
 
 LOTTE GLOBAL, a South Korean conglomerate, has bought the Bristol Myers Squibb pharmaceutical plant in East Syracuse (Onondaga County) for $160 million. Lotte will add about 70 jobs to the plant's 450-person workforce and invest $77 million to expand its manufacturing capacity. Lotte plans to make the East Syracuse site its North American headquarters for its new biologics business. Biologics are pharmaceutical drugs made from living organisms.
+
+### 2026-11-23 (November 2026), Expansions, Openings, Recalls
+
+Unchanged.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

@@ -10,8 +10,8 @@ Summary line: **OSWEGO BEVERAGE COMPANY** (Oswego, Oswego): 59 workers affected;
 - **Workers affected (as stated):** 59
 - **WARN notice:** yes
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **First listed in this archive:** 2026-11-23-2
+- **Editions listed in:** 2
 
 ## Figures in the latest entry
 
@@ -19,8 +19,12 @@ Summary line: **OSWEGO BEVERAGE COMPANY** (Oswego, Oswego): 59 workers affected;
 
 ## Timeline
 
-### 2026-11-23 (November 2026), Layoffs, Closings
+### 2026-11-23-2 (November 2026), Layoffs, Closings
 
 Wholesaler OSWEGO BEVERAGE COMPANY has filed a WARN notice with the state for the sale of their business on August 28, 2026. The company is located at 1043 County Route 25 in Oswego (Oswego County). A total of 59 workers will be impacted at the site. Workers are part of the Teamsters Local 1149 union.
+
+### 2026-11-23 (November 2026), Layoffs, Closings
+
+Unchanged.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

@@ -10,8 +10,8 @@ Summary line: **ZERRILLO GARDENS** (East Syracuse, Onondaga): 10 workers affecte
 - **Workers affected (as stated):** 10
 - **Promised date:** July 2026
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **First listed in this archive:** 2026-11-23-2
+- **Editions listed in:** 2
 
 ## Figures in the latest entry
 
@@ -20,8 +20,12 @@ Summary line: **ZERRILLO GARDENS** (East Syracuse, Onondaga): 10 workers affecte
 
 ## Timeline
 
-### 2026-11-23 (November 2026), Layoffs, Closings
+### 2026-11-23-2 (November 2026), Layoffs, Closings
 
 ZERRILLO GARDENS nursery at 7581 East Taft Road in East Syracuse (Onondaga County) will close its 21 greenhouses in mid-July 2026, due to the retirement of its owners. At its busiest time, the nursery operates with 10 staff members.
+
+### 2026-11-23 (November 2026), Layoffs, Closings
+
+Unchanged.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
