@@ -131,7 +131,8 @@ def feed_xml(site: SiteInfo, editions: list[Edition], summaries: dict[str, str],
         site: Site locations.
         editions: All editions, oldest first.
         summaries: One-line summary by edition id.
-        now: Build time, for `lastBuildDate`.
+        now: Time for `lastBuildDate`. `write_site` passes the latest
+            edition's date, so rebuilding without a new edition changes nothing.
 
     Returns:
         The feed XML.
@@ -172,4 +173,5 @@ def write_site(
     write_config(docs)
     write_edition_pages(docs, editions, reports)
     (docs / "index.md").write_text(index_markdown(site, editions), encoding="utf-8")
-    (docs / "feed.xml").write_text(feed_xml(site, editions, summaries, datetime.now(UTC)), encoding="utf-8")
+    latest = datetime.fromisoformat(editions[-1].edition_date).replace(tzinfo=UTC)
+    (docs / "feed.xml").write_text(feed_xml(site, editions, summaries, latest), encoding="utf-8")

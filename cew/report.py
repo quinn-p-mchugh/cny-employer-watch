@@ -210,13 +210,17 @@ def section_changed(ctx: ReportContext) -> list[str]:
     """
     keys = ctx.comparison.changed
     cur, old = ctx.current.by_key(), ctx.previous.by_key() if ctx.previous else {}
+    match = ctx.comparison.matches
     lines = [
         f"## Changed entries ({len(keys)})",
         "",
         "Removed words are ~~struck through~~; added words are **bold**.",
         "",
     ]
-    lines += [f"- **{cur[k].company}**: {word_diff(old[k].text, cur[k].text)}" for k in keys]
+    for k in keys:
+        before = old[match[k]]
+        renamed = f" (was **{before.company}**)" if before.company != cur[k].company else ""
+        lines.append(f"- **{cur[k].company}**{renamed}: {word_diff(before.text, cur[k].text)}")
     if not keys:
         lines.append("None.")
     return [*lines, ""]
@@ -234,9 +238,9 @@ def section_moved(ctx: ReportContext) -> list[str]:
     keys = ctx.comparison.moved
     if not keys or not ctx.previous:
         return []
-    cur, old = ctx.current.by_key(), ctx.previous.by_key()
+    cur, old, match = ctx.current.by_key(), ctx.previous.by_key(), ctx.comparison.matches
     lines = ["## Moved between sections", ""]
-    lines += [f"- **{cur[k].company}**: {old[k].section.title} → {cur[k].section.title}" for k in keys]
+    lines += [f"- **{cur[k].company}**: {old[match[k]].section.title} → {cur[k].section.title}" for k in keys]
     return [*lines, ""]
 
 

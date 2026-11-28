@@ -17,6 +17,11 @@ NOT_COMPANY_NAMES = frozenset({
 })  # fmt: skip
 """Upper-case tokens that are acronyms, not company names, when they come first."""
 
+LEADING_ARTICLES = frozenset({"A", "AN"})
+"""Articles DOL sometimes prints in capitals before a name ("A CHICK-FIL-A").
+
+"THE" is left alone: it is part of names such as "THE PINK TELEGRAM"."""
+
 MIN_NAME_LETTERS = 3
 """A company name needs at least this many letters."""
 
@@ -115,11 +120,13 @@ def _is_caps(token: str) -> bool:
 
 
 def _trim_run(run: list[str]) -> list[str]:
-    """Strip leading clause-ending numbers ("18," "2026,") and dangling "&"."""
+    """Strip leading clause-ending numbers ("18," "2026,"), dangling "&" and a leading article."""
     while run and _letters(run[0]) == "" and (run[0].endswith(",") or run[0] == "&"):
         run.pop(0)
     while run and run[-1] == "&":
         run.pop()
+    if len(run) > 1 and run[0] in LEADING_ARTICLES:
+        run.pop(0)
     return run
 
 

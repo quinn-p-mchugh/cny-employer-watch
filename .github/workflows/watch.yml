@@ -20,11 +20,18 @@ concurrency:
   group: watch
   cancel-in-progress: false
 
+env:
+  REPORT_PAGE: https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
   watch:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, for the "no new edition lately" check
 
       - uses: actions/setup-python@v5
         with:
@@ -45,14 +52,12 @@ jobs:
 
       - name: Report a failed download
         if: steps.fetch.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           title="Download from DOL failed"
           if ! gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number' | grep -q .; then
-            gh issue create --title "$title" --body "The scheduled download failed. See the run log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            gh issue create --title "$title" --body "The scheduled download failed. See the run log: $RUN_URL
 
-          Fallback: download the PDF from https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes and upload it to the \`inbox/\` folder (Add file > Upload files). Any file name works. Close this issue once it is processed."
+          Fallback: download the PDF from $REPORT_PAGE and upload it to the \`inbox/\` folder (Add file > Upload files). Any file name works. Close this issue once it is processed."
           fi
 
       - name: Test the parser
@@ -60,6 +65,7 @@ jobs:
         run: python -m pytest -q
 
       - name: Build data, reports and site
+        id: build
         if: steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
         run: python pipeline.py build
 
@@ -71,18 +77,47 @@ jobs:
           git add -A archive inbox data reports docs
           if git diff --cached --quiet; then
             echo "committed=false" >> "$GITHUB_OUTPUT"
-          else
-            git commit -m "Archive and process edition ${{ steps.fetch.outputs.editions }}${{ steps.inbox.outputs.editions }}"
-            git push
-            echo "committed=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          git commit -m "Archive and process edition ${{ steps.fetch.outputs.editions }}${{ steps.inbox.outputs.editions }}"
+          # Someone may have pushed while this ran; replay on top and retry.
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet && git push && break
+            sleep $((attempt * 10))
+          done
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open an issue for problems a person should look at
+        if: always() && hashFiles('problems.md') != ''
+        run: |
+          {
+            echo "The pipeline found something it could not handle on its own. Run log: $RUN_URL"
+            echo
+            cat problems.md
+            echo
+            echo "If DOL changed the report's layout, see CONTRIBUTING.md, \"When the parser breaks\"."
+          } > issue.md
+          gh issue create --title "Pipeline needs a look ($(date -u +%Y-%m-%d))" --body-file issue.md
 
       - name: Open an issue for each new edition
         if: steps.commit.outputs.committed == 'true' && (steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true')
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           for id in ${{ steps.fetch.outputs.editions }} ${{ steps.inbox.outputs.editions }}; do
-            gh issue create --title "New edition: $id" \
-              --body-file "reports/$id.md"
+            # Held-back editions have no report; the problems issue covers them.
+            [ -f "reports/$id.md" ] || continue
+            gh issue create --title "New edition: $id" --body-file "reports/$id.md"
           done
+
+      - name: Warn when no new edition has arrived for 45 days
+        # GitHub turns off scheduled workflows after 60 days without
+        # repository activity. This gives two weeks' notice.
+        if: github.event_name == 'schedule'
+        run: |
+          last=$(git log -1 --format=%ct -- archive)
+          days=$(( ($(date +%s) - ${last:-0}) / 86400 ))
+          title="No new DOL edition in 45 days"
+          if [ "$days" -ge 45 ] && ! gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number' | grep -q .; then
+            gh issue create --title "$title" --body "The last archived edition is $days days old. Check $REPORT_PAGE in a browser.
+
+          GitHub turns off this scheduled workflow after 60 days without repository activity. Closing this issue does not count; a commit does. If DOL has stopped publishing, nothing needs doing. Otherwise, upload the current PDF to \`inbox/\`, or re-enable the workflow under Actions if it has already been turned off."
+          fi

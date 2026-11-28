@@ -79,12 +79,17 @@ def update_date_of(data: bytes) -> str:
         The ISO update date.
 
     Raises:
-        NotTheReportError: If the PDF is not the report.
+        NotTheReportError: If the PDF is not the report or cannot be read.
     """
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "edition.pdf"
         path.write_bytes(data)
-        return read_update_date(path).isoformat()
+        try:
+            return read_update_date(path).isoformat()
+        except NotTheReportError:
+            raise
+        except Exception as e:  # pdfplumber raises many types for damaged files
+            raise NotTheReportError(f"PDF cannot be read: {e}") from e
 
 
 def archive_pdf(data: bytes, source: str, archive_dir: Path) -> str | None:

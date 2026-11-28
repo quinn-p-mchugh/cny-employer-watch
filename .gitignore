@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Written by pipeline.py for the workflow; never committed.
+problems.md

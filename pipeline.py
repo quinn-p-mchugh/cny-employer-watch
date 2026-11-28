@@ -8,6 +8,11 @@ Usage:
 
 `fetch` and `inbox` set the GitHub Actions step outputs `new` ("true" or
 "false") and `editions` (space-separated new edition ids).
+
+Any command that finds something a person should look at (a rejected
+upload, a PDF that will not parse, an edition that fails the sanity checks)
+writes it to `problems.md` and sets the step output `problems=true`; the
+workflow turns that file into an issue.
 """
 
 from __future__ import annotations
@@ -21,16 +26,18 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from cew.archive import archive_pdf
+from cew.checks import edition_problems
 from cew.compare import compare_editions
 from cew.fetch import download_current
 from cew.history import build_history, write_history_csv
 from cew.models import Edition
-from cew.parse import parse_pdf
+from cew.parse import NotTheReportError, parse_pdf
 from cew.report import ReportContext, render_report
 from cew.site import SiteInfo, write_site
 from cew.stats import one_line_summary
 
 DEFAULT_REPO = "quinn-p-mchugh/cny-employer-watch"
+"""Used when not running in GitHub Actions, which sets GITHUB_REPOSITORY."""
 
 
 @dataclass(frozen=True)
@@ -62,6 +69,32 @@ class Paths:
     def reports(self) -> Path:
         """One Markdown report per edition."""
         return self.root / "reports"
+
+    @property
+    def rejected(self) -> Path:
+        """Uploads that were not the report, kept for a person to look at."""
+        return self.inbox / "rejected"
+
+    @property
+    def problems(self) -> Path:
+        """Problems found by the last command, for the workflow to report."""
+        return self.root / "problems.md"
+
+
+def report_problems(paths: Paths, problems: list[str]) -> None:
+    """Write problems for the workflow to turn into an issue, and print them.
+
+    Args:
+        paths: Repository folders.
+        problems: Problems in plain words; nothing is written if empty.
+    """
+    if not problems:
+        return
+    for problem in problems:
+        print(f"PROBLEM: {problem}", file=sys.stderr)
+    with paths.problems.open("a", encoding="utf-8") as f:
+        f.writelines(f"- {problem}\n" for problem in problems)
+    set_github_output(problems="true")
 
 
 def set_github_output(**values: str) -> None:
@@ -107,6 +140,9 @@ def inbox_pdfs(inbox: Path) -> list[Path]:
 def cmd_inbox(paths: Paths) -> list[str]:
     """Archive and remove every PDF in the inbox.
 
+    A file that is not the report moves to `inbox/rejected/` and is
+    reported as a problem, so it does not fail every later run.
+
     Args:
         paths: Repository folders.
 
@@ -114,33 +150,54 @@ def cmd_inbox(paths: Paths) -> list[str]:
         New edition ids.
     """
     new: list[str] = []
+    problems: list[str] = []
     for pdf in inbox_pdfs(paths.inbox):
-        edition_id = archive_pdf(pdf.read_bytes(), f"inbox/{pdf.name}", paths.archive)
+        try:
+            edition_id = archive_pdf(pdf.read_bytes(), f"inbox/{pdf.name}", paths.archive)
+        except NotTheReportError as e:
+            paths.rejected.mkdir(parents=True, exist_ok=True)
+            pdf.rename(paths.rejected / pdf.name)
+            problems.append(f"Upload `inbox/{pdf.name}` was rejected and moved to `inbox/rejected/`: {e}")
+            continue
         pdf.unlink()
         if edition_id:
             new.append(edition_id)
+    report_problems(paths, problems)
     return new
 
 
-def parse_archive(paths: Paths) -> list[Edition]:
+def parse_archive(paths: Paths) -> tuple[list[Edition], list[str]]:
     """Parse every archived PDF and save each as JSON.
+
+    Each PDF is parsed on its own, so one that fails does not stop the
+    others. Editions that fail `edition_problems` are saved as JSON but
+    not returned, so they never reach a report or the newsletter.
 
     Args:
         paths: Repository folders.
 
     Returns:
-        Editions, oldest first.
+        Editions that passed, oldest first, and problems found.
     """
     out_dir = paths.data / "editions"
     out_dir.mkdir(parents=True, exist_ok=True)
-    editions = []
+    editions: list[Edition] = []
+    problems: list[str] = []
     for pdf in sorted(paths.archive.glob("*.pdf")):
-        edition = parse_pdf(pdf)
+        try:
+            edition = parse_pdf(pdf)
+        except Exception as e:  # any parser failure is reported, not fatal
+            problems.append(f"`archive/{pdf.name}` could not be parsed: {type(e).__name__}: {e}")
+            continue
         (out_dir / f"{edition.edition_id}.json").write_text(
             json.dumps(edition.to_dict(), indent=1, ensure_ascii=False), encoding="utf-8"
         )
+        found = edition_problems(edition)
+        if found:
+            problems += [f"Edition {edition.edition_id} held back: {p}" for p in found]
+            continue
         editions.append(edition)
-    return editions
+    return editions, problems
 
 
 def write_reports(paths: Paths, site: SiteInfo, editions: list[Edition]) -> tuple[dict[str, str], dict[str, str]]:
@@ -186,7 +243,8 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         paths: Repository folders.
         site: Site locations.
     """
-    editions = parse_archive(paths)
+    editions, problems = parse_archive(paths)
+    report_problems(paths, problems)
     if not editions:
         print("No archived editions yet.")
         return

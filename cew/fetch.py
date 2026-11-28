@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import re
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from urllib.parse import urljoin
@@ -12,6 +14,8 @@ REPORT_PAGE = "https://dol.ny.gov/statistics-central-ny-expansions-contractions-
 
 USER_AGENT = "Mozilla/5.0 (compatible; cny-employer-watch/0.1; +https://github.com/quinn-p-mchugh/cny-employer-watch)"
 TIMEOUT_SECONDS = 60
+RETRY_DELAYS_SECONDS = (10, 60)
+"""Waits before the second and third attempts. DOL's site has brief outages."""
 _PDF_LINK = re.compile(r'href="([^"]+\.pdf[^"]*)"', re.IGNORECASE)
 
 
@@ -39,8 +43,8 @@ class Response:
         return self.body.startswith(b"%PDF-")
 
 
-def fetch(url: str) -> Response:
-    """GET a URL, following redirects.
+def fetch_once(url: str) -> Response:
+    """GET a URL once, following redirects.
 
     Args:
         url: The URL.
@@ -53,6 +57,35 @@ def fetch(url: str) -> Response:
     )
     with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as r:
         return Response(body=r.read(), content_type=r.headers.get("Content-Type", ""), url=r.geturl())
+
+
+def fetch(url: str, delays: tuple[float, ...] = RETRY_DELAYS_SECONDS) -> Response:
+    """GET a URL, retrying after network errors and server errors.
+
+    Client errors such as 404 are not retried, since waiting will not fix them.
+
+    Args:
+        url: The URL.
+        delays: Seconds to wait before each retry.
+
+    Returns:
+        The response.
+
+    Raises:
+        urllib.error.URLError: If every attempt fails.
+    """
+    for delay in (*delays, None):
+        try:
+            return fetch_once(url)
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or delay is None:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if delay is None:
+                raise
+        print(f"Fetching {url} failed; retrying in {delay:g}s.")
+        time.sleep(delay)
+    raise AssertionError("unreachable")
 
 
 def find_pdf_link(html: str, base_url: str) -> str | None:
