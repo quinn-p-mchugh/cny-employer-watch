@@ -29,7 +29,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from cew.archive import archive_pdf
+from cew.archive import archive_pdf, archived_pdfs
 from cew.checks import edition_problems
 from cew.compare import compare_editions
 from cew.fetch import download_current
@@ -200,7 +200,7 @@ def parse_archive(paths: Paths) -> tuple[list[Edition], list[str]]:
     out_dir.mkdir(parents=True, exist_ok=True)
     editions: list[Edition] = []
     problems: list[str] = []
-    for pdf in sorted(paths.archive.glob("*.pdf")):
+    for pdf in archived_pdfs(paths.archive):
         try:
             edition = parse_pdf(pdf)
         except Exception as e:  # any parser failure is reported, not fatal
@@ -253,6 +253,26 @@ def write_reports(paths: Paths, site: SiteInfo, editions: list[Edition]) -> tupl
     return reports, summaries
 
 
+def remove_orphans(paths: Paths) -> None:
+    """Delete derived files for editions no longer in the archive.
+
+    Newsletter drafts are kept: they record what was sent.
+
+    Args:
+        paths: Repository folders.
+    """
+    archived = {p.stem for p in archived_pdfs(paths.archive)}
+    derived = [
+        *(paths.data / "editions").glob("*.json"),
+        *paths.reports.glob("*.md"),
+        *(paths.root / "docs" / "editions").glob("*.md"),
+    ]
+    for path in derived:
+        if path.stem not in archived:
+            print(f"Removing {path.relative_to(paths.root)}: its PDF is no longer archived.")
+            path.unlink()
+
+
 def cmd_build(paths: Paths, site: SiteInfo) -> None:
     """Rebuild all derived files from the archive.
 
@@ -260,6 +280,7 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         paths: Repository folders.
         site: Site locations.
     """
+    remove_orphans(paths)
     editions, problems = parse_archive(paths)
     report_problems(paths, problems)
     if not editions:

@@ -7,8 +7,8 @@ Summary line: **GOLDEN SUN BUS SERVICE** (Oswego): at least six new bus drivers
 - **Section:** Expansions, Openings, Recalls
 - **Promised date:** July 2026
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Figures in the latest entry
 
@@ -16,12 +16,8 @@ Summary line: **GOLDEN SUN BUS SERVICE** (Oswego): at least six new bus drivers
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
-
-GOLDEN SUN BUS SERVICE is looking to hire at least six new bus drivers or trainees by mid-July 2026. The company primarily transports students in the Fulton City School District (Oswego County).
-
 ### 2026-11-23 (November 2026), Expansions, Openings, Recalls
 
-Unchanged.
+GOLDEN SUN BUS SERVICE is looking to hire at least six new bus drivers or trainees by mid-July 2026. The company primarily transports students in the Fulton City School District (Oswego County).
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

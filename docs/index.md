@@ -9,7 +9,6 @@ NYS DOL's website keeps only the current edition of this report. This site keeps
 ## All editions
 
 - [November 2026, updated 2026-11-23](editions/2026-11-23.html) ([original PDF](https://github.com/quinn-p-mchugh/cny-employer-watch/raw/main/archive/2026-11-23.pdf))
-- [November 2026, updated 2026-11-23](editions/2026-11-23-2.html) ([original PDF](https://github.com/quinn-p-mchugh/cny-employer-watch/raw/main/archive/2026-11-23-2.pdf))
 
 ## Data
 

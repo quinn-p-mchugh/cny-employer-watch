@@ -9,8 +9,8 @@ Summary line: **TRADER JOE’S** (Camillus, Onondaga): $18 to $21 an hour; an ad
 - **Section:** Expansions, Openings, Recalls
 - **Promised date:** by the end of 2026
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Figures in the latest entry
 
@@ -19,12 +19,8 @@ Summary line: **TRADER JOE’S** (Camillus, Onondaga): $18 to $21 an hour; an ad
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Expansions, Openings, Recalls
-
-A new TRADER JOE'S grocery store will open at 3515 W. Genesee Street in the Fairmount Fair Plaza in Camillus (Onondaga County) by the end of 2026. The company has started hiring crew members and assistant managers. Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays.
-
 ### 2026-11-23 (November 2026), Expansions, Openings, Recalls
 
-Unchanged.
+A new TRADER JOE'S grocery store will open at 3515 W. Genesee Street in the Fairmount Fair Plaza in Camillus (Onondaga County) by the end of 2026. The company has started hiring crew members and assistant managers. Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.

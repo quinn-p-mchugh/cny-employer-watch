@@ -11,8 +11,8 @@ Summary line: **PIEDMONT AIRLINES** (Syracuse, Onondaga): 88 workers affected; W
 - **Workers affected (as stated):** 88
 - **WARN notice:** yes
 - **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23-2
-- **Editions listed in:** 2
+- **First listed in this archive:** 2026-11-23
+- **Editions listed in:** 1
 
 ## Figures in the latest entry
 
@@ -20,12 +20,8 @@ Summary line: **PIEDMONT AIRLINES** (Syracuse, Onondaga): 88 workers affected; W
 
 ## Timeline
 
-### 2026-11-23-2 (November 2026), Layoffs, Closings
-
-PIEDMONT AIRLINES filed a WARN notice with the state regarding its closure on September 10, 2026, due to a contract loss. The company operates at 1000 Col. Eileen Collins Blvd. in Syracuse (Onondaga County). Eighty-eight workers will be impacted. Workers are represented by the Communications Workers of America (CWA) union.
-
 ### 2026-11-23 (November 2026), Layoffs, Closings
 
-Unchanged.
+PIEDMONT AIRLINES filed a WARN notice with the state regarding its closure on September 10, 2026, due to a contract loss. The company operates at 1000 Col. Eileen Collins Blvd. in Syracuse (Onondaga County). Eighty-eight workers will be impacted. Workers are represented by the Communications Workers of America (CWA) union.
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
