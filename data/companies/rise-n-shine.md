@@ -7,6 +7,7 @@ Summary line: **RISE N SHINE** (Clay, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 3946 State Route 31
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

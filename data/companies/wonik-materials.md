@@ -6,6 +6,7 @@ Summary line: **WONIK MATERIALS** (Clay, Onondaga): 100 workers
 - **Town:** Clay
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

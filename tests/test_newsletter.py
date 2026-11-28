@@ -27,7 +27,7 @@ def test_settings_load_every_audience():
 
 
 def test_bad_settings_are_rejected(tmp_path):
-    text = (ROOT / "newsletter.toml").read_text().replace('"place", "jobs_new"', '"place", "nonsense"', 1)
+    text = (ROOT / "newsletter.toml").read_text().replace('"place", "stage", "jobs_new"', '"place", "nonsense"', 1)
     (tmp_path / "newsletter.toml").write_text(text)
     with pytest.raises(ConfigError, match="nonsense"):
         load_settings(tmp_path / "newsletter.toml")

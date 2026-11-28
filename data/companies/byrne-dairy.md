@@ -6,6 +6,7 @@ Summary line: **BYRNE DAIRY** (Cortlandville, Cortland): 224 new jobs
 - **Town:** Cortlandville
 - **County:** Cortland
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

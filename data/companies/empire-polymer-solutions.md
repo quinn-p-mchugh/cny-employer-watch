@@ -6,6 +6,7 @@ Summary line: **EMPIRE POLYMER SOLUTIONS** (Van Buren, Onondaga): 30 to 70 peopl
 - **Town:** Van Buren
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **Promised date:** by 2025
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

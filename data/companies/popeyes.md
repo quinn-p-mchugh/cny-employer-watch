@@ -6,6 +6,7 @@ Summary line: **POPEYES** (Auburn, Cayuga)
 - **Town:** Auburn
 - **County:** Cayuga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Proposed
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

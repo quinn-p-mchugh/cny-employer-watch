@@ -6,6 +6,7 @@ Summary line: **CRUNCH FITNESS** (Onondaga)
 - **County:** Onondaga
 - **Addresses:** 3179 Erie Boulevard
 - **Section:** Layoffs, Closings
+- **Stage:** Closing
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

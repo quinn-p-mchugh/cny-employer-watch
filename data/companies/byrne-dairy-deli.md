@@ -7,6 +7,7 @@ Summary line: **BYRNE DAIRY & DELI** (Camillus, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 5600 Newport Road
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** November 18, 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

@@ -7,6 +7,7 @@ Summary line: **7 BREW** (Oswego, Oswego): 50 workers
 - **County:** Oswego
 - **Addresses:** 240 Route 104 East
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opened
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

@@ -7,6 +7,7 @@ Summary line: **TULLY’S TENDERS** (Clay, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 3547 Route 31
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opened
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

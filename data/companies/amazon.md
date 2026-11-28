@@ -6,6 +6,7 @@ Summary line: **AMAZON** (Onondaga)
 - **County:** Onondaga
 - **Addresses:** 7526 and 7546 Morgan Road
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Proposed
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

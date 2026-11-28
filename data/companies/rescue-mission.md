@@ -7,6 +7,7 @@ Summary line: **RESCUE MISSION** (Syracuse, Onondaga): 10 to 14 new jobs
 - **County:** Onondaga
 - **Addresses:** 120 Seymour Street
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **Promised date:** December 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

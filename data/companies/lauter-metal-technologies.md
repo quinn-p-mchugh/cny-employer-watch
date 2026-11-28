@@ -6,6 +6,7 @@ Summary line: **LAUTER METAL TECHNOLOGIES** (Geddes, Onondaga)
 - **Town:** Geddes
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Hiring
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

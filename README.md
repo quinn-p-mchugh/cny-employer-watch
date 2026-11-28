@@ -74,6 +74,7 @@ Everything below is plain text. Edit it on GitHub and the next run uses it.
 | `prompts/*.md` | What the AI is asked to write. `system.md` holds the rules for every paragraph. |
 | `config/facts.toml` | Which nouns and verbs make a number a jobs figure, money, pay, square feet and so on |
 | `config/categories.toml` | Industry categories and their keywords |
+| `config/events.toml` | Stages (proposed, opened, closing and so on), the words that start a stated reason, and reason themes |
 | `config/places.toml` | Words that mean a name is a building or office, not a town |
 
 To make a section for a new audience, copy an `[[audience]]` block in `newsletter.toml` and change its title, focus and filters.

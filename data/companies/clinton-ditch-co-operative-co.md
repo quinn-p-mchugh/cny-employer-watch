@@ -6,6 +6,7 @@ Summary line: **CLINTON’S DITCH CO-OPERATIVE CO.** (Cicero, Onondaga): 15 new 
 - **Town:** Cicero
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

@@ -7,6 +7,7 @@ Summary line: **CANANDAIGUA NATIONAL BANK & TRUST** (DeWitt, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 6805 E. Genesee Street; 7507 Oswego Road; 333 W. Washington St.; 8065 Brewerton Road
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Proposed
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

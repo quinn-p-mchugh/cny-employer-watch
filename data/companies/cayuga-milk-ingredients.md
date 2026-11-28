@@ -6,6 +6,7 @@ Summary line: **CAYUGA MILK INGREDIENTS** (Aurelius, Cayuga): 74 new jobs; 91 pe
 - **Town:** Aurelius
 - **County:** Cayuga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Completed
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

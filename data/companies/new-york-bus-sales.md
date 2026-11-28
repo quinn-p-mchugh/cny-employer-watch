@@ -7,6 +7,7 @@ Summary line: **NEW YORK BUS SALES** (Chittenango, Madison): 80 employees; 22 ne
 - **County:** Madison
 - **Addresses:** 801 Hiawatha Boulevard East
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** August 2024
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

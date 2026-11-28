@@ -1,12 +1,14 @@
 # LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC
 
-Summary line: **LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC** (Liverpool, Onondaga): 45 workers affected; WARN notice
+Summary line: **LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC** (Liverpool, Onondaga): 45 workers affected; WARN notice; due to the sale of its business
 
 - **Category:** Health care
 - **Town:** Liverpool
 - **County:** Onondaga
 - **Addresses:** 113 Innovation Lane
 - **Section:** Layoffs, Closings
+- **Stage:** Layoffs
+- **Reason given:** due to the sale of its business
 - **Workers affected (as stated):** 45
 - **WARN notice:** yes
 - **In the latest edition:** yes

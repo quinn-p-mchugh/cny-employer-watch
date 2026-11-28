@@ -6,6 +6,7 @@ Summary line: **DICK’S SPORTING GOODS** (Aurelius, Cayuga)
 - **Town:** Aurelius
 - **County:** Cayuga
 - **Section:** Layoffs, Closings
+- **Stage:** Closed
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

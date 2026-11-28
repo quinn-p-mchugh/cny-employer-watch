@@ -7,6 +7,7 @@ Summary line: **SIDNEY FEDERAL CREDIT UNION** (Syracuse, Onondaga): three full-t
 - **County:** Onondaga
 - **Addresses:** 500 S. Salina St.
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** late summer 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

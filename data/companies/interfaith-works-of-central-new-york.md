@@ -1,10 +1,12 @@
 # INTERFAITH WORKS OF CENTRAL NEW YORK
 
-Summary line: **INTERFAITH WORKS OF CENTRAL NEW YORK** (Syracuse): 19 workers affected
+Summary line: **INTERFAITH WORKS OF CENTRAL NEW YORK** (Syracuse): 19 workers affected; due to cuts in federal government aid for refugee resettlement programs across the nation
 
 - **Category:** Nonprofit and social services
 - **Town:** Syracuse
 - **Section:** Layoffs, Closings
+- **Stage:** Layoffs
+- **Reason given:** due to cuts in federal government aid for refugee resettlement programs across the nation
 - **Workers affected (as stated):** 19
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

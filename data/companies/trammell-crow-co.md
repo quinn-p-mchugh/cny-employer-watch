@@ -6,6 +6,7 @@ Summary line: **TRAMMELL CROW CO.** (Clay, Onondaga): 1,500 workers; another 1,0
 - **Town:** Clay
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Approved
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

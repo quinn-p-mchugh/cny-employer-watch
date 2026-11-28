@@ -1,11 +1,13 @@
 # AMERICAN STEEL AND ALUMINUM
 
-Summary line: **AMERICAN STEEL AND ALUMINUM** (Clay, Onondaga): 51 local people; an additional 25 to 50 people
+Summary line: **AMERICAN STEEL AND ALUMINUM** (Clay, Onondaga): 51 local people; an additional 25 to 50 people; due to the demand for steel products used in data centers
 
 - **Category:** Manufacturing
 - **Town:** Clay
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Expanding
+- **Reason given:** due to the demand for steel products used in data centers
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

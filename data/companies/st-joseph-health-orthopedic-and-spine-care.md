@@ -7,6 +7,7 @@ Summary line: **ST. JOSEPH’S HEALTH ORTHOPEDIC AND SPINE CARE** (Fayetteville,
 - **County:** Onondaga
 - **Addresses:** 4000 Medical Center Drive
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** December 1, 2025
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

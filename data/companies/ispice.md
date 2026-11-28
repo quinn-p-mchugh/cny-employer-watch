@@ -6,6 +6,7 @@ Summary line: **ISPICE** (Cortland, Cortland): At least 350 new jobs
 - **Town:** Cortland
 - **County:** Cortland
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

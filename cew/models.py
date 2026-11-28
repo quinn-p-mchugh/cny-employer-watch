@@ -85,6 +85,10 @@ class Entry:
             is "2027-06-20"), or "".
         expected_when: That date as printed, for example "spring 2027".
         facts: Every number in the entry, classified.
+        stage: What is happening, as a stage id from `config/events.toml`
+            ("proposed", "opened", "closing" and so on), or "".
+        reason: The reason the entry gives ("due to recent tariffs"), or "".
+        reason_theme: The reason's broad theme ("Tariffs and trade"), or "".
         workers_affected: Workers affected by a layoff or closing, when the
             entry states a number. Only set for layoff entries.
         job_mentions: Phrases of the entry's jobs facts.
@@ -107,6 +111,9 @@ class Entry:
     expected_date: str = ""
     expected_when: str = ""
     facts: list[Fact] = field(default_factory=list)
+    stage: str = ""
+    reason: str = ""
+    reason_theme: str = ""
     workers_affected: int | None = None
     job_mentions: list[str] = field(default_factory=list)
     money_mentions: list[str] = field(default_factory=list)

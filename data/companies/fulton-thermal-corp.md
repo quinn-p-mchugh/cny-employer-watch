@@ -1,11 +1,13 @@
 # FULTON THERMAL CORP.
 
-Summary line: **FULTON THERMAL CORP.** (Pulaski, Oswego): 32 workers affected
+Summary line: **FULTON THERMAL CORP.** (Pulaski, Oswego): 32 workers affected; due to recent tariffs
 
 - **Category:** Manufacturing
 - **Town:** Pulaski
 - **County:** Oswego
 - **Section:** Layoffs, Closings
+- **Stage:** Layoffs
+- **Reason given:** due to recent tariffs
 - **Workers affected (as stated):** 32
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

@@ -1,12 +1,14 @@
 # PIEDMONT AIRLINES
 
-Summary line: **PIEDMONT AIRLINES** (Syracuse, Onondaga): 88 workers affected; WARN notice; Communications Workers of America (CWA)
+Summary line: **PIEDMONT AIRLINES** (Syracuse, Onondaga): 88 workers affected; WARN notice; Communications Workers of America (CWA); due to a contract loss
 
 - **Category:** Logistics and transportation
 - **Town:** Syracuse
 - **County:** Onondaga
 - **Addresses:** 1000 Col. Eileen Collins Blvd.
 - **Section:** Layoffs, Closings
+- **Stage:** Layoffs
+- **Reason given:** due to a contract loss
 - **Union:** Communications Workers of America (CWA)
 - **Workers affected (as stated):** 88
 - **WARN notice:** yes

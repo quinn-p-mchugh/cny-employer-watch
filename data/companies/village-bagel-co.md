@@ -7,6 +7,7 @@ Summary line: **VILLAGE BAGEL CO.** (Baldwinsville, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 24 E. Genesee Street
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** spring 2027
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

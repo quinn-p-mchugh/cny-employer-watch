@@ -105,17 +105,15 @@ def entry_line(entry: Entry) -> str:
     place = ", ".join(p for p in (entry.town, entry.county) if p)
     if place:
         line += f" ({place})"
-    details: list[str] = []
-    if entry.workers_affected:
-        details.append(f"{entry.workers_affected} workers affected")
-    if entry.warn_notice:
-        details.append("WARN notice")
-    if entry.union:
-        details.append(entry.union)
-    if entry.job_mentions and entry.section is not Section.LAYOFFS:
-        details.append("; ".join(entry.job_mentions[:MAX_JOB_MENTIONS]))
-    if entry.wage_mentions:
-        details.append("; ".join(entry.wage_mentions[:MAX_WAGE_MENTIONS]))
+    candidates = [
+        (entry.workers_affected, f"{entry.workers_affected} workers affected"),
+        (entry.warn_notice, "WARN notice"),
+        (entry.union, entry.union),
+        (entry.job_mentions and entry.section is not Section.LAYOFFS, "; ".join(entry.job_mentions[:MAX_JOB_MENTIONS])),
+        (entry.wage_mentions, "; ".join(entry.wage_mentions[:MAX_WAGE_MENTIONS])),
+        (entry.reason, entry.reason),
+    ]
+    details = [text for present, text in candidates if present]
     if details:
         line += ": " + "; ".join(details)
     return line

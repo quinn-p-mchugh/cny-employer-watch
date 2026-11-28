@@ -6,6 +6,7 @@ Summary line: **CARVANA** (Cicero, Onondaga): 200 full-time jobs; $17 to $35 an 
 - **Town:** Cicero
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

@@ -5,6 +5,7 @@ Summary line: **AQUARIUM** (Onondaga): hundreds of construction jobs
 - **Category:** Hotels and tourism
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Proposed
 - **Promised date:** fall 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

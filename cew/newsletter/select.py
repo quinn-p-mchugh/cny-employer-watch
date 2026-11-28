@@ -5,12 +5,17 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from cew.compare import Comparison
+from cew.dates import split_sentences
+from cew.events import stage_label
 from cew.knowledge import Track
 from cew.models import Edition, Entry
 from cew.newsletter.config import Audience, Settings
 
 STATUS_ORDER = {"new": 0, "changed": 1, "listed": 2}
 STATUS_LABELS = {"new": "New", "changed": "Updated"}
+CONTEXT_CHARS = 240
+"""The context sentence under a list line is cut to about this length."""
+
 SUMMARY_CHARS = 450
 """Entry text sent to the model is cut to this length."""
 
@@ -159,6 +164,8 @@ def field_text(name: str, item: Item, as_of: str, limit: int) -> str:
         "expected": _expected(e, as_of),
         "warn": "WARN notice filed" if e.warn_notice else "",
         "union": e.union,
+        "stage": stage_label(e.stage),
+        "reason": e.reason,
         "money": _phrases(e, ("money",), limit),
         "area": _phrases(e, AREA_KINDS, limit),
     }
@@ -185,9 +192,37 @@ def item_line(item: Item, audience: Audience, as_of: str, limit: int = 3) -> str
     place = ", ".join(p for p in (e.town, e.county) if p)
     if "place" in audience.fields and place:
         line += f" ({place})"
-    details = [field_text(f, item, as_of, limit) for f in audience.fields if f not in ("place", "status")]
+    skip = {"place", "status", "context"}
+    context = context_sentence(e) if "context" in audience.fields else ""
+    if e.reason and e.reason in context:
+        skip.add("reason")  # already said in the context sentence
+    details = [field_text(f, item, as_of, limit) for f in audience.fields if f not in skip]
     details = [d for d in details if d]
-    return line + (": " + "; ".join(details) if details else "")
+    line += ": " + "; ".join(details) if details else ""
+    if context:
+        line += f"  \n  *{context}*"
+    return line
+
+
+def context_sentence(entry: Entry) -> str:
+    """DOL's own first sentence for an entry: usually the main event.
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        The sentence, cut at a word boundary near `CONTEXT_CHARS`.
+
+    Examples:
+        >>> from cew.models import Entry, Section
+        >>> context_sentence(Entry("A", "A", Section.LAYOFFS, "A closed. It had 5 workers."))
+        'A closed.'
+    """
+    sentences = split_sentences(entry.text)
+    sentence = sentences[0] if sentences else entry.text
+    if len(sentence) <= CONTEXT_CHARS:
+        return sentence
+    return sentence[:CONTEXT_CHARS].rsplit(" ", 1)[0].rstrip(",;") + "…"
 
 
 def model_data(item: Item) -> dict:
@@ -206,6 +241,8 @@ def model_data(item: Item) -> dict:
         "section": e.section.title,
         "place": ", ".join(p for p in (e.town, e.county) if p),
         "category": e.category,
+        "stage": stage_label(e.stage),
+        "reason": e.reason,
         "figures": [f.phrase for f in e.facts if f.kind not in ("other", "durations")],
         "promised_date": e.expected_when,
         "warn_notice": e.warn_notice,

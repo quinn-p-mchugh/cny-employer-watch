@@ -7,6 +7,7 @@ Summary line: **OSWEGO BEER PROJECT** (Oswego, Oswego)
 - **County:** Oswego
 - **Addresses:** 246 W. Seneca Street
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

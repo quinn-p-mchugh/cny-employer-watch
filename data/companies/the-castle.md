@@ -6,6 +6,7 @@ Summary line: **THE CASTLE** (Syracuse, Onondaga): 13; 29 part-time workers
 - **Town:** Syracuse
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **Promised date:** in 2024
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

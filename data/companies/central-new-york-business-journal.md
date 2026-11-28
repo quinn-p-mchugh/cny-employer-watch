@@ -4,6 +4,7 @@ Summary line: **CENTRAL NEW YORK BUSINESS JOURNAL**: 12 workers affected
 
 - **Category:** Media and communications
 - **Section:** Layoffs, Closings
+- **Stage:** Closed
 - **Workers affected (as stated):** 12
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

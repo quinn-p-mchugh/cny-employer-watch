@@ -7,6 +7,7 @@ Summary line: **HANNAFORD** (Fayetteville, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 547 E. Genesee Street
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Proposed
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

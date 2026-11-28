@@ -7,6 +7,7 @@ Summary line: **INTERSTATE 81** (Syracuse, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 515 Oakwood Avenue; 217 Montgomery Street; 960 James Street
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Funding or contract
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

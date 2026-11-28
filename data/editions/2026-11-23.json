@@ -29,6 +29,9 @@
      "sentence": "The coffee shop employs 50 workers."
     }
    ],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "50 workers"
@@ -65,6 +68,9 @@
      "sentence": "It would be about 234,000 square feet."
     }
    ],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -107,6 +113,9 @@
      "sentence": "The company currently employs 51 local people and will hire an additional 25 to 50 people over the next year to meet this growing demand."
     }
    ],
+   "stage": "expanding",
+   "reason": "due to the demand for steel products used in data centers",
+   "reason_theme": "Demand",
    "workers_affected": null,
    "job_mentions": [
     "51 local people",
@@ -152,6 +161,9 @@
      "sentence": "The local brewery employs more than 450 people."
     }
    ],
+   "stage": "expanding",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "more than 450 people"
@@ -208,6 +220,9 @@
      "sentence": "The 80,000-square-foot aquarium will create hundreds of construction jobs and permanent jobs."
     }
    ],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "hundreds of construction jobs"
@@ -235,6 +250,9 @@
    "expected_date": "2026-09-18",
    "expected_when": "September 18, 2026",
    "facts": [],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -289,6 +307,9 @@
      "sentence": "The company wants to add more than 252,000 feet to its facility and the expansion could add 224 new jobs to the plant."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "224 new jobs"
@@ -316,6 +337,9 @@
    "expected_date": "2026-11-18",
    "expected_when": "November 18, 2026",
    "facts": [],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -355,6 +379,9 @@
      "sentence": "CANANDAIGUA NATIONAL BANK & TRUST is proposing building a 5,100-square-foot bank at 6805 E. Genesee Street in DeWitt (Onondaga Cunty)."
     }
    ],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -378,6 +405,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -420,6 +450,9 @@
      "sentence": "Pay starts at $17 to $35 an hour."
     }
    ],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "200 full-time jobs"
@@ -486,6 +519,9 @@
      "sentence": "CMI is a farmer-owned dairy processing company currently employing 91 people."
     }
    ],
+   "stage": "completed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "74 new jobs",
@@ -514,6 +550,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -535,6 +574,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -587,6 +629,9 @@
      "sentence": "The company bottles Pepsi products and currently employs 299 people."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "15 new jobs",
@@ -627,6 +672,9 @@
      "sentence": "COMMUNITY BANK, N.A., will open four new bank branches in the Syracuse metro area by the end of 2025, including one in downtown Syracuse (Onondaga County)."
     }
    ],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -650,6 +698,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "approved",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -682,6 +733,9 @@
      "sentence": "The firm is committed to adding at least 20 new jobs."
     }
    ],
+   "stage": "under_construction",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "at least 20 new jobs"
@@ -707,6 +761,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -749,6 +806,9 @@
      "sentence": "Entry-level wages for production workers at the facility start at $16.50 an hour."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "30 to 70 people"
@@ -778,6 +838,9 @@
    "expected_date": "2026-09-22",
    "expected_when": "summer 2026",
    "facts": [],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -842,6 +905,9 @@
      "sentence": "The company has applied to the Onondaga County Industrial Development Agency for $2.5 million in tax breaks for the $24.1 million project."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [
@@ -907,6 +973,9 @@
      "sentence": "The tax agreement will help support the creation of 30 new jobs and retain 145 existing positions over the next 5 years."
     }
    ],
+   "stage": "expanding",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "30 new jobs",
@@ -933,6 +1002,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -965,6 +1037,9 @@
      "sentence": "GOLDEN SUN BUS SERVICE is looking to hire at least six new bus drivers or trainees by mid-July 2026."
     }
    ],
+   "stage": "hiring",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "at least six new bus drivers"
@@ -1003,6 +1078,9 @@
      "sentence": "The company will have 75 employees in Syracuse by spring 2027."
     }
    ],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "75 employees"
@@ -1028,6 +1106,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -1062,6 +1143,9 @@
      "sentence": "A 56,000 square-foot HANNAFORD supermarket is being proposed at 547 E. Genesee Street in Fayetteville (Onondaga County)."
     }
    ],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -1083,6 +1167,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "acquired",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -1145,6 +1232,9 @@
      "sentence": "The company is asking the Syracuse Industrial Development Agency for more than $2 million in tax breaks for the project."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "100 more jobs"
@@ -1196,6 +1286,9 @@
      "sentence": "The hotel would have four floors and plans for the hotel will be presented to the town soon."
     }
    ],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -1238,6 +1331,9 @@
      "sentence": "The company employs 200 people with 80 of those employees at its headquarters in Icon Tower in downtown Syracuse (Onondaga County)."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "200 people",
@@ -1329,6 +1425,9 @@
      "sentence": "The state requires contractors to hire 15% of its staff from local disadvantaged areas."
     }
    ],
+   "stage": "funded",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [
@@ -1373,6 +1472,9 @@
      "sentence": "At least 350 new jobs will be coming to the City of Cortland (Cortland County) over the next five years as ISPICE, a leading company in processing, supplying, and importing spices, moves into the former Voyant manufacturing facility."
     }
    ],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "At least 350 new jobs"
@@ -1457,6 +1559,9 @@
      "sentence": "The grant will allow the company to expand its research and manufacturing operations in Syracuse and lead to an initial 30 new jobs."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "200 jobs",
@@ -1488,6 +1593,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "hiring",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -1550,6 +1658,9 @@
      "sentence": "The local plant currently employs 2,670 people."
     }
    ],
+   "stage": "funded",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "200 jobs",
@@ -1618,6 +1729,9 @@
      "sentence": "Lotte will add about 70 jobs to the plant's 450-person workforce and invest $77 million to expand its manufacturing capacity."
     }
    ],
+   "stage": "acquired",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "about 70 jobs",
@@ -1656,6 +1770,9 @@
      "sentence": "Binghamton-based construction engineering firm MCFARLAND JOHNSON has opened an office in the Sherwood Office Park in Salina (Onondaga County) with five employees."
     }
    ],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "five employees"
@@ -1832,6 +1949,9 @@
      "sentence": "Up to 4,200 construction workers will be on site at peak periods according to Micron."
     }
    ],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "9,000 direct jobs",
@@ -1871,6 +1991,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -1892,6 +2015,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -1946,6 +2072,9 @@
      "sentence": "The move will retain 80 employees and create 22 new jobs."
     }
    ],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "80 employees",
@@ -1986,6 +2115,9 @@
      "sentence": "The college is recruiting adjunct professors for the upcoming spring semester in 26 of its departments."
     }
    ],
+   "stage": "hiring",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2048,6 +2180,9 @@
      "sentence": "The project would result in 330 construction jobs and 52 permanent jobs."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "330 construction jobs",
@@ -2093,6 +2228,9 @@
      "sentence": "It plans to hire 80 to 100 workers at the site to make semiconductor components."
     }
    ],
+   "stage": "acquired",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "80 to 100 workers"
@@ -2131,6 +2269,9 @@
      "sentence": "Empire State Development has awarded the project $500,000 in state grants and tax credits."
     }
    ],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [
@@ -2167,6 +2308,9 @@
      "sentence": "The clinic will serve patients 5 years of age and older and will offer on-site laboratory services."
     }
    ],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2211,6 +2355,9 @@
      "sentence": "The project will create 330 jobs during construction."
     }
    ],
+   "stage": "approved",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "330 jobs"
@@ -2236,6 +2383,9 @@
    "expected_date": "2026-10-31",
    "expected_when": "October 2026",
    "facts": [],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2259,6 +2409,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2303,6 +2456,9 @@
      "sentence": "The expansion includes a new 100-room hotel, a larger gaming floor and a new restaurant."
     }
    ],
+   "stage": "completed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [
@@ -2326,6 +2482,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2378,6 +2537,9 @@
      "sentence": "The port will also receive more than $11 million in federal funding to help it become a portal for Micron Technology's planned computer chipmaking plant in Clay (Onondaga County)."
     }
    ],
+   "stage": "funded",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "19 new jobs"
@@ -2406,6 +2568,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2448,6 +2613,9 @@
      "sentence": "The data center would be built on 120 acres of vacant land at the corner of Hencle Boulevard and Oswego Road in Lysander (Onondaga County)."
     }
    ],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2492,6 +2660,9 @@
      "sentence": "The project will create 10 to 14 new jobs."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "10 to 14 new jobs"
@@ -2519,6 +2690,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2561,6 +2735,9 @@
      "sentence": "Saab employs 650 people at its U.S. headquarters in DeWitt."
     }
    ],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "650 people"
@@ -2637,6 +2814,9 @@
      "sentence": "Schneider has designed and manufactured robotic packaging equipment in Onondaga County for 55 years and currently employs 145 people in Brewerton."
     }
    ],
+   "stage": "funded",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "20 jobs",
@@ -2666,6 +2846,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2700,6 +2883,9 @@
      "sentence": "Customers will be advised by certified financial counselors and three full-time staff members."
     }
    ],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "three full-time staff members"
@@ -2778,6 +2964,9 @@
      "sentence": "SRC is hiring to fill 28 open jobs in the Syracuse area."
     }
    ],
+   "stage": "funded",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "around 950 people",
@@ -2807,6 +2996,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2830,6 +3022,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2853,6 +3048,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "proposed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2876,6 +3074,9 @@
    "expected_date": "2025-12-01",
    "expected_when": "December 1, 2025",
    "facts": [],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -2910,6 +3111,9 @@
      "sentence": "SUPER IMPERIAL MARKET grocery store will open in spring 2027 in the Valley Plaza on South Salina Street in Syracuse (Onondaga County) with around 35 employees."
     }
    ],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "around 35 employees"
@@ -2954,6 +3158,9 @@
      "sentence": "The $83 million hotel would have 227 rooms, a restaurant and a patio bar."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [
@@ -2982,6 +3189,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -3054,6 +3264,9 @@
      "sentence": "The state has also awarded the developer a $1 million grant from its Restore New York Communities Initiative."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "13",
@@ -3084,6 +3297,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -3107,6 +3323,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -3249,6 +3468,9 @@
      "sentence": "The facility is one of the largest warehouses in the world."
     }
    ],
+   "stage": "approved",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "1,500 workers",
@@ -3302,6 +3524,9 @@
      "sentence": "Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays."
     }
    ],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -3399,6 +3624,9 @@
      "sentence": "The company is also receiving a $30 million grant from the U.S. Department of Defense for the expansion."
     }
    ],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "400 new jobs",
@@ -3432,6 +3660,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -3496,6 +3727,9 @@
      "sentence": "The company currently employs 600 people at the site."
     }
    ],
+   "stage": "completed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "100 new jobs",
@@ -3556,6 +3790,9 @@
      "sentence": "Another 10 new jobs will be added in each of the following two years."
     }
    ],
+   "stage": "under_construction",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "25 new jobs",
@@ -3582,6 +3819,9 @@
    "expected_date": "2027-06-20",
    "expected_when": "spring 2027",
    "facts": [],
+   "stage": "opening_soon",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -3603,6 +3843,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "opened",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -3645,6 +3888,9 @@
      "sentence": "OCIDA has awarded a $15,000 contract to the Barton and Loguidice engineering firm for planning, environmental and engineering services related to the industrial park."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [
@@ -3679,6 +3925,9 @@
      "sentence": "Wonik's local facility would employ 100 workers."
     }
    ],
+   "stage": "planned",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
     "100 workers"
@@ -3716,6 +3965,9 @@
      "sentence": "Discount furniture and mattress chain AMERICAN FREIGHT FURNITURE AND MATTRESS is going out of business and closing two local Onondaga County stores."
     }
    ],
+   "stage": "closing",
+   "reason": "due to sustained inflation and macroeconomic challenges facing the large durable goods sector",
+   "reason_theme": "Costs and the economy",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -3760,6 +4012,9 @@
      "sentence": "The social services organization is located at 101 Hamilton Avenue in Auburn (Cayuga County) and employs a total of 106 people."
     }
    ],
+   "stage": "laid_off",
+   "reason": "due to contract loss/termination and economic funding loss",
+   "reason_theme": "Lost contracts or funding",
    "workers_affected": 14,
    "job_mentions": [
     "14 employees",
@@ -3797,6 +4052,9 @@
      "sentence": "The business employed around 12 workers."
     }
    ],
+   "stage": "closed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": 12,
    "job_mentions": [
     "around 12 workers"
@@ -3822,6 +4080,9 @@
    "expected_date": "2026-09-30",
    "expected_when": "September 30, 2026",
    "facts": [],
+   "stage": "closing",
+   "reason": "due to challenges the location is experiencing regarding customer access",
+   "reason_theme": "Site problems",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -3847,6 +4108,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "closing",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -3868,6 +4132,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "closed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -3902,6 +4169,9 @@
      "sentence": "Twenty-two workers are impacted at the site."
     }
    ],
+   "stage": "laid_off",
+   "reason": "due to the closing of its shipping center",
+   "reason_theme": "",
    "workers_affected": 22,
    "job_mentions": [
     "Twenty-two workers"
@@ -3936,6 +4206,9 @@
      "sentence": "FULTON THERMAL CORP. laid off 32 local support personnel on May 8, 2025, due to recent tariffs."
     }
    ],
+   "stage": "laid_off",
+   "reason": "due to recent tariffs",
+   "reason_theme": "Tariffs and trade",
    "workers_affected": 32,
    "job_mentions": [
     "32 local support personnel"
@@ -3970,6 +4243,9 @@
      "sentence": "INTERFAITH WORKS OF CENTRAL NEW YORK has laid off 19 employees due to cuts in federal government aid for refugee resettlement programs across the nation."
     }
    ],
+   "stage": "laid_off",
+   "reason": "due to cuts in federal government aid for refugee resettlement programs across the nation",
+   "reason_theme": "Lost contracts or funding",
    "workers_affected": 19,
    "job_mentions": [
     "19 employees"
@@ -4006,6 +4282,9 @@
      "sentence": "According to a WARN notice filed with the state, LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC laid off 45 of its workers on March 16, 2026, due to the sale of its business."
     }
    ],
+   "stage": "laid_off",
+   "reason": "due to the sale of its business",
+   "reason_theme": "Sale or relocation",
    "workers_affected": 45,
    "job_mentions": [
     "45 of its workers"
@@ -4029,6 +4308,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "closed",
+   "reason": "due to constant staffing shortages",
+   "reason_theme": "Staffing",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -4081,6 +4363,9 @@
      "sentence": "The company employed eight people."
     }
    ],
+   "stage": "closed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": 8,
    "job_mentions": [
     "eight people"
@@ -4125,6 +4410,9 @@
      "sentence": "It will retain 60 jobs at its Cazenovia plant."
     }
    ],
+   "stage": "laid_off",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": 180,
    "job_mentions": [
     "180 of its local jobs",
@@ -4153,6 +4441,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "closing",
+   "reason": "due to the retirement of its owner",
+   "reason_theme": "Owner retirement",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -4187,6 +4478,9 @@
      "sentence": "Forty-nine workers will be impacted between March 31, 2027 and April 14, 2027."
     }
    ],
+   "stage": "laid_off",
+   "reason": "due to the relocation of its business",
+   "reason_theme": "Sale or relocation",
    "workers_affected": 49,
    "job_mentions": [
     "Forty-nine workers"
@@ -4221,6 +4515,9 @@
      "sentence": "A total of 59 workers will be impacted at the site."
     }
    ],
+   "stage": "laid_off",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": 59,
    "job_mentions": [
     "59 workers"
@@ -4257,6 +4554,9 @@
      "sentence": "Eighty-eight workers will be impacted."
     }
    ],
+   "stage": "laid_off",
+   "reason": "due to a contract loss",
+   "reason_theme": "Lost contracts or funding",
    "workers_affected": 88,
    "job_mentions": [
     "Eighty-eight workers"
@@ -4282,6 +4582,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "closed",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -4305,6 +4608,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "closed",
+   "reason": "due to rising costs and economic challenges",
+   "reason_theme": "Costs and the economy",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -4326,6 +4632,9 @@
    "expected_date": "",
    "expected_when": "",
    "facts": [],
+   "stage": "closing",
+   "reason": "",
+   "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [],
@@ -4370,6 +4679,9 @@
      "sentence": "At its busiest time, the nursery operates with 10 staff members."
     }
    ],
+   "stage": "closing",
+   "reason": "due to the retirement of its owners",
+   "reason_theme": "Owner retirement",
    "workers_affected": 10,
    "job_mentions": [
     "10 staff members"

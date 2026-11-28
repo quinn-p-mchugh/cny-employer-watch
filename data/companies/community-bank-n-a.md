@@ -7,6 +7,7 @@ Summary line: **COMMUNITY BANK, N.A.** (Syracuse, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 109 South Warren Street; 7379 Oswego Road
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** by the end of 2025
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

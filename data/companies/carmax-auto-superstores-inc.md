@@ -7,6 +7,7 @@ Summary line: **CARMAX AUTO SUPERSTORES INC.** (Cicero, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 7687-7785 Frontage Road
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

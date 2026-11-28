@@ -1,12 +1,14 @@
 # FEDEX
 
-Summary line: **FEDEX** (North Syracuse, Onondaga): 22 workers affected; WARN notice
+Summary line: **FEDEX** (North Syracuse, Onondaga): 22 workers affected; WARN notice; due to the closing of its shipping center
 
 - **Category:** Logistics and transportation
 - **Town:** North Syracuse
 - **County:** Onondaga
 - **Addresses:** 6313 Running Ridge Road
 - **Section:** Layoffs, Closings
+- **Stage:** Layoffs
+- **Reason given:** due to the closing of its shipping center
 - **Workers affected (as stated):** 22
 - **WARN notice:** yes
 - **In the latest edition:** yes

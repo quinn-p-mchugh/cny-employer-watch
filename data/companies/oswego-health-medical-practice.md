@@ -7,6 +7,7 @@ Summary line: **OSWEGO HEALTH MEDICAL PRACTICE** (Baldwinsville, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 3448 State Route 31
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** March 2, 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

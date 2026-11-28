@@ -9,8 +9,8 @@ from pathlib import Path
 from cew.models import Edition, Entry
 
 CSV_COLUMNS = [
-    "key", "company", "section", "category", "town", "county", "addresses", "first_seen", "last_seen",
-    "in_latest", "editions", "workers_affected", "jobs_new", "expected_date", "warn_notice", "text",
+    "key", "company", "section", "stage", "category", "town", "county", "addresses", "first_seen", "last_seen",
+    "in_latest", "editions", "workers_affected", "jobs_new", "expected_date", "reason", "warn_notice", "text",
 ]  # fmt: skip
 """Column order of `entries.csv`."""
 
@@ -23,6 +23,7 @@ class HistoryRow:
         key: Entry key.
         company: Name as printed in the latest edition that has it.
         section: Section value in that edition.
+        stage: Stage id in that edition.
         category: Industry category in that edition.
         town: Town in that edition.
         county: County in that edition.
@@ -34,6 +35,7 @@ class HistoryRow:
         workers_affected: Latest stated count, or "" if none.
         jobs_new: Largest new-jobs figure in the latest text, or "" if none.
         expected_date: Latest promised date (ISO), or "".
+        reason: Latest stated reason, or "".
         warn_notice: Latest WARN flag.
         text: Latest text.
     """
@@ -41,6 +43,7 @@ class HistoryRow:
     key: str
     company: str
     section: str
+    stage: str
     category: str
     town: str
     county: str
@@ -52,6 +55,7 @@ class HistoryRow:
     workers_affected: int | str
     jobs_new: int | str
     expected_date: str
+    reason: str
     warn_notice: bool
     text: str
 
@@ -89,6 +93,7 @@ def build_history(editions: list[Edition]) -> list[HistoryRow]:
                 key=e.key,
                 company=e.company,
                 section=e.section.value,
+                stage=e.stage,
                 category=e.category,
                 town=e.town,
                 county=e.county,
@@ -100,6 +105,7 @@ def build_history(editions: list[Edition]) -> list[HistoryRow]:
                 workers_affected=e.workers_affected or "",
                 jobs_new=largest_new_jobs(e),
                 expected_date=e.expected_date,
+                reason=e.reason,
                 warn_notice=e.warn_notice,
                 text=e.text,
             )

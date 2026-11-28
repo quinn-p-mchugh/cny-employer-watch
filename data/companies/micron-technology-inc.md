@@ -7,6 +7,7 @@ Summary line: **MICRON TECHNOLOGY INC.** (Clay, Onondaga): 9,000 direct jobs; an
 - **County:** Onondaga
 - **Addresses:** 6646 Old Collamer Road
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** January 16, 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

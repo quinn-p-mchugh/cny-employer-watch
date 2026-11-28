@@ -8,7 +8,7 @@ from pathlib import Path
 
 ITEM_FIELDS = frozenset({
     "place", "category", "jobs_new", "jobs_lost", "jobs_existing", "jobs_retained", "wage", "money",
-    "area", "address", "expected", "warn", "union", "status",
+    "area", "address", "expected", "warn", "union", "status", "stage", "reason", "context",
 })  # fmt: skip
 """Fields an audience's list lines can show."""
 

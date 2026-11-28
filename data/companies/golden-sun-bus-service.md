@@ -5,6 +5,7 @@ Summary line: **GOLDEN SUN BUS SERVICE** (Oswego): at least six new bus drivers
 - **Category:** Education and childcare
 - **County:** Oswego
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Hiring
 - **Promised date:** July 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

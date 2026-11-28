@@ -6,6 +6,7 @@ Summary line: **SCHNEIDER PACKAGING EQUIPMENT CO.** (Brewerton, Onondaga): 20 jo
 - **Town:** Brewerton
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Funding or contract
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

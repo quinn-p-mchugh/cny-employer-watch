@@ -7,6 +7,7 @@ Summary line: **POINT PLACE CASINO** (Bridgeport, Madison)
 - **County:** Madison
 - **Addresses:** 450 State Route 31
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Completed
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

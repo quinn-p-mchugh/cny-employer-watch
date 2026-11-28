@@ -7,6 +7,7 @@ Summary line: **TRADER JOE’S** (Camillus, Onondaga): $18 to $21 an hour; an ad
 - **County:** Onondaga
 - **Addresses:** 3515 W. Genesee Street
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** by the end of 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

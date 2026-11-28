@@ -68,8 +68,10 @@ words = 90
 #               docs/DATA.md for kinds). Leave empty for no filter.
 #   categories: only these industry categories. Leave empty for all.
 #   fields:     what each list line shows, in order. Choices: place,
-#               category, jobs_new, jobs_lost, jobs_existing, jobs_retained,
-#               wage, money, area, address, expected, warn, union, status.
+#               category, stage, reason, jobs_new, jobs_lost, jobs_existing,
+#               jobs_retained, wage, money, area, address, expected, warn,
+#               union, status, and context (DOL's own first sentence, shown
+#               in italics under the line).
 #   rank_by:    "jobs", "money" or "workers_affected", largest first.
 
 [[audience]]
@@ -81,7 +83,7 @@ focus = "who is hiring, how many people, the pay when stated, and when hiring st
 sections = ["expansions"]
 fact_kinds = ["jobs_new", "wage"]
 categories = []
-fields = ["place", "jobs_new", "wage", "expected", "status"]
+fields = ["place", "stage", "jobs_new", "wage", "expected", "status", "context"]
 rank_by = "jobs"
 
 [[audience]]
@@ -93,7 +95,7 @@ focus = "experienced workers becoming available from layoffs and closings, and e
 sections = ["layoffs"]
 fact_kinds = []
 categories = []
-fields = ["place", "category", "jobs_lost", "warn", "union", "expected", "status"]
+fields = ["place", "category", "stage", "jobs_lost", "reason", "warn", "union", "expected", "status", "context"]
 rank_by = "workers_affected"
 
 [[audience]]
@@ -105,7 +107,7 @@ focus = "sites being built, expanded or left empty, with addresses and project s
 sections = ["expansions", "layoffs"]
 fact_kinds = ["area_sqft", "acres", "housing_units", "rooms", "locations", "money", "feet"]
 categories = []
-fields = ["place", "address", "area", "money", "expected", "status"]
+fields = ["place", "stage", "address", "area", "money", "expected", "status", "context"]
 rank_by = "money"
 
 [[audience]]
@@ -117,7 +119,7 @@ focus = "projects that need building, renovating or fitting out, their size and 
 sections = ["expansions"]
 fact_kinds = ["area_sqft", "acres", "money", "housing_units", "rooms", "floors"]
 categories = ["Construction and development", "Manufacturing", "Semiconductors and technology", "Hotels and tourism", "Health care"]
-fields = ["place", "area", "money", "jobs_new", "expected", "status"]
+fields = ["place", "stage", "area", "money", "jobs_new", "expected", "status", "context"]
 rank_by = "money"
 
 [[audience]]
@@ -129,7 +131,7 @@ focus = "new and growing businesses that will need suppliers and services such a
 sections = ["expansions"]
 fact_kinds = []
 categories = []
-fields = ["place", "category", "jobs_new", "expected", "status"]
+fields = ["place", "category", "stage", "jobs_new", "expected", "status", "context"]
 rank_by = "jobs"
 
 [[audience]]
@@ -141,5 +143,5 @@ focus = "workers who need retraining or placement after layoffs, and the skills 
 sections = ["layoffs", "expansions"]
 fact_kinds = ["jobs_lost", "jobs_new", "jobs_existing"]
 categories = []
-fields = ["place", "category", "jobs_lost", "jobs_new", "warn", "status"]
+fields = ["place", "category", "stage", "jobs_lost", "jobs_new", "reason", "warn", "status", "context"]
 rank_by = "jobs"

@@ -1,12 +1,14 @@
 # AMERICAN FREIGHT FURNITURE AND MATTRESS
 
-Summary line: **AMERICAN FREIGHT FURNITURE AND MATTRESS** (Syracuse, Onondaga)
+Summary line: **AMERICAN FREIGHT FURNITURE AND MATTRESS** (Syracuse, Onondaga): due to sustained inflation and macroeconomic challenges facing the large durable goods sector
 
 - **Category:** Retail
 - **Town:** Syracuse
 - **County:** Onondaga
 - **Addresses:** 4124 NYS 31; 2410 Erie Blvd. East
 - **Section:** Layoffs, Closings
+- **Stage:** Closing
+- **Reason given:** due to sustained inflation and macroeconomic challenges facing the large durable goods sector
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

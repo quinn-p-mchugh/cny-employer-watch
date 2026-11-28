@@ -7,6 +7,7 @@ Summary line: **TTM TECHNOLOGIES** (DeWitt, Onondaga): 400 new jobs; over 500 lo
 - **County:** Onondaga
 - **Addresses:** 6635 Kirkville Road
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opened
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

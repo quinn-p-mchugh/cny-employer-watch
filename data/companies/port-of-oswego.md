@@ -5,6 +5,7 @@ Summary line: **PORT OF OSWEGO** (Oswego): 19 new jobs
 - **Category:** Construction and development
 - **County:** Oswego
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Funding or contract
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

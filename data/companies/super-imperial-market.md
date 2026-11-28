@@ -6,6 +6,7 @@ Summary line: **SUPER IMPERIAL MARKET** (Syracuse, Onondaga): around 35 employee
 - **Town:** Syracuse
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** spring 2027
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

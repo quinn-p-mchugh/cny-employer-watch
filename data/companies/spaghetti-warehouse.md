@@ -1,12 +1,14 @@
 # SPAGHETTI WAREHOUSE
 
-Summary line: **SPAGHETTI WAREHOUSE** (Syracuse, Onondaga)
+Summary line: **SPAGHETTI WAREHOUSE** (Syracuse, Onondaga): due to rising costs and economic challenges
 
 - **Category:** Food and drink
 - **Town:** Syracuse
 - **County:** Onondaga
 - **Addresses:** 689 N. Clinton Street
 - **Section:** Layoffs, Closings
+- **Stage:** Closed
+- **Reason given:** due to rising costs and economic challenges
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

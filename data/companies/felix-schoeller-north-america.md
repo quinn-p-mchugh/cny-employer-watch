@@ -6,6 +6,7 @@ Summary line: **FELIX SCHOELLER NORTH AMERICA** (Pulaski, Oswego): 30 new jobs; 
 - **Town:** Pulaski
 - **County:** Oswego
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Expanding
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

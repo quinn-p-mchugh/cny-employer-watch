@@ -7,6 +7,7 @@ Summary line: **THE PINK TELEGRAM** (North Syracuse, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 451 S. Main Street
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opened
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

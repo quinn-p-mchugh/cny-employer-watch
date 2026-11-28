@@ -7,6 +7,7 @@ Summary line: **BURLINGTON STORES INC.** (Cicero, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 5671 Circle
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** September 18, 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

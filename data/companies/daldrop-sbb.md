@@ -6,6 +6,7 @@ Summary line: **DALDROP SBB** (Schroeppel, Oswego): at least 20 new jobs
 - **Town:** Schroeppel
 - **County:** Oswego
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Under construction
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

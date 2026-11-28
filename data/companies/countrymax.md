@@ -1,12 +1,14 @@
 # COUNTRYMAX
 
-Summary line: **COUNTRYMAX** (Cicero, Onondaga)
+Summary line: **COUNTRYMAX** (Cicero, Onondaga): due to challenges the location is experiencing regarding customer access
 
 - **Category:** Retail
 - **Town:** Cicero
 - **County:** Onondaga
 - **Addresses:** 5808 Crabtree Lane
 - **Section:** Layoffs, Closings
+- **Stage:** Closing
+- **Reason given:** due to challenges the location is experiencing regarding customer access
 - **Promised date:** September 30, 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

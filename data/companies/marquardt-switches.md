@@ -6,6 +6,7 @@ Summary line: **MARQUARDT SWITCHES** (Cazenovia, Madison): 180 workers affected
 - **Town:** Cazenovia
 - **County:** Madison
 - **Section:** Layoffs, Closings
+- **Stage:** Layoffs
 - **Workers affected (as stated):** 180
 - **Promised date:** by mid-2025
 - **In the latest edition:** yes

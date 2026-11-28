@@ -6,6 +6,7 @@ Summary line: **SAAB** (DeWitt, Onondaga): 650 people
 - **Town:** DeWitt
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opened
 - **Promised date:** by the end of 2028
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

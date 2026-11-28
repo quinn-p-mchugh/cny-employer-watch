@@ -1,12 +1,14 @@
 # CAYUGA HOME FOR CHILDREN
 
-Summary line: **CAYUGA HOME FOR CHILDREN** (Auburn, Cayuga): 14 workers affected; WARN notice
+Summary line: **CAYUGA HOME FOR CHILDREN** (Auburn, Cayuga): 14 workers affected; WARN notice; due to contract loss/termination and economic funding loss
 
 - **Category:** Nonprofit and social services
 - **Town:** Auburn
 - **County:** Cayuga
 - **Addresses:** 101 Hamilton Avenue
 - **Section:** Layoffs, Closings
+- **Stage:** Layoffs
+- **Reason given:** due to contract loss/termination and economic funding loss
 - **Workers affected (as stated):** 14
 - **Promised date:** June 30, 2026
 - **WARN notice:** yes

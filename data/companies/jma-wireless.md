@@ -6,6 +6,7 @@ Summary line: **JMA WIRELESS** (Syracuse, Onondaga): 200 jobs; 40 more jobs; 30 
 - **Town:** Syracuse
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **Promised date:** July 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

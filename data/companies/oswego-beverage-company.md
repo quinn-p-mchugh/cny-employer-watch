@@ -6,6 +6,7 @@ Summary line: **OSWEGO BEVERAGE COMPANY** (Oswego, Oswego): 59 workers affected;
 - **Town:** Oswego
 - **County:** Oswego
 - **Section:** Layoffs, Closings
+- **Stage:** Layoffs
 - **Union:** Teamsters Local 1149
 - **Workers affected (as stated):** 59
 - **WARN notice:** yes

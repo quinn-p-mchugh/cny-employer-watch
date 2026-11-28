@@ -7,6 +7,7 @@ Summary line: **UNITED AUTO SUPPLY** (Geddes, Onondaga): 100 new jobs; 600 peopl
 - **County:** Onondaga
 - **Addresses:** 1200 State Fair Blvd.
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Completed
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

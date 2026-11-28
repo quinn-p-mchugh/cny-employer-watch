@@ -6,6 +6,7 @@ Summary line: **HART-LYMAN COS.** (Clay, Onondaga)
 - **Town:** Clay
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Bought or sold
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

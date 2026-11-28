@@ -7,6 +7,7 @@ Summary line: **STARBUCKS** (North Syracuse, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 5357 W. Taft Road
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Proposed
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

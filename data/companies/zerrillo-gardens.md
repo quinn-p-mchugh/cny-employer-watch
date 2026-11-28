@@ -1,12 +1,14 @@
 # ZERRILLO GARDENS
 
-Summary line: **ZERRILLO GARDENS** (East Syracuse, Onondaga): 10 workers affected
+Summary line: **ZERRILLO GARDENS** (East Syracuse, Onondaga): 10 workers affected; due to the retirement of its owners
 
 - **Category:** Agriculture
 - **Town:** East Syracuse
 - **County:** Onondaga
 - **Addresses:** 7581 East Taft Road
 - **Section:** Layoffs, Closings
+- **Stage:** Closing
+- **Reason given:** due to the retirement of its owners
 - **Workers affected (as stated):** 10
 - **Promised date:** July 2026
 - **In the latest edition:** yes

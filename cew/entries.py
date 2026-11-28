@@ -8,6 +8,7 @@ from datetime import date
 from cew import extract
 from cew.categories import categorize
 from cew.dates import promised_date, stale_sentences
+from cew.events import find_reason, reason_theme, stage_of
 from cew.facts import extract_facts
 from cew.layout import join_lines
 from cew.models import Entry, Section
@@ -178,6 +179,9 @@ def enrich(entry: Entry, as_of: date) -> None:
     entry.category = categorize(entry.text)
     entry.expected_date, entry.expected_when = promised_date(entry.text)
     entry.facts = extract_facts(entry.text, entry.section, entry.company)
+    entry.stage = stage_of(entry.text, entry.section)
+    entry.reason = find_reason(entry.text)
+    entry.reason_theme = reason_theme(entry.reason)
     entry.job_mentions = [f.phrase for f in entry.facts if f.is_jobs]
     entry.money_mentions = [f.phrase for f in entry.facts_of("money")]
     entry.wage_mentions = [f.phrase for f in entry.facts_of("wage")]

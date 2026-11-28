@@ -6,6 +6,7 @@ Summary line: **PLANET FITNESS** (Onondaga)
 - **County:** Onondaga
 - **Addresses:** 5301 W. Genesee Street
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opening soon
 - **Promised date:** October 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

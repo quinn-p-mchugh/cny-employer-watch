@@ -7,6 +7,7 @@ Summary line: **ERIE BOULEVARD DELI** (DeWitt, Onondaga)
 - **County:** Onondaga
 - **Addresses:** 3350 Erie Boulevard East
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Proposed
 - **Promised date:** summer 2026
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

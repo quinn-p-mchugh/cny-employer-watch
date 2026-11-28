@@ -6,6 +6,7 @@ Summary line: **IMPEL** (Syracuse, Onondaga): 200 people; 80 of those employees
 - **Town:** Syracuse
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **Promised date:** by 2025
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

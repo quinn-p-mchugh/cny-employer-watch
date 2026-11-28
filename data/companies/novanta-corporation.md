@@ -1,12 +1,14 @@
 # NOVANTA CORPORATION
 
-Summary line: **NOVANTA CORPORATION** (North Syracuse, Onondaga): 49 workers affected; WARN notice
+Summary line: **NOVANTA CORPORATION** (North Syracuse, Onondaga): 49 workers affected; WARN notice; due to the relocation of its business
 
 - **Category:** Manufacturing
 - **Town:** North Syracuse
 - **County:** Onondaga
 - **Addresses:** 7279 William Barry Boulevard
 - **Section:** Layoffs, Closings
+- **Stage:** Layoffs
+- **Reason given:** due to the relocation of its business
 - **Workers affected (as stated):** 49
 - **Promised date:** March 31, 2027
 - **WARN notice:** yes

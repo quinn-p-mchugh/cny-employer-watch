@@ -5,6 +5,7 @@ Summary line: **OXBOW HILL SOLAR** (Madison): 330 jobs
 - **Category:** Energy and utilities
 - **County:** Madison
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Approved
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

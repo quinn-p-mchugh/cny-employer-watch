@@ -7,6 +7,7 @@ Summary line: **GRADIANT CORP.** (Syracuse, Onondaga): 75 employees
 - **County:** Onondaga
 - **Addresses:** 250 S. Clinton Street
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opened
 - **Promised date:** spring 2027
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

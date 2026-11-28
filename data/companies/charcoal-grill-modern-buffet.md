@@ -6,6 +6,7 @@ Summary line: **CHARCOAL GRILL & MODERN BUFFET** (Syracuse, Onondaga)
 - **Town:** Syracuse
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Opened
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

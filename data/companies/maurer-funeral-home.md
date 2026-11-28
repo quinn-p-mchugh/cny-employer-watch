@@ -6,6 +6,7 @@ Summary line: **MAURER FUNERAL HOME** (Baldwinsville, Onondaga): 8 workers affec
 - **Town:** Baldwinsville
 - **County:** Onondaga
 - **Section:** Layoffs, Closings
+- **Stage:** Closed
 - **Workers affected (as stated):** 8
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23

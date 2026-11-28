@@ -6,6 +6,7 @@ Summary line: **ANHEUSER-BUSCH** (Baldwinsville, Onondaga): more than 450 people
 - **Town:** Baldwinsville
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Expanding
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

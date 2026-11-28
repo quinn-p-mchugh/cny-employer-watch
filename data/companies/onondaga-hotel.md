@@ -6,6 +6,7 @@ Summary line: **ONONDAGA HOTEL** (Syracuse, Onondaga): 330 construction jobs; 52
 - **Town:** Syracuse
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

@@ -5,6 +5,7 @@ Summary line: **ONONDAGA COMMUNITY COLLEGE** (Syracuse)
 - **Category:** Education and childcare
 - **Town:** Syracuse
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Hiring
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
 - **Editions listed in:** 1

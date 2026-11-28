@@ -6,6 +6,7 @@ Summary line: **HIDDEN LEVEL INC.** (Syracuse, Onondaga): 100 more jobs
 - **Town:** Syracuse
 - **County:** Onondaga
 - **Section:** Expansions, Openings, Recalls
+- **Stage:** Planned
 - **Promised date:** March 2025
 - **In the latest edition:** yes
 - **First listed in this archive:** 2026-11-23
