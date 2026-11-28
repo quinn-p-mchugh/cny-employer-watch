@@ -141,3 +141,40 @@ def test_client_reports_api_errors(monkeypatch):
 def test_prompt_files_exist():
     for name in ("system.md", "intro.md", "audience.md"):
         assert (Path(ROOT) / "prompts" / name).read_text().strip()
+
+
+def test_model_choice_skips_routers_and_non_text_models_and_puts_reasoning_last():
+    free = {"prompt": "0", "completion": "0"}
+    models = [
+        {"id": "openrouter/free", "pricing": free, "context_length": 200000},
+        {"id": "google/lyria-3-pro-preview", "pricing": free, "context_length": 64000,
+         "architecture": {"input_modalities": ["text"], "output_modalities": ["text", "audio"]}},
+        {"id": "x/thinker:free", "pricing": free, "context_length": 64000, "created": 9,
+         "supported_parameters": ["reasoning", "max_tokens"]},
+        {"id": "y/plain:free", "pricing": free, "context_length": 32000, "created": 1,
+         "architecture": {"input_modalities": ["text", "image"], "output_modalities": ["text"]}},
+    ]  # fmt: skip
+    assert choose_free_models(models, (), 16000) == ["y/plain:free", "x/thinker:free"]
+    assert openrouter.reasoning_ids(models) == {"x/thinker:free"}
+
+
+def test_reasoning_models_get_reasoning_settings(monkeypatch):
+    sent = []
+
+    def fake_post(url, body, headers, timeout):
+        sent.append(body)
+        return {"choices": [{"message": {"content": "Hi."}}]}
+
+    monkeypatch.setattr(openrouter, "_post_json", fake_post)
+    client = Client(api_key="k", site_url="u", app_name="n", reasoning_models={"think:free"})
+    client.chat("think:free", "s", "u")
+    client.chat("plain:free", "s", "u")
+    assert sent[0]["reasoning"] == openrouter.REASONING_SETTINGS
+    assert "reasoning" not in sent[1]
+
+
+def test_empty_reply_says_why(monkeypatch):
+    reply = {"choices": [{"message": {"content": None}, "finish_reason": "length"}]}
+    monkeypatch.setattr(openrouter, "_post_json", lambda *a: reply)
+    with pytest.raises(ModelError, match="finish_reason=length .ran out of tokens"):
+        Client(api_key="k", site_url="u", app_name="n").chat("m", "s", "u")

@@ -148,6 +148,8 @@ class Writer:
             problems = problems_with(text, data_text, words, self.settings.banned_phrases)
             if not problems:
                 self.used_models.add(model)
+                self.notes.append(f"{label}: written by {model}")
                 return text
             self.notes.append(f"{label}: {model} rejected ({'; '.join(problems)})")
+        self.notes.append(f"{label}: no paragraph; every model tried failed")
         return ""

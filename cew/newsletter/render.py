@@ -91,9 +91,8 @@ def make_writer(settings: Settings, site: SiteInfo) -> Writer:
         writer.notes.append(f"No {settings.llm.api_key_env} secret is set, so no AI paragraphs were written.")
         return writer
     try:
-        models = openrouter.choose_free_models(
-            openrouter.fetch_models(), settings.llm.preferred_models, settings.llm.min_context_tokens
-        )
+        listed = openrouter.fetch_models()
+        models = openrouter.choose_free_models(listed, settings.llm.preferred_models, settings.llm.min_context_tokens)
     except Exception as e:  # any network or format failure means: no paragraphs, not no draft
         writer.notes.append(f"Could not list OpenRouter models ({type(e).__name__}: {e}).")
         return writer
@@ -106,8 +105,10 @@ def make_writer(settings: Settings, site: SiteInfo) -> Writer:
         max_requests=settings.llm.max_requests,
         timeout=settings.llm.timeout_seconds,
         temperature=settings.llm.temperature,
+        reasoning_models=openrouter.reasoning_ids(listed),
     )
     writer.models = models
+    writer.notes.append(f"{len(models)} free models available; trying in this order: {', '.join(models[:8])}.")
     return writer
 
 

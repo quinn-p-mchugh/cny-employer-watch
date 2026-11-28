@@ -33,20 +33,16 @@ enabled = true
 api_key_env = "OPENROUTER_API_KEY"
 # Tried first, in this order, if OpenRouter lists them as free when the
 # newsletter is built. Any other free model is tried after these, so
-# nothing breaks when these are retired.
-preferred_models = [
-    "meta-llama/llama-3.3-70b-instruct:free",
-    "google/gemma-3-27b-it:free",
-    "mistralai/mistral-small-3.2-24b-instruct:free",
-    "qwen/qwen3-235b-a22b:free",
-]
+# nothing breaks when these are retired. Each draft issue's Notes say
+# which model wrote each paragraph; copy ones that work well into here.
+preferred_models = []
 # Skip models with a smaller context window than this (tokens).
 min_context_tokens = 16000
 # Models to try for each paragraph before giving up on it.
-attempts_per_paragraph = 3
+attempts_per_paragraph = 5
 # Hard cap on requests per run. Free accounts get 50 a day, and failed
 # requests count.
-max_requests = 30
+max_requests = 40
 temperature = 0.3
 timeout_seconds = 90
 system_prompt = "prompts/system.md"
