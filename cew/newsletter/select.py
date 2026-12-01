@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from cew.charts import is_recent
 from cew.compare import Comparison
 from cew.dates import split_sentences
 from cew.events import stage_label
@@ -60,14 +61,16 @@ def rank_value(entry: Entry, rank_by: str) -> float:
 
     Args:
         entry: An entry.
-        rank_by: "jobs", "money" or "workers_affected".
+        rank_by: "jobs" (any jobs figure), "new_jobs", "money" or "workers_affected".
 
     Returns:
         The largest matching figure, or 0.
     """
     if rank_by == "workers_affected" and entry.workers_affected:
         return entry.workers_affected
-    kinds = ("money",) if rank_by == "money" else ("jobs_new", "jobs_lost", "jobs_existing", "jobs_retained", "jobs")
+    kinds = {"money": ("money",), "new_jobs": ("jobs_new",)}.get(
+        rank_by, ("jobs_new", "jobs_lost", "jobs_existing", "jobs_retained", "jobs")
+    )
     values = [f.value_max or f.value or 0 for f in entry.facts_of(*kinds)]
     return max(values, default=0)
 
@@ -118,13 +121,16 @@ def choose_items(
         At most `settings.max_items` items.
     """
     skip = set() if settings.repeat_companies or already_listed is None else already_listed
+    year = int(edition.edition_date[:4])
     items = [
         Item(e, entry_status(e, comparison), tracks.get(e.key))
         for e in edition.entries
-        if e.key not in skip and matches(e, audience, settings)
+        if e.key not in skip
+        and matches(e, audience, settings)
+        and (not audience.recent_only or is_recent(e, year, settings.charts.recent_years))
     ]
     items.sort(key=lambda i: (STATUS_ORDER[i.status], -rank_value(i.entry, audience.rank_by)))
-    chosen = items[: settings.max_items]
+    chosen = items[: audience.max_items or settings.max_items]
     if already_listed is not None:
         already_listed.update(i.entry.key for i in chosen)
     return chosen
@@ -166,6 +172,7 @@ def field_text(name: str, item: Item, as_of: str, limit: int) -> str:
         "union": e.union,
         "stage": stage_label(e.stage),
         "reason": e.reason,
+        "role": "; ".join(named_roles(e)[:limit]),
         "money": _phrases(e, ("money",), limit),
         "area": _phrases(e, AREA_KINDS, limit),
     }
@@ -202,6 +209,28 @@ def item_line(item: Item, audience: Audience, as_of: str, limit: int = 3) -> str
     if context:
         line += f"  \n  *{context}*"
     return line
+
+
+GENERIC_JOB_WORDS = frozenset({
+    "job", "worker", "employee", "people", "person", "position", "staff", "employment", "workforce",
+    "hire", "opening", "member", "listing", "personnel",
+})  # fmt: skip
+"""Jobs nouns that name no particular role."""
+
+
+def named_roles(entry: Entry) -> list[str]:
+    """Jobs phrases that name a role, such as "at least six new bus drivers".
+
+    The report rarely names roles; most figures say only "jobs" or
+    "workers", and those are left out.
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        The phrases, in order.
+    """
+    return [f.phrase for f in entry.facts if f.is_jobs and f.unit and f.unit not in GENERIC_JOB_WORDS]
 
 
 def context_sentence(entry: Entry) -> str:

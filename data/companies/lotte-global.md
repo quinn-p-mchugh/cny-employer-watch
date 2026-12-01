@@ -15,7 +15,7 @@ Summary line: **LOTTE GLOBAL** (East Syracuse, Onondaga): about 70 jobs; 450-per
 
 - $160 million (money)
 - about 70 jobs (jobs new)
-- 450-person (jobs new)
+- 450-person (jobs existing)
 - $77 million (money)
 
 ## Timeline

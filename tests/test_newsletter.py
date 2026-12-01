@@ -27,7 +27,7 @@ def test_settings_load_every_audience():
 
 
 def test_bad_settings_are_rejected(tmp_path):
-    text = (ROOT / "newsletter.toml").read_text().replace('"place", "stage", "jobs_new"', '"place", "nonsense"', 1)
+    text = (ROOT / "newsletter.toml").read_text().replace('"place", "stage", "role"', '"place", "nonsense"', 1)
     (tmp_path / "newsletter.toml").write_text(text)
     with pytest.raises(ConfigError, match="nonsense"):
         load_settings(tmp_path / "newsletter.toml")
@@ -198,3 +198,30 @@ def test_empty_reply_says_why(monkeypatch):
     monkeypatch.setattr(openrouter, "_post_json", lambda *a: reply)
     with pytest.raises(ModelError, match="finish_reason=length .ran out of tokens"):
         Client(api_key="k", site_url="u", app_name="n").chat("m", "s", "u")
+
+
+def test_lead_chart_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkeypatch):
+    from dataclasses import replace
+
+    from cew.charts import ChartContext, write_charts
+    from cew.newsletter.render import chart_gallery
+
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    charts = write_charts(
+        tmp_path / "docs" / "charts" / "2026-11-23", ChartContext([nov2026], compare_editions(None, nov2026))
+    )
+    inp = replace(newsletter_input(nov2026), charts=charts)
+    text, _ = render_newsletter(inp, SETTINGS)
+    assert "docs/charts/2026-11-23/sectors.png" in text
+    assert "layoffs.png" not in text
+    gallery = chart_gallery(inp, SETTINGS)
+    assert "## More charts you can add" in gallery and "Name: `layoffs`" in gallery and "`sectors`" not in gallery
+    assert gallery.count("Alt text: ") == len(charts) - 1
+
+
+def test_job_seekers_grouped_by_industry_without_old_news(nov2026, monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
+    seekers = text[text.index("## For job seekers") : text.index("## For recruiters")]
+    assert "**Manufacturing**\n\n- **TTM TECHNOLOGIES**" in seekers
+    assert "TRAMMELL CROW" not in seekers

@@ -11,9 +11,9 @@ from cew.compare import Comparison
 from cew.knowledge import Track
 from cew.models import Edition, Section
 from cew.newsletter import openrouter
-from cew.newsletter.config import Audience, Settings
+from cew.newsletter.config import LEAD_CHART, Audience, Settings
 from cew.newsletter.sections import promises_section, stories_section, themes_section
-from cew.newsletter.select import choose_items, item_line, model_data
+from cew.newsletter.select import Item, choose_items, item_line, model_data, rank_value
 from cew.newsletter.writer import Writer, fill
 from cew.site import SiteInfo
 from cew.stats import edition_stats
@@ -145,8 +145,41 @@ def audience_section(
     lines = [f"## {audience.title}", ""]
     if paragraph:
         lines += [paragraph, ""]
-    lines += [item_line(i, audience, inp.edition.edition_date, settings.max_figures) for i in items]
+    if audience.group_by == "category":
+        lines += grouped_lines(items, audience, inp.edition.edition_date, settings.max_figures)
+    else:
+        lines += [item_line(i, audience, inp.edition.edition_date, settings.max_figures) for i in items]
     return [*lines, ""]
+
+
+def grouped_lines(items: list[Item], audience: Audience, as_of: str, limit: int) -> list[str]:
+    """List items under industry subheadings, so readers can find their field.
+
+    Groups are ordered by their largest stated jobs figure, then by size.
+
+    Args:
+        items: Chosen items, already ranked.
+        audience: The audience, for the fields to show.
+        as_of: The edition date.
+        limit: Most figures per field.
+
+    Returns:
+        Markdown lines.
+    """
+    groups: dict[str, list[Item]] = {}
+    for item in items:
+        groups.setdefault(item.entry.category or "Other", []).append(item)
+
+    def biggest(group: str) -> float:
+        return max(rank_value(i.entry, audience.rank_by) for i in groups[group])
+
+    order = sorted(groups, key=lambda g: (g == "Other", -biggest(g), -len(groups[g])))
+    lines: list[str] = []
+    for group in order:
+        lines += [f"**{group}**", ""]
+        lines += [item_line(i, audience, as_of, limit) for i in groups[group]]
+        lines.append("")
+    return lines
 
 
 def intro(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
@@ -206,7 +239,11 @@ def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str
         Markdown lines.
     """
     lines = ["---", "", fill(settings.footer, site_url=inp.site.url), ""]
-    lines.append(f"[Full report for this edition]({inp.report_url}) · [Original DOL PDF]({inp.pdf_url})")
+    table = f"{inp.site.url}/tables/{inp.edition.edition_id}.html"
+    lines.append(
+        f"[Search every employer in this edition]({table}) · [Full report]({inp.report_url}) · "
+        f"[Original DOL PDF]({inp.pdf_url})"
+    )
     if writer.used_models:
         lines += [
             "",
@@ -246,8 +283,49 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
     return "\n".join(lines), writer.notes
 
 
+def chosen_charts(inp: NewsletterInput, settings: Settings) -> list[ChartInfo]:
+    """The charts `[charts] include` names, in that order, with "lead" resolved.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+
+    Returns:
+        Charts that exist for this edition; names without data are skipped.
+    """
+    by_name = {c.name: c for c in inp.charts}
+    names = []
+    lead = "changes" if "changes" in by_name else "sectors"
+    for wanted in settings.charts.include:
+        name = lead if wanted == LEAD_CHART else wanted
+        if name in by_name and name not in names:
+            names.append(name)
+    return [by_name[n] for n in names]
+
+
+def chart_block(chart: ChartInfo, site: SiteInfo) -> list[str]:
+    """One chart as Markdown: image with short alt text, its numbers, and links.
+
+    Args:
+        chart: The chart.
+        site: Site locations, for image and page URLs.
+
+    Returns:
+        Markdown lines.
+    """
+    png = chart.files["png"]
+    rel = png.as_posix()[png.as_posix().index("docs/charts/") :]
+    page = f"{site.url}/{rel.removeprefix('docs/').removesuffix('.png')}.html"
+    return [
+        f"![{chart.short_alt}]({site.raw_url(rel)})",
+        "",
+        f"*In numbers: {' '.join(chart.lines)}* [Interactive version]({page})",
+        "",
+    ]
+
+
 def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
-    """Chart images with alt text, their numbers in words, and interactive links.
+    """The charts chosen for the draft.
 
     Args:
         inp: Newsletter input.
@@ -256,18 +334,36 @@ def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     Returns:
         Markdown lines.
     """
-    lines: list[str] = []
-    for chart in (c for c in inp.charts if c.name in settings.charts):
-        png = chart.files["png"]
-        rel = png.as_posix()[png.as_posix().index("docs/charts/") :]
-        page = f"{inp.site.url}/{rel.removeprefix('docs/').removesuffix('.png')}.html"
-        lines += [
-            f"![{chart.short_alt}]({inp.site.raw_url(rel)})",
-            "",
-            f"*In numbers: {' '.join(chart.lines)}* [Interactive version]({page})",
-            "",
-        ]
-    return lines
+    return [line for chart in chosen_charts(inp, settings) for line in chart_block(chart, inp.site)]
+
+
+def chart_gallery(inp: NewsletterInput, settings: Settings) -> str:
+    """Every chart not in the draft, ready to paste in, for the draft issue.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+
+    Returns:
+        Markdown, or "" if every chart is already in the draft.
+    """
+    chosen = {c.name for c in chosen_charts(inp, settings)}
+    extra = [c for c in inp.charts if c.name not in chosen]
+    if not extra:
+        return ""
+    lines = [
+        "## More charts you can add",
+        "",
+        "Copy a chart's image and its *In numbers* line into the post. To make one permanent, add its name "
+        "to `[charts] include` in `newsletter.toml`. When you paste an image into Substack, set its alt "
+        "text to the line given.",
+        "",
+    ]
+    for chart in extra:
+        lines += [f"### {chart.title}", "", f"Name: `{chart.name}` · Mainly for: {chart.audience}", ""]
+        lines += chart_block(chart, inp.site)
+        lines += [f"Alt text: {chart.short_alt}", ""]
+    return "\n".join(lines)
 
 
 def _part(name: str, inp: NewsletterInput, settings: Settings, writer: Writer, listed: set[str]) -> list[str]:

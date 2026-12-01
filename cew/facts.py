@@ -423,7 +423,9 @@ def classify(doc: Doc, span: NumberSpan, section: Section, rules: Rules) -> Fact
             verb = governing_verb(noun if noun is not None else span.anchor)
             fact.verb = verb.lemma_.lower() if verb is not None else ""
             fact.unit = noun.lemma_.lower() if noun is not None else ""
-            if kind == "jobs" or (kind is None and _is_people_object(noun or span.anchor, verb, rules)):
+            if kind == "jobs" and is_size_modifier(doc, span, noun):
+                fact.kind = "jobs_existing"
+            elif kind == "jobs" or (kind is None and _is_people_object(noun or span.anchor, verb, rules)):
                 fact.kind = jobs_kind(noun, verb, qualifier, section, rules)
             elif kind:
                 fact.kind = kind
@@ -431,6 +433,23 @@ def classify(doc: Doc, span: NumberSpan, section: Section, rules: Rules) -> Fact
                 end = noun.i + 1
     fact.phrase = doc[start:end].text
     return fact
+
+
+def is_size_modifier(doc: Doc, span: NumberSpan, noun: Token | None) -> bool:
+    """True for a hyphenated size such as "450-person workforce" or "a 30-employee firm".
+
+    These describe how big something already is, not jobs being added or cut.
+
+    Args:
+        doc: Parsed text.
+        span: The number.
+        noun: The counted noun.
+
+    Returns:
+        True if the number is hyphenated to its noun and that noun describes another noun.
+    """
+    hyphenated = span.end < len(doc) and doc[span.end].text == "-"
+    return hyphenated and noun is not None and noun.dep_ in ("amod", "compound", "nmod")
 
 
 def _is_people_object(target: Token, verb: Token | None, rules: Rules) -> bool:

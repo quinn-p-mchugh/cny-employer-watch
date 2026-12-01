@@ -106,6 +106,50 @@ def is_stale(sentence: str, as_of: date) -> bool:
     return False
 
 
+_YEAR_ONLY = re.compile(r"\b(19[89]\d|20\d\d)\b")
+
+
+def event_date(text: str) -> tuple[str, str]:
+    """Find the first month-and-year date in an entry, past or future.
+
+    Used to place layoffs and projects on a timeline. "June 22, 2026" gives
+    that day; "October 2026" gives the last day of October.
+
+    Args:
+        text: Entry text.
+
+    Returns:
+        The ISO date and the date as printed, or ("", "") if none.
+
+    Examples:
+        >>> event_date("FULTON THERMAL CORP. laid off 32 workers on May 8, 2025, due to recent tariffs.")
+        ('2025-05-08', 'May 8, 2025')
+    """
+    for match in DATE_PATTERN.finditer(text):
+        if match.group("month_year"):
+            end = period_end(match)
+            if end:
+                return end.isoformat(), match.group(0)
+    return "", ""
+
+
+def latest_year(text: str) -> int | None:
+    """The most recent year an entry mentions, to spot old news still carried.
+
+    Args:
+        text: Entry text.
+
+    Returns:
+        The latest year from 1980 on, or None if no year is mentioned.
+
+    Examples:
+        >>> latest_year("As of September 22, 2022, 1,000 workers had been hired by Thanksgiving 2022.")
+        2022
+    """
+    years = [int(y) for y in _YEAR_ONLY.findall(text)]
+    return max(years) if years else None
+
+
 def promised_date(text: str) -> tuple[str, str]:
     """Find the first date an entry promises something by.
 

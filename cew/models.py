@@ -84,6 +84,9 @@ class Entry:
         expected_date: ISO end of the first promised date ("spring 2027"
             is "2027-06-20"), or "".
         expected_when: That date as printed, for example "spring 2027".
+        event_date: ISO date of the first month-and-year date in the entry,
+            past or future ("laid off on May 8, 2025"), or "".
+        event_when: That date as printed.
         facts: Every number in the entry, classified.
         stage: What is happening, as a stage id from `config/events.toml`
             ("proposed", "opened", "closing" and so on), or "".
@@ -110,6 +113,8 @@ class Entry:
     category: str = ""
     expected_date: str = ""
     expected_when: str = ""
+    event_date: str = ""
+    event_when: str = ""
     facts: list[Fact] = field(default_factory=list)
     stage: str = ""
     reason: str = ""

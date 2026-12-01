@@ -30,19 +30,20 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from cew.archive import archive_pdf, archived_pdfs
-from cew.charts import site_markdown, write_charts
+from cew.charts import ChartContext, site_markdown, write_charts
 from cew.checks import edition_problems
 from cew.compare import compare_editions
 from cew.fetch import download_current
 from cew.history import build_history, write_history_csv
 from cew.knowledge import track_companies, write_knowledge
 from cew.models import Edition
-from cew.newsletter.config import load_settings
-from cew.newsletter.render import NewsletterInput, render_newsletter, write_newsletter
+from cew.newsletter.config import Settings, load_settings
+from cew.newsletter.render import NewsletterInput, chart_gallery, render_newsletter, write_newsletter
 from cew.parse import NotTheReportError, parse_pdf
 from cew.report import ReportContext, render_report
 from cew.site import SiteInfo, write_site
 from cew.stats import one_line_summary
+from cew.table import table_link, write_table
 
 DEFAULT_REPO = "quinn-p-mchugh/cny-employer-watch"
 """Used when not running in GitHub Actions, which sets GITHUB_REPOSITORY."""
@@ -272,6 +273,7 @@ def remove_orphans(paths: Paths) -> None:
         *(paths.data / "editions").glob("*.json"),
         *paths.reports.glob("*.md"),
         *(paths.root / "docs" / "editions").glob("*.md"),
+        *(paths.root / "docs" / "tables").glob("*.html"),
     ]
     for folder in paths.charts.glob("*") if paths.charts.exists() else []:
         if folder.is_dir() and folder.name not in archived:
@@ -281,6 +283,26 @@ def remove_orphans(paths: Paths) -> None:
         if path.stem not in archived:
             print(f"Removing {path.relative_to(paths.root)}: its PDF is no longer archived.")
             path.unlink()
+
+
+def chart_context(editions: list[Edition], settings: Settings) -> ChartContext:
+    """Set up charts for the last of `editions`.
+
+    Args:
+        editions: Editions up to and including the one charted, oldest first.
+        settings: Newsletter settings, for the chart filters.
+
+    Returns:
+        The chart context.
+    """
+    previous = editions[-2] if len(editions) > 1 else None
+    return ChartContext(
+        editions=editions,
+        comparison=compare_editions(previous, editions[-1]),
+        megaproject_jobs=settings.charts.megaproject_jobs,
+        recent_years=settings.charts.recent_years,
+        upcoming_days=settings.promises.upcoming_days,
+    )
 
 
 def cmd_build(paths: Paths, site: SiteInfo) -> None:
@@ -298,11 +320,13 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         return
     reports, summaries = write_reports(paths, site, editions)
     write_history_csv(build_history(editions), paths.data / "entries.csv")
-    charts = {
-        ed.edition_id: site_markdown(write_charts(paths.charts / ed.edition_id, editions[: i + 1]), ed.edition_id)
-        for i, ed in enumerate(editions)
-    }
-    write_site(paths.root, site, editions, reports, summaries, charts)
+    settings = load_settings(paths.root / "newsletter.toml")
+    extras = {}
+    for i, ed in enumerate(editions):
+        write_table(paths.root / "docs", ed)
+        charts = write_charts(paths.charts / ed.edition_id, chart_context(editions[: i + 1], settings))
+        extras[ed.edition_id] = table_link(ed.edition_id) + site_markdown(charts, ed.edition_id)
+    write_site(paths.root, site, editions, reports, summaries, extras)
     write_knowledge(paths.root, site, editions)
     shutil.copy(paths.data / "entries.csv", paths.root / "docs" / "data" / "entries.csv")
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
@@ -329,7 +353,8 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
     index = ids.index(target)
     edition, previous = editions[index], editions[index - 1] if index else None
     tracks = {t.latest.key: t for t in track_companies(editions[: index + 1]) if t.last_seen == target}
-    charts = write_charts(paths.charts / target, editions[: index + 1])
+    settings = load_settings(paths.root / "newsletter.toml")
+    charts = write_charts(paths.charts / target, chart_context(editions[: index + 1], settings))
     inp = NewsletterInput(
         edition=edition,
         previous=previous,
@@ -340,9 +365,12 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
         pdf_url=site.pdf_url(target),
         charts=charts,
     )
-    text, notes = render_newsletter(inp, load_settings(paths.root / "newsletter.toml"))
+    text, notes = render_newsletter(inp, settings)
     out = paths.newsletter / f"{target}.md"
     write_newsletter(out, text)
+    gallery = chart_gallery(inp, settings)
+    if gallery:
+        write_newsletter(paths.newsletter / f"{target}-charts.md", gallery)
     paths.newsletter_notes.write_text("".join(f"- {n}\n" for n in notes), encoding="utf-8")
     for note in notes:
         print(f"NOTE: {note}")

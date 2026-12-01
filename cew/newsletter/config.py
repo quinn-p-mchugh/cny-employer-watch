@@ -8,11 +8,11 @@ from pathlib import Path
 
 ITEM_FIELDS = frozenset({
     "place", "category", "jobs_new", "jobs_lost", "jobs_existing", "jobs_retained", "wage", "money",
-    "area", "address", "expected", "warn", "union", "status", "stage", "reason", "context",
+    "area", "address", "expected", "warn", "union", "status", "stage", "reason", "context", "role",
 })  # fmt: skip
 """Fields an audience's list lines can show."""
 
-RANKINGS = frozenset({"jobs", "money", "workers_affected"})
+RANKINGS = frozenset({"jobs", "new_jobs", "money", "workers_affected"})
 
 
 class ConfigError(ValueError):
@@ -35,6 +35,10 @@ class Audience:
         fields: What each list line shows, in order.
         rank_by: How entries are ordered, largest first.
         prompt: Prompt template file, relative to the repository root.
+        group_by: "category" to list entries under industry subheadings, or "".
+        max_items: Most entries for this audience; 0 uses the newsletter's `max_items`.
+        recent_only: Leave out entries whose latest mentioned year is older
+            than `[charts] recent_years` allows (old news DOL still carries).
     """
 
     id: str
@@ -48,6 +52,9 @@ class Audience:
     fields: tuple[str, ...] = ("place", "status")
     rank_by: str = "jobs"
     prompt: str = "prompts/audience.md"
+    group_by: str = ""
+    max_items: int = 0
+    recent_only: bool = False
 
 
 @dataclass(frozen=True)
@@ -113,6 +120,39 @@ class PromiseSettings:
     max_overdue: int = 6
 
 
+LEAD_CHART = "lead"
+"""Chart name meaning "sectors" on a first edition and "changes" after that."""
+
+
+@dataclass(frozen=True)
+class ChartSettings:
+    """Which charts the draft includes, and how jobs figures are filtered.
+
+    Attributes:
+        include: Chart names, in order (see `cew.charts.CHARTS`, plus "lead").
+            Every other chart is offered in the draft issue to paste in.
+        megaproject_jobs: Jobs figures above this are left out of jobs bars
+            and named in the subtitle.
+        recent_years: Jobs figures count only from entries that mention a
+            year this recent (1: this year or last).
+    """
+
+    include: tuple[str, ...] = (LEAD_CHART,)
+    megaproject_jobs: int = 5000
+    recent_years: int = 1
+
+
+def _charts(raw: dict) -> ChartSettings:
+    """Build and check the `[charts]` table."""
+    from cew.charts import CHARTS  # charts import Altair, which is slow to load
+
+    settings = ChartSettings(**{k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()})
+    unknown = set(settings.include) - set(CHARTS) - {LEAD_CHART}
+    if unknown:
+        raise ConfigError(f"[charts] include: unknown charts {sorted(unknown)}; choose from {[LEAD_CHART, *CHARTS]}.")
+    return settings
+
+
 SECTION_NAMES = ("intro", "glance", "charts", "stories", "themes", "audiences", "promises")
 """Parts of the newsletter, for `[layout] order`."""
 
@@ -141,8 +181,7 @@ class Settings:
         themes_prompt: Themes prompt template file.
         themes_words: Themes paragraph word limit.
         order: Section order, from `SECTION_NAMES`.
-        charts: Chart names to include, in order: "counties", "industries",
-            "pipeline", "trend".
+        charts: Chart settings.
         intro_enabled: Whether to write an intro paragraph.
         intro_prompt: Intro prompt template file.
         intro_words: Intro word limit.
@@ -168,7 +207,7 @@ class Settings:
     themes_prompt: str
     themes_words: int
     order: tuple[str, ...]
-    charts: tuple[str, ...]
+    charts: ChartSettings
     intro_enabled: bool
     intro_prompt: str
     intro_words: int
@@ -194,6 +233,8 @@ def _audience(raw: dict) -> Audience:
     unknown = set(audience.fields) - ITEM_FIELDS
     if unknown:
         raise ConfigError(f"Audience {audience.id!r}: unknown fields {sorted(unknown)}.")
+    if audience.group_by not in ("", "category"):
+        raise ConfigError(f'Audience {audience.id!r}: group_by must be "category" or empty.')
     if audience.rank_by not in RANKINGS:
         raise ConfigError(f"Audience {audience.id!r}: rank_by must be one of {sorted(RANKINGS)}.")
     return audience
@@ -240,7 +281,7 @@ def load_settings(path: Path) -> Settings:
         themes_prompt=themes.get("prompt", "prompts/themes.md"),
         themes_words=themes.get("words", 90),
         order=order,
-        charts=tuple(raw.get("charts", {}).get("include", ["counties", "industries", "pipeline", "trend"])),
+        charts=_charts(raw.get("charts", {})),
         intro_enabled=intro.get("enabled", True),
         intro_prompt=intro.get("prompt", "prompts/intro.md"),
         intro_words=intro.get("words", 90),

@@ -34,6 +34,8 @@ One file per edition. The edition id is the "Latest update on" date, with `-2`, 
 | `category` | Industry, from `config/categories.toml`; `Other` when nothing matches |
 | `expected_date` | Last day of the first promised period (ISO): "spring 2027" is `2027-06-20`, "by 2025" is `2025-12-31` |
 | `expected_when` | That promise as printed, such as `spring 2027` |
+| `event_date` | Last day of the first month-and-year date in the entry, past or future (ISO): "laid off on May 8, 2025" is `2025-05-08` |
+| `event_when` | That date as printed |
 | `facts` | Every number in the entry (below) |
 | `stage` | What is happening, from `config/events.toml`: `proposed`, `planned`, `approved`, `under_construction`, `opening_soon`, `opened`, `completed`, `acquired`, `funded`, `expanding`, `hiring`, `closing`, `closed`, `laid_off`, or empty |
 | `reason` | The reason given, from "due to", "because of" and similar words, such as `due to recent tariffs` |

@@ -24,7 +24,7 @@ In this order by default; `[layout] order` in `newsletter.toml` changes it.
 
 1. **Intro:** a short AI-written opening on the edition as a whole.
 2. **At a glance:** counts of openings, closings, workers affected and WARN notices.
-3. **Charts:** openings and closings by county and by industry, and projects by stage from proposal to open (plus a trend once there are three editions). Each chart has alt text, its numbers written out underneath, and a link to an interactive version on the site.
+3. **Chart:** one by default, the sector scorecard on a first edition and "what changed" after that. The other charts are offered at the bottom of the draft issue, ready to paste in (see below).
 4. **Top stories:** the edition's biggest developments, each retold in two or three sentences from that entry's text, with its place, stage and main figures. If the AI step fails, DOL's own first sentences are used, credited.
 5. **Patterns this edition:** an AI paragraph on industries, stages and the reasons businesses gave, then the plain list of reasons given for layoffs and closings ("due to recent tariffs").
 6. **A section per audience** (below). Each line shows what is happening (stage, figures, dates) and DOL's own first sentence in italics.
@@ -76,16 +76,38 @@ The workflow only opens an issue when something needs a person:
 
 Each report also lists **Unclassified numbers**: figures the parser could not label. If one should have been a jobs figure, add its noun or verb to `config/facts.toml`. No code changes are needed.
 
-## Charts and accessibility
+## Charts
 
-Charts are made with [Altair](https://altair-viz.github.io/) (Vega-Lite) and saved three ways in `docs/charts/<edition>/`: a PNG for the newsletter, an interactive page for the site, and the chart's data as JSON. They are built to be readable by everyone:
+Every chart is made for every edition and shown on the site. The draft includes the ones named in `[charts] include` (by default just `lead`); the draft issue lists the rest under "More charts you can add", each with its image, alt text and its numbers in words, ready to paste in.
 
-- Openings and closings sit in separate side-by-side panels, so position, not only color, tells them apart.
-- Every bar is labeled with its number. The blue and orange pair was checked for colorblind readers.
+| Name | Shows | Mainly for |
+|---|---|---|
+| `sectors` | Openings, closings, and stated jobs added and lost, by industry | Everyone |
+| `changes` | New, updated and dropped entries by industry (second edition on) | Everyone |
+| `upcoming` | Openings and closings due in the next months, by employer | Job seekers, recruiters |
+| `layoffs` | Layoffs and closings, newest first, with workers affected and WARN notices | Recruiters, career centers |
+| `towns` | Openings and closings in the busiest towns | Real estate, business-to-business sellers |
+| `projects` | Projects not yet open, by promised date, with passed dates marked | Contractors, real estate |
+| `reasons` | Reasons given for layoffs and closings, by theme | Career centers, workforce boards |
+| `employers` | Employers adding and cutting the most jobs | Job seekers, recruiters |
+| `pipeline` | Projects by stage, proposed to opened | Real estate, contractors |
+| `counties` | Openings and closings by county | Site |
+| `trend` | Openings and closings per edition (third edition on) | Everyone |
+
+`lead` means `sectors` on a first edition and `changes` after that.
+
+**Honest scales.** The report rarely names job types and often gives no jobs figure, so jobs charts say "as stated" and the scorecard notes that totals undercount. Projects above `megaproject_jobs` (Micron's 9,000) are left out of jobs bars and named in the subtitle, and entries whose latest year is older than `recent_years` (old news DOL still carries) do not count toward jobs.
+
+**Accessibility.** Charts are made with [Altair](https://altair-viz.github.io/) (Vega-Lite) and saved in `docs/charts/<edition>/` as a PNG, an interactive page and JSON:
+
+- Openings and closings sit in separate panels or rows with text labels, so color is never the only cue.
+- Every bar and point is labeled. The blue and orange pair was checked for colorblind readers.
 - Large text on a solid white background, readable on a phone and in dark-mode email.
-- Each bar has its own screen-reader label ("Onondaga: 69 openings"), and every chart's numbers are also written out as text in the newsletter and on the site.
+- Each mark has its own screen-reader label, and every chart's numbers are written out as text.
 
-Substack may not carry images over when you paste. If a chart is missing, drag its PNG from `docs/charts/<edition>/` into the post, and paste the "In numbers" line as its caption.
+Substack may not carry images over when you paste. If a chart is missing, drag its PNG from `docs/charts/<edition>/` into the post, set its alt text to the line given, and paste its "In numbers" line as the caption.
+
+**Searchable table.** Each edition also gets `docs/tables/<edition>.html`: every entry, searchable and filterable by type, industry, county, stage and "pay stated", and sortable by employer, jobs or date. It works with a keyboard and screen reader, and needs no outside scripts. The newsletter footer links to it.
 
 ## Customizing
 
@@ -171,6 +193,7 @@ Each module does one job, in pipeline order:
 | `cew/site.py` | GitHub Pages site and RSS feed |
 | `cew/events.py` | Stage and stated reason |
 | `cew/charts.py` | Accessible charts: PNG, interactive HTML and spec |
+| `cew/table.py` | Searchable, sortable table of every entry |
 | `cew/knowledge.py` | Company profiles, graph and llms.txt |
 | `cew/newsletter/` | Settings, entry selection, OpenRouter client, paragraph checks, draft |
 | `pipeline.py` | Command line that wires them together |
