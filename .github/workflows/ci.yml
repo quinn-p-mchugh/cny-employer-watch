@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore: ["archive/**", "data/**", "docs/**", "inbox/**", "newsletter/**"]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
