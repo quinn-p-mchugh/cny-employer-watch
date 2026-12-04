@@ -1,0 +1,51 @@
+# Publishes docs/ to GitHub Pages.
+#
+# Pages' own "Deploy from a branch" mode does not rebuild when a workflow
+# pushes with GITHUB_TOKEN, so the site would miss every edition the watch
+# workflow commits. This workflow runs after each watch run instead, and
+# on pushes to docs/ by people. In Settings > Pages, set Source to
+# "GitHub Actions".
+
+name: Publish site
+
+on:
+  workflow_run:
+    workflows: ["Watch DOL report"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # the watch run's new commit, not the commit that started it
+      - uses: actions/configure-pages@v5
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
