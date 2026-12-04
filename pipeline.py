@@ -4,7 +4,7 @@
 Usage:
     python pipeline.py fetch   # download DOL's current PDF; archive it if new
     python pipeline.py inbox   # move PDFs dropped in inbox/ into archive/
-    python pipeline.py build   # parse every archived edition; write data/, reports/, docs/
+    python pipeline.py build   # parse every archived edition; write data/ and docs/
     python pipeline.py newsletter [--edition ID]   # write newsletter/<ID>.md (default: latest)
 
 `fetch` and `inbox` set the GitHub Actions step outputs `new` ("true" or
@@ -73,11 +73,6 @@ class Paths:
     def data(self) -> Path:
         """Parsed editions and the history CSV."""
         return self.root / "data"
-
-    @property
-    def reports(self) -> Path:
-        """One Markdown report per edition."""
-        return self.root / "reports"
 
     @property
     def rejected(self) -> Path:
@@ -235,7 +230,6 @@ def write_reports(paths: Paths, site: SiteInfo, editions: list[Edition]) -> tupl
     Returns:
         Report Markdown and one-line summaries, each by edition id.
     """
-    paths.reports.mkdir(parents=True, exist_ok=True)
     reports: dict[str, str] = {}
     summaries: dict[str, str] = {}
     previous: Edition | None = None
@@ -249,7 +243,6 @@ def write_reports(paths: Paths, site: SiteInfo, editions: list[Edition]) -> tupl
             previous_pdf_url=site.pdf_url(previous.edition_id) if previous else None,
         )
         reports[edition.edition_id] = render_report(ctx)
-        (paths.reports / f"{edition.edition_id}.md").write_text(reports[edition.edition_id], encoding="utf-8")
         counts = (
             (None, None, None)
             if comparison.baseline
@@ -271,7 +264,6 @@ def remove_orphans(paths: Paths) -> None:
     archived = {p.stem for p in archived_pdfs(paths.archive)}
     derived = [
         *(paths.data / "editions").glob("*.json"),
-        *paths.reports.glob("*.md"),
         *(paths.root / "docs" / "editions").glob("*.md"),
         *(paths.root / "docs" / "tables").glob("*.html"),
     ]
@@ -321,7 +313,7 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         print("No archived editions yet.")
         return
     reports, summaries = write_reports(paths, site, editions)
-    write_history_csv(build_history(editions), paths.data / "entries.csv")
+    write_history_csv(build_history(editions), paths.root / "docs" / "data" / "entries.csv")
     settings = load_settings(paths.root / "newsletter.toml")
     slugs = profile_slugs(write_knowledge(paths.root, site, editions))
     extras = {}
@@ -331,7 +323,6 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         charts = write_charts(paths.charts / ed.edition_id, ctx)
         extras[ed.edition_id] = table_link(ed.edition_id) + site_markdown(charts, ed.edition_id)
     write_site(paths.root, site, editions, reports, summaries, extras)
-    shutil.copy(paths.data / "entries.csv", paths.root / "docs" / "data" / "entries.csv")
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
 
 

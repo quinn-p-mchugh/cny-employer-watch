@@ -23,4 +23,4 @@ CHARCOAL GRILL & MODERN BUFFET opened at Destiny USA mall in Syracuse (Onondaga 
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
 
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Data file](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/data/companies/charcoal-grill-modern-buffet.md)
+[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/charcoal-grill-modern-buffet.md)

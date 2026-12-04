@@ -5,7 +5,7 @@
    "id": "company:7-brew",
    "type": "company",
    "label": "7 BREW",
-   "profile": "companies/7-brew.md",
+   "profile": "docs/companies/7-brew.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -34,7 +34,7 @@
    "id": "company:amazon",
    "type": "company",
    "label": "AMAZON",
-   "profile": "companies/amazon.md",
+   "profile": "docs/companies/amazon.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -52,7 +52,7 @@
    "id": "company:american-steel-and-aluminum",
    "type": "company",
    "label": "AMERICAN STEEL AND ALUMINUM",
-   "profile": "companies/american-steel-and-aluminum.md",
+   "profile": "docs/companies/american-steel-and-aluminum.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -70,7 +70,7 @@
    "id": "company:anheuser-busch",
    "type": "company",
    "label": "ANHEUSER-BUSCH",
-   "profile": "companies/anheuser-busch.md",
+   "profile": "docs/companies/anheuser-busch.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -83,7 +83,7 @@
    "id": "company:aquarium",
    "type": "company",
    "label": "AQUARIUM",
-   "profile": "companies/aquarium.md",
+   "profile": "docs/companies/aquarium.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -96,7 +96,7 @@
    "id": "company:burlington-stores-inc",
    "type": "company",
    "label": "BURLINGTON STORES INC.",
-   "profile": "companies/burlington-stores-inc.md",
+   "profile": "docs/companies/burlington-stores-inc.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -114,7 +114,7 @@
    "id": "company:byrne-dairy",
    "type": "company",
    "label": "BYRNE DAIRY",
-   "profile": "companies/byrne-dairy.md",
+   "profile": "docs/companies/byrne-dairy.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -132,7 +132,7 @@
    "id": "company:byrne-dairy-deli",
    "type": "company",
    "label": "BYRNE DAIRY & DELI",
-   "profile": "companies/byrne-dairy-deli.md",
+   "profile": "docs/companies/byrne-dairy-deli.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -145,7 +145,7 @@
    "id": "company:canandaigua-national-bank-trust",
    "type": "company",
    "label": "CANANDAIGUA NATIONAL BANK & TRUST",
-   "profile": "companies/canandaigua-national-bank-trust.md",
+   "profile": "docs/companies/canandaigua-national-bank-trust.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -163,7 +163,7 @@
    "id": "company:carmax-auto-superstores-inc",
    "type": "company",
    "label": "CARMAX AUTO SUPERSTORES INC.",
-   "profile": "companies/carmax-auto-superstores-inc.md",
+   "profile": "docs/companies/carmax-auto-superstores-inc.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -171,7 +171,7 @@
    "id": "company:carvana",
    "type": "company",
    "label": "CARVANA",
-   "profile": "companies/carvana.md",
+   "profile": "docs/companies/carvana.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -179,7 +179,7 @@
    "id": "company:cayuga-milk-ingredients",
    "type": "company",
    "label": "CAYUGA MILK INGREDIENTS",
-   "profile": "companies/cayuga-milk-ingredients.md",
+   "profile": "docs/companies/cayuga-milk-ingredients.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -202,7 +202,7 @@
    "id": "company:charcoal-grill-modern-buffet",
    "type": "company",
    "label": "CHARCOAL GRILL & MODERN BUFFET",
-   "profile": "companies/charcoal-grill-modern-buffet.md",
+   "profile": "docs/companies/charcoal-grill-modern-buffet.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -215,7 +215,7 @@
    "id": "company:chick-fil-a",
    "type": "company",
    "label": "CHICK-FIL-A",
-   "profile": "companies/chick-fil-a.md",
+   "profile": "docs/companies/chick-fil-a.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -228,7 +228,7 @@
    "id": "company:clinton-ditch-co-operative-co",
    "type": "company",
    "label": "CLINTON’S DITCH CO-OPERATIVE CO.",
-   "profile": "companies/clinton-ditch-co-operative-co.md",
+   "profile": "docs/companies/clinton-ditch-co-operative-co.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -241,7 +241,7 @@
    "id": "company:community-bank-n-a",
    "type": "company",
    "label": "COMMUNITY BANK, N.A.",
-   "profile": "companies/community-bank-n-a.md",
+   "profile": "docs/companies/community-bank-n-a.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -249,7 +249,7 @@
    "id": "company:continuum-partners",
    "type": "company",
    "label": "CONTINUUM PARTNERS",
-   "profile": "companies/continuum-partners.md",
+   "profile": "docs/companies/continuum-partners.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -262,7 +262,7 @@
    "id": "company:daldrop-sbb",
    "type": "company",
    "label": "DALDROP SBB",
-   "profile": "companies/daldrop-sbb.md",
+   "profile": "docs/companies/daldrop-sbb.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -275,7 +275,7 @@
    "id": "company:delta-sonic",
    "type": "company",
    "label": "DELTA SONIC",
-   "profile": "companies/delta-sonic.md",
+   "profile": "docs/companies/delta-sonic.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -283,7 +283,7 @@
    "id": "company:empire-polymer-solutions",
    "type": "company",
    "label": "EMPIRE POLYMER SOLUTIONS",
-   "profile": "companies/empire-polymer-solutions.md",
+   "profile": "docs/companies/empire-polymer-solutions.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -296,7 +296,7 @@
    "id": "company:erie-boulevard-deli",
    "type": "company",
    "label": "ERIE BOULEVARD DELI",
-   "profile": "companies/erie-boulevard-deli.md",
+   "profile": "docs/companies/erie-boulevard-deli.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -304,7 +304,7 @@
    "id": "company:fairfield-inn-suites",
    "type": "company",
    "label": "FAIRFIELD INN & SUITES",
-   "profile": "companies/fairfield-inn-suites.md",
+   "profile": "docs/companies/fairfield-inn-suites.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -312,7 +312,7 @@
    "id": "company:felix-schoeller-north-america",
    "type": "company",
    "label": "FELIX SCHOELLER NORTH AMERICA",
-   "profile": "companies/felix-schoeller-north-america.md",
+   "profile": "docs/companies/felix-schoeller-north-america.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -325,7 +325,7 @@
    "id": "company:five-iron-golf",
    "type": "company",
    "label": "FIVE IRON GOLF",
-   "profile": "companies/five-iron-golf.md",
+   "profile": "docs/companies/five-iron-golf.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -338,7 +338,7 @@
    "id": "company:golden-sun-bus-service",
    "type": "company",
    "label": "GOLDEN SUN BUS SERVICE",
-   "profile": "companies/golden-sun-bus-service.md",
+   "profile": "docs/companies/golden-sun-bus-service.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -351,7 +351,7 @@
    "id": "company:gradiant-corp",
    "type": "company",
    "label": "GRADIANT CORP.",
-   "profile": "companies/gradiant-corp.md",
+   "profile": "docs/companies/gradiant-corp.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -364,7 +364,7 @@
    "id": "company:graze-craze",
    "type": "company",
    "label": "GRAZE CRAZE",
-   "profile": "companies/graze-craze.md",
+   "profile": "docs/companies/graze-craze.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -372,7 +372,7 @@
    "id": "company:hannaford",
    "type": "company",
    "label": "HANNAFORD",
-   "profile": "companies/hannaford.md",
+   "profile": "docs/companies/hannaford.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -385,7 +385,7 @@
    "id": "company:hart-lyman-cos",
    "type": "company",
    "label": "HART-LYMAN COS.",
-   "profile": "companies/hart-lyman-cos.md",
+   "profile": "docs/companies/hart-lyman-cos.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -393,7 +393,7 @@
    "id": "company:hidden-level-inc",
    "type": "company",
    "label": "HIDDEN LEVEL INC.",
-   "profile": "companies/hidden-level-inc.md",
+   "profile": "docs/companies/hidden-level-inc.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -401,7 +401,7 @@
    "id": "company:holiday-inn-express",
    "type": "company",
    "label": "HOLIDAY INN EXPRESS",
-   "profile": "companies/holiday-inn-express.md",
+   "profile": "docs/companies/holiday-inn-express.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -414,7 +414,7 @@
    "id": "company:impel",
    "type": "company",
    "label": "IMPEL",
-   "profile": "companies/impel.md",
+   "profile": "docs/companies/impel.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -422,7 +422,7 @@
    "id": "company:interstate-81",
    "type": "company",
    "label": "INTERSTATE 81",
-   "profile": "companies/interstate-81.md",
+   "profile": "docs/companies/interstate-81.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -430,7 +430,7 @@
    "id": "company:ispice",
    "type": "company",
    "label": "ISPICE",
-   "profile": "companies/ispice.md",
+   "profile": "docs/companies/ispice.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -443,7 +443,7 @@
    "id": "company:jma-wireless",
    "type": "company",
    "label": "JMA WIRELESS",
-   "profile": "companies/jma-wireless.md",
+   "profile": "docs/companies/jma-wireless.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -451,7 +451,7 @@
    "id": "company:lauter-metal-technologies",
    "type": "company",
    "label": "LAUTER METAL TECHNOLOGIES",
-   "profile": "companies/lauter-metal-technologies.md",
+   "profile": "docs/companies/lauter-metal-technologies.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -464,7 +464,7 @@
    "id": "company:lockheed-martin",
    "type": "company",
    "label": "LOCKHEED MARTIN",
-   "profile": "companies/lockheed-martin.md",
+   "profile": "docs/companies/lockheed-martin.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -472,7 +472,7 @@
    "id": "company:lotte-global",
    "type": "company",
    "label": "LOTTE GLOBAL",
-   "profile": "companies/lotte-global.md",
+   "profile": "docs/companies/lotte-global.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -485,7 +485,7 @@
    "id": "company:mcfarland-johnson",
    "type": "company",
    "label": "MCFARLAND JOHNSON",
-   "profile": "companies/mcfarland-johnson.md",
+   "profile": "docs/companies/mcfarland-johnson.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -493,7 +493,7 @@
    "id": "company:micron-technology-inc",
    "type": "company",
    "label": "MICRON TECHNOLOGY INC.",
-   "profile": "companies/micron-technology-inc.md",
+   "profile": "docs/companies/micron-technology-inc.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -501,7 +501,7 @@
    "id": "company:mi-rancho-alegre",
    "type": "company",
    "label": "MI RANCHO ALEGRE",
-   "profile": "companies/mi-rancho-alegre.md",
+   "profile": "docs/companies/mi-rancho-alegre.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -514,7 +514,7 @@
    "id": "company:moochi",
    "type": "company",
    "label": "MOOCHI",
-   "profile": "companies/moochi.md",
+   "profile": "docs/companies/moochi.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -522,7 +522,7 @@
    "id": "company:new-york-bus-sales",
    "type": "company",
    "label": "NEW YORK BUS SALES",
-   "profile": "companies/new-york-bus-sales.md",
+   "profile": "docs/companies/new-york-bus-sales.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -540,7 +540,7 @@
    "id": "company:onondaga-community-college",
    "type": "company",
    "label": "ONONDAGA COMMUNITY COLLEGE",
-   "profile": "companies/onondaga-community-college.md",
+   "profile": "docs/companies/onondaga-community-college.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -548,7 +548,7 @@
    "id": "company:onondaga-hotel",
    "type": "company",
    "label": "ONONDAGA HOTEL",
-   "profile": "companies/onondaga-hotel.md",
+   "profile": "docs/companies/onondaga-hotel.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -556,7 +556,7 @@
    "id": "company:onsemi",
    "type": "company",
    "label": "ONSEMI",
-   "profile": "companies/onsemi.md",
+   "profile": "docs/companies/onsemi.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -564,7 +564,7 @@
    "id": "company:oswego-beer-project",
    "type": "company",
    "label": "OSWEGO BEER PROJECT",
-   "profile": "companies/oswego-beer-project.md",
+   "profile": "docs/companies/oswego-beer-project.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -572,7 +572,7 @@
    "id": "company:oswego-health-medical-practice",
    "type": "company",
    "label": "OSWEGO HEALTH MEDICAL PRACTICE",
-   "profile": "companies/oswego-health-medical-practice.md",
+   "profile": "docs/companies/oswego-health-medical-practice.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -585,7 +585,7 @@
    "id": "company:oxbow-hill-solar",
    "type": "company",
    "label": "OXBOW HILL SOLAR",
-   "profile": "companies/oxbow-hill-solar.md",
+   "profile": "docs/companies/oxbow-hill-solar.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -598,7 +598,7 @@
    "id": "company:planet-fitness",
    "type": "company",
    "label": "PLANET FITNESS",
-   "profile": "companies/planet-fitness.md",
+   "profile": "docs/companies/planet-fitness.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -606,7 +606,7 @@
    "id": "company:playa-bowls",
    "type": "company",
    "label": "PLAYA BOWLS",
-   "profile": "companies/playa-bowls.md",
+   "profile": "docs/companies/playa-bowls.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -614,7 +614,7 @@
    "id": "company:point-place-casino",
    "type": "company",
    "label": "POINT PLACE CASINO",
-   "profile": "companies/point-place-casino.md",
+   "profile": "docs/companies/point-place-casino.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -622,7 +622,7 @@
    "id": "company:popeyes",
    "type": "company",
    "label": "POPEYES",
-   "profile": "companies/popeyes.md",
+   "profile": "docs/companies/popeyes.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -635,7 +635,7 @@
    "id": "company:port-of-oswego",
    "type": "company",
    "label": "PORT OF OSWEGO",
-   "profile": "companies/port-of-oswego.md",
+   "profile": "docs/companies/port-of-oswego.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -643,7 +643,7 @@
    "id": "company:pressed-caffe-and-roastery",
    "type": "company",
    "label": "PRESSED CAFFE AND ROASTERY",
-   "profile": "companies/pressed-caffe-and-roastery.md",
+   "profile": "docs/companies/pressed-caffe-and-roastery.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -656,7 +656,7 @@
    "id": "company:ranalli-super-dc-llc",
    "type": "company",
    "label": "RANALLI SUPER DC, LLC",
-   "profile": "companies/ranalli-super-dc-llc.md",
+   "profile": "docs/companies/ranalli-super-dc-llc.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -669,7 +669,7 @@
    "id": "company:rescue-mission",
    "type": "company",
    "label": "RESCUE MISSION",
-   "profile": "companies/rescue-mission.md",
+   "profile": "docs/companies/rescue-mission.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -677,7 +677,7 @@
    "id": "company:rise-n-shine",
    "type": "company",
    "label": "RISE N SHINE",
-   "profile": "companies/rise-n-shine.md",
+   "profile": "docs/companies/rise-n-shine.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -685,7 +685,7 @@
    "id": "company:saab",
    "type": "company",
    "label": "SAAB",
-   "profile": "companies/saab.md",
+   "profile": "docs/companies/saab.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -693,7 +693,7 @@
    "id": "company:schneider-packaging-equipment-co",
    "type": "company",
    "label": "SCHNEIDER PACKAGING EQUIPMENT CO.",
-   "profile": "companies/schneider-packaging-equipment-co.md",
+   "profile": "docs/companies/schneider-packaging-equipment-co.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -706,7 +706,7 @@
    "id": "company:shake-shack",
    "type": "company",
    "label": "SHAKE SHACK",
-   "profile": "companies/shake-shack.md",
+   "profile": "docs/companies/shake-shack.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -714,7 +714,7 @@
    "id": "company:sidney-federal-credit-union",
    "type": "company",
    "label": "SIDNEY FEDERAL CREDIT UNION",
-   "profile": "companies/sidney-federal-credit-union.md",
+   "profile": "docs/companies/sidney-federal-credit-union.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -722,7 +722,7 @@
    "id": "company:src-inc",
    "type": "company",
    "label": "SRC, INC.",
-   "profile": "companies/src-inc.md",
+   "profile": "docs/companies/src-inc.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -730,7 +730,7 @@
    "id": "company:starbucks",
    "type": "company",
    "label": "STARBUCKS",
-   "profile": "companies/starbucks.md",
+   "profile": "docs/companies/starbucks.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -743,7 +743,7 @@
    "id": "company:steigs-grillhouse",
    "type": "company",
    "label": "STEIGS GRILLHOUSE",
-   "profile": "companies/steigs-grillhouse.md",
+   "profile": "docs/companies/steigs-grillhouse.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -756,7 +756,7 @@
    "id": "company:stewart-shops",
    "type": "company",
    "label": "STEWART’S SHOPS",
-   "profile": "companies/stewart-shops.md",
+   "profile": "docs/companies/stewart-shops.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -764,7 +764,7 @@
    "id": "company:st-joseph-health-orthopedic-and-spine-care",
    "type": "company",
    "label": "ST. JOSEPH’S HEALTH ORTHOPEDIC AND SPINE CARE",
-   "profile": "companies/st-joseph-health-orthopedic-and-spine-care.md",
+   "profile": "docs/companies/st-joseph-health-orthopedic-and-spine-care.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -772,7 +772,7 @@
    "id": "company:super-imperial-market",
    "type": "company",
    "label": "SUPER IMPERIAL MARKET",
-   "profile": "companies/super-imperial-market.md",
+   "profile": "docs/companies/super-imperial-market.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -780,7 +780,7 @@
    "id": "company:tempo-by-hilton",
    "type": "company",
    "label": "TEMPO BY HILTON",
-   "profile": "companies/tempo-by-hilton.md",
+   "profile": "docs/companies/tempo-by-hilton.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -788,7 +788,7 @@
    "id": "company:tesla-electric-car-service-center",
    "type": "company",
    "label": "TESLA ELECTRIC CAR SERVICE CENTER",
-   "profile": "companies/tesla-electric-car-service-center.md",
+   "profile": "docs/companies/tesla-electric-car-service-center.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -796,7 +796,7 @@
    "id": "company:the-castle",
    "type": "company",
    "label": "THE CASTLE",
-   "profile": "companies/the-castle.md",
+   "profile": "docs/companies/the-castle.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -804,7 +804,7 @@
    "id": "company:the-mizpah",
    "type": "company",
    "label": "THE MIZPAH",
-   "profile": "companies/the-mizpah.md",
+   "profile": "docs/companies/the-mizpah.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -812,7 +812,7 @@
    "id": "company:the-pink-telegram",
    "type": "company",
    "label": "THE PINK TELEGRAM",
-   "profile": "companies/the-pink-telegram.md",
+   "profile": "docs/companies/the-pink-telegram.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -820,7 +820,7 @@
    "id": "company:trammell-crow-co",
    "type": "company",
    "label": "TRAMMELL CROW CO.",
-   "profile": "companies/trammell-crow-co.md",
+   "profile": "docs/companies/trammell-crow-co.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -828,7 +828,7 @@
    "id": "company:trader-joe",
    "type": "company",
    "label": "TRADER JOE’S",
-   "profile": "companies/trader-joe.md",
+   "profile": "docs/companies/trader-joe.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -836,7 +836,7 @@
    "id": "company:ttm-technologies",
    "type": "company",
    "label": "TTM TECHNOLOGIES",
-   "profile": "companies/ttm-technologies.md",
+   "profile": "docs/companies/ttm-technologies.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -844,7 +844,7 @@
    "id": "company:tully-tenders",
    "type": "company",
    "label": "TULLY’S TENDERS",
-   "profile": "companies/tully-tenders.md",
+   "profile": "docs/companies/tully-tenders.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -852,7 +852,7 @@
    "id": "company:united-auto-supply",
    "type": "company",
    "label": "UNITED AUTO SUPPLY",
-   "profile": "companies/united-auto-supply.md",
+   "profile": "docs/companies/united-auto-supply.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -860,7 +860,7 @@
    "id": "company:upstate-medical-university",
    "type": "company",
    "label": "UPSTATE MEDICAL UNIVERSITY",
-   "profile": "companies/upstate-medical-university.md",
+   "profile": "docs/companies/upstate-medical-university.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -868,7 +868,7 @@
    "id": "company:village-bagel-co",
    "type": "company",
    "label": "VILLAGE BAGEL CO.",
-   "profile": "companies/village-bagel-co.md",
+   "profile": "docs/companies/village-bagel-co.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -876,7 +876,7 @@
    "id": "company:wendy",
    "type": "company",
    "label": "WENDY’S",
-   "profile": "companies/wendy.md",
+   "profile": "docs/companies/wendy.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -884,7 +884,7 @@
    "id": "company:white-pine-science-technology-park",
    "type": "company",
    "label": "WHITE PINE SCIENCE & TECHNOLOGY PARK",
-   "profile": "companies/white-pine-science-technology-park.md",
+   "profile": "docs/companies/white-pine-science-technology-park.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -892,7 +892,7 @@
    "id": "company:wonik-materials",
    "type": "company",
    "label": "WONIK MATERIALS",
-   "profile": "companies/wonik-materials.md",
+   "profile": "docs/companies/wonik-materials.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -900,7 +900,7 @@
    "id": "company:american-freight-furniture-and-mattress",
    "type": "company",
    "label": "AMERICAN FREIGHT FURNITURE AND MATTRESS",
-   "profile": "companies/american-freight-furniture-and-mattress.md",
+   "profile": "docs/companies/american-freight-furniture-and-mattress.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -908,7 +908,7 @@
    "id": "company:cayuga-home-for-children",
    "type": "company",
    "label": "CAYUGA HOME FOR CHILDREN",
-   "profile": "companies/cayuga-home-for-children.md",
+   "profile": "docs/companies/cayuga-home-for-children.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -921,7 +921,7 @@
    "id": "company:central-new-york-business-journal",
    "type": "company",
    "label": "CENTRAL NEW YORK BUSINESS JOURNAL",
-   "profile": "companies/central-new-york-business-journal.md",
+   "profile": "docs/companies/central-new-york-business-journal.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -934,7 +934,7 @@
    "id": "company:countrymax",
    "type": "company",
    "label": "COUNTRYMAX",
-   "profile": "companies/countrymax.md",
+   "profile": "docs/companies/countrymax.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -942,7 +942,7 @@
    "id": "company:crunch-fitness",
    "type": "company",
    "label": "CRUNCH FITNESS",
-   "profile": "companies/crunch-fitness.md",
+   "profile": "docs/companies/crunch-fitness.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -950,7 +950,7 @@
    "id": "company:dick-sporting-goods",
    "type": "company",
    "label": "DICK’S SPORTING GOODS",
-   "profile": "companies/dick-sporting-goods.md",
+   "profile": "docs/companies/dick-sporting-goods.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -958,7 +958,7 @@
    "id": "company:fedex",
    "type": "company",
    "label": "FEDEX",
-   "profile": "companies/fedex.md",
+   "profile": "docs/companies/fedex.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -966,7 +966,7 @@
    "id": "company:fulton-thermal-corp",
    "type": "company",
    "label": "FULTON THERMAL CORP.",
-   "profile": "companies/fulton-thermal-corp.md",
+   "profile": "docs/companies/fulton-thermal-corp.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -974,7 +974,7 @@
    "id": "company:interfaith-works-of-central-new-york",
    "type": "company",
    "label": "INTERFAITH WORKS OF CENTRAL NEW YORK",
-   "profile": "companies/interfaith-works-of-central-new-york.md",
+   "profile": "docs/companies/interfaith-works-of-central-new-york.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -982,7 +982,7 @@
    "id": "company:laboratory-alliance-of-central-new-york-llc",
    "type": "company",
    "label": "LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC",
-   "profile": "companies/laboratory-alliance-of-central-new-york-llc.md",
+   "profile": "docs/companies/laboratory-alliance-of-central-new-york-llc.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -995,7 +995,7 @@
    "id": "company:limp-lizard-roadside-cantina",
    "type": "company",
    "label": "LIMP LIZARD ROADSIDE CANTINA",
-   "profile": "companies/limp-lizard-roadside-cantina.md",
+   "profile": "docs/companies/limp-lizard-roadside-cantina.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -1003,7 +1003,7 @@
    "id": "company:maurer-funeral-home",
    "type": "company",
    "label": "MAURER FUNERAL HOME",
-   "profile": "companies/maurer-funeral-home.md",
+   "profile": "docs/companies/maurer-funeral-home.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -1016,7 +1016,7 @@
    "id": "company:marquardt-switches",
    "type": "company",
    "label": "MARQUARDT SWITCHES",
-   "profile": "companies/marquardt-switches.md",
+   "profile": "docs/companies/marquardt-switches.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -1029,7 +1029,7 @@
    "id": "company:m-lemp-jewelers",
    "type": "company",
    "label": "M. LEMP JEWELERS",
-   "profile": "companies/m-lemp-jewelers.md",
+   "profile": "docs/companies/m-lemp-jewelers.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -1037,7 +1037,7 @@
    "id": "company:novanta-corporation",
    "type": "company",
    "label": "NOVANTA CORPORATION",
-   "profile": "companies/novanta-corporation.md",
+   "profile": "docs/companies/novanta-corporation.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -1045,7 +1045,7 @@
    "id": "company:oswego-beverage-company",
    "type": "company",
    "label": "OSWEGO BEVERAGE COMPANY",
-   "profile": "companies/oswego-beverage-company.md",
+   "profile": "docs/companies/oswego-beverage-company.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -1058,7 +1058,7 @@
    "id": "company:piedmont-airlines",
    "type": "company",
    "label": "PIEDMONT AIRLINES",
-   "profile": "companies/piedmont-airlines.md",
+   "profile": "docs/companies/piedmont-airlines.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -1071,7 +1071,7 @@
    "id": "company:solvay-recreation-alleys",
    "type": "company",
    "label": "SOLVAY RECREATION ALLEYS",
-   "profile": "companies/solvay-recreation-alleys.md",
+   "profile": "docs/companies/solvay-recreation-alleys.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -1079,7 +1079,7 @@
    "id": "company:spaghetti-warehouse",
    "type": "company",
    "label": "SPAGHETTI WAREHOUSE",
-   "profile": "companies/spaghetti-warehouse.md",
+   "profile": "docs/companies/spaghetti-warehouse.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -1087,7 +1087,7 @@
    "id": "company:styluxe",
    "type": "company",
    "label": "STYLUXE",
-   "profile": "companies/styluxe.md",
+   "profile": "docs/companies/styluxe.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   },
@@ -1095,7 +1095,7 @@
    "id": "company:zerrillo-gardens",
    "type": "company",
    "label": "ZERRILLO GARDENS",
-   "profile": "companies/zerrillo-gardens.md",
+   "profile": "docs/companies/zerrillo-gardens.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
   }

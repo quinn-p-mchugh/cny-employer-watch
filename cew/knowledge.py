@@ -2,9 +2,10 @@
 
 Three outputs, rebuilt from scratch on every build:
 
-- `data/companies/<slug>.md`: one profile per company, with every edition
+- `docs/companies/<slug>.md`: one profile per company, with every edition
   it appeared in and how its wording changed. These are the history an LLM
-  (or a person) cannot get from any single PDF.
+  (or a person) cannot get from any single PDF. The site shows them as
+  pages; on GitHub they read as plain Markdown.
 - `data/graph.json`: the same facts as nodes and edges (company, town,
   county, category, union, edition), in the plain node-link layout that
   graph tools such as NetworkX, Gephi and Cytoscape read.
@@ -204,7 +205,7 @@ def _company_edges(track: Track, nodes: dict[str, dict], edges: list[dict]) -> N
         "id": company,
         "type": "company",
         "label": e.company,
-        "profile": f"companies/{track.slug}.md",
+        "profile": f"docs/companies/{track.slug}.md",
         "first_seen": track.first_seen,
         "last_seen": track.last_seen,
     }
@@ -270,12 +271,12 @@ def llms_txt(site: SiteInfo, editions: list[Edition]) -> str:
         "",
         f"- [Latest edition, parsed]({raw}/data/editions/{latest}.json): every entry with company, section, "
         "town, county, addresses, category and classified figures (jobs, money, wages, area).",
-        f"- [Latest report]({raw}/reports/{latest}.md): what changed since the previous edition.",
-        f"- [Company profiles]({raw}/data/companies/README.md): one Markdown file per company with its history "
+        f"- [Latest report]({raw}/docs/editions/{latest}.md): what changed since the previous edition.",
+        f"- [Company profiles]({raw}/docs/companies/index.md): one Markdown file per company with its history "
         "across editions.",
         f"- [Knowledge graph]({raw}/data/graph.json): companies, towns, counties, categories, unions and "
         "editions as nodes and edges.",
-        f"- [All entries]({raw}/data/entries.csv): one row per company ever listed.",
+        f"- [All entries]({raw}/docs/data/entries.csv): one row per company ever listed.",
         "",
         "## Optional",
         "",
@@ -322,7 +323,7 @@ def site_profile(track: Track, latest_edition: str, repo: str) -> str:
     last = track.last_seen
     links = (
         f"[Every employer in the {last} edition](../tables/{last}.html) · "
-        f"[All company profiles](./) · [Data file](https://github.com/{repo}/blob/main/data/companies/{track.slug}.md)"
+        f"[All company profiles](./) · [Plain text](https://github.com/{repo}/blob/main/docs/companies/{track.slug}.md)"
     )
     return f'---\ntitle: "{title}"\n---\n\n{body}\n{links}\n'
 
@@ -347,7 +348,7 @@ def site_index(tracks: list[Track], latest_edition: str) -> str:
 
 
 def write_knowledge(root: Path, site: SiteInfo, editions: list[Edition]) -> list[Track]:
-    """Write company profiles (data files and site pages), the graph and llms.txt.
+    """Write company profile pages, the graph and llms.txt.
 
     Args:
         root: Repository root.
@@ -359,21 +360,13 @@ def write_knowledge(root: Path, site: SiteInfo, editions: list[Edition]) -> list
     """
     tracks = track_companies(editions)
     latest = editions[-1].edition_id
-    folder = root / "data" / "companies"
-    shutil.rmtree(folder, ignore_errors=True)
-    folder.mkdir(parents=True)
-    index = ["# Company profiles", "", f"{len(tracks)} companies. Latest edition: {latest}.", ""]
-    for track in sorted(tracks, key=lambda t: t.slug):
-        (folder / f"{track.slug}.md").write_text(company_profile(track, latest), encoding="utf-8")
-        marker = "" if track.last_seen == latest else f" (last listed {track.last_seen})"
-        index.append(f"- [{track.latest.company}]({track.slug}.md){marker}")
-    (folder / "README.md").write_text("\n".join([*index, ""]), encoding="utf-8")
     pages = root / "docs" / "companies"
     shutil.rmtree(pages, ignore_errors=True)
     pages.mkdir(parents=True)
     for track in tracks:
         (pages / f"{track.slug}.md").write_text(site_profile(track, latest, site.repo), encoding="utf-8")
     (pages / "index.md").write_text(site_index(tracks, latest), encoding="utf-8")
+    (root / "data").mkdir(parents=True, exist_ok=True)
     (root / "data" / "graph.json").write_text(
         json.dumps(graph(tracks), indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
     )

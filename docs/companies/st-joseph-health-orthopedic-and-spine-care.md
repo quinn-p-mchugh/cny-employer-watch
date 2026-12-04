@@ -25,4 +25,4 @@ ST. JOSEPH'S HEALTH ORTHOPEDIC AND SPINE CARE practice will open on December 1, 
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
 
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Data file](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/data/companies/st-joseph-health-orthopedic-and-spine-care.md)
+[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/st-joseph-health-orthopedic-and-spine-care.md)

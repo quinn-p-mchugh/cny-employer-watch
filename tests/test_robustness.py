@@ -103,10 +103,11 @@ def test_unrelated_entries_are_not_matched():
 
 def test_build_removes_files_of_editions_no_longer_archived(tmp_path):
     paths = pipeline.Paths(tmp_path)
-    for folder, name in ((paths.data / "editions", "gone.json"), (paths.reports, "gone.md")):
+    tables = paths.root / "docs" / "tables"
+    for folder, name in ((paths.data / "editions", "gone.json"), (tables, "gone.html")):
         folder.mkdir(parents=True)
         (folder / name).write_text("x")
     paths.archive.mkdir()
     pipeline.remove_orphans(paths)
     assert not (paths.data / "editions" / "gone.json").exists()
-    assert not (paths.reports / "gone.md").exists()
+    assert not (tables / "gone.html").exists()

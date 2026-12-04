@@ -34,7 +34,8 @@ def test_every_chart_with_data_is_written(nov_charts):
     assert set(nov_charts) == set(CHARTS) - {"changes", "trend"}
     for chart in nov_charts.values():
         assert chart.files["png"].read_bytes().startswith(b"\x89PNG")
-        assert chart.files["html"].stat().st_size and chart.files["json"].stat().st_size
+        assert chart.files["html"].stat().st_size and chart.spec
+        assert not chart.files["png"].with_suffix(".json").exists()
         assert chart.lines and chart.alt and chart.audience
 
 
@@ -59,15 +60,15 @@ def test_employers_leave_out_megaprojects_and_old_news(nov_charts):
 
 
 def test_every_mark_has_a_screen_reader_label_and_labels_are_not_read_twice(nov_charts):
-    svg = vlc.vegalite_to_svg(json.loads(nov_charts["sectors"].files["json"].read_text()))
+    svg = vlc.vegalite_to_svg(nov_charts["sectors"].spec)
     assert 'aria-label="Manufacturing: 19 openings"' in svg
     assert "text mark" not in svg
-    svg = vlc.vegalite_to_svg(json.loads(nov_charts["upcoming"].files["json"].read_text()))
+    svg = vlc.vegalite_to_svg(nov_charts["upcoming"].spec)
     assert 'aria-label="TRADER JOE’S: Opening soon, by the end of 2026"' in svg
 
 
 def test_colors_and_text_size(nov_charts):
-    spec = json.loads(nov_charts["towns"].files["json"].read_text())
+    spec = nov_charts["towns"].spec
     assert spec["config"]["axis"]["labelFontSize"] >= 14
     assert spec["config"]["background"] == "#ffffff"
     assert OPENINGS_COLOR in json.dumps(spec) and CLOSINGS_COLOR in json.dumps(spec)
@@ -139,11 +140,11 @@ def test_table_page(nov2026):
 def test_bars_link_to_the_filtered_table_and_profiles(nov_charts):
     from cew.charts import drill_links
 
-    sectors = drill_links(json.loads(nov_charts["sectors"].files["json"].read_text()))
+    sectors = drill_links(nov_charts["sectors"].spec)
     assert ("Manufacturing: 19 openings", "../../tables/2026-11-23.html?category=Manufacturing&kind=Opening") in sectors
     assert any("sort=jobs-desc" in url for _, url in sectors)
     assert all(not text.endswith(": 0 openings") for text, _ in sectors)  # empty bars have no link
-    towns = dict(drill_links(json.loads(nov_charts["towns"].files["json"].read_text())))
+    towns = dict(drill_links(nov_charts["towns"].spec))
     assert towns["Syracuse: 17 openings"] == "../../tables/2026-11-23.html?town=Syracuse&kind=Opening"
 
 
@@ -152,7 +153,7 @@ def test_employer_marks_link_to_profiles(nov2026, tmp_path):
 
     ctx = ChartContext([nov2026], compare_editions(None, nov2026), profiles={"NOVANTA CORPORATION": "novanta"})
     charts = {c.name: c for c in write_charts(tmp_path, ctx)}
-    links = dict(drill_links(json.loads(charts["layoffs"].files["json"].read_text())))
+    links = dict(drill_links(charts["layoffs"].spec))
     assert "../../companies/novanta.html" in links.values()
     # Without a profile, an employer links to the table searched for its name.
     assert any("?q=PIEDMONT+AIRLINES" in url for url in links.values())
@@ -174,7 +175,7 @@ def test_shared_library_is_written_once(nov_charts):
 
 
 def test_timelines_have_a_today_line_and_work_out_passed_dates_when_drawn(nov_charts):
-    spec = nov_charts["projects"].files["json"].read_text()
+    spec = json.dumps(nov_charts["projects"].spec)
     assert "now()" in spec and "'Today, '" in spec
     assert "toDate(datum.date) < now()" in spec
     svg = vlc.vegalite_to_svg(json.loads(spec))
@@ -199,3 +200,18 @@ def test_table_is_always_light_to_match_the_report(nov2026):
 
     page = table_page(nov2026, "../editions/2026-11-23.html")
     assert "prefers-color-scheme: dark" not in page and "color-scheme: light" in page
+
+
+def test_rebuilding_does_not_change_images(nov2026, tmp_path):
+    ctx = ChartContext([nov2026], compare_editions(None, nov2026))
+    first = {c.name: c.files["png"].read_bytes() for c in write_charts(tmp_path, ctx)}
+    second = {c.name: c.files["png"].read_bytes() for c in write_charts(tmp_path, ctx)}
+    assert first == second
+
+
+def test_images_pin_today_to_the_edition_date(nov_charts):
+    from cew.charts import fixed_today
+
+    pinned = json.dumps(fixed_today(nov_charts["projects"].spec, "2026-11-23"))
+    assert "now()" not in pinned and "datetime(2026, 10, 23)" in pinned
+    assert "Today, Nov 23, 2026" in vlc.vegalite_to_svg(json.loads(pinned))

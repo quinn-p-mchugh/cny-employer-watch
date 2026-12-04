@@ -13,7 +13,7 @@ A GitHub Actions workflow runs twice each weekday afternoon:
 3. **Parse** every archived edition into entries in `data/editions/*.json`: company, section, town, county, street addresses, industry, WARN notices, unions, promised dates, and every number in the text with what it counts (new jobs, jobs lost, pay, dollars, square feet and so on).
 4. **Check** each edition looks sane. One that does not (far too few entries, an empty section) is held back and an issue is opened, so a broken parse is never published.
 5. **Compare** each edition with the one before it: new, removed, changed and renamed entries (with a word-level diff), section moves, county counts, the stated-layoff total, and promises whose date has passed.
-6. **Publish** reports to `reports/`, a cumulative `data/entries.csv`, company profiles, a knowledge graph, and a GitHub Pages site in `docs/` with an RSS feed.
+6. **Publish** a GitHub Pages site in `docs/`: a report per edition, charts, a searchable table, company profiles, a cumulative `entries.csv` and an RSS feed, plus a knowledge graph in `data/`.
 7. **Draft the newsletter** for each new edition in `newsletter/`, and open an issue containing it, so it arrives by email ready to paste into Substack.
 
 The facts and lists come only from DOL's own wording. A free AI model writes just the short summary paragraphs in the newsletter, and the workflow throws out any paragraph that uses a number not in the report. Without an AI key, or if every model fails, the draft goes out without those paragraphs.
@@ -141,8 +141,8 @@ To make a section for a new audience, copy an `[[audience]]` block in `newslette
 ## Data for people and AI tools
 
 - `data/editions/<date>.json`: every entry with all extracted fields. See [docs/DATA.md](docs/DATA.md).
-- `data/entries.csv`: one row per company ever listed, with first and last edition.
-- `data/companies/<company>.md`: one profile per company with its history across editions.
+- `docs/data/entries.csv`: one row per company ever listed, with first and last edition.
+- `docs/companies/<company>.md`: one profile per company with its history across editions (a page on the site, plain Markdown on GitHub).
 - `data/graph.json`: companies, towns, counties, categories, unions and editions as nodes and edges. NetworkX, Gephi and Cytoscape can read this node-link layout.
 - `docs/llms.txt`: an index of these files for AI tools ([llms.txt convention](https://llmstxt.org)).
 
@@ -217,5 +217,5 @@ Shared types live in `cew/models.py`. Docstrings follow the Google style, and `r
 ## Licenses
 
 - **Code:** GNU AGPL-3.0 (see `LICENSE`). If you run a modified version as a public service, you must share your changes.
-- **Reports, data, profiles and newsletter drafts** in `reports/`, `data/`, `docs/` and `newsletter/`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit "CNY Employer Watch" and NYS DOL.
+- **Reports, data, profiles and newsletter drafts** in `data/`, `docs/` and `newsletter/`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit "CNY Employer Watch" and NYS DOL.
 - **The PDFs in `archive/`** are NYS Department of Labor's publications, kept here for reference. They are not covered by the licenses above.
