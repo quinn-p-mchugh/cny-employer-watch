@@ -59,3 +59,16 @@ def test_enrich_layoff_entry():
     )
     enrich(entry, date(2026, 11, 23))
     assert (entry.county, entry.workers_affected, entry.warn_notice) == ("Onondaga", 22, True)
+
+
+def test_adding_a_correction_later_keeps_keys_and_profile_addresses(monkeypatch):
+    from cew import extract
+    from cew.knowledge import slugify
+
+    paragraphs = ["EXPANSIONS, OPENINGS, RECALLS:", "ACME CO will open a plant in Clay (Onondaga County)."]
+    before = split_entries(paragraphs).entries[0]
+    monkeypatch.setattr(extract, "name_corrections", lambda: {"ACME CO": "ACME CORPORATION"})
+    after = split_entries(paragraphs).entries[0]
+    assert (before.company, after.company) == ("ACME CO", "ACME CORPORATION")
+    assert before.key == after.key == "ACME CO"
+    assert slugify(before.key) == slugify(after.key)

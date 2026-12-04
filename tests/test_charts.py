@@ -192,3 +192,10 @@ def test_table_reads_filters_from_the_link(nov2026):
     assert '<th scope="row"><a href="../companies/ttm-technologies.html">TTM TECHNOLOGIES</a></th>' in page
     assert 'data-theme="Owner retirement"' in page
     assert 'href="../editions/2026-11-23.html#charts">Back to the charts' in page
+
+
+def test_table_is_always_light_to_match_the_report(nov2026):
+    from cew.table import table_page
+
+    page = table_page(nov2026, "../editions/2026-11-23.html")
+    assert "prefers-color-scheme: dark" not in page and "color-scheme: light" in page

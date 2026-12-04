@@ -196,47 +196,38 @@ def _is_name(name: str, run_length: int) -> bool:
 
 
 NAMES_CONFIG = Path(__file__).resolve().parents[1] / "config" / "names.toml"
-_POSSESSIVE_END = re.compile(r"['’]S$")
 
 
 @cache
-def name_rules(path: Path = NAMES_CONFIG) -> tuple[frozenset[str], dict[str, str]]:
-    """Read the possessive rule's words and the name corrections.
+def name_corrections(path: Path = NAMES_CONFIG) -> dict[str, str]:
+    """Read the company name corrections.
 
     Args:
         path: The TOML file.
 
     Returns:
-        (owned_words, corrections), with correction keys using straight apostrophes.
+        Name as found to name to show, with keys using straight apostrophes.
     """
     raw = tomllib.loads(path.read_text(encoding="utf-8"))
-    corrections = {k.replace("’", "'"): v for k, v in raw.get("corrections", {}).items()}
-    return frozenset(raw["possessive"]["owned_words"]), corrections
+    return {k.replace("’", "'"): v for k, v in raw.get("corrections", {}).items()}
 
 
-def tidy_name(name: str, next_word: str) -> str:
-    """Apply `config/names.toml`: corrections, then the possessive rule.
+def tidy_name(name: str) -> str:
+    """Apply a correction from `config/names.toml`, if there is one.
 
     Args:
         name: Company name as found.
-        next_word: The word right after the name in the text.
 
     Returns:
         The name to use.
 
     Examples:
-        >>> tidy_name("LOCKHEED MARTIN’S", "plant")
+        >>> tidy_name("LOCKHEED MARTIN’S")
         'LOCKHEED MARTIN'
-        >>> tidy_name("TRADER JOE’S", "grocery")
+        >>> tidy_name("TRADER JOE’S")
         'TRADER JOE’S'
     """
-    owned, corrections = name_rules()
-    fixed = corrections.get(name.replace("’", "'"))
-    if fixed:
-        return fixed
-    if _POSSESSIVE_END.search(name) and next_word.lower().strip(".,;:") in owned:
-        return name[:-2]
-    return name
+    return name_corrections().get(name.replace("’", "'"), name)
 
 
 def find_company(text: str) -> str:
@@ -270,7 +261,7 @@ def find_company(text: str) -> str:
         run = _trim_run(tokens[i:j], at_sentence_start)
         name = " ".join(run).strip(" ,")
         if _is_name(name, len(run)):
-            return tidy_name(name, tokens[j] if j < len(tokens) else "")
+            return name
         i = j
     return ""
 

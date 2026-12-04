@@ -127,7 +127,7 @@ Everything below is plain text. Edit it on GitHub and the next run uses it.
 | `config/categories.toml` | Industry categories and their keywords |
 | `config/events.toml` | Stages (proposed, opened, closing and so on), the words that start a stated reason, and reason themes |
 | `config/places.toml` | Words that mean a name is a building or office, not a town |
-| `config/names.toml` | When a trailing 'S on a company name is a possessive ("LOCKHEED MARTIN'S plant"), and explicit name corrections |
+| `config/names.toml` | Company name corrections, such as "LOCKHEED MARTIN'S" to "LOCKHEED MARTIN". Names not listed are used as printed. |
 
 To make a section for a new audience, copy an `[[audience]]` block in `newsletter.toml` and change its title, focus and filters.
 

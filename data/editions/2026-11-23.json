@@ -43,7 +43,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "7 BREW"
   },
   {
    "key": "AMAZON",
@@ -82,7 +83,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "AMAZON"
   },
   {
    "key": "AMERICAN STEEL AND ALUMINUM",
@@ -132,7 +134,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "AMERICAN STEEL AND ALUMINUM"
   },
   {
    "key": "ANHEUSER BUSCH",
@@ -183,7 +186,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "ANHEUSER-BUSCH"
   },
   {
    "key": "AQUARIUM",
@@ -244,7 +248,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "AQUARIUM"
   },
   {
    "key": "BURLINGTON STORES INC",
@@ -274,7 +279,8 @@
    "stale_flags": [
     "Discount retailer BURLINGTON STORES INC. plans to open a new location in the TL shopping plaza at 5671 Circle Drive East in Cicero (Onondaga County) on September 18, 2026."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "BURLINGTON STORES INC."
   },
   {
    "key": "BYRNE DAIRY",
@@ -335,7 +341,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "BYRNE DAIRY"
   },
   {
    "key": "BYRNE DAIRY & DELI",
@@ -365,7 +372,8 @@
    "stale_flags": [
     "A new BYRNE DAIRY & DELI convenience store and gas station will open at 5600 Newport Road in Camillus (Onondaga County) on November 18, 2026."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "BYRNE DAIRY & DELI"
   },
   {
    "key": "CANANDAIGUA NATIONAL BANK & TRUST",
@@ -407,7 +415,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "CANANDAIGUA NATIONAL BANK & TRUST"
   },
   {
    "key": "CARMAX AUTO SUPERSTORES INC",
@@ -435,7 +444,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "CARMAX AUTO SUPERSTORES INC."
   },
   {
    "key": "CARVANA",
@@ -486,7 +496,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "CARVANA"
   },
   {
    "key": "CAYUGA MILK INGREDIENTS",
@@ -560,7 +571,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "CAYUGA MILK INGREDIENTS"
   },
   {
    "key": "CHARCOAL GRILL & MODERN BUFFET",
@@ -586,7 +598,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "CHARCOAL GRILL & MODERN BUFFET"
   },
   {
    "key": "CHICK FIL A",
@@ -612,7 +625,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "CHICK-FIL-A"
   },
   {
    "key": "CLINTON DITCH CO OPERATIVE CO",
@@ -674,7 +688,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "CLINTON’S DITCH CO-OPERATIVE CO."
   },
   {
    "key": "COMMUNITY BANK N A",
@@ -716,7 +731,8 @@
    "stale_flags": [
     "COMMUNITY BANK, N.A., will open four new bank branches in the Syracuse metro area by the end of 2025, including one in downtown Syracuse (Onondaga County)."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "COMMUNITY BANK, N.A."
   },
   {
    "key": "CONTINUUM PARTNERS",
@@ -742,7 +758,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "CONTINUUM PARTNERS"
   },
   {
    "key": "DALDROP SBB",
@@ -781,7 +798,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "DALDROP SBB"
   },
   {
    "key": "DELTA SONIC",
@@ -809,7 +827,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "DELTA SONIC"
   },
   {
    "key": "EMPIRE POLYMER SOLUTIONS",
@@ -862,7 +881,8 @@
    "stale_flags": [
     "EMPIRE POLYMER SOLUTIONS in Van Buren (Onondaga County) plans to increase its employment from 30 to 70 people by 2025."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "EMPIRE POLYMER SOLUTIONS"
   },
   {
    "key": "ERIE BOULEVARD DELI",
@@ -892,7 +912,8 @@
    "stale_flags": [
     "After the project secures approvals, it plans to open before summer 2026."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "ERIE BOULEVARD DELI"
   },
   {
    "key": "FAIRFIELD INN & SUITES",
@@ -962,7 +983,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "FAIRFIELD INN & SUITES"
   },
   {
    "key": "FELIX SCHOELLER NORTH AMERICA",
@@ -1034,7 +1056,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "FELIX SCHOELLER NORTH AMERICA"
   },
   {
    "key": "FIVE IRON GOLF",
@@ -1060,7 +1083,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "FIVE IRON GOLF"
   },
   {
    "key": "GOLDEN SUN BUS SERVICE",
@@ -1101,7 +1125,8 @@
    "stale_flags": [
     "GOLDEN SUN BUS SERVICE is looking to hire at least six new bus drivers or trainees by mid-July 2026."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "GOLDEN SUN BUS SERVICE"
   },
   {
    "key": "GRADIANT CORP",
@@ -1142,7 +1167,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "GRADIANT CORP."
   },
   {
    "key": "GRAZE CRAZE",
@@ -1170,7 +1196,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "GRAZE CRAZE"
   },
   {
    "key": "HANNAFORD",
@@ -1209,7 +1236,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "HANNAFORD"
   },
   {
    "key": "HART LYMAN COS",
@@ -1235,7 +1263,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "HART-LYMAN COS."
   },
   {
    "key": "HIDDEN LEVEL INC",
@@ -1309,7 +1338,8 @@
    "stale_flags": [
     "Construction on the new headquarters should begin in March 2025 and be completed by November 2026."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "HIDDEN LEVEL INC."
   },
   {
    "key": "HOLIDAY INN EXPRESS",
@@ -1358,7 +1388,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "HOLIDAY INN EXPRESS"
   },
   {
    "key": "IMPEL",
@@ -1410,7 +1441,8 @@
    "stale_flags": [
     "IMPEL, a company that creates digital engagement software for car dealers, expects to double its workforce by 2025."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "IMPEL"
   },
   {
    "key": "INTERSTATE 81",
@@ -1503,7 +1535,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "INTERSTATE 81"
   },
   {
    "key": "ISPICE",
@@ -1552,7 +1585,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "ISPICE"
   },
   {
    "key": "JMA WIRELESS",
@@ -1649,7 +1683,8 @@
    "stale_flags": [
     "The expansion project is targeted for completion in July 2026."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "JMA WIRELESS"
   },
   {
    "key": "LAUTER METAL TECHNOLOGIES",
@@ -1675,7 +1710,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "LAUTER METAL TECHNOLOGIES"
   },
   {
    "key": "LOCKHEED MARTIN",
@@ -1748,7 +1784,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "LOCKHEED MARTIN’S"
   },
   {
    "key": "LOTTE GLOBAL",
@@ -1821,7 +1858,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "LOTTE GLOBAL"
   },
   {
    "key": "MCFARLAND JOHNSON",
@@ -1860,7 +1898,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "MCFARLAND JOHNSON"
   },
   {
    "key": "MICRON TECHNOLOGY INC",
@@ -2055,7 +2094,8 @@
     "Site preparation work began in 2023, and construction will start on January 16, 2026, with a groundbreaking ceremony on the first fabrication facility.",
     "Bechtel Corp. will hold a job fair from 4:00 p.m. to 7:30 p.m. at Embassy Suites, 6646 Old Collamer Road S. in East Syracuse (Onondaga County) on October 21, 2026."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "MICRON TECHNOLOGY INC."
   },
   {
    "key": "MI RANCHO ALEGRE",
@@ -2083,7 +2123,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "MI RANCHO ALEGRE"
   },
   {
    "key": "MOOCHI",
@@ -2109,7 +2150,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "MOOCHI"
   },
   {
    "key": "NEW YORK BUS SALES",
@@ -2176,7 +2218,8 @@
     "Renovation and construction of the building in Syracuse will begin by August 2024.",
     "The company plans on moving into the Syracuse building by September 2025."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "NEW YORK BUS SALES"
   },
   {
    "key": "ONONDAGA COMMUNITY COLLEGE",
@@ -2213,7 +2256,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "ONONDAGA COMMUNITY COLLEGE"
   },
   {
    "key": "ONONDAGA HOTEL",
@@ -2283,7 +2327,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "ONONDAGA HOTEL"
   },
   {
    "key": "ONSEMI",
@@ -2334,7 +2379,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "ONSEMI"
   },
   {
    "key": "OSWEGO BEER PROJECT",
@@ -2375,7 +2421,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "OSWEGO BEER PROJECT"
   },
   {
    "key": "OSWEGO HEALTH MEDICAL PRACTICE",
@@ -2416,7 +2463,8 @@
    "stale_flags": [
     "OSWEGO HEALTH MEDICAL PRACTICE will open a primary care clinic on March 2, 2026, at 3448 State Route 31 in Baldwinsville in the Belgium Meadows Office Park (Onondaga County)."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "OSWEGO HEALTH MEDICAL PRACTICE"
   },
   {
    "key": "OXBOW HILL SOLAR",
@@ -2465,7 +2513,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "OXBOW HILL SOLAR"
   },
   {
    "key": "PLANET FITNESS",
@@ -2495,7 +2544,8 @@
    "stale_flags": [
     "PLANET FITNESS plans to open a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) at the end of October 2026."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "PLANET FITNESS"
   },
   {
    "key": "PLAYA BOWLS",
@@ -2521,7 +2571,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "PLAYA BOWLS"
   },
   {
    "key": "POINT PLACE CASINO",
@@ -2572,7 +2623,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "POINT PLACE CASINO"
   },
   {
    "key": "POPEYES",
@@ -2598,7 +2650,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "POPEYES"
   },
   {
    "key": "PORT OF OSWEGO",
@@ -2660,7 +2713,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "PORT OF OSWEGO"
   },
   {
    "key": "PRESSED CAFFE AND ROASTERY",
@@ -2688,7 +2742,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "PRESSED CAFFE AND ROASTERY"
   },
   {
    "key": "RANALLI SUPER DC LLC",
@@ -2735,7 +2790,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "RANALLI SUPER DC, LLC"
   },
   {
    "key": "RESCUE MISSION",
@@ -2788,7 +2844,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "RESCUE MISSION"
   },
   {
    "key": "RISE N SHINE",
@@ -2816,7 +2873,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "RISE N SHINE"
   },
   {
    "key": "SAAB",
@@ -2867,7 +2925,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "SAAB"
   },
   {
    "key": "SCHNEIDER PACKAGING EQUIPMENT CO",
@@ -2950,7 +3009,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "SCHNEIDER PACKAGING EQUIPMENT CO."
   },
   {
    "key": "SHAKE SHACK",
@@ -2978,7 +3038,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "SHAKE SHACK"
   },
   {
    "key": "SIDNEY FEDERAL CREDIT UNION",
@@ -3021,7 +3082,8 @@
    "stale_flags": [
     "SIDNEY FEDERAL CREDIT UNION plans on opening a branch office in late summer 2026 on the first floor of the Chimes Building at 500 S. Salina St. in downtown Syracuse (Onondaga County)."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "SIDNEY FEDERAL CREDIT UNION"
   },
   {
    "key": "SRC INC",
@@ -3106,7 +3168,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "SRC, INC."
   },
   {
    "key": "STARBUCKS",
@@ -3134,7 +3197,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "STARBUCKS"
   },
   {
    "key": "STEIGS GRILLHOUSE",
@@ -3162,7 +3226,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "STEIGS GRILLHOUSE"
   },
   {
    "key": "STEWART SHOPS",
@@ -3190,7 +3255,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "STEWART’S SHOPS"
   },
   {
    "key": "ST JOSEPH HEALTH ORTHOPEDIC AND SPINE CARE",
@@ -3220,7 +3286,8 @@
    "stale_flags": [
     "ST. JOSEPH'S HEALTH ORTHOPEDIC AND SPINE CARE practice will open on December 1, 2025, at the Northeast Medical Center, suite 115, 4000 Medical Center Drive in Fayetteville (Onondaga County)."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "ST. JOSEPH’S HEALTH ORTHOPEDIC AND SPINE CARE"
   },
   {
    "key": "SUPER IMPERIAL MARKET",
@@ -3259,7 +3326,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "SUPER IMPERIAL MARKET"
   },
   {
    "key": "TEMPO BY HILTON",
@@ -3311,7 +3379,8 @@
     "Cor will apply for site approval of the hotel later in 2025.",
     "Construction could begin in spring 2026."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "TEMPO BY HILTON"
   },
   {
    "key": "TESLA ELECTRIC CAR SERVICE CENTER",
@@ -3339,7 +3408,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "TESLA ELECTRIC CAR SERVICE CENTER"
   },
   {
    "key": "THE CASTLE",
@@ -3425,7 +3495,8 @@
    "stale_flags": [
     "The developer hopes to begin renovations in 2024."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "THE CASTLE"
   },
   {
    "key": "THE MIZPAH",
@@ -3451,7 +3522,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "THE MIZPAH"
   },
   {
    "key": "THE PINK TELEGRAM",
@@ -3479,7 +3551,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "THE PINK TELEGRAM"
   },
   {
    "key": "TRAMMELL CROW CO",
@@ -3635,7 +3708,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "TRAMMELL CROW CO."
   },
   {
    "key": "TRADER JOE",
@@ -3687,7 +3761,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "TRADER JOE’S"
   },
   {
    "key": "TTM TECHNOLOGIES",
@@ -3796,7 +3871,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "TTM TECHNOLOGIES"
   },
   {
    "key": "TULLY TENDERS",
@@ -3824,7 +3900,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "TULLY’S TENDERS"
   },
   {
    "key": "UNITED AUTO SUPPLY",
@@ -3899,7 +3976,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "UNITED AUTO SUPPLY"
   },
   {
    "key": "UPSTATE MEDICAL UNIVERSITY",
@@ -3961,7 +4039,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "UPSTATE MEDICAL UNIVERSITY"
   },
   {
    "key": "VILLAGE BAGEL CO",
@@ -3989,7 +4068,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "VILLAGE BAGEL CO."
   },
   {
    "key": "WENDY",
@@ -4015,7 +4095,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "WENDY’S"
   },
   {
    "key": "WHITE PINE SCIENCE & TECHNOLOGY PARK",
@@ -4064,7 +4145,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "WHITE PINE SCIENCE & TECHNOLOGY PARK"
   },
   {
    "key": "WONIK MATERIALS",
@@ -4103,7 +4185,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "WONIK MATERIALS"
   },
   {
    "key": "AMERICAN FREIGHT FURNITURE AND MATTRESS",
@@ -4143,7 +4226,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "AMERICAN FREIGHT FURNITURE AND MATTRESS"
   },
   {
    "key": "CAYUGA HOME FOR CHILDREN",
@@ -4197,7 +4281,8 @@
    "stale_flags": [
     "According to a WARN notice filed with the state, CAYUGA HOME FOR CHILDREN will lay off 14 employees on June 30, 2026."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "CAYUGA HOME FOR CHILDREN"
   },
   {
    "key": "CENTRAL NEW YORK BUSINESS JOURNAL",
@@ -4236,7 +4321,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "CENTRAL NEW YORK BUSINESS JOURNAL"
   },
   {
    "key": "COUNTRYMAX",
@@ -4266,7 +4352,8 @@
    "stale_flags": [
     "COUNTRYMAX is closing its store at 5808 Crabtree Lane in Cicero (Onondaga County) on September 30, 2026."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "COUNTRYMAX"
   },
   {
    "key": "CRUNCH FITNESS",
@@ -4294,7 +4381,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "CRUNCH FITNESS"
   },
   {
    "key": "DICK SPORTING GOODS",
@@ -4320,7 +4408,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "DICK’S SPORTING GOODS"
   },
   {
    "key": "FEDEX",
@@ -4361,7 +4450,8 @@
    "warn_notice": true,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "FEDEX"
   },
   {
    "key": "FULTON THERMAL CORP",
@@ -4400,7 +4490,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "FULTON THERMAL CORP."
   },
   {
    "key": "INTERFAITH WORKS OF CENTRAL NEW YORK",
@@ -4439,7 +4530,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "INTERFAITH WORKS OF CENTRAL NEW YORK"
   },
   {
    "key": "LABORATORY ALLIANCE OF CENTRAL NEW YORK LLC",
@@ -4480,7 +4572,8 @@
    "warn_notice": true,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC"
   },
   {
    "key": "LIMP LIZARD ROADSIDE CANTINA",
@@ -4506,7 +4599,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "LIMP LIZARD ROADSIDE CANTINA"
   },
   {
    "key": "MAURER FUNERAL HOME",
@@ -4565,7 +4659,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "MAURER FUNERAL HOME"
   },
   {
    "key": "MARQUARDT SWITCHES",
@@ -4617,7 +4712,8 @@
    "stale_flags": [
     "Manufacturer MARQUARDT SWITCHES in Cazenovia (Madison County) will transfer 180 of its local jobs to its plant in Irapuato, Mexico by mid-2025."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "MARQUARDT SWITCHES"
   },
   {
    "key": "M LEMP JEWELERS",
@@ -4645,7 +4741,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "M. LEMP JEWELERS"
   },
   {
    "key": "NOVANTA CORPORATION",
@@ -4686,7 +4783,8 @@
    "warn_notice": true,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "NOVANTA CORPORATION"
   },
   {
    "key": "OSWEGO BEVERAGE COMPANY",
@@ -4725,7 +4823,8 @@
    "warn_notice": true,
    "union": "Teamsters Local 1149",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "OSWEGO BEVERAGE COMPANY"
   },
   {
    "key": "PIEDMONT AIRLINES",
@@ -4766,7 +4865,8 @@
    "warn_notice": true,
    "union": "Communications Workers of America (CWA)",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "PIEDMONT AIRLINES"
   },
   {
    "key": "SOLVAY RECREATION ALLEYS",
@@ -4794,7 +4894,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "SOLVAY RECREATION ALLEYS"
   },
   {
    "key": "SPAGHETTI WAREHOUSE",
@@ -4822,7 +4923,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "SPAGHETTI WAREHOUSE"
   },
   {
    "key": "STYLUXE",
@@ -4848,7 +4950,8 @@
    "warn_notice": false,
    "union": "",
    "stale_flags": [],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "STYLUXE"
   },
   {
    "key": "ZERRILLO GARDENS",
@@ -4901,7 +5004,8 @@
    "stale_flags": [
     "ZERRILLO GARDENS nursery at 7581 East Taft Road in East Syracuse (Onondaga County) will close its 21 greenhouses in mid-July 2026, due to the retirement of its owners."
    ],
-   "low_confidence": false
+   "low_confidence": false,
+   "name_as_printed": "ZERRILLO GARDENS"
   }
  ],
  "labor_disputes_note": "None to report.",

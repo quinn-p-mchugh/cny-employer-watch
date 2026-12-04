@@ -1,21 +1,12 @@
-# Company name fixes.
+# Company name corrections.
 #
-# DOL prints company names in capitals, sometimes as possessives:
-# "LOCKHEED MARTIN'S plant". A trailing 'S is dropped when the next word is
-# something the company owns (listed below). Names whose 'S is part of the
-# brand, such as "TRADER JOE'S grocery store", are followed by what the
-# business is, not by something it owns, so they keep the 'S.
+# DOL prints company names in capitals, sometimes as possessives
+# ("LOCKHEED MARTIN'S plant"). Names are used exactly as printed unless
+# they are listed here. Left: the name as the report prints it. Right: the
+# name to show. Straight or curly apostrophes both work on the left.
+#
+# To find names that may need a line here, look for names ending in 'S in
+# the latest report or table. Brand names such as "TRADER JOE'S" need no line.
 
-[possessive]
-owned_words = [
-    "plant", "plants", "facility", "facilities", "headquarters", "campus", "factory", "factories",
-    "operations", "operation", "site", "sites", "office", "offices", "warehouse", "workforce",
-    "employees", "workers", "staff", "expansion", "investment", "project", "location", "locations",
-    "branch", "branches", "fab", "division", "subsidiary", "parent", "owner", "owners",
-]
-
-# Names to show differently, as printed (left) and as wanted (right). Use
-# this for any name the rule above gets wrong. Straight or curly
-# apostrophes both work on the left.
 [corrections]
-# "EXAMPLE CO’S" = "EXAMPLE CO"
+"LOCKHEED MARTIN'S" = "LOCKHEED MARTIN"
