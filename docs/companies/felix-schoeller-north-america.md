@@ -4,7 +4,7 @@ title: "Felix Schoeller North America"
 
 # Felix Schoeller North America
 
-First listed on November 23, 2026. It is in the latest report.
+Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## What the latest report says
 
@@ -23,7 +23,19 @@ First listed on November 23, 2026. It is in the latest report.
 - **New jobs:** 30 new jobs
 - **Jobs kept:** 145 existing positions
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
+## History
+
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+
+Listed under openings and expansions. Felix Schoeller North America invested more than $20 million in a new coating operation in Pulaski (Oswego County). The company secured a payment-in-lieu of taxes agreement from the County of Oswego Industrial Development Agency for the project. The tax agreement will help support the creation of 30 new jobs and retain 145 existing positions over the next 5 years. Construction and equipment installation for the project was completed in November 2023. The business is a manufacturer of specialty papers and engineered products.
+
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+
+No change from the report before.
+
+### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html)
+
+No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

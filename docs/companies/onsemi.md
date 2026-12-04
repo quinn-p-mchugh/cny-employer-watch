@@ -4,7 +4,7 @@ title: "onsemi"
 
 # onsemi
 
-First listed on November 23, 2026. It is in the latest report.
+Listed in 2 reports since January 22, 2025. It is in the latest report.
 
 ## What the latest report says
 
@@ -22,7 +22,15 @@ First listed on November 23, 2026. It is in the latest report.
 - **Money:** $20 million
 - **New jobs:** 80 to 100 workers
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
+## History
+
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+
+Listed under openings and expansions. onsemi has purchased the former NexGen Power Systems fabrication plant in DeWitt (Onondaga County) from New York State for $20 million. The company produces semiconductor chips that help power automobiles and industrial automation. It plans to hire 80 to 100 workers at the site to make semiconductor components. The company is already advertising job openings for engineers and technicians.
+
+### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html)
+
+No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

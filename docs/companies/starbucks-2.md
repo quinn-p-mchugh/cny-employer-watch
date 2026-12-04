@@ -1,0 +1,39 @@
+---
+title: "Starbucks"
+---
+
+# Starbucks
+
+Listed in 3 reports since December 19, 2024. It is in the latest report.
+
+## What the latest report says
+
+A **Starbucks** coffee shop with a drive-thru is being proposed at 5357 W. Taft Road in North Syracuse (Onondaga County). North Syracuse village planners are reviewing the site plan.
+
+## Key facts
+
+- **Industry:** Food and drink
+- **Where:** North Syracuse, Onondaga County
+- **Address:** 5357 W. Taft Road
+- **Part of the report:** Openings and expansions
+- **Stage:** Proposed
+
+## History
+
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+
+Listed under openings and expansions. A Starbucks coffee shop with a drive-thru is being proposed at 5357 W. Taft Road in North Syracuse (Onondaga County). North Syracuse village planners are reviewing the site plan.
+
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+
+No change from the report before.
+
+### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html)
+
+No change from the report before.
+
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
+
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/starbucks-2.md)

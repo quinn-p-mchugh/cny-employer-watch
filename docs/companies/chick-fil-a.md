@@ -4,7 +4,7 @@ title: "Chick-fil-A"
 
 # Chick-fil-A
 
-First listed on November 23, 2026. It is in the latest report.
+Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## What the latest report says
 
@@ -17,7 +17,19 @@ A **Chick-fil-A** restaurant location is being proposed on West Genesee Street i
 - **Part of the report:** Openings and expansions
 - **Stage:** Proposed
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
+## History
+
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+
+Listed under openings and expansions. A Chick-fil-A drive-thru restaurant has been approved by the town of DeWitt planning board. It will be located at the corner of Erie Boulevard East and Bridge Street in DeWitt (Onondaga County). It is now under construction.
+
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+
+No change from the report before.
+
+### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html)
+
+What changed (removed words struck through, added words in bold): A Chick-fil-A ~~drive-thru~~ restaurant ~~has been approved by the town of DeWitt planning board. It will be located at the corner of Erie Boulevard East and Bridge~~ **location is being proposed on West Genesee** Street in ~~DeWitt~~ **Fairmount in the Camillus Commons Plaza** (Onondaga County). ~~It is now under construction.~~
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

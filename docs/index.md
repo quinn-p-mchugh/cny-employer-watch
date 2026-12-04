@@ -9,6 +9,8 @@ The New York State Department of Labor keeps a short report on employers in Cayu
 ## Every report
 
 - [The November 2026 report, updated November 23, 2026](editions/2026-11-23.html) ([the state's original](https://github.com/quinn-p-mchugh/cny-employer-watch/raw/main/archive/2026-11-23.pdf))
+- [The January 2025 report, updated January 22, 2025](editions/2025-01-22.html) ([the state's original](https://github.com/quinn-p-mchugh/cny-employer-watch/raw/main/archive/2025-01-22.pdf))
+- [The December 2024 report, updated December 19, 2024](editions/2024-12-19.html) ([the state's original](https://github.com/quinn-p-mchugh/cny-employer-watch/raw/main/archive/2024-12-19.pdf))
 
 ## More ways to explore
 
