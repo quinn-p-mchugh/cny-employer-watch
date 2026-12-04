@@ -30,4 +30,4 @@ HIDDEN LEVEL INC. is planning a $45 million expansion with a new headquarters bu
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
 
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Data file](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/data/companies/hidden-level-inc.md)
+[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/hidden-level-inc.md)

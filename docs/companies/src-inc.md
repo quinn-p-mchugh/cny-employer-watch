@@ -31,4 +31,4 @@ SRC, INC. has been awarded a $24 million contract from the Air Force Research La
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
 
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Data file](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/data/companies/src-inc.md)
+[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/src-inc.md)

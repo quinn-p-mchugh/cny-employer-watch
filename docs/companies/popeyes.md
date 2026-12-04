@@ -23,4 +23,4 @@ Developer Liberty Restaurants wants to build a POPEYES restaurant on Grant Avenu
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
 
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Data file](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/data/companies/popeyes.md)
+[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/popeyes.md)

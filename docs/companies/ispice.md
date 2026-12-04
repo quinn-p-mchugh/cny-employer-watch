@@ -27,4 +27,4 @@ At least 350 new jobs will be coming to the City of Cortland (Cortland County) o
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
 
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Data file](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/data/companies/ispice.md)
+[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/ispice.md)

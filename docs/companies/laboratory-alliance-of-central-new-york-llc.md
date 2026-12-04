@@ -31,4 +31,4 @@ According to a WARN notice filed with the state, LABORATORY ALLIANCE OF CENTRAL 
 
 Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
 
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Data file](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/data/companies/laboratory-alliance-of-central-new-york-llc.md)
+[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/laboratory-alliance-of-central-new-york-llc.md)

@@ -85,7 +85,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A archive inbox data reports docs newsletter
+          git add -A archive inbox data docs newsletter
           if git diff --cached --quiet; then
             echo "committed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -119,7 +119,7 @@ jobs:
             {
               echo "**Newsletter draft below.** Copy everything from the title down to the line before \"Notes\", paste it into a new Substack post, review, then publish or schedule."
               echo
-              echo "Full comparison report: [reports/$id.md](${{ github.server_url }}/${{ github.repository }}/blob/main/reports/$id.md)"
+              echo "Full comparison report: [docs/editions/$id.md](${{ github.server_url }}/${{ github.repository }}/blob/main/docs/editions/$id.md)"
               echo
               echo "---"
               echo

@@ -92,7 +92,8 @@ class ChartInfo:
             Used where the numbers are not printed next to the chart.
         lines: The same data as plain sentences, for readers who skip images.
         audience: Who the chart is mainly for, shown in the draft's gallery.
-        files: Paths of the written files by extension ("png", "html", "json").
+        files: Paths of the written files by extension ("png", "html").
+        spec: The Vega-Lite spec, as written into the HTML page.
     """
 
     name: str
@@ -101,6 +102,7 @@ class ChartInfo:
     lines: list[str]
     audience: str = ""
     files: dict[str, Path] = field(default_factory=dict)
+    spec: dict = field(default_factory=dict)
 
     @property
     def short_alt(self) -> str:
@@ -1061,28 +1063,67 @@ vegaEmbed("#chart", {spec_json}, {{renderer: "svg", actions: false, loader: {{ta
 """
 
 
-def save(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, table_url: str = "") -> ChartInfo:
-    """Write a chart as PNG, interactive HTML and its Vega-Lite spec.
+def fixed_today(spec: dict, edition_date: str) -> dict:
+    """Copy a spec with "today" pinned to the edition's date.
+
+    The interactive page uses the reader's date (`now()`). The PNG pins it
+    to the edition date instead, which is the day the image is made and
+    sent, so rebuilding never changes a past edition's images (and never
+    adds new copies of them to the repository's history).
+
+    Args:
+        spec: A Vega-Lite spec.
+        edition_date: ISO date, such as "2026-11-23".
+
+    Returns:
+        A new spec.
+
+    Examples:
+        >>> fixed_today({"calculate": "now()"}, "2026-11-23")
+        {'calculate': 'datetime(2026, 10, 23)'}
+    """
+    year, month, day = (int(x) for x in edition_date.split("-"))
+    pinned = f"datetime({year}, {month - 1}, {day})"  # Vega months count from 0
+    return json.loads(json.dumps(spec).replace("now()", pinned))
+
+
+def save(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, edition_date: str, table_url: str = "") -> ChartInfo:
+    """Write a chart as a PNG and an interactive HTML page.
+
+    The spec is not written separately: it is inside the HTML page, and
+    kept on `info.spec`.
 
     Args:
         chart: The chart.
-        info: Its words; `files` is filled in.
+        info: Its words; `files` and `spec` are filled in.
         folder: Output folder (`docs/charts/<edition>/`); created if missing.
+        edition_date: The edition's ISO date, for the image's "today".
         table_url: Link to the employer table, for the page's hint.
 
     Returns:
-        `info`, with `files` set.
+        `info`, with `files` and `spec` set.
     """
     folder.mkdir(parents=True, exist_ok=True)
-    chart = chart.properties(description=info.alt)
-    spec = chart.to_dict()
+    spec = chart.properties(description=info.alt).to_dict()
     library = f"../{VENDOR_DIR}/{vendor_script(folder.parent)}"
-    paths = {ext: folder / f"{info.name}.{ext}" for ext in ("png", "html", "json")}
-    chart.save(paths["png"], scale_factor=PNG_SCALE)
-    paths["json"].write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    paths["html"].write_text(chart_page(spec, info, library, table_url), encoding="utf-8")
+    paths = {ext: folder / f"{info.name}.{ext}" for ext in ("png", "html")}
+    png = vlc.vegalite_to_png(fixed_today(spec, edition_date), scale=PNG_SCALE)
+    write_if_changed(paths["png"], png)
+    write_if_changed(paths["html"], chart_page(spec, info, library, table_url).encode("utf-8"))
     info.files.update(paths)
+    info.spec = spec
     return info
+
+
+def write_if_changed(path: Path, data: bytes) -> None:
+    """Write a file only when its bytes differ, so unchanged files keep their timestamps.
+
+    Args:
+        path: The file.
+        data: Its new contents.
+    """
+    if not path.exists() or path.read_bytes() != data:
+        path.write_bytes(data)
 
 
 def write_charts(folder: Path, ctx: ChartContext) -> list[ChartInfo]:
@@ -1102,7 +1143,7 @@ def write_charts(folder: Path, ctx: ChartContext) -> list[ChartInfo]:
     for build in CHARTS.values():
         built = build(ctx)
         if built:
-            written.append(save(*built, folder, ctx.table_url()))
+            written.append(save(*built, folder, ctx.edition.edition_date, ctx.table_url()))
     keep = {p for info in written for p in info.files.values()}
     for stale in folder.glob("*.*") if folder.exists() else []:
         if stale not in keep:
@@ -1143,7 +1184,7 @@ def site_markdown(charts: list[ChartInfo], edition_id: str) -> str:
             "",
             *[f"- {line}" for line in c.lines],
             "",
-            f"[Chart image]({prefix}.png) · [Chart data (Vega-Lite)]({prefix}.json)",
+            f"[Chart image]({prefix}.png)",
             "",
         ]
     return "\n".join(lines)

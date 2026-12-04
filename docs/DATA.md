@@ -82,7 +82,7 @@ One file per edition. The edition id is the "Latest update on" date, with `-2`, 
 
 Street numbers, years, days of the month, times, route and union-local numbers, codes such as "5G", and numbers inside a company's name are not facts.
 
-## `data/entries.csv`
+## `docs/data/entries.csv`
 
 One row per company ever listed, built from every edition. Values come from the latest edition the company appears in.
 
@@ -98,9 +98,9 @@ One row per company ever listed, built from every edition. Values come from the 
 | `expected_date`, `reason` | As above |
 | `warn_notice`, `text` | As above |
 
-## `data/companies/<slug>.md`
+## `docs/companies/<slug>.md`
 
-One profile per company: its latest details and figures, then a timeline of every edition it appeared in, with word-level changes. Entries whose company name changed between editions keep one profile. `README.md` in that folder lists them all.
+One profile per company: its latest details and figures, then a timeline of every edition it appeared in, with word-level changes. Entries whose company name changed between editions keep one profile. `index.md` in that folder lists them all.
 
 ## `data/graph.json`
 
