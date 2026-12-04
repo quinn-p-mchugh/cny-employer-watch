@@ -463,7 +463,7 @@
   {
    "id": "company:lockheed-martin",
    "type": "company",
-   "label": "LOCKHEED MARTIN’S",
+   "label": "LOCKHEED MARTIN",
    "profile": "companies/lockheed-martin.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"

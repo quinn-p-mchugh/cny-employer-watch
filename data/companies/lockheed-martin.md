@@ -1,6 +1,6 @@
-# LOCKHEED MARTIN’S
+# LOCKHEED MARTIN
 
-Summary line: **LOCKHEED MARTIN’S** (Salina, Onondaga): 200 jobs; at least 70 jobs; 2,670 people
+Summary line: **LOCKHEED MARTIN** (Salina, Onondaga): 200 jobs; at least 70 jobs; 2,670 people
 
 - **Category:** Manufacturing
 - **Town:** Salina
