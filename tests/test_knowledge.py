@@ -55,3 +55,17 @@ def test_real_edition_profiles(nov2026):
     tracks = track_companies([nov2026])
     assert len(tracks) == len(nov2026.entries)
     assert len({t.slug for t in tracks}) == len(tracks)
+
+
+def test_profiles_are_published_on_the_site(tmp_path):
+    from cew.knowledge import profile_slugs
+
+    (tmp_path / "docs").mkdir()
+    tracks = write_knowledge(tmp_path, SiteInfo("owner/repo"), three_editions())
+    page = (tmp_path / "docs" / "companies" / "acme.md").read_text()
+    assert page.startswith('---\ntitle: "ACME INC"\n---')
+    assert "### [2026-11-23 (Test 2026)](../editions/2026-11-23.html)" in page
+    assert "https://github.com/owner/repo/blob/main/data/companies/acme.md" in page
+    index = (tmp_path / "docs" / "companies" / "index.md").read_text()
+    assert "- [ACME INC](acme.html) (last listed 2026-12-17)" in index
+    assert profile_slugs(tracks)["2026-12-17"] == {"ACME INC": "acme"}

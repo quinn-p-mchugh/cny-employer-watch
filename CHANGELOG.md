@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 (2026-12-04)
+
+### Added
+
+- Drill-down: every chart bar and point links to the employer table filtered to match, or to the employer's profile. Each chart page lists the same links as text for keyboard and screen-reader users.
+- Company profile pages on the site (`docs/companies/`), linked from charts and the table.
+- The table reads filters and sort order from its link and keeps the link in step; new filters for town, reason given and status since the last edition.
+- A dashed "today" line on timelines; "date passed" markers follow it.
+- `config/names.toml`: possessive rule and name corrections.
+
+### Changed
+
+- Chart pages load the chart library from the site (`docs/charts/vendor/`), not an outside server.
+- "LOCKHEED MARTIN'S plant" now gives the company name "LOCKHEED MARTIN".
+
 ## 0.4.0 (2026-12-01)
 
 ### Added

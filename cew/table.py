@@ -13,6 +13,7 @@ import html
 from pathlib import Path
 
 from cew.charts import jobs_added, jobs_lost
+from cew.compare import Comparison
 from cew.events import stage_label
 from cew.models import Edition, Entry, Section
 from cew.newsletter.select import context_sentence, named_roles
@@ -36,11 +37,18 @@ def _jobs(entry: Entry) -> tuple[int, str]:
     return n, (f"{n:,} new" if n else "")
 
 
-def row_html(entry: Entry) -> str:
+def reason_theme_label(entry: Entry) -> str:
+    """The reason theme as the reasons chart labels it, or "" if no reason is given."""
+    return entry.reason_theme or ("Other reason" if entry.reason else "")
+
+
+def row_html(entry: Entry, status: str = "", profile: str = "") -> str:
     """One table row, with data attributes for filtering and sorting.
 
     Args:
         entry: An entry.
+        status: "New", "Updated" or "Listed" since the last edition, or "".
+        profile: Link to the employer's profile page, or "".
 
     Returns:
         The row's HTML.
@@ -60,10 +68,15 @@ def row_html(entry: Entry) -> str:
         "data-date": date_key,
         "data-jobs": str(jobs_key),
         "data-company": entry.company,
+        "data-town": entry.town,
+        "data-theme": reason_theme_label(entry),
+        "data-status": status,
     }
     attr_text = " ".join(f'{k}="{e(v)}"' for k, v in attrs.items())
     cells = [
-        f'<th scope="row">{e(entry.company)}</th>',
+        f'<th scope="row"><a href="{e(profile)}">{e(entry.company)}</a></th>'
+        if profile
+        else f'<th scope="row">{e(entry.company)}</th>',
         f"<td>{e(kind)}</td>",
         f'<td class="what">{e(context_sentence(entry))}'
         + (f' <span class="note">Roles: {e(roles)}.</span>' if roles else "")
@@ -128,7 +141,9 @@ SCRIPT = """
   const rows = Array.from(document.querySelectorAll("tbody tr"));
   const count = document.getElementById("count");
   const body = document.querySelector("tbody");
-  const filters = ["kind", "category", "county", "stage"];
+  const filters = ["kind", "category", "county", "town", "stage", "theme", "status"]
+    .filter(f => form[f]);
+  let sort = "";
   function apply() {
     const q = form.q.value.trim().toLowerCase();
     let shown = 0;
@@ -140,29 +155,50 @@ SCRIPT = """
       if (ok) shown++;
     }
     count.textContent = shown + " of " + rows.length + " entries shown";
+    const params = new URLSearchParams();
+    if (form.q.value.trim()) params.set("q", form.q.value.trim());
+    for (const f of filters) if (form[f].value) params.set(f, form[f].value);
+    if (form.pay.checked) params.set("pay", "yes");
+    if (sort) params.set("sort", sort);
+    const query = params.toString();
+    history.replaceState(null, "", query ? "?" + query : location.pathname);
   }
+  function sortBy(key, asc) {
+    const th = document.querySelector('thead button[data-key="' + key + '"]').closest("th");
+    document.querySelectorAll("thead th").forEach(h => h.removeAttribute("aria-sort"));
+    th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+    const numeric = key === "jobs";
+    rows.sort((a, b) => {
+      const x = a.dataset[key] || "", y = b.dataset[key] || "";
+      if (!x && y) return 1;
+      if (x && !y) return -1;
+      const c = numeric ? Number(x) - Number(y) : x.localeCompare(y);
+      return asc ? c : -c;
+    });
+    rows.forEach(r => body.appendChild(r));
+    sort = key + (asc ? "-asc" : "-desc");
+  }
+  // Filters and sort can come from the link, so charts can open a filtered view.
+  const given = new URLSearchParams(location.search);
+  if (given.get("q")) form.q.value = given.get("q");
+  for (const f of filters) {
+    const v = given.get(f);
+    if (v && Array.from(form[f].options).some(o => o.value === v)) form[f].value = v;
+  }
+  form.pay.checked = given.get("pay") === "yes";
+  const wanted = /^(company|kind|stage|category|jobs|date)-(asc|desc)$/.exec(given.get("sort") || "");
+  if (wanted) sortBy(wanted[1], wanted[2] === "asc");
   form.addEventListener("input", apply);
   form.addEventListener("submit", e => e.preventDefault());
   form.addEventListener("reset", () => setTimeout(apply));
   for (const button of document.querySelectorAll("thead button")) {
     button.addEventListener("click", () => {
-      const th = button.closest("th");
-      const key = button.dataset.key;
-      const asc = th.getAttribute("aria-sort") !== "ascending";
-      document.querySelectorAll("thead th").forEach(h => h.removeAttribute("aria-sort"));
-      th.setAttribute("aria-sort", asc ? "ascending" : "descending");
-      const numeric = key === "jobs";
-      rows.sort((a, b) => {
-        const x = a.dataset[key] || "", y = b.dataset[key] || "";
-        if (!x && y) return 1;
-        if (x && !y) return -1;
-        const c = numeric ? Number(x) - Number(y) : x.localeCompare(y);
-        return asc ? c : -c;
-      });
-      rows.forEach(r => body.appendChild(r));
-      count.textContent = count.textContent;
+      const asc = button.closest("th").getAttribute("aria-sort") !== "ascending";
+      sortBy(button.dataset.key, asc);
+      apply();
     });
   }
+  form.addEventListener("reset", () => { sort = ""; });
   apply();
 })();
 """
@@ -175,17 +211,46 @@ def _sort_header(label: str, key: str | None) -> str:
     return f'<th scope="col"><button type="button" data-key="{key}">{label}</button></th>'
 
 
-def table_page(edition: Edition, back_link: str) -> str:
+def entry_statuses(edition: Edition, comparison: Comparison | None) -> dict[str, str]:
+    """Each entry's status since the last edition: "New", "Updated" or "Listed".
+
+    Args:
+        edition: The edition.
+        comparison: Its comparison with the previous edition, or None.
+
+    Returns:
+        Entry key to status; empty for a first edition, which has nothing to compare.
+    """
+    if comparison is None or comparison.baseline:
+        return {}
+    added, changed = set(comparison.added), set(comparison.changed)
+    return {e.key: "New" if e.key in added else "Updated" if e.key in changed else "Listed" for e in edition.entries}
+
+
+def table_page(
+    edition: Edition, back_link: str, comparison: Comparison | None = None, profiles: dict[str, str] | None = None
+) -> str:
     """Build the page.
 
     Args:
         edition: The edition.
         back_link: Relative link to the edition's report page.
+        comparison: The edition compared with the previous one, for the status filter.
+        profiles: Entry key to company profile slug, for links on employer names.
 
     Returns:
         A complete HTML document.
     """
+    profiles = profiles or {}
+    statuses = entry_statuses(edition, comparison)
     entries = [e for e in edition.entries if e.section is not Section.LABOR_DISPUTES]
+    towns = sorted({e.town for e in entries if e.town})
+    themes = sorted({reason_theme_label(e) for e in entries if reason_theme_label(e)})
+    status_filter = (
+        f'<label>Since last edition<select name="status">{_options(["New", "Updated", "Listed"])}</select></label>'
+        if statuses
+        else ""
+    )
     cats = sorted({e.category for e in entries if e.category})
     counties = sorted({e.county or "Not stated" for e in entries})
     stages = sorted({stage_label(e.stage) for e in entries if e.stage})
@@ -196,7 +261,10 @@ def table_page(edition: Edition, back_link: str) -> str:
             ("Industry", "category"), ("Place", None), ("Jobs (as stated)", "jobs"), ("Pay", None), ("Date", "date"),
         ]
     )  # fmt: skip
-    rows = "\n".join(row_html(e) for e in entries)
+    rows = "\n".join(
+        row_html(e, statuses.get(e.key, ""), f"../companies/{profiles[e.key]}.html" if e.key in profiles else "")
+        for e in entries
+    )
     title = f"{PAGE_TITLE}: {edition.edition_month} edition"
     return f"""<!doctype html>
 <html lang="en">
@@ -208,7 +276,9 @@ def table_page(edition: Edition, back_link: str) -> str:
 </head>
 <body>
 <main>
-<p><a href="{html.escape(back_link)}">Back to the {html.escape(edition.edition_month)} report</a></p>
+<p><a href="{html.escape(back_link)}#charts">Back to the charts</a> ·
+<a href="{html.escape(back_link)}">{html.escape(edition.edition_month)} report</a> ·
+<a href="../companies/">All company profiles</a></p>
 <h1>{html.escape(title)}</h1>
 <p>Every opening and closing in NYS DOL's report updated {html.escape(edition.edition_date)}.
 Search, filter and sort to find the employers that matter to you. Figures are as the report states them;
@@ -218,7 +288,10 @@ many entries give none.</p>
 <label>Type<select name="kind">{_options(["Opening", "Closing"])}</select></label>
 <label>Industry<select name="category">{_options(cats)}</select></label>
 <label>County<select name="county">{_options(counties)}</select></label>
+<label>Town<select name="town">{_options(towns)}</select></label>
 <label>Stage<select name="stage">{_options(stages)}</select></label>
+<label>Reason given<select name="theme">{_options(themes)}</select></label>
+{status_filter}
 <label class="check"><input type="checkbox" name="pay"> Pay stated</label>
 <button type="reset">Clear filters</button>
 </form>
@@ -252,12 +325,16 @@ def table_link(edition_id: str) -> str:
     return f"**[Search, filter and sort every employer in this edition](../tables/{edition_id}.html)**\n\n"
 
 
-def write_table(docs: Path, edition: Edition) -> Path:
+def write_table(
+    docs: Path, edition: Edition, comparison: Comparison | None = None, profiles: dict[str, str] | None = None
+) -> Path:
     """Write an edition's table page.
 
     Args:
         docs: The `docs/` folder.
         edition: The edition.
+        comparison: Its comparison with the previous edition, for the status filter.
+        profiles: Entry key to company profile slug.
 
     Returns:
         The page's path.
@@ -265,5 +342,6 @@ def write_table(docs: Path, edition: Edition) -> Path:
     folder = docs / "tables"
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{edition.edition_id}.html"
-    path.write_text(table_page(edition, f"../editions/{edition.edition_id}.html"), encoding="utf-8")
+    page = table_page(edition, f"../editions/{edition.edition_id}.html", comparison, profiles)
+    path.write_text(page, encoding="utf-8")
     return path

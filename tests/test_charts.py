@@ -134,3 +134,61 @@ def test_table_page(nov2026):
     assert '<th scope="row">TTM TECHNOLOGIES</th>' in page
     assert "<script src" not in page and "<link" not in page  # self-contained
     assert "—" not in page
+
+
+def test_bars_link_to_the_filtered_table_and_profiles(nov_charts):
+    from cew.charts import drill_links
+
+    sectors = drill_links(json.loads(nov_charts["sectors"].files["json"].read_text()))
+    assert ("Manufacturing: 19 openings", "../../tables/2026-11-23.html?category=Manufacturing&kind=Opening") in sectors
+    assert any("sort=jobs-desc" in url for _, url in sectors)
+    assert all(not text.endswith(": 0 openings") for text, _ in sectors)  # empty bars have no link
+    towns = dict(drill_links(json.loads(nov_charts["towns"].files["json"].read_text())))
+    assert towns["Syracuse: 17 openings"] == "../../tables/2026-11-23.html?town=Syracuse&kind=Opening"
+
+
+def test_employer_marks_link_to_profiles(nov2026, tmp_path):
+    from cew.charts import drill_links
+
+    ctx = ChartContext([nov2026], compare_editions(None, nov2026), profiles={"NOVANTA CORPORATION": "novanta"})
+    charts = {c.name: c for c in write_charts(tmp_path, ctx)}
+    links = dict(drill_links(json.loads(charts["layoffs"].files["json"].read_text())))
+    assert "../../companies/novanta.html" in links.values()
+    # Without a profile, an employer links to the table searched for its name.
+    assert any("?q=PIEDMONT+AIRLINES" in url for url in links.values())
+
+
+def test_chart_page_is_self_contained_keyboard_friendly_and_opens_links_in_the_page(nov_charts):
+    page = nov_charts["sectors"].files["html"].read_text()
+    assert '<script src="../vendor/vega-' in page and "cdn.jsdelivr" not in page
+    assert 'loader: {target: "_top"}' in page
+    assert "<details><summary>Show the employers behind each bar or point</summary>" in page
+    assert '<a href="../../tables/2026-11-23.html?category=Manufacturing&amp;kind=Opening" target="_top">' in page
+    assert "<noscript><img" in page
+
+
+def test_shared_library_is_written_once(nov_charts):
+    folder = nov_charts["sectors"].files["html"].parent.parent / "vendor"
+    files = list(folder.glob("vega-*.js"))
+    assert len(files) == 1 and "vegaEmbed" in files[0].read_text()[-400:]
+
+
+def test_timelines_have_a_today_line_and_work_out_passed_dates_when_drawn(nov_charts):
+    spec = nov_charts["projects"].files["json"].read_text()
+    assert "now()" in spec and "'Today, '" in spec
+    assert "toDate(datum.date) < now()" in spec
+    svg = vlc.vegalite_to_svg(json.loads(spec))
+    assert "Today, " in svg
+
+
+def test_table_reads_filters_from_the_link(nov2026):
+    from cew.table import table_page
+
+    page = table_page(nov2026, "../editions/2026-11-23.html", profiles={"TTM TECHNOLOGIES": "ttm-technologies"})
+    for name in ("town", "theme", "stage", "category", "county", "kind"):
+        assert f'name="{name}"' in page
+    assert 'name="status"' not in page  # a first edition has nothing to compare
+    assert "new URLSearchParams(location.search)" in page and "history.replaceState" in page
+    assert '<th scope="row"><a href="../companies/ttm-technologies.html">TTM TECHNOLOGIES</a></th>' in page
+    assert 'data-theme="Owner retirement"' in page
+    assert 'href="../editions/2026-11-23.html#charts">Back to the charts' in page
