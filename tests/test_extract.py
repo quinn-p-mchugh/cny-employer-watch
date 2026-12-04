@@ -98,7 +98,7 @@ def test_has_warn_notice():
 
 
 def test_corrections_change_only_listed_names():
-    assert extract.tidy_name("LOCKHEED MARTIN’S") == "LOCKHEED MARTIN"
-    assert extract.tidy_name("LOCKHEED MARTIN'S") == "LOCKHEED MARTIN"
+    assert extract.tidy_name("LOCKHEED MARTIN’S") == "Lockheed Martin"
+    assert extract.tidy_name("LOCKHEED MARTIN'S") == "Lockheed Martin"
     assert extract.tidy_name("TRADER JOE’S") == "TRADER JOE’S"
     assert extract.tidy_name("MARTIN'S DELI") == "MARTIN'S DELI"

@@ -223,7 +223,7 @@ def tidy_name(name: str) -> str:
 
     Examples:
         >>> tidy_name("LOCKHEED MARTIN’S")
-        'LOCKHEED MARTIN'
+        'Lockheed Martin'
         >>> tidy_name("TRADER JOE’S")
         'TRADER JOE’S'
     """
