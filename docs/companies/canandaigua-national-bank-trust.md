@@ -1,31 +1,31 @@
 ---
-title: "CANANDAIGUA NATIONAL BANK & TRUST"
+title: "Canandaigua National Bank & Trust"
 ---
 
-# CANANDAIGUA NATIONAL BANK & TRUST
+# Canandaigua National Bank & Trust
 
-Summary line: **CANANDAIGUA NATIONAL BANK & TRUST** (DeWitt, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Finance and professional services
-- **Town:** DeWitt
-- **County:** Onondaga
-- **Addresses:** 6805 E. Genesee Street; 7507 Oswego Road; 333 W. Washington St.; 8065 Brewerton Road
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Canandaigua National Bank & Trust** is proposing building a 5,100-square-foot bank at 6805 E. Genesee Street in DeWitt (Onondaga Cunty). They are also looking to build a branch at 7507 Oswego Road in Clay (Onondaga County), 333 W. Washington St., Suite 130 in Syracuse (Onondaga County) and 8065 Brewerton Road in Cicero (Onondaga County). The downtown Syracuse branch is the first one to open in January 2026.
+
+## Key facts
+
+- **Industry:** Finance and professional services
+- **Where:** DeWitt, Onondaga County
+- **Address:** 6805 E. Genesee Street; 7507 Oswego Road; 333 W. Washington St.; 8065 Brewerton Road
+- **Part of the report:** Openings and expansions
 - **Stage:** Proposed
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- 5,100-square-foot (area sqft)
+- **Building size:** 5,100-square-foot
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-CANANDAIGUA NATIONAL BANK & TRUST is proposing building a 5,100-square-foot bank at 6805 E. Genesee Street in DeWitt (Onondaga Cunty). They are also looking to build a branch at 7507 Oswego Road in Clay (Onondaga County), 333 W. Washington St., Suite 130 in Syracuse (Onondaga County) and 8065 Brewerton Road in Cicero (Onondaga County). The downtown Syracuse branch is the first one to open in January 2026.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/canandaigua-national-bank-trust.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/canandaigua-national-bank-trust.md)

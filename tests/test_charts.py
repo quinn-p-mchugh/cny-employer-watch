@@ -43,19 +43,19 @@ def test_sector_scorecard_words(nov_charts):
     sectors = nov_charts["sectors"]
     assert sectors.title == "Manufacturing is adding the most jobs"
     assert sectors.lines[0].startswith("Manufacturing: 19 openings, 3 closings,")
-    assert any("MICRON TECHNOLOGY INC." in line and "left out" in line for line in sectors.lines)
+    assert any("Micron Technology Inc." in line and "left out" in line for line in sectors.lines)
     assert sectors.lines[-1] == "Many entries give no jobs figure, so jobs totals undercount."
 
 
 def test_layoffs_newest_first_and_counts(nov_charts):
     layoffs = nov_charts["layoffs"]
-    assert layoffs.title == "295 workers affected, as stated, in the 12 most recent of 21"
-    assert layoffs.lines[0] == "NOVANTA CORPORATION: March 31, 2027 · 49 workers · WARN."
+    assert layoffs.title == "295 workers affected in the 12 most recent of 21 layoffs and closings"
+    assert layoffs.lines[0] == "Novanta Corporation, March 31, 2027: 49 workers, WARN notice filed."
 
 
 def test_employers_leave_out_megaprojects_and_old_news(nov_charts):
     lines = nov_charts["employers"].lines
-    assert lines[0] == "Adding: TTM TECHNOLOGIES, 400."
+    assert lines[0] == "Adding: TTM Technologies, 400."
     assert not any(line.startswith("Adding: MICRON") or "TRAMMELL" in line for line in lines)
 
 
@@ -64,7 +64,7 @@ def test_every_mark_has_a_screen_reader_label_and_labels_are_not_read_twice(nov_
     assert 'aria-label="Manufacturing: 19 openings"' in svg
     assert "text mark" not in svg
     svg = vlc.vegalite_to_svg(nov_charts["upcoming"].spec)
-    assert 'aria-label="TRADER JOE’S: Opening soon, by the end of 2026"' in svg
+    assert 'aria-label="Trader Joe’s: Opening soon, by the end of 2026"' in svg
 
 
 def test_colors_and_text_size(nov_charts):
@@ -86,7 +86,7 @@ def test_jobs_filter():
     ctx = ChartContext([edition], compare_editions(None, edition))
     split = filter_jobs(ctx, edition.entries)
     assert [e.key for e in split.counted] == ["OK"]
-    assert split.note(5000) == "Projects over 5,000 jobs (BIG) left out; 1 older item left out"
+    assert split.note(5000) == "Projects over 5,000 jobs (Big) left out; 1 older item left out"
     assert is_recent(edition.entries[2], 2026, 1) and not is_recent(edition.entries[1], 2026, 1)
 
 
@@ -106,7 +106,7 @@ def test_changes_and_trend_appear_with_more_editions(tmp_path):
     names = [c.name for c in write_charts(tmp_path, ctx)]
     assert "changes" in names and "trend" in names
     changes = CHARTS["changes"](ctx)[1]
-    assert changes.title == "1 new, 1 updated, 1 dropped since the last edition"
+    assert changes.title == "1 new, 1 updated, 1 dropped since the last report"
 
 
 def test_stale_chart_files_are_removed(tmp_path):
@@ -132,7 +132,7 @@ def test_table_page(nov2026):
     assert page.count("<tr data-kind=") == 104
     assert '<label>Industry<select name="category">' in page
     assert 'role="status" aria-live="polite"' in page
-    assert '<th scope="row">TTM TECHNOLOGIES</th>' in page
+    assert '<th scope="row">TTM Technologies</th>' in page
     assert "<script src" not in page and "<link" not in page  # self-contained
     assert "—" not in page
 
@@ -190,7 +190,7 @@ def test_table_reads_filters_from_the_link(nov2026):
         assert f'name="{name}"' in page
     assert 'name="status"' not in page  # a first edition has nothing to compare
     assert "new URLSearchParams(location.search)" in page and "history.replaceState" in page
-    assert '<th scope="row"><a href="../companies/ttm-technologies.html">TTM TECHNOLOGIES</a></th>' in page
+    assert '<th scope="row"><a href="../companies/ttm-technologies.html">TTM Technologies</a></th>' in page
     assert 'data-theme="Owner retirement"' in page
     assert 'href="../editions/2026-11-23.html#charts">Back to the charts' in page
 

@@ -1,27 +1,28 @@
 ---
-title: "PLANET FITNESS"
+title: "Planet Fitness"
 ---
 
-# PLANET FITNESS
+# Planet Fitness
 
-Summary line: **PLANET FITNESS** (Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Fitness and recreation
-- **County:** Onondaga
-- **Addresses:** 5301 W. Genesee Street
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Planet Fitness** plans to open a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) at the end of October 2026.
+
+## Key facts
+
+- **Industry:** Fitness and recreation
+- **Where:** Onondaga County
+- **Address:** 5301 W. Genesee Street
+- **Part of the report:** Openings and expansions
 - **Stage:** Opening soon
-- **Promised date:** October 2026
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Expected:** October 2026
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-PLANET FITNESS plans to open a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) at the end of October 2026.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/planet-fitness.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/planet-fitness.md)

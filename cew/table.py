@@ -17,8 +17,9 @@ from cew.compare import Comparison
 from cew.events import stage_label
 from cew.models import Edition, Entry, Section
 from cew.newsletter.select import context_sentence, named_roles
+from cew.prose import display_name, readable_text
 
-PAGE_TITLE = "Every employer"
+PAGE_TITLE = "Every business"
 
 
 def _when(entry: Entry) -> tuple[str, str]:
@@ -67,18 +68,18 @@ def row_html(entry: Entry, status: str = "", profile: str = "") -> str:
         "data-pay": "yes" if pay else "no",
         "data-date": date_key,
         "data-jobs": str(jobs_key),
-        "data-company": entry.company,
+        "data-company": display_name(entry.company),
         "data-town": entry.town,
         "data-theme": reason_theme_label(entry),
         "data-status": status,
     }
     attr_text = " ".join(f'{k}="{e(v)}"' for k, v in attrs.items())
     cells = [
-        f'<th scope="row"><a href="{e(profile)}">{e(entry.company)}</a></th>'
+        f'<th scope="row"><a href="{e(profile)}">{e(display_name(entry.company))}</a></th>'
         if profile
-        else f'<th scope="row">{e(entry.company)}</th>',
+        else f'<th scope="row">{e(display_name(entry.company))}</th>',
         f"<td>{e(kind)}</td>",
-        f'<td class="what">{e(context_sentence(entry))}'
+        f'<td class="what">{e(readable_text(context_sentence(entry), entry))}'
         + (f' <span class="note">Roles: {e(roles)}.</span>' if roles else "")
         + (f' <span class="note">{e(entry.reason[:1].upper() + entry.reason[1:])}.</span>' if entry.reason else "")
         + "</td>",
@@ -264,7 +265,7 @@ def table_page(
         row_html(e, statuses.get(e.key, ""), f"../companies/{profiles[e.key]}.html" if e.key in profiles else "")
         for e in entries
     )
-    title = f"{PAGE_TITLE}: {edition.edition_month} edition"
+    title = f"{PAGE_TITLE} in the {edition.edition_month} report"
     return f"""<!doctype html>
 <html lang="en">
 <head>

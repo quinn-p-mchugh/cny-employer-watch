@@ -1,27 +1,27 @@
 ---
-title: "SHAKE SHACK"
+title: "Shake Shack"
 ---
 
-# SHAKE SHACK
+# Shake Shack
 
-Summary line: **SHAKE SHACK** (Cicero, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Food and drink
-- **Town:** Cicero
-- **County:** Onondaga
-- **Addresses:** 7939 Brewerton Road
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Shake Shack** fast food restaurant is proposing a new location at 7939 Brewerton Road in Cicero (Onondaga County).
+
+## Key facts
+
+- **Industry:** Food and drink
+- **Where:** Cicero, Onondaga County
+- **Address:** 7939 Brewerton Road
+- **Part of the report:** Openings and expansions
 - **Stage:** Proposed
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-SHAKE SHACK fast food restaurant is proposing a new location at 7939 Brewerton Road in Cicero (Onondaga County).
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/shake-shack.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/shake-shack.md)

@@ -1,27 +1,27 @@
 ---
-title: "THE PINK TELEGRAM"
+title: "The Pink Telegram"
 ---
 
-# THE PINK TELEGRAM
+# The Pink Telegram
 
-Summary line: **THE PINK TELEGRAM** (North Syracuse, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Retail
-- **Town:** North Syracuse
-- **County:** Onondaga
-- **Addresses:** 451 S. Main Street
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**The Pink Telegram** stationary shop opened on November 7, 2026, at 451 S. Main Street in North Syracuse (Onondaga County). The shop sells fine paper goods, journals, fountain pens, school supplies, cards, stickers and more. The shop will also host workshops and classes in card making and calligraphy.
+
+## Key facts
+
+- **Industry:** Retail
+- **Where:** North Syracuse, Onondaga County
+- **Address:** 451 S. Main Street
+- **Part of the report:** Openings and expansions
 - **Stage:** Opened
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-THE PINK TELEGRAM stationary shop opened on November 7, 2026, at 451 S. Main Street in North Syracuse (Onondaga County). The shop sells fine paper goods, journals, fountain pens, school supplies, cards, stickers and more. The shop will also host workshops and classes in card making and calligraphy.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/the-pink-telegram.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/the-pink-telegram.md)

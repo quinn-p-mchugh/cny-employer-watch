@@ -1,33 +1,33 @@
 ---
-title: "LOTTE GLOBAL"
+title: "Lotte Global"
 ---
 
-# LOTTE GLOBAL
+# Lotte Global
 
-Summary line: **LOTTE GLOBAL** (East Syracuse, Onondaga): about 70 jobs; 450-person
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Manufacturing
-- **Town:** East Syracuse
-- **County:** Onondaga
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Lotte Global**, a South Korean conglomerate, has bought the Bristol Myers Squibb pharmaceutical plant in East Syracuse (Onondaga County) for $160 million. Lotte will add about 70 jobs to the plant's 450-person workforce and invest $77 million to expand its manufacturing capacity. Lotte plans to make the East Syracuse site its North American headquarters for its new biologics business. Biologics are pharmaceutical drugs made from living organisms.
+
+## Key facts
+
+- **Industry:** Manufacturing
+- **Where:** East Syracuse, Onondaga County
+- **Part of the report:** Openings and expansions
 - **Stage:** Bought or sold
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- $160 million (money)
-- about 70 jobs (jobs new)
-- 450-person (jobs existing)
-- $77 million (money)
+- **Money:** $160 million
+- **New jobs:** about 70 jobs
+- **Current jobs:** 450-person
+- **Money:** $77 million
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-LOTTE GLOBAL, a South Korean conglomerate, has bought the Bristol Myers Squibb pharmaceutical plant in East Syracuse (Onondaga County) for $160 million. Lotte will add about 70 jobs to the plant's 450-person workforce and invest $77 million to expand its manufacturing capacity. Lotte plans to make the East Syracuse site its North American headquarters for its new biologics business. Biologics are pharmaceutical drugs made from living organisms.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/lotte-global.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/lotte-global.md)

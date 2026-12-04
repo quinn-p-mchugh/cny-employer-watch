@@ -1,8 +1,9 @@
-"""Render an edition and its comparison as a Markdown report.
+"""Write the page for one report: what it lists and what changed since the last one.
 
-Each `section_*` function returns the lines for one report section, so
-sections can be tested and reordered independently. Output must not
-contain em dashes (it is published as-is).
+This is the site's full record of a report, in plain words. Each
+`section_*` function returns the lines for one part, so parts can be
+tested and reordered on their own. Output must not contain em dashes
+(it is published as is).
 """
 
 from __future__ import annotations
@@ -13,15 +14,15 @@ from dataclasses import dataclass
 
 from cew.compare import Comparison
 from cew.models import Edition, Entry, Section
-from cew.stats import EditionStats, edition_stats
+from cew.prose import bold_name, display_name, first_sentence, join_words, long_date, readable_text
+from cew.stats import NO_COUNTY, EditionStats, edition_stats
 
 SOURCE_TITLE = "Central New York Expansions, Contractions and Labor Disputes"
-DISCLAIMER = (
-    "> Generated automatically from DOL's PDF. Counts and figures are pulled from the report's "
-    "own wording by pattern matching; they are not official employment statistics. "
-    "Check the PDF before relying on any single figure."
+ABOUT = (
+    "Figures on this page are the ones the report gives, picked out of its text automatically. "
+    "They are not official employment statistics, and many items give none. "
+    "Check the original report before relying on a single figure."
 )
-NOT_AVAILABLE = "n/a"
 UNCHANGED_RUN_LIMIT = 16
 """Unchanged stretches longer than this many words are shortened in diffs."""
 UNCHANGED_KEEP = 6
@@ -92,35 +93,77 @@ def word_diff(old: str, new: str) -> str:
     return " ".join(p for p in parts if p)
 
 
+def _where(entry: Entry) -> str:
+    """Where an item is: " in Cicero (Onondaga County)", " in Oswego County", or ""."""
+    if entry.town and entry.county:
+        return f" in {entry.town} ({entry.county} County)"
+    if entry.town or entry.county:
+        return f" in {entry.town or entry.county + ' County'}"
+    return ""
+
+
+def _facts(entry: Entry) -> list[str]:
+    """The item's key figures as short phrases."""
+    facts: list[str] = []
+    if entry.workers_affected:
+        facts.append(f"{entry.workers_affected:,} workers affected")
+    if entry.section is not Section.LAYOFFS and entry.job_mentions:
+        facts.append(join_words(entry.job_mentions[:MAX_JOB_MENTIONS]))
+    if entry.wage_mentions:
+        facts.append("pay of " + join_words(entry.wage_mentions[:MAX_WAGE_MENTIONS], "or"))
+    return facts
+
+
 def entry_line(entry: Entry) -> str:
-    """Format one entry as a single bullet's text.
+    """Describe one item in a sentence or two: name, place and the key facts.
 
     Args:
-        entry: The entry.
+        entry: The item.
 
     Returns:
-        For example "**FEDEX** (Clay, Onondaga): 22 workers affected; WARN notice".
+        For example "**FedEx** in North Syracuse (Onondaga County): 22 workers
+        affected, with a WARN notice filed. Reason given: the closing of its
+        shipping center."
     """
-    line = f"**{entry.company}**"
-    place = ", ".join(p for p in (entry.town, entry.county) if p)
-    if place:
-        line += f" ({place})"
-    candidates = [
-        (entry.workers_affected, f"{entry.workers_affected} workers affected"),
-        (entry.warn_notice, "WARN notice"),
-        (entry.union, entry.union),
-        (entry.job_mentions and entry.section is not Section.LAYOFFS, "; ".join(entry.job_mentions[:MAX_JOB_MENTIONS])),
-        (entry.wage_mentions, "; ".join(entry.wage_mentions[:MAX_WAGE_MENTIONS])),
-        (entry.reason, entry.reason),
-    ]
-    details = [text for present, text in candidates if present]
-    if details:
-        line += ": " + "; ".join(details)
-    return line
+    facts = _facts(entry)
+    sentence = f"**{display_name(entry.company)}**{_where(entry)}" + (": " + join_words(facts) if facts else "")
+    if entry.warn_notice:
+        sentence += ", with a WARN notice filed" if facts else ": a WARN notice was filed"
+    if entry.union:
+        sentence += f". Workers are represented by {entry.union}"
+    sentence += "."
+    if entry.reason:
+        sentence += f" Reason given: {entry.reason.removeprefix('due to ')}."
+    return sentence
+
+
+def entry_summary(entry: Entry) -> str:
+    """The report's own first sentence, made readable, then figures and reasons it leaves out.
+
+    Args:
+        entry: The item.
+
+    Returns:
+        For example "**Crunch Fitness** will close its gym location in the DeWitt
+        Town Center ... on September 18, 2026."
+    """
+    sentence = first_sentence(entry)
+    # Bare job counts ("200 jobs") mean little out of their sentence, so only
+    # workers affected and pay are added.
+    facts = [f for f in _facts(entry) if f.endswith("workers affected") or f.startswith("pay of ")]
+    extra = [f for f in facts if f.split(" workers")[0] not in sentence and f.removeprefix("pay of ") not in sentence]
+    if entry.warn_notice and "WARN" not in sentence:
+        extra.append("a WARN notice was filed")
+    text = bold_name(sentence, entry)
+    if extra:
+        text += f" The report also mentions {join_words(extra)}."
+    if entry.reason and entry.reason not in sentence:
+        text += f" Reason given: {entry.reason.removeprefix('due to ')}."
+    return text
 
 
 def section_header(ctx: ReportContext) -> list[str]:
-    """Title, source link, comparison note and disclaimer.
+    """Title, where the report comes from, what it is compared with, and how to read it.
 
     Args:
         ctx: Report context.
@@ -130,20 +173,26 @@ def section_header(ctx: ReportContext) -> list[str]:
     """
     cur = ctx.current
     lines = [
-        f"# {cur.edition_month} edition, updated {cur.edition_date}",
+        f"# The {cur.edition_month} report, updated {long_date(cur.edition_date)}",
         "",
-        f"Source: NYS DOL, *{SOURCE_TITLE}*. [Original PDF]({ctx.pdf_url}). {cur.pages} pages.",
+        f"This page covers the New York State Department of Labor's *{SOURCE_TITLE}* report "
+        f"([original, {cur.pages} pages]({ctx.pdf_url})).",
     ]
     if ctx.previous:
-        link = f" ([PDF]({ctx.previous_pdf_url}))." if ctx.previous_pdf_url else "."
-        lines.append(f"Compared with the edition updated {ctx.previous.edition_date}{link}")
+        link = f" ([original]({ctx.previous_pdf_url}))" if ctx.previous_pdf_url else ""
+        lines[-1] += f" It is compared with the report updated {long_date(ctx.previous.edition_date)}{link}."
     else:
-        lines.append("This is the first archived edition, so it is a baseline listing, not a comparison.")
-    return [*lines, "", DISCLAIMER, ""]
+        lines[-1] += " It is the first report in this archive, so there is nothing earlier to compare it with."
+    return [*lines, "", ABOUT, ""]
+
+
+def _with_previous(now: int, before: int | None) -> str:
+    """Write a count, with the last report's count when there is one: "83 (79 in the last report)"."""
+    return f"{now:,}" if before is None else f"{now:,} ({before:,} in the last report)"
 
 
 def section_glance(ctx: ReportContext) -> list[str]:
-    """The "At a glance" table and the labor disputes note.
+    """The main counts, as short sentences.
 
     Args:
         ctx: Report context.
@@ -153,32 +202,39 @@ def section_glance(ctx: ReportContext) -> list[str]:
     """
     s, p = ctx.stats, ctx.previous_stats
 
-    def prev(value: int | None) -> str:
-        return str(value) if p is not None else NOT_AVAILABLE
+    def prev(value_of):
+        return value_of(p) if p else None
 
-    lines = ["## At a glance", "", "| | This edition | Previous |", "|---|---|---|"]
-    for section in (Section.EXPANSIONS, Section.LAYOFFS):
-        lines.append(f"| {section.title} entries | {s.count(section)} | {prev(p.count(section) if p else None)} |")
-    lines += [
-        f"| Workers affected, as stated in layoff entries ({s.layoff_entries_with_number} of "
-        f"{s.layoff_entries} give a number) | {s.layoff_workers_stated} | "
-        f"{prev(p.layoff_workers_stated if p else None)} |",
-        f"| WARN notices mentioned | {s.warn_notices} | {prev(p.warn_notices if p else None)} |",
-        f"| Entries with possibly stale dates | {s.stale_entries} | {prev(p.stale_entries if p else None)} |",
+    lines = [
+        "## At a glance",
+        "",
+        f"- Businesses opening, growing or planning projects: "
+        f"{_with_previous(s.count(Section.EXPANSIONS), prev(lambda x: x.count(Section.EXPANSIONS)))}",
+        f"- Businesses closing or cutting jobs: "
+        f"{_with_previous(s.count(Section.LAYOFFS), prev(lambda x: x.count(Section.LAYOFFS)))}",
+        f"- Workers affected by layoffs, where the report gives a number: "
+        f"{_with_previous(s.layoff_workers_stated, prev(lambda x: x.layoff_workers_stated))} "
+        f"({s.layoff_entries_with_number} of {s.layoff_entries} layoff items give one)",
+        f"- WARN notices (the advance warning New York requires before larger layoffs): "
+        f"{_with_previous(s.warn_notices, prev(lambda x: x.warn_notices))}",
+        "- Items with a promised date that has passed: "
+        f"{_with_previous(s.stale_entries, prev(lambda x: x.stale_entries))}",
     ]
     c = ctx.comparison
     if not c.baseline:
-        lines.append(f"| New / removed / changed entries | {len(c.added)} / {len(c.removed)} / {len(c.changed)} | |")
-    note = ctx.current.labor_disputes_note or "(see entries)"
-    return [*lines, "", f"**Labor disputes / union activity:** {note}", ""]
+        lines.append(
+            f"- Since the last report: {len(c.added)} added, {len(c.changed)} updated and {len(c.removed)} dropped"
+        )
+    note = ctx.current.labor_disputes_note or "see the items below"
+    return [*lines, "", f"**Strikes and union activity:** {note}", ""]
 
 
 def section_entry_group(title: str, keys: list[str], source: Edition) -> list[str]:
-    """A list of whole entries, grouped by report section.
+    """Whole items under a heading, grouped by part of the report, with the report's own text.
 
     Args:
-        title: Heading, for example "New entries".
-        keys: Keys of the entries to list.
+        title: Heading, for example "Added since the last report".
+        keys: Keys of the items to list.
         source: Edition the keys belong to.
 
     Returns:
@@ -191,7 +247,7 @@ def section_entry_group(title: str, keys: list[str], source: Edition) -> list[st
         if group:
             lines += [f"### {section.title}", ""]
             for entry in group:
-                lines += [f"- {entry_line(entry)}", f"  > {entry.text}"]
+                lines += [f"- {entry_line(entry)}", f"  > {readable_text(entry.text, entry)}"]
             lines.append("")
     if not keys:
         lines += ["None.", ""]
@@ -199,7 +255,7 @@ def section_entry_group(title: str, keys: list[str], source: Edition) -> list[st
 
 
 def section_changed(ctx: ReportContext) -> list[str]:
-    """Entries whose wording changed, as word diffs.
+    """Items whose wording changed, showing exactly what changed.
 
     Args:
         ctx: Report context with a previous edition.
@@ -211,22 +267,22 @@ def section_changed(ctx: ReportContext) -> list[str]:
     cur, old = ctx.current.by_key(), ctx.previous.by_key() if ctx.previous else {}
     match = ctx.comparison.matches
     lines = [
-        f"## Changed entries ({len(keys)})",
+        f"## Updated since the last report ({len(keys)})",
         "",
-        "Removed words are ~~struck through~~; added words are **bold**.",
+        "Words the report removed are ~~struck through~~; words it added are **bold**.",
         "",
     ]
     for k in keys:
         before = old[match[k]]
-        renamed = f" (was **{before.company}**)" if before.company != cur[k].company else ""
-        lines.append(f"- **{cur[k].company}**{renamed}: {word_diff(before.text, cur[k].text)}")
+        renamed = f" (listed before as {display_name(before.company)})" if before.company != cur[k].company else ""
+        lines.append(f"- **{display_name(cur[k].company)}**{renamed}: {word_diff(before.text, cur[k].text)}")
     if not keys:
         lines.append("None.")
     return [*lines, ""]
 
 
 def section_moved(ctx: ReportContext) -> list[str]:
-    """Entries that moved between sections.
+    """Items that moved between parts of the report, such as from openings to closings.
 
     Args:
         ctx: Report context with a previous edition.
@@ -238,13 +294,17 @@ def section_moved(ctx: ReportContext) -> list[str]:
     if not keys or not ctx.previous:
         return []
     cur, old, match = ctx.current.by_key(), ctx.previous.by_key(), ctx.comparison.matches
-    lines = ["## Moved between sections", ""]
-    lines += [f"- **{cur[k].company}**: {old[match[k]].section.title} → {cur[k].section.title}" for k in keys]
+    lines = ["## Moved to another part of the report", ""]
+    lines += [
+        f'- **{display_name(cur[k].company)}** moved from "{old[match[k]].section.title}" '
+        f'to "{cur[k].section.title}".'
+        for k in keys
+    ]
     return [*lines, ""]
 
 
 def section_layoffs(ctx: ReportContext) -> list[str]:
-    """Every layoff and closing entry, one line each.
+    """Every layoff and closing.
 
     Args:
         ctx: Report context.
@@ -253,12 +313,12 @@ def section_layoffs(ctx: ReportContext) -> list[str]:
         Markdown lines.
     """
     lines = ["## Layoffs and closings", ""]
-    lines += [f"- {entry_line(e)}" for e in ctx.current.in_section(Section.LAYOFFS)]
+    lines += [f"- {entry_summary(e)}" for e in ctx.current.in_section(Section.LAYOFFS)]
     return [*lines, ""]
 
 
 def section_counties(ctx: ReportContext) -> list[str]:
-    """Entry counts by county and section.
+    """How many items fall in each county.
 
     Args:
         ctx: Report context.
@@ -267,17 +327,22 @@ def section_counties(ctx: ReportContext) -> list[str]:
         Markdown lines.
     """
     counts = ctx.stats.entries_by_county
-    lines = ["## Entries by county", "", "| County | Expansions | Layoffs |", "|---|---|---|"]
-    for county in sorted({county for _, county in counts}):
+    lines = [
+        "## Where the activity is",
+        "",
+        "| County | Opening or growing | Closing or cutting jobs |",
+        "|---|---|---|",
+    ]
+    for county in sorted({county for _, county in counts}, key=lambda c: (c == NO_COUNTY, c)):
+        name = "County not named" if county == NO_COUNTY else county
         lines.append(
-            f"| {county} | {counts.get((Section.EXPANSIONS, county), 0)} | "
-            f"{counts.get((Section.LAYOFFS, county), 0)} |"
+            f"| {name} | {counts.get((Section.EXPANSIONS, county), 0)} | {counts.get((Section.LAYOFFS, county), 0)} |"
         )
     return [*lines, ""]
 
 
 def section_stale(ctx: ReportContext) -> list[str]:
-    """Sentences that promise a date already past.
+    """Sentences that promise something by a date that has already passed.
 
     Args:
         ctx: Report context.
@@ -287,17 +352,20 @@ def section_stale(ctx: ReportContext) -> list[str]:
     """
     stale = [e for e in ctx.current.entries if e.stale_flags]
     lines = [
-        f"## Possibly stale wording ({len(stale)})",
+        f"## Promised dates that have passed ({len(stale)})",
         "",
-        f"Sentences that use future tense with a date before {ctx.current.edition_date}.",
+        f"These sentences say something will happen by a date before {long_date(ctx.current.edition_date)}. "
+        "The report may simply not have been updated; they are worth checking, not proof of a problem.",
         "",
     ]
-    lines += [f"- **{e.company}**: {sentence}" for e in stale for sentence in e.stale_flags]
+    lines += [
+        f"- **{display_name(e.company)}**: {readable_text(sentence, e)}" for e in stale for sentence in e.stale_flags
+    ]
     return [*lines, ""]
 
 
 def section_all_entries(ctx: ReportContext) -> list[str]:
-    """Every entry by section, for a baseline edition.
+    """Every item, by part of the report, for a first report with nothing to compare.
 
     Args:
         ctx: Report context.
@@ -305,43 +373,44 @@ def section_all_entries(ctx: ReportContext) -> list[str]:
     Returns:
         Markdown lines.
     """
-    lines = ["## All entries", ""]
+    lines = ["## Every item", ""]
     for section in Section:
         group = ctx.current.in_section(section)
         if group:
             lines += [f"### {section.title} ({len(group)})", ""]
-            lines += [f"- {entry_line(e)}" for e in group]
+            lines += [f"- {entry_summary(e)}" for e in group]
             lines.append("")
     return lines
 
 
 def section_unclassified(ctx: ReportContext) -> list[str]:
-    """Numbers that no rule in `config/facts.toml` classified.
+    """Numbers the parser could not label, for maintainers.
 
     A number here that should have been caught means a word is missing
-    from that file.
+    from `config/facts.toml`.
 
     Args:
         ctx: Report context.
 
     Returns:
-        Markdown lines, or none if every number was classified.
+        Markdown lines, or none if every number was labeled.
     """
     rows = [(e, f) for e in ctx.current.entries for f in e.facts_of("other")]
     if not rows:
         return []
     lines = [
-        f"## Unclassified numbers ({len(rows)})",
+        f"## For maintainers: numbers not recognized ({len(rows)})",
         "",
-        "Numbers the parser could not label. If one is a jobs figure, add its noun or verb to `config/facts.toml`.",
+        "The parser could not tell what these numbers count. If one is a jobs figure, "
+        "add its noun or verb to `config/facts.toml`.",
         "",
     ]
-    lines += [f'- **{e.company}**: "{f.phrase}" in: {f.sentence}' for e, f in rows]
+    lines += [f'- **{display_name(e.company)}**: "{f.phrase}", in: {readable_text(f.sentence, e)}' for e, f in rows]
     return [*lines, ""]
 
 
 def section_warnings(ctx: ReportContext) -> list[str]:
-    """Parser warnings and low-confidence entries.
+    """Problems the parser noticed, for maintainers.
 
     Args:
         ctx: Report context.
@@ -352,25 +421,25 @@ def section_warnings(ctx: ReportContext) -> list[str]:
     low = [e for e in ctx.current.entries if e.low_confidence]
     if not low and not ctx.current.warnings:
         return []
-    lines = ["## Parser warnings", ""]
+    lines = ["## For maintainers: parser warnings", ""]
     lines += [f"- {w}" for w in ctx.current.warnings]
-    lines += [f"- Low-confidence entry: {e.text[:LOW_CONFIDENCE_PREVIEW]}…" for e in low]
+    lines += [f"- No company name found in: {e.text[:LOW_CONFIDENCE_PREVIEW]}…" for e in low]
     return [*lines, ""]
 
 
 def render_report(ctx: ReportContext) -> str:
-    """Render the full report.
+    """Write the whole page.
 
     Args:
         ctx: Report context.
 
     Returns:
-        The report as Markdown.
+        The page as Markdown.
     """
     lines = section_header(ctx) + section_glance(ctx)
     if not ctx.comparison.baseline and ctx.previous:
-        lines += section_entry_group("New entries", ctx.comparison.added, ctx.current)
-        lines += section_entry_group("Removed entries", ctx.comparison.removed, ctx.previous)
+        lines += section_entry_group("Added since the last report", ctx.comparison.added, ctx.current)
+        lines += section_entry_group("Dropped since the last report", ctx.comparison.removed, ctx.previous)
         lines += section_changed(ctx) + section_moved(ctx)
     lines += section_layoffs(ctx) + section_counties(ctx) + section_stale(ctx)
     if ctx.comparison.baseline:

@@ -4,29 +4,29 @@ title: "Clinton's Ditch Co-op"
 
 # Clinton's Ditch Co-op
 
-Summary line: **Clinton's Ditch Co-op** (Cicero, Onondaga): 15 new jobs; 299 people
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Other
-- **Town:** Cicero
-- **County:** Onondaga
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Clinton's Ditch Co-op** on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.
+
+## Key facts
+
+- **Industry:** Other
+- **Where:** Cicero, Onondaga County
+- **Part of the report:** Openings and expansions
 - **Stage:** Planned
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- $41 million (money)
-- 15 new jobs (jobs new)
-- 299 people (jobs existing)
+- **Money:** $41 million
+- **New jobs:** 15 new jobs
+- **Current jobs:** 299 people
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-CLINTON'S DITCH CO-OPERATIVE CO. on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/clinton-ditch-co-operative-co.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/clinton-ditch-co-operative-co.md)

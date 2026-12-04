@@ -1,31 +1,31 @@
 ---
-title: "OSWEGO BEER PROJECT"
+title: "Oswego Beer Project"
 ---
 
-# OSWEGO BEER PROJECT
+# Oswego Beer Project
 
-Summary line: **OSWEGO BEER PROJECT** (Oswego, Oswego)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Construction and development
-- **Town:** Oswego
-- **County:** Oswego
-- **Addresses:** 246 W. Seneca Street
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+Developer Strategic Domains LLC plans to open a craft brewery called **Oswego Beer Project** at 246 W. Seneca Street in the City of Oswego (Oswego County). Empire State Development has awarded the project $500,000 in state grants and tax credits.
+
+## Key facts
+
+- **Industry:** Construction and development
+- **Where:** Oswego, Oswego County
+- **Address:** 246 W. Seneca Street
+- **Part of the report:** Openings and expansions
 - **Stage:** Opening soon
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- $500,000 (money)
+- **Money:** $500,000
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-Developer Strategic Domains LLC plans to open a craft brewery called OSWEGO BEER PROJECT at 246 W. Seneca Street in the City of Oswego (Oswego County). Empire State Development has awarded the project $500,000 in state grants and tax credits.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/oswego-beer-project.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/oswego-beer-project.md)

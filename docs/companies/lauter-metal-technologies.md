@@ -1,26 +1,26 @@
 ---
-title: "LAUTER METAL TECHNOLOGIES"
+title: "Lauter Metal Technologies"
 ---
 
-# LAUTER METAL TECHNOLOGIES
+# Lauter Metal Technologies
 
-Summary line: **LAUTER METAL TECHNOLOGIES** (Geddes, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Manufacturing
-- **Town:** Geddes
-- **County:** Onondaga
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+New signs show that **Lauter Metal Technologies** is hiring. The company was founded in 2025 and has acquired the real estate of the now-bankrupt Crucible Steel plant in the Town of Geddes (Onondaga County). Lauter is owned by a Penn Yan-based (Yates County) company that specializes in manufacturing screws, fasteners and other steel products.
+
+## Key facts
+
+- **Industry:** Manufacturing
+- **Where:** Geddes, Onondaga County
+- **Part of the report:** Openings and expansions
 - **Stage:** Hiring
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-New signs show that LAUTER METAL TECHNOLOGIES is hiring. The company was founded in 2025 and has acquired the real estate of the now-bankrupt Crucible Steel plant in the Town of Geddes (Onondaga County). Lauter is owned by a Penn Yan-based (Yates County) company that specializes in manufacturing screws, fasteners and other steel products.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/lauter-metal-technologies.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/lauter-metal-technologies.md)

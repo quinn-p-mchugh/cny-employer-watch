@@ -1,28 +1,28 @@
 ---
-title: "SPAGHETTI WAREHOUSE"
+title: "Spaghetti Warehouse"
 ---
 
-# SPAGHETTI WAREHOUSE
+# Spaghetti Warehouse
 
-Summary line: **SPAGHETTI WAREHOUSE** (Syracuse, Onondaga): due to rising costs and economic challenges
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Food and drink
-- **Town:** Syracuse
-- **County:** Onondaga
-- **Addresses:** 689 N. Clinton Street
-- **Section:** Layoffs, Closings
+## What the latest report says
+
+**Spaghetti Warehouse** restaurant at 689 N. Clinton Street in Syracuse (Onondaga County) closed on December 31, 2025, due to rising costs and economic challenges.
+
+## Key facts
+
+- **Industry:** Food and drink
+- **Where:** Syracuse, Onondaga County
+- **Address:** 689 N. Clinton Street
+- **Part of the report:** Layoffs and closings
 - **Stage:** Closed
 - **Reason given:** due to rising costs and economic challenges
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Layoffs, Closings
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-SPAGHETTI WAREHOUSE restaurant at 689 N. Clinton Street in Syracuse (Onondaga County) closed on December 31, 2025, due to rising costs and economic challenges.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/spaghetti-warehouse.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/spaghetti-warehouse.md)

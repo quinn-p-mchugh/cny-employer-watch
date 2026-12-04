@@ -1,27 +1,27 @@
 ---
-title: "LIMP LIZARD ROADSIDE CANTINA"
+title: "Limp Lizard Roadside Cantina"
 ---
 
-# LIMP LIZARD ROADSIDE CANTINA
+# Limp Lizard Roadside Cantina
 
-Summary line: **LIMP LIZARD ROADSIDE CANTINA** (North Syracuse, Onondaga): due to constant staffing shortages
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Food and drink
-- **Town:** North Syracuse
-- **County:** Onondaga
-- **Section:** Layoffs, Closings
+## What the latest report says
+
+**Limp Lizard Roadside Cantina** closed its North Main Street barbeque restaurant in North Syracuse (Onondaga County) on May 21, 2026, due to constant staffing shortages.
+
+## Key facts
+
+- **Industry:** Food and drink
+- **Where:** North Syracuse, Onondaga County
+- **Part of the report:** Layoffs and closings
 - **Stage:** Closed
 - **Reason given:** due to constant staffing shortages
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Layoffs, Closings
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-LIMP LIZARD ROADSIDE CANTINA closed its North Main Street barbeque restaurant in North Syracuse (Onondaga County) on May 21, 2026, due to constant staffing shortages.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/limp-lizard-roadside-cantina.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/limp-lizard-roadside-cantina.md)

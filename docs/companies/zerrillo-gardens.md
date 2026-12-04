@@ -1,35 +1,35 @@
 ---
-title: "ZERRILLO GARDENS"
+title: "Zerrillo Gardens"
 ---
 
-# ZERRILLO GARDENS
+# Zerrillo Gardens
 
-Summary line: **ZERRILLO GARDENS** (East Syracuse, Onondaga): 10 workers affected; due to the retirement of its owners
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Agriculture
-- **Town:** East Syracuse
-- **County:** Onondaga
-- **Addresses:** 7581 East Taft Road
-- **Section:** Layoffs, Closings
+## What the latest report says
+
+**Zerrillo Gardens** nursery at 7581 East Taft Road in East Syracuse (Onondaga County) will close its 21 greenhouses in mid-July 2026, due to the retirement of its owners. At its busiest time, the nursery operates with 10 staff members.
+
+## Key facts
+
+- **Industry:** Agriculture
+- **Where:** East Syracuse, Onondaga County
+- **Address:** 7581 East Taft Road
+- **Part of the report:** Layoffs and closings
 - **Stage:** Closing
 - **Reason given:** due to the retirement of its owners
-- **Workers affected (as stated):** 10
-- **Promised date:** July 2026
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Workers affected:** 10
+- **Expected:** July 2026
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- 21 greenhouses (locations)
-- 10 staff members (jobs existing)
+- **Locations:** 21 greenhouses
+- **Current jobs:** 10 staff members
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Layoffs, Closings
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-ZERRILLO GARDENS nursery at 7581 East Taft Road in East Syracuse (Onondaga County) will close its 21 greenhouses in mid-July 2026, due to the retirement of its owners. At its busiest time, the nursery operates with 10 staff members.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/zerrillo-gardens.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/zerrillo-gardens.md)

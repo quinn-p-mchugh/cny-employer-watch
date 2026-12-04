@@ -1,28 +1,28 @@
 ---
-title: "ST. JOSEPH’S HEALTH ORTHOPEDIC AND SPINE CARE"
+title: "St. Joseph’s Health Orthopedic and Spine Care"
 ---
 
-# ST. JOSEPH’S HEALTH ORTHOPEDIC AND SPINE CARE
+# St. Joseph’s Health Orthopedic and Spine Care
 
-Summary line: **ST. JOSEPH’S HEALTH ORTHOPEDIC AND SPINE CARE** (Fayetteville, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Health care
-- **Town:** Fayetteville
-- **County:** Onondaga
-- **Addresses:** 4000 Medical Center Drive
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**St. Joseph’s Health Orthopedic and Spine Care** practice will open on December 1, 2025, at the Northeast Medical Center, suite 115, 4000 Medical Center Drive in Fayetteville (Onondaga County).
+
+## Key facts
+
+- **Industry:** Health care
+- **Where:** Fayetteville, Onondaga County
+- **Address:** 4000 Medical Center Drive
+- **Part of the report:** Openings and expansions
 - **Stage:** Opening soon
-- **Promised date:** December 1, 2025
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Expected:** December 1, 2025
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-ST. JOSEPH'S HEALTH ORTHOPEDIC AND SPINE CARE practice will open on December 1, 2025, at the Northeast Medical Center, suite 115, 4000 Medical Center Drive in Fayetteville (Onondaga County).
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/st-joseph-health-orthopedic-and-spine-care.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/st-joseph-health-orthopedic-and-spine-care.md)

@@ -4,31 +4,31 @@ title: "FedEx"
 
 # FedEx
 
-Summary line: **FedEx** (North Syracuse, Onondaga): 22 workers affected; WARN notice; due to the closing of its shipping center
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Logistics and transportation
-- **Town:** North Syracuse
-- **County:** Onondaga
-- **Addresses:** 6313 Running Ridge Road
-- **Section:** Layoffs, Closings
+## What the latest report says
+
+**FedEx** filed a WARN notice with the state due to the closing of its shipping center at 6313 Running Ridge Road in North Syracuse (Onondaga County) between August 3, 2026 and August 28, 2026. Twenty-two workers are impacted at the site. The business is offering impacted employees severance packages or chances to relocate in the company. The company is in the process of consolidating and restructuring its business.
+
+## Key facts
+
+- **Industry:** Logistics and transportation
+- **Where:** North Syracuse, Onondaga County
+- **Address:** 6313 Running Ridge Road
+- **Part of the report:** Layoffs and closings
 - **Stage:** Layoffs
 - **Reason given:** due to the closing of its shipping center
-- **Workers affected (as stated):** 22
-- **WARN notice:** yes
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Workers affected:** 22
+- **WARN notice filed:** yes
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- Twenty-two workers (jobs lost)
+- **Jobs lost or affected:** Twenty-two workers
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Layoffs, Closings
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-FEDEX filed a WARN notice with the state due to the closing of its shipping center at 6313 Running Ridge Road in North Syracuse (Onondaga County) between August 3, 2026 and August 28, 2026. Twenty-two workers are impacted at the site. The business is offering impacted employees severance packages or chances to relocate in the company. The company is in the process of consolidating and restructuring its business.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/fedex.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/fedex.md)

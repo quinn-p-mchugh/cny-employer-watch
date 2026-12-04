@@ -1,32 +1,33 @@
 ---
-title: "AQUARIUM"
+title: "Aquarium"
 ---
 
-# AQUARIUM
+# Aquarium
 
-Summary line: **AQUARIUM** (Onondaga): hundreds of construction jobs
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Hotels and tourism
-- **County:** Onondaga
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+Onondaga County Executive Ryan McMahon proposed building an $85 million **Aquarium** at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Work on the foundation began in May 2024 and the aquarium is slated to open in fall 2026. The 80,000-square-foot aquarium will create hundreds of construction jobs and permanent jobs. ZoOceanarium is the company that will run the aquarium for the county.
+
+## Key facts
+
+- **Industry:** Hotels and tourism
+- **Where:** Onondaga County
+- **Part of the report:** Openings and expansions
 - **Stage:** Proposed
-- **Promised date:** fall 2026
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Expected:** fall 2026
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- $85 million (money)
-- 80,000-square-foot (area sqft)
-- hundreds of construction jobs (jobs new)
+- **Money:** $85 million
+- **Building size:** 80,000-square-foot
+- **New jobs:** hundreds of construction jobs
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-Onondaga County Executive Ryan McMahon proposed building an $85 million AQUARIUM at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Work on the foundation began in May 2024 and the aquarium is slated to open in fall 2026. The 80,000-square-foot aquarium will create hundreds of construction jobs and permanent jobs. ZoOceanarium is the company that will run the aquarium for the county.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/aquarium.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/aquarium.md)

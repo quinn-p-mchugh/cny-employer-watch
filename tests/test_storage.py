@@ -58,7 +58,7 @@ def test_site_index_and_feed():
     site = SiteInfo("owner/repo")
     eds = [make_edition("2026-11-23", []), make_edition("2026-12-17", [])]
     index = index_markdown(site, eds)
-    assert index.index("updated 2026-12-17]") < index.index("updated 2026-11-23]")
+    assert index.index("updated December 17, 2026]") < index.index("updated November 23, 2026]")
     feed = feed_xml(site, eds, {"2026-12-17": "summary & more"}, datetime(2026, 12, 17, tzinfo=UTC))
     assert "https://owner.github.io/repo/editions/2026-12-17.html" in feed
     assert "summary &amp; more" in feed

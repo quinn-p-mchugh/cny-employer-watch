@@ -1,30 +1,31 @@
 ---
-title: "AMAZON"
+title: "Amazon"
 ---
 
-# AMAZON
+# Amazon
 
-Summary line: **AMAZON** (Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Logistics and transportation
-- **County:** Onondaga
-- **Addresses:** 7526 and 7546 Morgan Road
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Amazon** is proposing to build another warehouse in Onondaga County at 7526 and 7546 Morgan Road in Clay. It would be about 234,000 square feet. The company would use the new building to ship household goods items using independently contracted delivery vans instead of Amazon trucks. The town of Clay planning board is currently reviewing the application.
+
+## Key facts
+
+- **Industry:** Logistics and transportation
+- **Where:** Onondaga County
+- **Address:** 7526 and 7546 Morgan Road
+- **Part of the report:** Openings and expansions
 - **Stage:** Proposed
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- about 234,000 square feet (area sqft)
+- **Building size:** about 234,000 square feet
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-AMAZON is proposing to build another warehouse in Onondaga County at 7526 and 7546 Morgan Road in Clay. It would be about 234,000 square feet. The company would use the new building to ship household goods items using independently contracted delivery vans instead of Amazon trucks. The town of Clay planning board is currently reviewing the application.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/amazon.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/amazon.md)

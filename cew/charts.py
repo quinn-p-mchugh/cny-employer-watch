@@ -49,6 +49,7 @@ from cew.compare import Comparison
 from cew.dates import latest_year
 from cew.events import pipeline_stages, stage_label
 from cew.models import Edition, Entry, Section
+from cew.prose import display_name, long_date
 
 OPENINGS_COLOR = "#257de0"
 """Blue, categorical slot 1. 3.9:1 on white."""
@@ -200,10 +201,12 @@ def plural(n: int, word: str) -> str:
         The phrase.
 
     Examples:
-        >>> plural(1, "closing"), plural(0, "closing")
-        ('1 closing', '0 closings')
+        >>> plural(1, "closing"), plural(0, "closing"), plural(2, "business")
+        ('1 closing', '0 closings', '2 businesses')
     """
-    return f"{n} {word}" if n == 1 else f"{n} {word}s"
+    if n == 1:
+        return f"{n} {word}"
+    return f"{n} {word}es" if word.endswith("s") else f"{n} {word}s"
 
 
 def _kind(section: Section) -> str:
@@ -216,8 +219,8 @@ NAME_CHARS = 30
 
 
 def _name(entry: Entry) -> str:
-    """A company name as DOL prints it, cut to fit a row label."""
-    name = entry.company
+    """A company name in normal capitals, cut to fit a row label."""
+    name = display_name(entry.company)
     return name if len(name) <= NAME_CHARS else name[: NAME_CHARS - 1].rstrip(" ,") + "…"
 
 
@@ -299,7 +302,7 @@ class JobsFilter:
         """
         parts = []
         if self.megaprojects:
-            names = ", ".join(e.company for e in self.megaprojects)
+            names = ", ".join(display_name(e.company) for e in self.megaprojects)
             parts.append(f"projects over {cap:,} jobs ({names}) left out")
         if self.old:
             parts.append(f"{plural(len(self.old), 'older item')} left out")
@@ -476,10 +479,10 @@ def sectors_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
     lead = max(shown, key=lambda c: by_cat[c]["Jobs added"] - by_cat[c]["Jobs lost"])
     title = f"{lead} is adding the most jobs"
     note = jobs.note(ctx.megaproject_jobs)
-    subtitle = "Report entries and stated jobs by industry, this edition\n" + (note + "." if note else "")
+    subtitle = "Businesses and the jobs the report gives, by industry\n" + (note + "." if note else "")
     lines = [
         f"{c}: {plural(by_cat[c]['Openings'], 'opening')}, {plural(by_cat[c]['Closings'], 'closing')}, "
-        f"{by_cat[c]['Jobs added']:,} jobs added and {by_cat[c]['Jobs lost']:,} lost as stated."
+        f"{by_cat[c]['Jobs added']:,} jobs added and {by_cat[c]['Jobs lost']:,} lost."
         for c in shown
     ]
     if note:
@@ -525,8 +528,8 @@ def changes_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
 
     rows = [{"label": k, "panel": p.title, "value": tally[k][p.title], "href": link(k, p.title)}
             for k in order for p in panels]  # fmt: skip
-    title = f"{len(c.added)} new, {len(c.changed)} updated, {len(c.removed)} dropped since the last edition"
-    subtitle = f"Changes by industry since the edition updated {ctx.editions[-2].edition_date}"
+    title = f"{len(c.added)} new, {len(c.changed)} updated, {len(c.removed)} dropped since the last report"
+    subtitle = f"Changes by industry since the report of {long_date(ctx.editions[-2].edition_date)}"
     lines = [
         f"{k}: {tally[k]['New']} new, {tally[k]['Updated']} updated, {tally[k]['Dropped']} dropped." for k in order
     ]
@@ -568,7 +571,7 @@ def _timeline(
         text = f"{stage}, {e.expected_when}" + (" (date passed)" if past else "")
         rows.append({
             "label": _name(e), "date": e.expected_date, "kind": _kind(e.section), "text": text,
-            "when": f"{stage}, {e.expected_when}", "company": e.company, "href": ctx.profile_url(e),
+            "when": f"{stage}, {e.expected_when}", "company": display_name(e.company), "href": ctx.profile_url(e),
         })  # fmt: skip
     order = [r["label"] for r in rows]
     # "Date passed" and the hollow marker are worked out when the chart is
@@ -698,7 +701,7 @@ def layoffs_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
         rows.append({
             "label": _name(e), "href": ctx.profile_url(e),
             "value": n, "text": " · ".join(parts),
-            "description": f"{e.company}, {when(e)[1] or 'date not stated'}: "
+            "description": f"{display_name(e.company)}, {when(e)[1] or 'date not stated'}: "
                            f"{plural(n, 'worker') if n else 'number of workers not stated'}"
                            f"{', WARN notice filed' if e.warn_notice else ''}",
         })  # fmt: skip
@@ -706,10 +709,10 @@ def layoffs_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
     everything = len(ctx.edition.in_section(Section.LAYOFFS))
     scope = _layoffs_or_closings(len(rows))
     if len(rows) < everything:
-        scope = f"the {len(rows)} most recent of {everything}"
-    title = f"{total:,} workers affected, as stated, in {scope}"
-    subtitle = "Newest first, then entries with no date; WARN marks the state's advance layoff notice"
-    lines = [f"{r['label']}: {r['text']}." for r in rows]
+        scope = f"the {len(rows)} most recent of {everything} layoffs and closings"
+    title = f"{total:,} workers affected in {scope}"
+    subtitle = "Newest first, then those with no date; WARN marks the state's advance notice of a layoff"
+    lines = [f"{r['description']}." for r in rows]
     info = _info("layoffs", title, subtitle, lines, "Recruiters, career centers", "Bar chart")
     return _single_bars(rows, title, subtitle, CLOSINGS_COLOR), info
 
@@ -732,10 +735,9 @@ def towns_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None
              "href": ctx.table_url(town=t, kind=p.title.removesuffix("s"))} for t in shown for p in panels]  # fmt: skip
     title = f"{shown[0]} had the most openings and closings" if shown else "Openings and closings by town"
     skipped = len(_business(ctx.edition.entries)) - len(entries)
-    subtitle = f"Report entries by town, {len(shown)} busiest towns" + (
-        f"\n{plural(skipped, 'entry')} name no town" if skipped else ""
+    subtitle = f"Businesses listed in the {len(shown)} busiest towns" + (
+        f"\n{plural(skipped, 'business')} name no town" if skipped else ""
     )
-    subtitle = subtitle.replace("entrys", "entries")
     lines = [
         f"{t}: {plural(counts[(t, 'Openings')], 'opening')}, {plural(counts[(t, 'Closings')], 'closing')}."
         for t in shown
@@ -761,7 +763,7 @@ def reasons_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
     ordered = [t for t, _ in themes.most_common() if t != "Other reason"] + (
         ["Other reason"] if "Other reason" in themes else []
     )
-    examples = {t: [e.company for e in layoffs if (e.reason_theme or "Other reason") == t and e.reason]
+    examples = {t: [display_name(e.company) for e in layoffs if (e.reason_theme or "Other reason") == t and e.reason]
                 for t in ordered}  # fmt: skip
     rows = [{"label": t, "value": themes[t], "text": str(themes[t]), "href": ctx.table_url(theme=t),
              "description": f"{t}: {_layoffs_or_closings(themes[t])} ({', '.join(examples[t])})"}
@@ -793,7 +795,7 @@ def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | 
 
     def bars(entries: list[Entry], value: Callable[[Entry], int], noun: str, color: str, heading: str) -> alt.Chart:
         rows = [{"label": _name(e), "value": value(e), "text": f"{value(e):,}", "href": ctx.profile_url(e),
-                 "description": f"{e.company}: {plural(value(e), noun)}"} for e in entries]  # fmt: skip
+                 "description": f"{display_name(e.company)}: {plural(value(e), noun)}"} for e in entries]  # fmt: skip
         order = [r["label"] for r in rows]
         base = alt.Chart(alt.Data(values=rows), title=alt.TitleParams(heading, fontSize=15, anchor="start"))
         y = alt.Y("label:N", sort=order, title=None)
@@ -814,15 +816,15 @@ def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | 
     if cutting:
         parts.append(bars(cutting, jobs_lost, "lost job", CLOSINGS_COLOR, "Cutting the most jobs"))
     note = jobs.note(ctx.megaproject_jobs)
-    title = "The biggest moves, by stated jobs"
-    subtitle = "Largest stated figure per employer" + (f"\n{note}." if note else "")
+    title = "The biggest moves, by jobs added or cut"
+    subtitle = "The largest jobs figure the report gives for each business" + (f"\n{note}." if note else "")
     chart = (
         alt.vconcat(*parts)
         .properties(title=alt.TitleParams(title, subtitle=subtitle.split("\n")))
         .configure(**_theme())
     )
-    lines = [f"Adding: {e.company}, {jobs_added(e):,}." for e in adding]
-    lines += [f"Cutting: {e.company}, {jobs_lost(e):,}." for e in cutting]
+    lines = [f"Adding: {display_name(e.company)}, {jobs_added(e):,}." for e in adding]
+    lines += [f"Cutting: {display_name(e.company)}, {jobs_lost(e):,}." for e in cutting]
     if note:
         lines.append(note + ".")
     info = _info("employers", title, subtitle, lines, "Job seekers, recruiters", "Bar charts")
@@ -849,7 +851,7 @@ def counties_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | N
         for c in shown for p in panels
     ]  # fmt: skip
     title = f"{shown[0]} County had the most activity"
-    subtitle = "Report entries by county, this edition"
+    subtitle = "Businesses listed in each county"
     lines = [
         f"{c}: {plural(counts[(c, 'Openings')], 'opening')}, {plural(counts[(c, 'Closings')], 'closing')}."
         for c in shown
@@ -906,8 +908,8 @@ def trend_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None
     rows = [{"label": ed.edition_id, "panel": p.title, "value": counts[(ed.edition_id, p.title)],
              "href": f"../../editions/{ed.edition_id}.html"}
             for ed in recent for p in panels]  # fmt: skip
-    title = "Openings and closings over recent editions"
-    subtitle = "Report entries per edition, oldest first"
+    title = "Openings and closings over recent reports"
+    subtitle = "Businesses listed in each report, oldest first"
     lines = [
         f"{ed.edition_id}: {plural(counts[(ed.edition_id, 'Openings')], 'opening')}, "
         f"{plural(counts[(ed.edition_id, 'Closings')], 'closing')}."

@@ -1,31 +1,32 @@
 ---
-title: "INTERFAITH WORKS OF CENTRAL NEW YORK"
+title: "Interfaith Works of Central New York"
 ---
 
-# INTERFAITH WORKS OF CENTRAL NEW YORK
+# Interfaith Works of Central New York
 
-Summary line: **INTERFAITH WORKS OF CENTRAL NEW YORK** (Syracuse): 19 workers affected; due to cuts in federal government aid for refugee resettlement programs across the nation
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Nonprofit and social services
-- **Town:** Syracuse
-- **Section:** Layoffs, Closings
+## What the latest report says
+
+**Interfaith Works of Central New York** has laid off 19 employees due to cuts in federal government aid for refugee resettlement programs across the nation. The nonprofit agency helps refugees start a new life in Syracuse.
+
+## Key facts
+
+- **Industry:** Nonprofit and social services
+- **Where:** Syracuse
+- **Part of the report:** Layoffs and closings
 - **Stage:** Layoffs
 - **Reason given:** due to cuts in federal government aid for refugee resettlement programs across the nation
-- **Workers affected (as stated):** 19
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Workers affected:** 19
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- 19 employees (jobs lost)
+- **Jobs lost or affected:** 19 employees
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Layoffs, Closings
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-INTERFAITH WORKS OF CENTRAL NEW YORK has laid off 19 employees due to cuts in federal government aid for refugee resettlement programs across the nation. The nonprofit agency helps refugees start a new life in Syracuse.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/interfaith-works-of-central-new-york.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/interfaith-works-of-central-new-york.md)

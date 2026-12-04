@@ -1,6 +1,6 @@
 # CNY Employer Watch
 
-> Every edition of NYS DOL's Central New York Expansions, Contractions and Labor Disputes report, archived and compared: who is opening, expanding, closing and laying off. Figures are pulled from DOL's wording by pattern matching; check the original PDF before relying on one.
+> A plain guide to who is opening, growing, closing and cutting jobs in Central New York, from every New York State Department of Labor report on the region's employers. Figures are pulled from DOL's wording by pattern matching; check the original PDF before relying on one.
 
 ## Data
 

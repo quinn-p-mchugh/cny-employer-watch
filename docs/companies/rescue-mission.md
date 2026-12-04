@@ -1,33 +1,33 @@
 ---
-title: "RESCUE MISSION"
+title: "Rescue Mission"
 ---
 
-# RESCUE MISSION
+# Rescue Mission
 
-Summary line: **RESCUE MISSION** (Syracuse, Onondaga): 10 to 14 new jobs
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Retail
-- **Town:** Syracuse
-- **County:** Onondaga
-- **Addresses:** 120 Seymour Street
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+The **Rescue Mission** will build an $11 million Mission Exchange Building at 120 Seymour Street in Syracuse (Onondaga County). It will contain retail shops, storage space and offices. The project will create 10 to 14 new jobs. The new building should be completed by December 2026. The Rescue Mission provides emergency shelter, meals, housing, job training and mental health services. It also runs thrift shops across the Central New York region.
+
+## Key facts
+
+- **Industry:** Retail
+- **Where:** Syracuse, Onondaga County
+- **Address:** 120 Seymour Street
+- **Part of the report:** Openings and expansions
 - **Stage:** Planned
-- **Promised date:** December 2026
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Expected:** December 2026
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- $11 million (money)
-- 10 to 14 new jobs (jobs new)
+- **Money:** $11 million
+- **New jobs:** 10 to 14 new jobs
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-The RESCUE MISSION will build an $11 million Mission Exchange Building at 120 Seymour Street in Syracuse (Onondaga County). It will contain retail shops, storage space and offices. The project will create 10 to 14 new jobs. The new building should be completed by December 2026. The Rescue Mission provides emergency shelter, meals, housing, job training and mental health services. It also runs thrift shops across the Central New York region.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/rescue-mission.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/rescue-mission.md)

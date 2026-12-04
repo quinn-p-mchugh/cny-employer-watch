@@ -1,27 +1,27 @@
 ---
-title: "TULLY’S TENDERS"
+title: "Tully’s Tenders"
 ---
 
-# TULLY’S TENDERS
+# Tully’s Tenders
 
-Summary line: **TULLY’S TENDERS** (Clay, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Food and drink
-- **Town:** Clay
-- **County:** Onondaga
-- **Addresses:** 3547 Route 31
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Tully’s Tenders** restaurant opened on June 16, 2026, at 3547 Route 31 in Clay (Onondaga County). It specializes in chicken tenders, sandwiches, salads, rice bowls and shakes. There is a drive-thru, inside service counter and some seating available.
+
+## Key facts
+
+- **Industry:** Food and drink
+- **Where:** Clay, Onondaga County
+- **Address:** 3547 Route 31
+- **Part of the report:** Openings and expansions
 - **Stage:** Opened
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-TULLY'S TENDERS restaurant opened on June 16, 2026, at 3547 Route 31 in Clay (Onondaga County). It specializes in chicken tenders, sandwiches, salads, rice bowls and shakes. There is a drive-thru, inside service counter and some seating available.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/tully-tenders.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/tully-tenders.md)

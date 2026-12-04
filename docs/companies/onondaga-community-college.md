@@ -1,25 +1,26 @@
 ---
-title: "ONONDAGA COMMUNITY COLLEGE"
+title: "Onondaga Community College"
 ---
 
-# ONONDAGA COMMUNITY COLLEGE
+# Onondaga Community College
 
-Summary line: **ONONDAGA COMMUNITY COLLEGE** (Syracuse)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Education and childcare
-- **Town:** Syracuse
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Onondaga Community College** (OCC) held a job fair on October 3, 2026, from noon to 3:00 pm at the Whitney Applied Technology Center on its campus in Syracuse. The college is recruiting adjunct professors for the upcoming spring semester in 26 of its departments.
+
+## Key facts
+
+- **Industry:** Education and childcare
+- **Where:** Syracuse
+- **Part of the report:** Openings and expansions
 - **Stage:** Hiring
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-ONONDAGA COMMUNITY COLLEGE (OCC) held a job fair on October 3, 2026, from noon to 3:00 pm at the Whitney Applied Technology Center on its campus in Syracuse. The college is recruiting adjunct professors for the upcoming spring semester in 26 of its departments.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/onondaga-community-college.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/onondaga-community-college.md)
