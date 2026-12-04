@@ -17,6 +17,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-09-14",
+   "event_when": "September 14, 2026",
    "facts": [
     {
      "kind": "jobs_existing",
@@ -56,6 +58,8 @@
    "category": "Logistics and transportation",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "area_sqft",
@@ -91,6 +95,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_existing",
@@ -139,6 +145,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -188,6 +196,8 @@
    "category": "Hotels and tourism",
    "expected_date": "2026-12-20",
    "expected_when": "fall 2026",
+   "event_date": "2022-08-02",
+   "event_when": "August 2, 2022",
    "facts": [
     {
      "kind": "money",
@@ -249,6 +259,8 @@
    "category": "Retail",
    "expected_date": "2026-09-18",
    "expected_when": "September 18, 2026",
+   "event_date": "2026-09-18",
+   "event_when": "September 18, 2026",
    "facts": [],
    "stage": "opening_soon",
    "reason": "",
@@ -275,6 +287,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -336,6 +350,8 @@
    "category": "Food and drink",
    "expected_date": "2026-11-18",
    "expected_when": "November 18, 2026",
+   "event_date": "2026-11-18",
+   "event_when": "November 18, 2026",
    "facts": [],
    "stage": "opening_soon",
    "reason": "",
@@ -367,6 +383,8 @@
    "category": "Finance and professional services",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-01-31",
+   "event_when": "January 2026",
    "facts": [
     {
      "kind": "area_sqft",
@@ -404,6 +422,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "opening_soon",
    "reason": "",
@@ -428,6 +448,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_new",
@@ -477,6 +499,8 @@
    "category": "Agriculture",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -549,6 +573,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-10-20",
+   "event_when": "October 20, 2026",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -573,6 +599,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "proposed",
    "reason": "",
@@ -597,6 +625,8 @@
    "category": "Other",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -660,6 +690,8 @@
    "category": "Finance and professional services",
    "expected_date": "2025-12-31",
    "expected_when": "by the end of 2025",
+   "event_date": "2024-10-16",
+   "event_when": "October 16, 2024",
    "facts": [
     {
      "kind": "locations",
@@ -697,6 +729,8 @@
    "category": "Construction and development",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "approved",
    "reason": "",
@@ -721,6 +755,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_new",
@@ -760,6 +796,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "proposed",
    "reason": "",
@@ -784,6 +822,8 @@
    "category": "Manufacturing",
    "expected_date": "2025-12-31",
    "expected_when": "by 2025",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_new",
@@ -837,6 +877,8 @@
    "category": "Food and drink",
    "expected_date": "2026-09-22",
    "expected_when": "summer 2026",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "proposed",
    "reason": "",
@@ -863,6 +905,8 @@
    "category": "Hotels and tourism",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "rooms",
@@ -931,6 +975,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2023-11-30",
+   "event_when": "November 2023",
    "facts": [
     {
      "kind": "money",
@@ -1001,6 +1047,8 @@
    "category": "Fitness and recreation",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-02-16",
+   "event_when": "February 16, 2026",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -1025,6 +1073,8 @@
    "category": "Education and childcare",
    "expected_date": "2026-07-31",
    "expected_when": "July 2026",
+   "event_date": "2026-07-31",
+   "event_when": "July 2026",
    "facts": [
     {
      "kind": "jobs_new",
@@ -1066,6 +1116,8 @@
    "category": "Semiconductors and technology",
    "expected_date": "2027-06-20",
    "expected_when": "spring 2027",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_new",
@@ -1105,6 +1157,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -1131,6 +1185,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "area_sqft",
@@ -1166,6 +1222,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2023-07-31",
+   "event_when": "July 2023",
    "facts": [],
    "stage": "acquired",
    "reason": "",
@@ -1190,6 +1248,8 @@
    "category": "Manufacturing",
    "expected_date": "2025-03-31",
    "expected_when": "March 2025",
+   "event_date": "2025-03-31",
+   "event_when": "March 2025",
    "facts": [
     {
      "kind": "money",
@@ -1264,6 +1324,8 @@
    "category": "Hotels and tourism",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "rooms",
@@ -1309,6 +1371,8 @@
    "category": "Semiconductors and technology",
    "expected_date": "2025-12-31",
    "expected_when": "by 2025",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_existing",
@@ -1363,6 +1427,8 @@
    "category": "Construction and development",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2024-05-31",
+   "event_when": "May 2024",
    "facts": [
     {
      "kind": "contracts",
@@ -1450,6 +1516,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_new",
@@ -1497,6 +1565,8 @@
    "category": "Manufacturing",
    "expected_date": "2026-07-31",
    "expected_when": "July 2026",
+   "event_date": "2022-02-28",
+   "event_when": "February 28, 2022",
    "facts": [
     {
      "kind": "money",
@@ -1592,6 +1662,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "hiring",
    "reason": "",
@@ -1616,6 +1688,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2025-02-07",
+   "event_when": "February 7, 2025",
    "facts": [
     {
      "kind": "money",
@@ -1687,6 +1761,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -1709,7 +1785,7 @@
      "sentence": "Lotte will add about 70 jobs to the plant's 450-person workforce and invest $77 million to expand its manufacturing capacity."
     },
     {
-     "kind": "jobs_new",
+     "kind": "jobs_existing",
      "value": 450.0,
      "value_max": null,
      "qualifier": "",
@@ -1758,6 +1834,8 @@
    "category": "Construction and development",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_new",
@@ -1797,6 +1875,8 @@
    "category": "Manufacturing",
    "expected_date": "2026-01-16",
    "expected_when": "January 16, 2026",
+   "event_date": "2026-01-16",
+   "event_when": "January 16, 2026",
    "facts": [
     {
      "kind": "jobs_new",
@@ -1990,6 +2070,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-10-31",
+   "event_when": "October 2026",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -2014,6 +2096,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -2040,6 +2124,8 @@
    "category": "Construction and development",
    "expected_date": "2024-08-31",
    "expected_when": "August 2024",
+   "event_date": "2024-08-31",
+   "event_when": "August 2024",
    "facts": [
     {
      "kind": "money",
@@ -2103,6 +2189,8 @@
    "category": "Education and childcare",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-10-03",
+   "event_when": "October 3, 2026",
    "facts": [
     {
      "kind": "other",
@@ -2138,6 +2226,8 @@
    "category": "Construction and development",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "rooms",
@@ -2206,6 +2296,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -2257,6 +2349,8 @@
    "category": "Construction and development",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -2296,6 +2390,8 @@
    "category": "Health care",
    "expected_date": "2026-03-02",
    "expected_when": "March 2, 2026",
+   "event_date": "2026-03-02",
+   "event_when": "March 2, 2026",
    "facts": [
     {
      "kind": "durations",
@@ -2333,6 +2429,8 @@
    "category": "Energy and utilities",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "power_mw",
@@ -2382,6 +2480,8 @@
    "category": "Fitness and recreation",
    "expected_date": "2026-10-31",
    "expected_when": "October 2026",
+   "event_date": "2026-10-31",
+   "event_when": "October 2026",
    "facts": [],
    "stage": "opening_soon",
    "reason": "",
@@ -2408,6 +2508,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-06-20",
+   "event_when": "June 20, 2026",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -2434,6 +2536,8 @@
    "category": "Hotels and tourism",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -2481,6 +2585,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "proposed",
    "reason": "",
@@ -2505,6 +2611,8 @@
    "category": "Construction and development",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -2567,6 +2675,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-10-31",
+   "event_when": "October 2026",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -2591,6 +2701,8 @@
    "category": "Semiconductors and technology",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "power_mw",
@@ -2638,6 +2750,8 @@
    "category": "Retail",
    "expected_date": "2026-12-31",
    "expected_when": "December 2026",
+   "event_date": "2026-12-31",
+   "event_when": "December 2026",
    "facts": [
     {
      "kind": "money",
@@ -2689,6 +2803,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "opening_soon",
    "reason": "",
@@ -2713,6 +2829,8 @@
    "category": "Semiconductors and technology",
    "expected_date": "2028-12-31",
    "expected_when": "by the end of 2028",
+   "event_date": "2026-08-18",
+   "event_when": "August 18, 2026",
    "facts": [
     {
      "kind": "money",
@@ -2762,6 +2880,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -2845,6 +2965,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "proposed",
    "reason": "",
@@ -2871,6 +2993,8 @@
    "category": "Finance and professional services",
    "expected_date": "2026-09-22",
    "expected_when": "late summer 2026",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs",
@@ -2909,9 +3033,11 @@
    "addresses": [
     "7502 Round Pond Road"
    ],
-   "category": "Health care",
+   "category": "Semiconductors and technology",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -2995,6 +3121,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "proposed",
    "reason": "",
@@ -3021,6 +3149,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-08-12",
+   "event_when": "August 12, 2026",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -3047,6 +3177,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "proposed",
    "reason": "",
@@ -3073,6 +3205,8 @@
    "category": "Health care",
    "expected_date": "2025-12-01",
    "expected_when": "December 1, 2025",
+   "event_date": "2025-12-01",
+   "event_when": "December 1, 2025",
    "facts": [],
    "stage": "opening_soon",
    "reason": "",
@@ -3099,6 +3233,8 @@
    "category": "Retail",
    "expected_date": "2027-06-20",
    "expected_when": "spring 2027",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_new",
@@ -3136,6 +3272,8 @@
    "category": "Hotels and tourism",
    "expected_date": "2025-12-31",
    "expected_when": "in 2025",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -3188,6 +3326,8 @@
    "category": "Energy and utilities",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -3212,6 +3352,8 @@
    "category": "Construction and development",
    "expected_date": "2024-12-31",
    "expected_when": "in 2024",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -3296,6 +3438,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-07-31",
+   "event_when": "July 2026",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -3322,6 +3466,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-11-07",
+   "event_when": "November 7, 2026",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -3346,6 +3492,8 @@
    "category": "Logistics and transportation",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2019-11-30",
+   "event_when": "November 2019",
    "facts": [
     {
      "kind": "floors",
@@ -3502,6 +3650,8 @@
    "category": "Retail",
    "expected_date": "2026-12-31",
    "expected_when": "by the end of 2026",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "wage",
@@ -3552,6 +3702,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-06-22",
+   "event_when": "June 22, 2026",
    "facts": [
     {
      "kind": "money",
@@ -3659,6 +3811,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-06-16",
+   "event_when": "June 16, 2026",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -3685,6 +3839,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "money",
@@ -3758,6 +3914,8 @@
    "category": "Health care",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_new",
@@ -3818,6 +3976,8 @@
    "category": "Food and drink",
    "expected_date": "2027-06-20",
    "expected_when": "spring 2027",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "opening_soon",
    "reason": "",
@@ -3842,6 +4002,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "opened",
    "reason": "",
@@ -3866,6 +4028,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "acres",
@@ -3913,6 +4077,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_new",
@@ -3953,6 +4119,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "locations",
@@ -3990,6 +4158,8 @@
    "category": "Nonprofit and social services",
    "expected_date": "2026-06-30",
    "expected_when": "June 30, 2026",
+   "event_date": "2026-06-30",
+   "event_when": "June 30, 2026",
    "facts": [
     {
      "kind": "jobs_lost",
@@ -4040,6 +4210,8 @@
    "category": "Media and communications",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-01-26",
+   "event_when": "January 26, 2026",
    "facts": [
     {
      "kind": "jobs_existing",
@@ -4079,6 +4251,8 @@
    "category": "Retail",
    "expected_date": "2026-09-30",
    "expected_when": "September 30, 2026",
+   "event_date": "2026-09-30",
+   "event_when": "September 30, 2026",
    "facts": [],
    "stage": "closing",
    "reason": "due to challenges the location is experiencing regarding customer access",
@@ -4107,6 +4281,8 @@
    "category": "Fitness and recreation",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-09-18",
+   "event_when": "September 18, 2026",
    "facts": [],
    "stage": "closing",
    "reason": "",
@@ -4131,6 +4307,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-01-31",
+   "event_when": "January 2026",
    "facts": [],
    "stage": "closed",
    "reason": "",
@@ -4157,6 +4335,8 @@
    "category": "Logistics and transportation",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-08-03",
+   "event_when": "August 3, 2026",
    "facts": [
     {
      "kind": "jobs_lost",
@@ -4194,6 +4374,8 @@
    "category": "Manufacturing",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2025-05-08",
+   "event_when": "May 8, 2025",
    "facts": [
     {
      "kind": "jobs_lost",
@@ -4231,6 +4413,8 @@
    "category": "Nonprofit and social services",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_lost",
@@ -4270,6 +4454,8 @@
    "category": "Health care",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-03-16",
+   "event_when": "March 16, 2026",
    "facts": [
     {
      "kind": "jobs_lost",
@@ -4307,6 +4493,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-05-21",
+   "event_when": "May 21, 2026",
    "facts": [],
    "stage": "closed",
    "reason": "due to constant staffing shortages",
@@ -4331,6 +4519,8 @@
    "category": "Personal services",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-08-24",
+   "event_when": "August 24, 2026",
    "facts": [
     {
      "kind": "locations",
@@ -4388,6 +4578,8 @@
    "category": "Manufacturing",
    "expected_date": "2025-12-31",
    "expected_when": "by mid-2025",
+   "event_date": "",
+   "event_when": "",
    "facts": [
     {
      "kind": "jobs_lost",
@@ -4440,6 +4632,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "closing",
    "reason": "due to the retirement of its owner",
@@ -4466,6 +4660,8 @@
    "category": "Manufacturing",
    "expected_date": "2027-03-31",
    "expected_when": "March 31, 2027",
+   "event_date": "2027-03-31",
+   "event_when": "March 31, 2027",
    "facts": [
     {
      "kind": "jobs_lost",
@@ -4503,6 +4699,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-08-28",
+   "event_when": "August 28, 2026",
    "facts": [
     {
      "kind": "jobs_lost",
@@ -4542,6 +4740,8 @@
    "category": "Logistics and transportation",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2026-09-10",
+   "event_when": "September 10, 2026",
    "facts": [
     {
      "kind": "jobs_lost",
@@ -4581,6 +4781,8 @@
    "category": "Fitness and recreation",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "closed",
    "reason": "",
@@ -4607,6 +4809,8 @@
    "category": "Food and drink",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "2025-12-31",
+   "event_when": "December 31, 2025",
    "facts": [],
    "stage": "closed",
    "reason": "due to rising costs and economic challenges",
@@ -4631,6 +4835,8 @@
    "category": "Retail",
    "expected_date": "",
    "expected_when": "",
+   "event_date": "",
+   "event_when": "",
    "facts": [],
    "stage": "closing",
    "reason": "",
@@ -4657,6 +4863,8 @@
    "category": "Agriculture",
    "expected_date": "2026-07-31",
    "expected_when": "July 2026",
+   "event_date": "2026-07-31",
+   "event_when": "July 2026",
    "facts": [
     {
      "kind": "locations",

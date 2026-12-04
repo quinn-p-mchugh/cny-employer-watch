@@ -28,6 +28,11 @@ def kinds(text, section=EXP, company=""):
         ("The shop employs 50 workers.", EXP, [("jobs_existing", 50, None)]),
         ("The deal will retain 145 existing positions.", EXP, [("jobs_retained", 145, None)]),
         ("The firm hired 12 welders.", EXP, [("jobs_new", 12, None)]),
+        (
+            "It will add about 70 jobs to the plant's 450-person workforce.",
+            EXP,
+            [("jobs_new", 70, None), ("jobs_existing", 450, None)],
+        ),
     ],
 )
 def test_jobs_figures(text, section, expected):

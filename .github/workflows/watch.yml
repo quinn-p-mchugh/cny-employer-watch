@@ -125,6 +125,14 @@ jobs:
               echo
               grep -v '^<!-- Paste-ready' "newsletter/$id.md"
               echo
+              if [ -f "newsletter/$id-charts.md" ]; then
+                echo "<details><summary>More charts you can add (not part of the newsletter)</summary>"
+                echo
+                cat "newsletter/$id-charts.md"
+                echo
+                echo "</details>"
+                echo
+              fi
               echo "<details><summary>Notes (not part of the newsletter)</summary>"
               echo
               cat "notes-$id.md" 2>/dev/null || echo "- No notes."

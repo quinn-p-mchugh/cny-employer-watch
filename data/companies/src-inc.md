@@ -2,7 +2,7 @@
 
 Summary line: **SRC, INC.** (Cicero, Onondaga): around 950 people; 28 open jobs
 
-- **Category:** Health care
+- **Category:** Semiconductors and technology
 - **Town:** Cicero
 - **County:** Onondaga
 - **Addresses:** 7502 Round Pond Road

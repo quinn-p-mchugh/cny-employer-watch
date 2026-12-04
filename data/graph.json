@@ -1812,7 +1812,7 @@
    "target": "edition:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
-   "jobs_new_max": 450.0
+   "jobs_new_max": 70.0
   },
   {
    "source": "company:mcfarland-johnson",
@@ -2244,7 +2244,7 @@
   },
   {
    "source": "company:src-inc",
-   "target": "category:health-care",
+   "target": "category:semiconductors-and-technology",
    "type": "in_category"
   },
   {

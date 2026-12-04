@@ -71,10 +71,30 @@ allowed_names = [
 order = ["intro", "glance", "charts", "stories", "themes", "audiences", "promises"]
 
 [charts]
-# Charts to show, in order. "trend" appears once there are 3 or more
-# editions. Each image has alt text, its numbers in words underneath, and
-# a link to an interactive version on the site.
-include = ["counties", "industries", "pipeline", "trend"]
+# Charts in the draft, in order. Every chart is made for every edition and
+# shown on the site; the ones not listed here are offered at the bottom of
+# the draft issue, ready to paste in. Each has alt text, its numbers in
+# words underneath, and a link to an interactive version.
+#
+#   lead       sectors on a first edition, changes after that
+#   sectors    openings, closings and stated jobs added and lost, by industry
+#   changes    new, updated and dropped entries by industry (2nd edition on)
+#   upcoming   openings and closings due in the next months, by employer
+#   layoffs    layoffs and closings in date order, with workers affected
+#   towns      openings and closings in the busiest towns
+#   projects   projects not yet open, by promised date
+#   reasons    reasons given for layoffs and closings
+#   employers  employers adding and cutting the most jobs
+#   pipeline   projects by stage, proposed to opened
+#   counties   openings and closings by county
+#   trend      openings and closings per edition (3rd edition on)
+include = ["lead"]
+# Jobs figures above this are left out of jobs bars and named instead,
+# so one huge project does not flatten every other bar.
+megaproject_jobs = 5000
+# Jobs figures count only from entries that mention a year this recent
+# (1: this year or last), so old news DOL still carries does not inflate them.
+recent_years = 1
 
 [intro]
 enabled = true
@@ -88,11 +108,15 @@ words = 90
 #               docs/DATA.md for kinds). Leave empty for no filter.
 #   categories: only these industry categories. Leave empty for all.
 #   fields:     what each list line shows, in order. Choices: place,
-#               category, stage, reason, jobs_new, jobs_lost, jobs_existing,
+#               category, stage, role, reason, jobs_new, jobs_lost, jobs_existing,
 #               jobs_retained, wage, money, area, address, expected, warn,
 #               union, status, and context (DOL's own first sentence, shown
 #               in italics under the line).
-#   rank_by:    "jobs", "money" or "workers_affected", largest first.
+#   rank_by:    "jobs" (any jobs figure), "new_jobs", "money" or
+#               "workers_affected", largest first.
+#   group_by:   "category" to list entries under industry subheadings.
+#   max_items:  most entries for this audience (default: the one above).
+#   recent_only: true to leave out old news DOL still carries.
 
 [[audience]]
 id = "job_seekers"
@@ -103,8 +127,14 @@ focus = "who is hiring, how many people, the pay when stated, and when hiring st
 sections = ["expansions"]
 fact_kinds = ["jobs_new", "wage"]
 categories = []
-fields = ["place", "stage", "jobs_new", "wage", "expected", "status", "context"]
-rank_by = "jobs"
+fields = ["place", "stage", "role", "jobs_new", "wage", "expected", "status", "context"]
+rank_by = "new_jobs"
+# The report rarely names roles, so the list is grouped by industry and
+# readers can skip to their field. "role" shows a role when one is named.
+group_by = "category"
+max_items = 20
+# Leave out old news DOL still carries (see [charts] recent_years).
+recent_only = true
 
 [[audience]]
 id = "recruiters"

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.4.0 (2026-12-01)
+
+### Added
+
+- Charts for each audience, all made for every edition: sector scorecard, what changed, coming up, layoffs by date, towns, project timeline, reasons, employers adding and cutting jobs. `[charts] include` picks the draft's charts (default `lead`); the rest are offered in the draft issue with alt text and captions.
+- A searchable, filterable, sortable table of every entry per edition (`docs/tables/`), linked from the site and the newsletter footer.
+- Job seekers' list grouped by industry, ranked by new jobs, with named roles where the report gives them and old news left out (`group_by`, `rank_by = "new_jobs"`, `recent_only`).
+- `event_date` and `event_when` on each entry.
+
+### Changed
+
+- Jobs charts leave out projects above `megaproject_jobs` and old news (`recent_years`), and say so in the subtitle.
+- Charts show company names as DOL prints them.
+- The county and industry charts are no longer in the draft by default; the county chart stays on the site.
+
+### Fixed
+
+- "450-person workforce" and similar hyphenated sizes count as existing staff, not new jobs.
+- Defense and research firms are categorized as technology, not health care.
+
 ## 0.3.0 (2026-11-28)
 
 ### Added

@@ -26,7 +26,9 @@
 ]
 "Semiconductors and technology" = [
     "semiconductor", "chip", "chips", "memory", "software", "technology", "tech", "data center",
-    "laser", "electronics", "photonics", "defense contractor", "aerospace", "radar",
+    "laser", "electronics", "photonics", "defense contractor", "aerospace", "radar", "defense",
+    "artificial intelligence", "machine-learning", "machine learning", "drone", "research and development",
+    "air force", "pentagon", "navy", "wireless", "5g",
 ]
 "Construction and development" = [
     "construction", "developer", "development", "renovation", "redevelopment", "apartments",
