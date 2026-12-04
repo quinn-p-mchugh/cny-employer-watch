@@ -41,7 +41,7 @@ def test_every_chart_with_data_is_written(nov_charts):
 
 def test_sector_scorecard_words(nov_charts):
     sectors = nov_charts["sectors"]
-    assert sectors.title == "Manufacturing: the most jobs added, as stated"
+    assert sectors.title == "Manufacturing is adding the most jobs"
     assert sectors.lines[0].startswith("Manufacturing: 19 openings, 3 closings,")
     assert any("MICRON TECHNOLOGY INC." in line and "left out" in line for line in sectors.lines)
     assert sectors.lines[-1] == "Many entries give no jobs figure, so jobs totals undercount."

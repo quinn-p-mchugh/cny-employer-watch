@@ -1,10 +1,10 @@
 ---
-title: "COUNTRYMAX"
+title: "CountryMax"
 ---
 
-# COUNTRYMAX
+# CountryMax
 
-Summary line: **COUNTRYMAX** (Cicero, Onondaga): due to challenges the location is experiencing regarding customer access
+Summary line: **CountryMax** (Cicero, Onondaga): due to challenges the location is experiencing regarding customer access
 
 - **Category:** Retail
 - **Town:** Cicero

@@ -6,11 +6,13 @@ from collections import Counter
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from cew.charts import is_recent
 from cew.dates import split_sentences
-from cew.events import stage_label
+from cew.events import stage_headline, stage_label
 from cew.models import Entry, Section
 from cew.newsletter.select import STATUS_ORDER, Item, entry_status, model_data
 from cew.newsletter.writer import fill
+from cew.prose import display_name, join_words, long_date, place_phrase, readable_text
 
 if TYPE_CHECKING:
     from cew.newsletter.config import Settings
@@ -41,8 +43,9 @@ def story_size(entry: Entry) -> float:
 def choose_stories(inp: NewsletterInput, settings: Settings) -> list[Item]:
     """Pick the edition's top stories.
 
-    New and changed entries come first, then the largest. At least
-    `min_layoff_stories` are layoffs or closings, when any exist.
+    New and changed entries come first, then the largest. Old news DOL
+    still carries is left out. At least `min_layoff_stories` are layoffs
+    or closings, when any exist.
 
     Args:
         inp: Newsletter input.
@@ -51,7 +54,12 @@ def choose_stories(inp: NewsletterInput, settings: Settings) -> list[Item]:
     Returns:
         The stories, biggest first.
     """
-    entries = [e for e in inp.edition.entries if not settings.counties or e.county in settings.counties]
+    year = int(inp.edition.edition_date[:4])
+    entries = [
+        e
+        for e in inp.edition.entries
+        if (not settings.counties or e.county in settings.counties) and is_recent(e, year, settings.charts.recent_years)
+    ]
     items = [Item(e, entry_status(e, inp.comparison), inp.tracks.get(e.key)) for e in entries]
     items.sort(key=lambda i: (STATUS_ORDER[i.status], -story_size(i.entry)))
     count = settings.stories.count
@@ -60,35 +68,33 @@ def choose_stories(inp: NewsletterInput, settings: Settings) -> list[Item]:
     return sorted(others + layoffs, key=lambda i: -story_size(i.entry))
 
 
-def story_facts_line(entry: Entry) -> str:
-    """The plain facts under a story: place, stage and the main figures.
+def story_headline(entry: Entry) -> str:
+    """A plain headline for a story, such as "Trader Joe's plans to open in Camillus".
 
     Args:
         entry: The story's entry.
 
     Returns:
-        For example "Cortlandville, Cortland · Planned · 224 new jobs · $120 million".
+        The headline, from the stage's template in `config/events.toml`.
     """
-    figures = [f.phrase for f in entry.facts if f.is_jobs or f.kind in ("money", "wage", "area_sqft", "acres")]
-    parts = [", ".join(p for p in (entry.town, entry.county) if p), stage_label(entry.stage), *figures[:3]]
-    return " · ".join(p for p in parts if p)
+    return stage_headline(entry.stage, display_name(entry.company), place_phrase(entry))
 
 
 def fallback_story(entry: Entry) -> str:
-    """DOL's own first sentences, used when no model writes the story.
+    """The report's own first sentences, with names made readable, when no model writes the story.
 
     Args:
         entry: The story's entry.
 
     Returns:
-        The sentences, credited.
+        The sentences.
     """
     sentences = split_sentences(entry.text)[:FALLBACK_SENTENCES]
-    return "From DOL's report: " + " ".join(sentences)
+    return readable_text(" ".join(sentences), entry)
 
 
 def stories_section(inp: NewsletterInput, settings: Settings, writer: Writer, listed: set[str]) -> list[str]:
-    """The top stories.
+    """The biggest developments, each with a plain headline and a short story.
 
     Args:
         inp: Newsletter input.
@@ -102,13 +108,13 @@ def stories_section(inp: NewsletterInput, settings: Settings, writer: Writer, li
     if not settings.stories.enabled:
         return []
     stories = choose_stories(inp, settings)
-    lines = ["## Top stories", ""]
+    lines = ["## What's happening", ""]
     prompt = settings.read_prompt(settings.stories.prompt)
     for item in stories:
         e = item.entry
-        data = {**model_data(item), "text": e.text}
-        text = writer.paragraph(f"story {e.company}", prompt, data, settings.stories.words)
-        lines += [f"### {e.company}", "", text or fallback_story(e), "", f"*{story_facts_line(e)}*", ""]
+        data = {**model_data(item), "company": display_name(e.company), "text": readable_text(e.text, e)}
+        text = writer.paragraph(f"story {e.company}", prompt, data, settings.stories.words) or fallback_story(e)
+        lines += [f"### {story_headline(e)}", "", text, ""]
         if not settings.repeat_companies:
             listed.add(e.key)
     return lines
@@ -120,7 +126,7 @@ def _counts(entries: list[Entry], attr: str) -> dict[str, int]:
 
 
 def themes_data(inp: NewsletterInput) -> dict:
-    """The patterns across an edition, for the themes paragraph.
+    """The patterns across an edition, for the patterns paragraph.
 
     Args:
         inp: Newsletter input.
@@ -130,7 +136,9 @@ def themes_data(inp: NewsletterInput) -> dict:
     """
     expansions = inp.edition.in_section(Section.EXPANSIONS)
     layoffs = inp.edition.in_section(Section.LAYOFFS)
-    reasons = [{"company": e.company, "reason": e.reason, "theme": e.reason_theme} for e in layoffs if e.reason]
+    reasons = [
+        {"company": display_name(e.company), "reason": e.reason, "theme": e.reason_theme} for e in layoffs if e.reason
+    ]
     return {
         "openings_by_industry": _counts(expansions, "category"),
         "closings_by_industry": _counts(layoffs, "category"),
@@ -139,6 +147,27 @@ def themes_data(inp: NewsletterInput) -> dict:
         "reasons_given_for_closings": reasons,
         "entries_by_county": _counts(inp.edition.entries, "county"),
     }
+
+
+def reasons_paragraph(reasons: list[dict]) -> str:
+    """The reasons businesses gave for closing or cutting jobs, as one paragraph.
+
+    Args:
+        reasons: From `themes_data`.
+
+    Returns:
+        Markdown, or "" if no reason was given.
+    """
+    if not reasons:
+        return ""
+    by_theme: dict[str, list[str]] = {}
+    for r in reasons:
+        if r["theme"]:  # a reason with no theme ("the closing of its shipping center") explains little
+            by_theme.setdefault(r["theme"], []).append(r["company"])
+    if not by_theme:
+        return ""
+    parts = [f"{theme.lower()} ({join_words(names)})" for theme, names in by_theme.items()]
+    return f"**Why businesses say they are closing or cutting jobs:** {join_words(parts)}."
 
 
 def themes_section(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
@@ -157,19 +186,16 @@ def themes_section(inp: NewsletterInput, settings: Settings, writer: Writer) -> 
     data = themes_data(inp)
     prompt = fill(settings.read_prompt(settings.themes_prompt), edition_month=inp.edition.edition_month)
     paragraph = writer.paragraph("themes", prompt, data, settings.themes_words)
-    lines = ["## Patterns this edition", ""]
-    if paragraph:
-        lines += [paragraph, ""]
-    reasons = data["reasons_given_for_closings"]
-    if reasons:
-        lines += ["**Reasons given for layoffs and closings:**", ""]
-        lines += [f"- {r['company']}: {r['reason']}" for r in reasons]
-        lines.append("")
+    reasons = reasons_paragraph(data["reasons_given_for_closings"])
+    if not paragraph and not reasons:
+        return []
+    lines = ["## The bigger picture", ""]
+    lines += [x for part in (paragraph, reasons) if part for x in (part, "")]
     return lines
 
 
 def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
-    """Dates coming up soon, and promised dates already past.
+    """What is due soon, and promised dates that have passed, in sentences.
 
     Args:
         inp: Newsletter input.
@@ -190,33 +216,31 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     overdue = sorted((e for e in dated if e.expected_date < today.isoformat()), key=lambda e: e.expected_date)
     if not upcoming and not overdue:
         return []
-    lines = ["## Promises to watch", ""]
+    lines = ["## Coming up", ""]
     if upcoming:
-        lines += [f"**Coming up in the next {p.upcoming_days // 30} months:**", ""]
+        lines += [f"Due in the next {p.upcoming_days // 30} months:", ""]
         lines += [
-            f"- **{e.company}**{_place(e)}: {stage_label(e.stage) or 'Expected'}, {e.expected_when}"
+            f"- {e.expected_when[:1].upper() + e.expected_when[1:]}: **{display_name(e.company)}**"
+            f"{place_phrase(e)} ({(stage_label(e.stage) or 'expected').lower()})."
             for e in upcoming[: p.max_upcoming]
         ]
         lines.append("")
     if overdue:
-        lines += ["**Promised dates that have passed** (the report has not said what happened):", ""]
         lines += [
-            f"- **{e.company}**{_place(e)}: promised {e.expected_when}{_listed_for(inp, e)}"
+            "Promised dates that have passed, with no update in the report yet. These are worth asking about:",
+            "",
+        ]
+        lines += [
+            f"- **{display_name(e.company)}**{place_phrase(e)} was due {e.expected_when}{_listed_for(inp, e)}."
             for e in overdue[: p.max_overdue]
         ]
         lines.append("")
     return lines
 
 
-def _place(entry: Entry) -> str:
-    """Format the place as " (Town, County)", or "" when none is known."""
-    place = ", ".join(p for p in (entry.town, entry.county) if p)
-    return f" ({place})" if place else ""
-
-
 def _listed_for(inp: NewsletterInput, entry: Entry) -> str:
     """How long the archive has listed an entry, when it is more than one edition."""
     track = inp.tracks.get(entry.key)
     if track and len(track.appearances) > 1:
-        return f"; listed since {track.first_seen}"
+        return f"; it has been listed since {long_date(track.first_seen[:10])}"
     return ""

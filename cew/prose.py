@@ -1,0 +1,191 @@
+"""Helpers that turn parsed data into plain, readable English.
+
+DOL prints company names in capitals and the pipeline stores ISO dates.
+Readers should see "Trader Joe's" and "November 23, 2026". Names the
+automatic rules get wrong (FedEx, McFarland Johnson) are fixed in
+`config/names.toml`; a name written there in mixed case is used as is.
+"""
+
+from __future__ import annotations
+
+import calendar
+import re
+import tomllib
+from datetime import date
+from functools import cache
+from pathlib import Path
+
+from cew.dates import split_sentences
+from cew.extract import NAMES_CONFIG
+from cew.models import Entry
+
+SMALL_WORDS = frozenset({"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to"})
+"""Words kept lower case inside a name ("Laboratory Alliance of Central New York")."""
+
+ABBREVIATIONS = {"INC": "Inc", "CORP": "Corp", "CO": "Co", "COS": "Cos", "LTD": "Ltd", "ST": "St"}
+"""Business abbreviations written in title case ("SRC, Inc.")."""
+
+VOWELS = frozenset("AEIOU")
+
+_WORD = re.compile(r"[A-Za-z][A-Za-z’'.]*")
+
+
+@cache
+def known_acronyms(path: Path = NAMES_CONFIG) -> frozenset[str]:
+    """Acronyms that contain a vowel and so need listing, such as "JMA".
+
+    Args:
+        path: `config/names.toml`.
+
+    Returns:
+        The acronyms, in capitals.
+    """
+    raw = tomllib.loads(path.read_text(encoding="utf-8"))
+    return frozenset(a.upper() for a in raw.get("acronyms", {}).get("keep", []))
+
+
+def _title_word(word: str, first: bool) -> str:
+    """Title-case one word of an all-caps name."""
+    core = word.rstrip(".,")
+    tail = word[len(core) :]
+    letters = re.sub(r"[^A-Za-z]", "", core)
+    if core.upper() in ABBREVIATIONS:
+        return ABBREVIATIONS[core.upper()] + tail
+    if not first and core.lower() in SMALL_WORDS:
+        return core.lower() + tail
+    initials = re.fullmatch(r"(?:[A-Z]\.)*[A-Z]", core) is not None  # M, N.A
+    if initials or core.upper() in known_acronyms() or not set(letters.upper()) & VOWELS:
+        return word  # an initial or acronym: M., N.A., JMA, SRC, TTM, LLC
+    return "-".join(part[:1].upper() + part[1:].lower() for part in core.split("-")) + tail
+
+
+def display_name(name: str) -> str:
+    """Write a company name the way readers expect to see it.
+
+    Names already in mixed case (set in `config/names.toml`) are kept.
+
+    Args:
+        name: The name as stored.
+
+    Returns:
+        The name in normal capitalization.
+
+    Examples:
+        >>> display_name("TRADER JOE’S")
+        'Trader Joe’s'
+        >>> display_name("SRC, INC.")
+        'SRC, Inc.'
+        >>> display_name("LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC")
+        'Laboratory Alliance of Central New York, LLC'
+        >>> display_name("COMMUNITY BANK, N.A.")
+        'Community Bank, N.A.'
+        >>> display_name("FedEx")
+        'FedEx'
+    """
+    if name != name.upper():
+        return name
+    words = name.split(" ")
+    return " ".join(_title_word(w, i == 0) for i, w in enumerate(words))
+
+
+def readable_text(text: str, entry: Entry) -> str:
+    """Replace the entry's all-caps company name in its text with the readable name.
+
+    Args:
+        text: Text from the entry.
+        entry: The entry.
+
+    Returns:
+        The text, with "TRADER JOE'S" written as "Trader Joe's".
+    """
+    shown = display_name(entry.company)
+    for printed in sorted({entry.name_as_printed, entry.company} - {""}, key=len, reverse=True):
+        # A correction may drop a possessive ("LOCKHEED MARTIN'S" -> "LOCKHEED MARTIN");
+        # in the report's sentence it is still a possessive ("Lockheed Martin's plant").
+        possessive = printed.upper().endswith(("'S", "’S")) and not entry.company.upper().endswith(("'S", "’S"))
+        replacement = shown + "'s" if possessive else shown
+        for variant in {printed, printed.replace("’", "'"), printed.replace("'", "’")}:
+            text = text.replace(variant, replacement)
+    return text
+
+
+def first_sentence(entry: Entry) -> str:
+    """The entry's first sentence, with its company name made readable.
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        The sentence.
+    """
+    sentences = split_sentences(entry.text)
+    return readable_text(sentences[0] if sentences else entry.text, entry)
+
+
+def long_date(iso: str) -> str:
+    """Write an ISO date in words.
+
+    Args:
+        iso: A date such as "2026-11-23".
+
+    Returns:
+        For example "November 23, 2026".
+
+    Examples:
+        >>> long_date("2026-11-23")
+        'November 23, 2026'
+    """
+    d = date.fromisoformat(iso)
+    return f"{calendar.month_name[d.month]} {d.day}, {d.year}"
+
+
+def join_words(items: list[str], last: str = "and") -> str:
+    """Join phrases as a reader would: "a", "a and b", "a, b and c".
+
+    Args:
+        items: The phrases.
+        last: The word before the final phrase.
+
+    Returns:
+        The joined text.
+
+    Examples:
+        >>> join_words(["jobs", "pay", "dates"])
+        'jobs, pay and dates'
+    """
+    items = [i for i in items if i]
+    if len(items) <= 1:
+        return "".join(items)
+    return ", ".join(items[:-1]) + f" {last} " + items[-1]
+
+
+def place_phrase(entry: Entry) -> str:
+    """Where an entry is, for a sentence: " in Cicero", " in Oswego County", or "".
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        The phrase, with a leading space.
+    """
+    if entry.town:
+        return f" in {entry.town}"
+    if entry.county:
+        return f" in {entry.county} County"
+    return ""
+
+
+def bold_name(sentence: str, entry: Entry) -> str:
+    """Bold the company's name in a sentence, or lead with it if it is missing.
+
+    Args:
+        sentence: A readable sentence about the entry.
+        entry: The entry.
+
+    Returns:
+        Markdown.
+    """
+    shown = display_name(entry.company)
+    if shown in sentence:
+        return sentence.replace(shown, f"**{shown}**", 1)
+    return f"**{shown}**: {sentence}"

@@ -1,12 +1,26 @@
-# Company name corrections.
+# Company names.
 #
-# DOL prints company names in capitals, sometimes as possessives
-# ("LOCKHEED MARTIN'S plant"). Names are used exactly as printed unless
-# they are listed here. Left: the name as the report prints it. Right: the
-# name to show. Straight or curly apostrophes both work on the left.
+# DOL prints company names in capitals. Readers see them in normal
+# capitalization: "TRADER JOE'S" becomes "Trader Joe's". Short words with
+# no vowels stay in capitals (SRC, TTM, LLC), as do the acronyms listed
+# below.
 #
-# To find names that may need a line here, look for names ending in 'S in
-# the latest report or table. Brand names such as "TRADER JOE'S" need no line.
+# When a name still comes out wrong, add a correction: the name as the
+# report prints it on the left, the name to use on the right. Straight or
+# curly apostrophes both work on the left. Corrections never change how
+# entries are matched across editions, so adding one later is safe.
 
 [corrections]
 "LOCKHEED MARTIN'S" = "LOCKHEED MARTIN"
+"FEDEX" = "FedEx"
+"MCFARLAND JOHNSON" = "McFarland Johnson"
+"CHICK-FIL-A" = "Chick-fil-A"
+"CARMAX AUTO SUPERSTORES INC." = "CarMax Auto Superstores Inc."
+"ONSEMI" = "onsemi"
+"COUNTRYMAX" = "CountryMax"
+"CLINTON'S DITCH CO-OPERATIVE CO." = "Clinton's Ditch Co-op"
+
+# Acronyms that contain a vowel, so the rule above would otherwise
+# lower-case them.
+[acronyms]
+keep = ["JMA", "OCIDA", "CNY", "USA", "AI"]

@@ -6,15 +6,17 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from cew.charts import ChartInfo
+from cew.charts import ChartContext, ChartInfo
 from cew.compare import Comparison
 from cew.knowledge import Track
 from cew.models import Edition, Section
 from cew.newsletter import openrouter
 from cew.newsletter.config import LEAD_CHART, Audience, Settings
+from cew.newsletter.plain import how_to_read, item_sentence, section_lead, summary_sentences
 from cew.newsletter.sections import promises_section, stories_section, themes_section
 from cew.newsletter.select import Item, choose_items, item_line, model_data, rank_value
 from cew.newsletter.writer import Writer, fill
+from cew.prose import long_date
 from cew.site import SiteInfo
 from cew.stats import edition_stats
 
@@ -143,13 +145,23 @@ def audience_section(
     )
     paragraph = writer.paragraph(audience.id, prompt, [model_data(i) for i in items], audience.words)
     lines = [f"## {audience.title}", ""]
+    lead = section_lead(audience)
+    if lead:
+        lines += [lead, ""]
     if paragraph:
         lines += [paragraph, ""]
     if audience.group_by == "category":
         lines += grouped_lines(items, audience, inp.edition.edition_date, settings.max_figures)
     else:
-        lines += [item_line(i, audience, inp.edition.edition_date, settings.max_figures) for i in items]
+        lines += [_line(i, audience, inp.edition.edition_date, settings.max_figures) for i in items]
     return [*lines, ""]
+
+
+def _line(item: Item, audience: Audience, as_of: str, limit: int) -> str:
+    """One item in the audience's chosen style."""
+    if audience.style == "sentences":
+        return item_sentence(item, audience, as_of)
+    return item_line(item, audience, as_of, limit)
 
 
 def grouped_lines(items: list[Item], audience: Audience, as_of: str, limit: int) -> list[str]:
@@ -177,9 +189,38 @@ def grouped_lines(items: list[Item], audience: Audience, as_of: str, limit: int)
     lines: list[str] = []
     for group in order:
         lines += [f"**{group}**", ""]
-        lines += [item_line(i, audience, as_of, limit) for i in groups[group]]
+        lines += [_line(i, audience, as_of, limit) for i in groups[group]]
         lines.append("")
     return lines
+
+
+def summary(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
+    """The short version: what this edition says about the local economy.
+
+    The model rewrites the data-built sentences into a guiding paragraph;
+    if it fails, the sentences themselves are used, so this part is never empty.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+        writer: Model writer.
+
+    Returns:
+        Markdown lines.
+    """
+    if not settings.intro_enabled:
+        return []
+    editions = [e for e in (inp.previous, inp.edition) if e]
+    ctx = ChartContext(editions, inp.comparison, settings.charts.megaproject_jobs, settings.charts.recent_years)
+    sentences = summary_sentences(inp, ctx)
+    prompt = fill(
+        settings.read_prompt(settings.intro_prompt),
+        edition_month=inp.edition.edition_month,
+        edition_date=long_date(inp.edition.edition_date),
+    )
+    data = {"facts": sentences, "largest_items": _largest(inp)}
+    text = writer.paragraph("summary", prompt, data, settings.intro_words) or " ".join(sentences)
+    return ["## The short version", "", text, ""]
 
 
 def intro(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
@@ -271,7 +312,7 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         "",
         f"# {settings.name}: {inp.edition.edition_month}",
         "",
-        f"*{settings.tagline} Report updated {inp.edition.edition_date}.*",
+        f"*{settings.tagline} From the state's report updated {long_date(inp.edition.edition_date)}.*",
         "",
     ]
     listed: set[str] = set()
@@ -317,9 +358,11 @@ def chart_block(chart: ChartInfo, site: SiteInfo) -> list[str]:
     rel = png.as_posix()[png.as_posix().index("docs/charts/") :]
     page = f"{site.url}/{rel.removeprefix('docs/').removesuffix('.png')}.html"
     return [
-        f"![{chart.short_alt}]({site.raw_url(rel)})",
+        f"**{chart.title}.**",
         "",
-        f"*In numbers: {' '.join(chart.lines)}* [Interactive version]({page})",
+        f"![{chart.alt}]({site.raw_url(rel)})",
+        "",
+        f"*[Open the interactive chart]({page}) to see the employers behind each bar.*",
         "",
     ]
 
@@ -362,14 +405,16 @@ def chart_gallery(inp: NewsletterInput, settings: Settings) -> str:
     for chart in extra:
         lines += [f"### {chart.title}", "", f"Name: `{chart.name}` · Mainly for: {chart.audience}", ""]
         lines += chart_block(chart, inp.site)
-        lines += [f"Alt text: {chart.short_alt}", ""]
+        lines += [f"Alt text: {chart.alt}", ""]
     return "\n".join(lines)
 
 
 def _part(name: str, inp: NewsletterInput, settings: Settings, writer: Writer, listed: set[str]) -> list[str]:
     """Render one part named in `[layout] order`."""
     parts = {
+        "summary": lambda: summary(inp, settings, writer),
         "intro": lambda: intro(inp, settings, writer),
+        "howto": lambda: how_to_read(inp, settings),
         "glance": lambda: glance(inp),
         "charts": lambda: charts_section(inp, settings),
         "stories": lambda: stories_section(inp, settings, writer, listed),

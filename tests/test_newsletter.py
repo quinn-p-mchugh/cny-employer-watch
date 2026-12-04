@@ -19,15 +19,14 @@ BANNED = SETTINGS.banned_phrases
 
 
 def test_settings_load_every_audience():
-    assert [a.id for a in SETTINGS.audiences] == [
-        "job_seekers", "recruiters", "real_estate", "construction", "b2b", "workforce",
-    ]  # fmt: skip
+    assert [a.id for a in SETTINGS.audiences] == ["hiring", "cutting", "building"]
+    assert all(a.style == "sentences" and a.useful_for for a in SETTINGS.audiences)
     for audience in SETTINGS.audiences:
         assert (ROOT / audience.prompt).exists()
 
 
 def test_bad_settings_are_rejected(tmp_path):
-    text = (ROOT / "newsletter.toml").read_text().replace('"place", "stage", "role"', '"place", "nonsense"', 1)
+    text = (ROOT / "newsletter.toml").read_text().replace('"jobs_new", "role"', '"jobs_new", "nonsense"', 1)
     (tmp_path / "newsletter.toml").write_text(text)
     with pytest.raises(ConfigError, match="nonsense"):
         load_settings(tmp_path / "newsletter.toml")
@@ -91,12 +90,19 @@ def newsletter_input(nov2026):
     return NewsletterInput(nov2026, None, compare_editions(None, nov2026), tracks, site, "report", "pdf")
 
 
-def test_draft_without_a_key_has_lists_and_no_ai(nov2026, monkeypatch):
+def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, notes = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    assert "## For job seekers" in text and "**TRAMMELL CROW CO.** (Clay, Onondaga)" in text
-    assert "### MICRON TECHNOLOGY INC." in text and "From DOL's report: MICRON" in text
-    assert "—" not in text
+    assert "From the state's report updated November 23, 2026." in text
+    assert "## The short version\n\nThe state Department of Labor's latest report on Central New York lists 83" in text
+    assert "### Micron Technology Inc. plans to open in Clay" in text
+    assert "Lockheed Martin's plant in Salina" in text  # possessive kept in the report's sentence
+    assert "Online used-car retailer **Carvana** plans on opening" in text
+    assert "The report mentions 200 full-time jobs and pay of $17 to $35 an hour." in text
+    assert "## How to read this" in text and "A WARN notice is the advance warning" in text
+    body = text.split("\n---\n")[0]
+    assert "MICRON TECHNOLOGY" not in body and "updated 2026-11-23" not in body  # no shouting names or ISO dates
+    assert "—" not in text and " · " not in text.split("---")[0]
     assert "AI model" not in text
     assert any("OPENROUTER_API_KEY" in n for n in notes)
 
@@ -104,18 +110,21 @@ def test_draft_without_a_key_has_lists_and_no_ai(nov2026, monkeypatch):
 def test_draft_lists_each_company_once(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    lists = text[text.index("## For job seekers") : text.index("## Promises to watch")]
-    assert "MICRON" not in lists  # already a top story
-    assert lists.count("**TRAMMELL CROW CO.**") == 1
+    lists = text[text.index("## Who's hiring") : text.index("## Coming up")]
+    assert "**Micron" not in lists  # already a story
+    assert lists.count("**TTM Technologies**") == 1
 
 
 def test_draft_sections_follow_layout_order(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    headings = ["## At a glance", "## Top stories", "## Patterns this edition", "## For job seekers", "## Promises"]
+    headings = [
+        "## The short version", "## What's happening", "## The bigger picture", "## Who's hiring",
+        "## Who's cutting jobs or closing", "## What's being built or proposed", "## Coming up", "## How to read this",
+    ]  # fmt: skip
     assert [text.index(h) for h in headings] == sorted(text.index(h) for h in headings)
-    assert "- FULTON THERMAL CORP.: due to recent tariffs" in text
-    assert "**HIDDEN LEVEL INC.** (Syracuse, Onondaga): promised March 2025" in text
+    assert "tariffs and trade (Fulton Thermal Corp.)" in text
+    assert "- **Hidden Level Inc.** in Syracuse was due March 2025." in text
 
 
 def test_invented_names_are_rejected():
@@ -222,6 +231,24 @@ def test_lead_chart_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monk
 def test_job_seekers_grouped_by_industry_without_old_news(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    seekers = text[text.index("## For job seekers") : text.index("## For recruiters")]
-    assert "**Manufacturing**\n\n- **TTM TECHNOLOGIES**" in seekers
-    assert "TRAMMELL CROW" not in seekers
+    seekers = text[text.index("## Who's hiring") : text.index("## Who's cutting")]
+    assert "*Most useful for job seekers, recruiters and career centers.*" in seekers
+    assert "**Manufacturing**\n\n- **TTM Technologies** opened" in seekers
+    assert "Trammell Crow" not in seekers
+
+
+def test_building_section_skips_contracts_and_sales(nov2026, monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
+    building = text[text.index("## What's being built") : text.index("## Coming up")]
+    assert "Lotte" not in building and "SRC" not in building
+    assert "**Rescue Mission** will build" in building
+
+
+def test_readable_names_and_dates():
+    from cew.prose import display_name, long_date
+
+    names = ("TRADER JOE’S", "SRC, INC.", "NEW YORK BUS SALES", "THE CASTLE", "JMA WIRELESS")
+    expected = ["Trader Joe’s", "SRC, Inc.", "New York Bus Sales", "The Castle", "JMA Wireless"]
+    assert [display_name(n) for n in names] == expected
+    assert long_date("2026-11-23") == "November 23, 2026"

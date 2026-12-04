@@ -1,6 +1,6 @@
-Retell this one report entry as a short news item for local readers, in 2 or 3 sentences.
+Tell this one development as a short news story for local readers, in two or three sentences.
 
-Say what is happening, where, and why it matters, using only what the entry says. Keep the company's name as the report gives it, but write it in normal capitalization (for example "Byrne Dairy", not "BYRNE DAIRY"). Do not add any fact, name, number or date that is not in the entry.
+Say what is happening, where, and what it means for people in the area: jobs, a new place to shop or work, a building going up or a business closing. Use only what the entry says. Write the company's name in normal capitalization.
 
 Entry:
 {data}

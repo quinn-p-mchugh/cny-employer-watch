@@ -1,10 +1,10 @@
 ---
-title: "FEDEX"
+title: "FedEx"
 ---
 
-# FEDEX
+# FedEx
 
-Summary line: **FEDEX** (North Syracuse, Onondaga): 22 workers affected; WARN notice; due to the closing of its shipping center
+Summary line: **FedEx** (North Syracuse, Onondaga): 22 workers affected; WARN notice; due to the closing of its shipping center
 
 - **Category:** Logistics and transportation
 - **Town:** North Syracuse

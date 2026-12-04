@@ -1,10 +1,10 @@
 ---
-title: "CARMAX AUTO SUPERSTORES INC."
+title: "CarMax Auto Superstores Inc."
 ---
 
-# CARMAX AUTO SUPERSTORES INC.
+# CarMax Auto Superstores Inc.
 
-Summary line: **CARMAX AUTO SUPERSTORES INC.** (Cicero, Onondaga)
+Summary line: **CarMax Auto Superstores Inc.** (Cicero, Onondaga)
 
 - **Category:** Retail
 - **Town:** Cicero

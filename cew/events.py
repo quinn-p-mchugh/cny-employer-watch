@@ -36,6 +36,7 @@ class Stage:
         section: The report section it applies to.
         pipeline: Whether it is a step in the development pipeline.
         pattern: Compiled phrases.
+        headline: Story headline template with {name} and {where}.
     """
 
     id: str
@@ -43,6 +44,7 @@ class Stage:
     section: Section
     pipeline: bool
     pattern: re.Pattern[str]
+    headline: str = "{name}{where}"
 
 
 @dataclass(frozen=True)
@@ -79,7 +81,14 @@ def load_rules(path: Path = CONFIG_PATH) -> EventRules:
     """
     raw = tomllib.loads(path.read_text(encoding="utf-8"))
     stages = tuple(
-        Stage(s["id"], s["label"], Section(s["section"]), s.get("pipeline", False), _phrases(s["phrases"]))
+        Stage(
+            s["id"],
+            s["label"],
+            Section(s["section"]),
+            s.get("pipeline", False),
+            _phrases(s["phrases"]),
+            s.get("headline", "{name}{where}"),
+        )  # fmt: skip
         for s in raw["stage"]
     )
     reasons = raw["reasons"]
@@ -126,6 +135,25 @@ def stage_label(stage_id: str) -> str:
         Its label, or "" for an unknown id.
     """
     return next((s.label for s in load_rules().stages if s.id == stage_id), "")
+
+
+def stage_headline(stage_id: str, name: str, where: str) -> str:
+    """A story headline for an entry's stage, from `config/events.toml`.
+
+    Args:
+        stage_id: The entry's stage.
+        name: The company's readable name.
+        where: " in <town>", or "".
+
+    Returns:
+        For example "Trader Joe's plans to open in Camillus".
+
+    Examples:
+        >>> stage_headline("opening_soon", "Trader Joe's", " in Camillus")
+        "Trader Joe's plans to open in Camillus"
+    """
+    template = next((s.headline for s in load_rules().stages if s.id == stage_id), "{name}{where}")
+    return template.replace("{name}", name).replace("{where}", where)
 
 
 def pipeline_stages() -> list[Stage]:

@@ -5,12 +5,16 @@
 # checked the same way. Phrases match whole words, any case. Edit freely;
 # the next build re-reads every edition.
 #
+# `headline` is used for top stories: {name} is the company and {where}
+# is " in <town>" (or empty when no town is named).
+#
 # `pipeline` stages form the development pipeline shown to real estate and
 # construction readers, in this order: proposed, planned, approved,
 # under_construction, opening_soon, opened.
 
 [[stage]]
 id = "completed"
+headline = "{name} finished a project{where}"
 label = "Completed"
 section = "expansions"
 pipeline = true
@@ -18,6 +22,7 @@ phrases = ["completed a", "completed its", "has completed", "has undergone", "op
 
 [[stage]]
 id = "under_construction"
+headline = "{name} is building{where}"
 label = "Under construction"
 section = "expansions"
 pipeline = true
@@ -25,6 +30,7 @@ phrases = ["under construction", "broken ground", "broke ground", "is building",
 
 [[stage]]
 id = "opened"
+headline = "{name} opened{where}"
 label = "Opened"
 section = "expansions"
 pipeline = true
@@ -32,6 +38,7 @@ phrases = ["opened", "has opened", "officially opened", "grand opening", "is now
 
 [[stage]]
 id = "approved"
+headline = "{name} won approval for a project{where}"
 label = "Approved"
 section = "expansions"
 pipeline = true
@@ -39,6 +46,7 @@ phrases = ["approved", "received final approval", "received approval", "siting p
 
 [[stage]]
 id = "proposed"
+headline = "{name} is proposed{where}"
 label = "Proposed"
 section = "expansions"
 pipeline = true
@@ -46,6 +54,7 @@ phrases = ["is proposing", "proposed", "is being proposed", "wants to build", "s
 
 [[stage]]
 id = "opening_soon"
+headline = "{name} plans to open{where}"
 label = "Opening soon"
 section = "expansions"
 pipeline = true
@@ -53,6 +62,7 @@ phrases = ["will open", "plans to open", "plan to open", "plans on opening", "is
 
 [[stage]]
 id = "planned"
+headline = "{name} is planning a project{where}"
 label = "Planned"
 section = "expansions"
 pipeline = true
@@ -60,42 +70,49 @@ phrases = ["is planning", "plans to build", "plan to build", "is being planned",
 
 [[stage]]
 id = "acquired"
+headline = "{name} changes hands{where}"
 label = "Bought or sold"
 section = "expansions"
 phrases = ["bought", "has purchased", "purchased", "acquired", "contract to purchase"]
 
 [[stage]]
 id = "funded"
+headline = "{name} lands funding or a contract"
 label = "Funding or contract"
 section = "expansions"
 phrases = ["grant", "tax credits", "has been awarded", "have been awarded", "awarded", "contract worth"]
 
 [[stage]]
 id = "expanding"
+headline = "{name} is expanding{where}"
 label = "Expanding"
 section = "expansions"
 phrases = ["expansion", "expand", "expanding", "doubling", "invested", "investment", "increase its employment"]
 
 [[stage]]
 id = "hiring"
+headline = "{name} is hiring{where}"
 label = "Hiring"
 section = "expansions"
 phrases = ["is hiring", "looking to hire", "job fair", "recruiting", "hiring"]
 
 [[stage]]
 id = "closed"
+headline = "{name} has closed{where}"
 label = "Closed"
 section = "layoffs"
 phrases = ["closed", "has closed", "ceased", "shut down"]
 
 [[stage]]
 id = "laid_off"
+headline = "{name} is cutting jobs{where}"
 label = "Layoffs"
 section = "layoffs"
 phrases = ["laid off", "lay off", "layoffs", "will transfer", "warn notice"]
 
 [[stage]]
 id = "closing"
+headline = "{name} is closing{where}"
 label = "Closing"
 section = "layoffs"
 phrases = ["is closing", "will close", "closing", "going out of business", "closure"]

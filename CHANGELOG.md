@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 (unreleased)
+
+### Changed
+
+- The newsletter is now a plain-language guide: a short version at the top; short stories under plain headlines; the bigger picture; three reader-focused sections (who's hiring, who's cutting jobs or closing, what's being built or proposed), each item written as sentences; what's coming up; and a short "how to read this". About 1,800 words instead of 3,100.
+- Company names appear in normal capitalization ("Trader Joe's", "SRC, Inc."), with corrections and known acronyms in `config/names.toml`. Dates are written out ("November 23, 2026").
+- Story headlines come from editable phrases per stage in `config/events.toml`.
+- AI prompts ask for guidance, not lists, in plain words.
+
 ## 0.5.0 (2026-12-04)
 
 ### Added
