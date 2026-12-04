@@ -286,8 +286,68 @@ def llms_txt(site: SiteInfo, editions: list[Edition]) -> str:
     return "\n".join(lines)
 
 
+def profile_slugs(tracks: list[Track]) -> dict[str, dict[str, str]]:
+    """Map each edition's entry keys to their company profile slug.
+
+    Args:
+        tracks: Company tracks.
+
+    Returns:
+        Edition id to {entry key: slug}.
+    """
+    slugs: dict[str, dict[str, str]] = {}
+    for track in tracks:
+        for a in track.appearances:
+            slugs.setdefault(a.edition.edition_id, {})[a.entry.key] = track.slug
+    return slugs
+
+
+def site_profile(track: Track, latest_edition: str, repo: str) -> str:
+    """A company profile as a site page, with links to its editions and the table.
+
+    Args:
+        track: The company's entries.
+        latest_edition: Id of the newest edition.
+        repo: GitHub "owner/name", for the data file link.
+
+    Returns:
+        Markdown with front matter.
+    """
+    title = track.latest.company.replace('"', "'")
+    body = company_profile(track, latest_edition)
+    for a in track.appearances:
+        ed = a.edition
+        heading = f"### {ed.edition_id} ({ed.edition_month}), "
+        body = body.replace(heading, f"### [{ed.edition_id} ({ed.edition_month})](../editions/{ed.edition_id}.html), ")
+    last = track.last_seen
+    links = (
+        f"[Every employer in the {last} edition](../tables/{last}.html) · "
+        f"[All company profiles](./) · [Data file](https://github.com/{repo}/blob/main/data/companies/{track.slug}.md)"
+    )
+    return f'---\ntitle: "{title}"\n---\n\n{body}\n{links}\n'
+
+
+def site_index(tracks: list[Track], latest_edition: str) -> str:
+    """The site's list of every company profile.
+
+    Args:
+        tracks: Company tracks.
+        latest_edition: Id of the newest edition.
+
+    Returns:
+        Markdown with front matter.
+    """
+    lines = ["---", 'title: "Company profiles"', "---", "", "# Company profiles", "",
+             f"{len(tracks)} companies, each with its history across editions. Latest edition: {latest_edition}.",
+             ""]  # fmt: skip
+    for track in sorted(tracks, key=lambda t: t.latest.company):
+        marker = "" if track.last_seen == latest_edition else f" (last listed {track.last_seen})"
+        lines.append(f"- [{track.latest.company}]({track.slug}.html){marker}")
+    return "\n".join([*lines, "", "[Back to the site](../)", ""])
+
+
 def write_knowledge(root: Path, site: SiteInfo, editions: list[Edition]) -> list[Track]:
-    """Write company profiles, the graph and llms.txt.
+    """Write company profiles (data files and site pages), the graph and llms.txt.
 
     Args:
         root: Repository root.
@@ -308,6 +368,12 @@ def write_knowledge(root: Path, site: SiteInfo, editions: list[Edition]) -> list
         marker = "" if track.last_seen == latest else f" (last listed {track.last_seen})"
         index.append(f"- [{track.latest.company}]({track.slug}.md){marker}")
     (folder / "README.md").write_text("\n".join([*index, ""]), encoding="utf-8")
+    pages = root / "docs" / "companies"
+    shutil.rmtree(pages, ignore_errors=True)
+    pages.mkdir(parents=True)
+    for track in tracks:
+        (pages / f"{track.slug}.md").write_text(site_profile(track, latest, site.repo), encoding="utf-8")
+    (pages / "index.md").write_text(site_index(tracks, latest), encoding="utf-8")
     (root / "data" / "graph.json").write_text(
         json.dumps(graph(tracks), indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
     )

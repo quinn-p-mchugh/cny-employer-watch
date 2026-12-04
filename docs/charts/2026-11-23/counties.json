@@ -1,1 +1,493 @@
-{"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"labelFontSize": 14, "titleFontSize": 14, "labelColor": "#191919", "titleColor": "#555555", "domainColor": "#c2c2c2", "tickColor": "#c2c2c2", "grid": false, "labelLimit": 210}, "background": "#ffffff", "concat": {"spacing": 16}, "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif", "header": {"labelFontSize": 15, "labelFontWeight": 600, "labelColor": "#191919", "titleFontSize": 0}, "padding": 12, "text": {"fontSize": 14, "color": "#191919"}, "title": {"fontSize": 18, "fontWeight": 600, "color": "#191919", "anchor": "start", "offset": 12, "subtitleFontSize": 14, "subtitleColor": "#555555", "subtitleLineHeight": 18}}, "hconcat": [{"layer": [{"mark": {"type": "bar", "color": "#257de0", "cornerRadiusEnd": 4, "height": 18}, "encoding": {"description": {"field": "description", "type": "nominal"}, "tooltip": [{"field": "label", "title": "Row", "type": "nominal"}, {"field": "text", "title": "Openings", "type": "nominal"}], "x": {"axis": null, "field": "value", "scale": {"domainMin": 0}, "title": null, "type": "quantitative"}, "y": {"axis": {}, "field": "label", "sort": ["Onondaga", "Oswego", "Cayuga", "Madison", "Cortland", "County not stated"], "title": null, "type": "nominal"}}, "title": {"text": "Openings", "anchor": "start", "fontSize": 15}, "transform": [{"filter": "(datum.panel === 'Openings')"}]}, {"mark": {"type": "text", "align": "left", "aria": false, "color": "#191919", "dx": 6, "fontSize": 14}, "encoding": {"text": {"field": "text", "type": "nominal"}, "x": {"axis": null, "field": "value", "scale": {"domainMin": 0}, "title": null, "type": "quantitative"}, "y": {"axis": {}, "field": "label", "sort": ["Onondaga", "Oswego", "Cayuga", "Madison", "Cortland", "County not stated"], "title": null, "type": "nominal"}}, "title": {"text": "Openings", "anchor": "start", "fontSize": 15}, "transform": [{"filter": "(datum.panel === 'Openings')"}]}], "data": {"values": [{"label": "Onondaga", "panel": "Openings", "value": 69, "text": "69", "description": "Onondaga: 69 openings"}, {"label": "Onondaga", "panel": "Closings", "value": 14, "text": "14", "description": "Onondaga: 14 closings"}, {"label": "Oswego", "panel": "Openings", "value": 6, "text": "6", "description": "Oswego: 6 openings"}, {"label": "Oswego", "panel": "Closings", "value": 2, "text": "2", "description": "Oswego: 2 closings"}, {"label": "Cayuga", "panel": "Openings", "value": 2, "text": "2", "description": "Cayuga: 2 openings"}, {"label": "Cayuga", "panel": "Closings", "value": 2, "text": "2", "description": "Cayuga: 2 closings"}, {"label": "Madison", "panel": "Openings", "value": 3, "text": "3", "description": "Madison: 3 openings"}, {"label": "Madison", "panel": "Closings", "value": 1, "text": "1", "description": "Madison: 1 closing"}, {"label": "Cortland", "panel": "Openings", "value": 2, "text": "2", "description": "Cortland: 2 openings"}, {"label": "Cortland", "panel": "Closings", "value": 0, "text": "0", "description": "Cortland: 0 closings"}, {"label": "County not stated", "panel": "Openings", "value": 1, "text": "1", "description": "County not stated: 1 opening"}, {"label": "County not stated", "panel": "Closings", "value": 2, "text": "2", "description": "County not stated: 2 closings"}]}, "height": 180, "width": 175}, {"layer": [{"mark": {"type": "bar", "color": "#f47230", "cornerRadiusEnd": 4, "height": 18}, "encoding": {"description": {"field": "description", "type": "nominal"}, "tooltip": [{"field": "label", "title": "Row", "type": "nominal"}, {"field": "text", "title": "Closings", "type": "nominal"}], "x": {"axis": null, "field": "value", "scale": {"domainMin": 0}, "title": null, "type": "quantitative"}, "y": {"axis": null, "field": "label", "sort": ["Onondaga", "Oswego", "Cayuga", "Madison", "Cortland", "County not stated"], "title": null, "type": "nominal"}}, "title": {"text": "Closings", "anchor": "start", "fontSize": 15}, "transform": [{"filter": "(datum.panel === 'Closings')"}]}, {"mark": {"type": "text", "align": "left", "aria": false, "color": "#191919", "dx": 6, "fontSize": 14}, "encoding": {"text": {"field": "text", "type": "nominal"}, "x": {"axis": null, "field": "value", "scale": {"domainMin": 0}, "title": null, "type": "quantitative"}, "y": {"axis": null, "field": "label", "sort": ["Onondaga", "Oswego", "Cayuga", "Madison", "Cortland", "County not stated"], "title": null, "type": "nominal"}}, "title": {"text": "Closings", "anchor": "start", "fontSize": 15}, "transform": [{"filter": "(datum.panel === 'Closings')"}]}], "data": {"values": [{"label": "Onondaga", "panel": "Openings", "value": 69, "text": "69", "description": "Onondaga: 69 openings"}, {"label": "Onondaga", "panel": "Closings", "value": 14, "text": "14", "description": "Onondaga: 14 closings"}, {"label": "Oswego", "panel": "Openings", "value": 6, "text": "6", "description": "Oswego: 6 openings"}, {"label": "Oswego", "panel": "Closings", "value": 2, "text": "2", "description": "Oswego: 2 closings"}, {"label": "Cayuga", "panel": "Openings", "value": 2, "text": "2", "description": "Cayuga: 2 openings"}, {"label": "Cayuga", "panel": "Closings", "value": 2, "text": "2", "description": "Cayuga: 2 closings"}, {"label": "Madison", "panel": "Openings", "value": 3, "text": "3", "description": "Madison: 3 openings"}, {"label": "Madison", "panel": "Closings", "value": 1, "text": "1", "description": "Madison: 1 closing"}, {"label": "Cortland", "panel": "Openings", "value": 2, "text": "2", "description": "Cortland: 2 openings"}, {"label": "Cortland", "panel": "Closings", "value": 0, "text": "0", "description": "Cortland: 0 closings"}, {"label": "County not stated", "panel": "Openings", "value": 1, "text": "1", "description": "County not stated: 1 opening"}, {"label": "County not stated", "panel": "Closings", "value": 2, "text": "2", "description": "County not stated: 2 closings"}]}, "height": 180, "width": 175}], "description": "Bar charts: report entries by county, this edition. Onondaga: 69 openings, 14 closings. Oswego: 6 openings, 2 closings. Cayuga: 2 openings, 2 closings. Madison: 3 openings, 1 closing. Cortland: 2 openings, 0 closings. County not stated: 1 opening, 2 closings.", "title": {"text": "Onondaga County had the most activity", "subtitle": ["Report entries by county, this edition"]}, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"}
+{
+ "config": {
+  "view": {
+   "continuousWidth": 300,
+   "continuousHeight": 300,
+   "stroke": null
+  },
+  "axis": {
+   "labelFontSize": 14,
+   "titleFontSize": 14,
+   "labelColor": "#191919",
+   "titleColor": "#555555",
+   "domainColor": "#c2c2c2",
+   "tickColor": "#c2c2c2",
+   "grid": false,
+   "labelLimit": 210
+  },
+  "background": "#ffffff",
+  "concat": {
+   "spacing": 16
+  },
+  "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+  "header": {
+   "labelFontSize": 15,
+   "labelFontWeight": 600,
+   "labelColor": "#191919",
+   "titleFontSize": 0
+  },
+  "padding": 12,
+  "text": {
+   "fontSize": 14,
+   "color": "#191919"
+  },
+  "title": {
+   "fontSize": 18,
+   "fontWeight": 600,
+   "color": "#191919",
+   "anchor": "start",
+   "offset": 12,
+   "subtitleFontSize": 14,
+   "subtitleColor": "#555555",
+   "subtitleLineHeight": 18
+  }
+ },
+ "hconcat": [
+  {
+   "layer": [
+    {
+     "mark": {
+      "type": "bar",
+      "color": "#257de0",
+      "cornerRadiusEnd": 4,
+      "cursor": "pointer",
+      "height": 18
+     },
+     "encoding": {
+      "description": {
+       "field": "description",
+       "type": "nominal"
+      },
+      "href": {
+       "field": "href",
+       "type": "nominal"
+      },
+      "tooltip": [
+       {
+        "field": "label",
+        "title": "Row",
+        "type": "nominal"
+       },
+       {
+        "field": "text",
+        "title": "Openings",
+        "type": "nominal"
+       }
+      ],
+      "x": {
+       "axis": null,
+       "field": "value",
+       "scale": {
+        "domainMin": 0
+       },
+       "title": null,
+       "type": "quantitative"
+      },
+      "y": {
+       "axis": {},
+       "field": "label",
+       "sort": [
+        "Onondaga",
+        "Oswego",
+        "Cayuga",
+        "Madison",
+        "Cortland",
+        "County not stated"
+       ],
+       "title": null,
+       "type": "nominal"
+      }
+     },
+     "title": {
+      "text": "Openings",
+      "anchor": "start",
+      "fontSize": 15
+     },
+     "transform": [
+      {
+       "filter": "(datum.panel === 'Openings')"
+      }
+     ]
+    },
+    {
+     "mark": {
+      "type": "text",
+      "align": "left",
+      "aria": false,
+      "color": "#191919",
+      "dx": 6,
+      "fontSize": 14
+     },
+     "encoding": {
+      "text": {
+       "field": "text",
+       "type": "nominal"
+      },
+      "x": {
+       "axis": null,
+       "field": "value",
+       "scale": {
+        "domainMin": 0
+       },
+       "title": null,
+       "type": "quantitative"
+      },
+      "y": {
+       "axis": {},
+       "field": "label",
+       "sort": [
+        "Onondaga",
+        "Oswego",
+        "Cayuga",
+        "Madison",
+        "Cortland",
+        "County not stated"
+       ],
+       "title": null,
+       "type": "nominal"
+      }
+     },
+     "title": {
+      "text": "Openings",
+      "anchor": "start",
+      "fontSize": 15
+     },
+     "transform": [
+      {
+       "filter": "(datum.panel === 'Openings')"
+      }
+     ]
+    }
+   ],
+   "data": {
+    "values": [
+     {
+      "label": "Onondaga",
+      "panel": "Openings",
+      "value": 69,
+      "href": "../../tables/2026-11-23.html?county=Onondaga&kind=Opening",
+      "text": "69",
+      "description": "Onondaga: 69 openings"
+     },
+     {
+      "label": "Onondaga",
+      "panel": "Closings",
+      "value": 14,
+      "href": "../../tables/2026-11-23.html?county=Onondaga&kind=Closing",
+      "text": "14",
+      "description": "Onondaga: 14 closings"
+     },
+     {
+      "label": "Oswego",
+      "panel": "Openings",
+      "value": 6,
+      "href": "../../tables/2026-11-23.html?county=Oswego&kind=Opening",
+      "text": "6",
+      "description": "Oswego: 6 openings"
+     },
+     {
+      "label": "Oswego",
+      "panel": "Closings",
+      "value": 2,
+      "href": "../../tables/2026-11-23.html?county=Oswego&kind=Closing",
+      "text": "2",
+      "description": "Oswego: 2 closings"
+     },
+     {
+      "label": "Cayuga",
+      "panel": "Openings",
+      "value": 2,
+      "href": "../../tables/2026-11-23.html?county=Cayuga&kind=Opening",
+      "text": "2",
+      "description": "Cayuga: 2 openings"
+     },
+     {
+      "label": "Cayuga",
+      "panel": "Closings",
+      "value": 2,
+      "href": "../../tables/2026-11-23.html?county=Cayuga&kind=Closing",
+      "text": "2",
+      "description": "Cayuga: 2 closings"
+     },
+     {
+      "label": "Madison",
+      "panel": "Openings",
+      "value": 3,
+      "href": "../../tables/2026-11-23.html?county=Madison&kind=Opening",
+      "text": "3",
+      "description": "Madison: 3 openings"
+     },
+     {
+      "label": "Madison",
+      "panel": "Closings",
+      "value": 1,
+      "href": "../../tables/2026-11-23.html?county=Madison&kind=Closing",
+      "text": "1",
+      "description": "Madison: 1 closing"
+     },
+     {
+      "label": "Cortland",
+      "panel": "Openings",
+      "value": 2,
+      "href": "../../tables/2026-11-23.html?county=Cortland&kind=Opening",
+      "text": "2",
+      "description": "Cortland: 2 openings"
+     },
+     {
+      "label": "Cortland",
+      "panel": "Closings",
+      "value": 0,
+      "href": "../../tables/2026-11-23.html?county=Cortland&kind=Closing",
+      "text": "0",
+      "description": "Cortland: 0 closings"
+     },
+     {
+      "label": "County not stated",
+      "panel": "Openings",
+      "value": 1,
+      "href": "../../tables/2026-11-23.html?county=Not+stated&kind=Opening",
+      "text": "1",
+      "description": "County not stated: 1 opening"
+     },
+     {
+      "label": "County not stated",
+      "panel": "Closings",
+      "value": 2,
+      "href": "../../tables/2026-11-23.html?county=Not+stated&kind=Closing",
+      "text": "2",
+      "description": "County not stated: 2 closings"
+     }
+    ]
+   },
+   "height": 180,
+   "width": 175
+  },
+  {
+   "layer": [
+    {
+     "mark": {
+      "type": "bar",
+      "color": "#f47230",
+      "cornerRadiusEnd": 4,
+      "cursor": "pointer",
+      "height": 18
+     },
+     "encoding": {
+      "description": {
+       "field": "description",
+       "type": "nominal"
+      },
+      "href": {
+       "field": "href",
+       "type": "nominal"
+      },
+      "tooltip": [
+       {
+        "field": "label",
+        "title": "Row",
+        "type": "nominal"
+       },
+       {
+        "field": "text",
+        "title": "Closings",
+        "type": "nominal"
+       }
+      ],
+      "x": {
+       "axis": null,
+       "field": "value",
+       "scale": {
+        "domainMin": 0
+       },
+       "title": null,
+       "type": "quantitative"
+      },
+      "y": {
+       "axis": null,
+       "field": "label",
+       "sort": [
+        "Onondaga",
+        "Oswego",
+        "Cayuga",
+        "Madison",
+        "Cortland",
+        "County not stated"
+       ],
+       "title": null,
+       "type": "nominal"
+      }
+     },
+     "title": {
+      "text": "Closings",
+      "anchor": "start",
+      "fontSize": 15
+     },
+     "transform": [
+      {
+       "filter": "(datum.panel === 'Closings')"
+      }
+     ]
+    },
+    {
+     "mark": {
+      "type": "text",
+      "align": "left",
+      "aria": false,
+      "color": "#191919",
+      "dx": 6,
+      "fontSize": 14
+     },
+     "encoding": {
+      "text": {
+       "field": "text",
+       "type": "nominal"
+      },
+      "x": {
+       "axis": null,
+       "field": "value",
+       "scale": {
+        "domainMin": 0
+       },
+       "title": null,
+       "type": "quantitative"
+      },
+      "y": {
+       "axis": null,
+       "field": "label",
+       "sort": [
+        "Onondaga",
+        "Oswego",
+        "Cayuga",
+        "Madison",
+        "Cortland",
+        "County not stated"
+       ],
+       "title": null,
+       "type": "nominal"
+      }
+     },
+     "title": {
+      "text": "Closings",
+      "anchor": "start",
+      "fontSize": 15
+     },
+     "transform": [
+      {
+       "filter": "(datum.panel === 'Closings')"
+      }
+     ]
+    }
+   ],
+   "data": {
+    "values": [
+     {
+      "label": "Onondaga",
+      "panel": "Openings",
+      "value": 69,
+      "href": "../../tables/2026-11-23.html?county=Onondaga&kind=Opening",
+      "text": "69",
+      "description": "Onondaga: 69 openings"
+     },
+     {
+      "label": "Onondaga",
+      "panel": "Closings",
+      "value": 14,
+      "href": "../../tables/2026-11-23.html?county=Onondaga&kind=Closing",
+      "text": "14",
+      "description": "Onondaga: 14 closings"
+     },
+     {
+      "label": "Oswego",
+      "panel": "Openings",
+      "value": 6,
+      "href": "../../tables/2026-11-23.html?county=Oswego&kind=Opening",
+      "text": "6",
+      "description": "Oswego: 6 openings"
+     },
+     {
+      "label": "Oswego",
+      "panel": "Closings",
+      "value": 2,
+      "href": "../../tables/2026-11-23.html?county=Oswego&kind=Closing",
+      "text": "2",
+      "description": "Oswego: 2 closings"
+     },
+     {
+      "label": "Cayuga",
+      "panel": "Openings",
+      "value": 2,
+      "href": "../../tables/2026-11-23.html?county=Cayuga&kind=Opening",
+      "text": "2",
+      "description": "Cayuga: 2 openings"
+     },
+     {
+      "label": "Cayuga",
+      "panel": "Closings",
+      "value": 2,
+      "href": "../../tables/2026-11-23.html?county=Cayuga&kind=Closing",
+      "text": "2",
+      "description": "Cayuga: 2 closings"
+     },
+     {
+      "label": "Madison",
+      "panel": "Openings",
+      "value": 3,
+      "href": "../../tables/2026-11-23.html?county=Madison&kind=Opening",
+      "text": "3",
+      "description": "Madison: 3 openings"
+     },
+     {
+      "label": "Madison",
+      "panel": "Closings",
+      "value": 1,
+      "href": "../../tables/2026-11-23.html?county=Madison&kind=Closing",
+      "text": "1",
+      "description": "Madison: 1 closing"
+     },
+     {
+      "label": "Cortland",
+      "panel": "Openings",
+      "value": 2,
+      "href": "../../tables/2026-11-23.html?county=Cortland&kind=Opening",
+      "text": "2",
+      "description": "Cortland: 2 openings"
+     },
+     {
+      "label": "Cortland",
+      "panel": "Closings",
+      "value": 0,
+      "href": "../../tables/2026-11-23.html?county=Cortland&kind=Closing",
+      "text": "0",
+      "description": "Cortland: 0 closings"
+     },
+     {
+      "label": "County not stated",
+      "panel": "Openings",
+      "value": 1,
+      "href": "../../tables/2026-11-23.html?county=Not+stated&kind=Opening",
+      "text": "1",
+      "description": "County not stated: 1 opening"
+     },
+     {
+      "label": "County not stated",
+      "panel": "Closings",
+      "value": 2,
+      "href": "../../tables/2026-11-23.html?county=Not+stated&kind=Closing",
+      "text": "2",
+      "description": "County not stated: 2 closings"
+     }
+    ]
+   },
+   "height": 180,
+   "width": 175
+  }
+ ],
+ "description": "Bar charts: report entries by county, this edition. Onondaga: 69 openings, 14 closings. Oswego: 6 openings, 2 closings. Cayuga: 2 openings, 2 closings. Madison: 3 openings, 1 closing. Cortland: 2 openings, 0 closings. County not stated: 1 opening, 2 closings.",
+ "title": {
+  "text": "Onondaga County had the most activity",
+  "subtitle": [
+   "Report entries by county, this edition"
+  ]
+ },
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"
+}

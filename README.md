@@ -107,7 +107,13 @@ Every chart is made for every edition and shown on the site. The draft includes 
 
 Substack may not carry images over when you paste. If a chart is missing, drag its PNG from `docs/charts/<edition>/` into the post, set its alt text to the line given, and paste its "In numbers" line as the caption.
 
-**Searchable table.** Each edition also gets `docs/tables/<edition>.html`: every entry, searchable and filterable by type, industry, county, stage and "pay stated", and sortable by employer, jobs or date. It works with a keyboard and screen reader, and needs no outside scripts. The newsletter footer links to it.
+**Drill-down.** On the site, every bar and point is a link. A bar such as "Openings" in Manufacturing opens the employer table filtered to those entries; an employer's bar or point opens its company profile. Under each chart, "Show the employers behind each bar or point" lists the same links as plain text, for keyboard and screen-reader users (chart marks themselves cannot take keyboard focus). The chart library is saved once in `docs/charts/vendor/` and served from the site, so charts load no code from outside servers.
+
+**Timelines** show a dashed line for today. On the site that is the reader's own date, and "date passed" markers follow it; in a newsletter image it is the date the image was made, written on the line.
+
+**Searchable table.** Each edition gets `docs/tables/<edition>.html`: every entry, searchable and filterable by type, industry, county, town, stage, reason given, "since last edition" and "pay stated", and sortable by employer, type, stage, industry, jobs or date. Filters and sort order are kept in the link (for example `?category=Manufacturing&kind=Opening&sort=jobs-desc`), so a filtered view can be shared or bookmarked. Employer names link to their profiles. It works with a keyboard and screen reader and needs no outside scripts. The newsletter footer links to it.
+
+**Company profiles.** `docs/companies/<company>.html` shows each employer's details, figures and history across editions, with word-level changes; `docs/companies/` lists them all.
 
 ## Customizing
 
@@ -121,6 +127,7 @@ Everything below is plain text. Edit it on GitHub and the next run uses it.
 | `config/categories.toml` | Industry categories and their keywords |
 | `config/events.toml` | Stages (proposed, opened, closing and so on), the words that start a stated reason, and reason themes |
 | `config/places.toml` | Words that mean a name is a building or office, not a town |
+| `config/names.toml` | When a trailing 'S on a company name is a possessive ("LOCKHEED MARTIN'S plant"), and explicit name corrections |
 
 To make a section for a new audience, copy an `[[audience]]` block in `newsletter.toml` and change its title, focus and filters.
 

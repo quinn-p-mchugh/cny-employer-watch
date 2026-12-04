@@ -49,7 +49,7 @@
 - [LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC](laboratory-alliance-of-central-new-york-llc.md)
 - [LAUTER METAL TECHNOLOGIES](lauter-metal-technologies.md)
 - [LIMP LIZARD ROADSIDE CANTINA](limp-lizard-roadside-cantina.md)
-- [LOCKHEED MARTIN’S](lockheed-martin.md)
+- [LOCKHEED MARTIN](lockheed-martin.md)
 - [LOTTE GLOBAL](lotte-global.md)
 - [M. LEMP JEWELERS](m-lemp-jewelers.md)
 - [MARQUARDT SWITCHES](marquardt-switches.md)

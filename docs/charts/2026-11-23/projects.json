@@ -1,1 +1,535 @@
-{"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"labelFontSize": 14, "titleFontSize": 14, "labelColor": "#191919", "titleColor": "#555555", "domainColor": "#c2c2c2", "tickColor": "#c2c2c2", "grid": false, "labelLimit": 210}, "background": "#ffffff", "concat": {"spacing": 16}, "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif", "header": {"labelFontSize": 15, "labelFontWeight": 600, "labelColor": "#191919", "titleFontSize": 0}, "padding": 12, "text": {"fontSize": 14, "color": "#191919"}, "title": {"fontSize": 18, "fontWeight": 600, "color": "#191919", "anchor": "start", "offset": 12, "subtitleFontSize": 14, "subtitleColor": "#555555", "subtitleLineHeight": 18}}, "layer": [{"mark": {"type": "point", "opacity": 1, "size": 160, "strokeWidth": 2.5}, "encoding": {"color": {"field": "kind", "legend": {"labelFontSize": 14, "orient": "top", "title": null}, "scale": {"domain": ["Openings"], "range": ["#257de0"]}, "type": "nominal"}, "description": {"field": "description", "type": "nominal"}, "fill": {"condition": {"test": "(datum.filled === 'upcoming')", "field": "kind", "legend": null, "scale": {"domain": ["Openings"], "range": ["#257de0"]}, "type": "nominal"}, "value": "#ffffff"}, "shape": {"field": "kind", "legend": null, "scale": {"domain": ["Openings"], "range": ["circle"]}, "type": "nominal"}, "tooltip": [{"field": "label", "title": "Employer", "type": "nominal"}, {"field": "text", "title": "When", "type": "nominal"}], "x": {"axis": {"format": "%b %Y", "grid": true, "gridColor": "#e7e7e7", "labelAngle": 0, "tickCount": 4}, "field": "date", "title": null, "type": "temporal"}, "y": {"field": "label", "sort": ["OSWEGO HEALTH MEDICAL PRACTICE", "JMA WIRELESS", "BURLINGTON STORES INC.", "ERIE BOULEVARD DELI", "SIDNEY FEDERAL CREDIT UNION", "PLANET FITNESS", "BYRNE DAIRY & DELI", "AQUARIUM", "RESCUE MISSION", "TRADER JOE\u2019S", "SUPER IMPERIAL MARKET", "VILLAGE BAGEL CO."], "title": null, "type": "nominal"}}}, {"mark": {"type": "text", "align": "left", "aria": false, "color": "#191919", "dx": 12, "fontSize": 13}, "encoding": {"text": {"field": "text", "type": "nominal"}, "x": {"axis": {"format": "%b %Y", "grid": true, "gridColor": "#e7e7e7", "labelAngle": 0, "tickCount": 4}, "field": "date", "title": null, "type": "temporal"}, "y": {"field": "label", "sort": ["OSWEGO HEALTH MEDICAL PRACTICE", "JMA WIRELESS", "BURLINGTON STORES INC.", "ERIE BOULEVARD DELI", "SIDNEY FEDERAL CREDIT UNION", "PLANET FITNESS", "BYRNE DAIRY & DELI", "AQUARIUM", "RESCUE MISSION", "TRADER JOE\u2019S", "SUPER IMPERIAL MARKET", "VILLAGE BAGEL CO."], "title": null, "type": "nominal"}}}], "data": {"values": [{"label": "OSWEGO HEALTH MEDICAL PRACTICE", "date": "2026-03-02", "kind": "Openings", "text": "Opening soon, March 2, 2026 (date passed)", "filled": "past", "description": "OSWEGO HEALTH MEDICAL PRACTICE: Opening soon, March 2, 2026 (date passed)"}, {"label": "JMA WIRELESS", "date": "2026-07-31", "kind": "Openings", "text": "Planned, July 2026 (date passed)", "filled": "past", "description": "JMA WIRELESS: Planned, July 2026 (date passed)"}, {"label": "BURLINGTON STORES INC.", "date": "2026-09-18", "kind": "Openings", "text": "Opening soon, September 18, 2026 (date passed)", "filled": "past", "description": "BURLINGTON STORES INC.: Opening soon, September 18, 2026 (date passed)"}, {"label": "ERIE BOULEVARD DELI", "date": "2026-09-22", "kind": "Openings", "text": "Proposed, summer 2026 (date passed)", "filled": "past", "description": "ERIE BOULEVARD DELI: Proposed, summer 2026 (date passed)"}, {"label": "SIDNEY FEDERAL CREDIT UNION", "date": "2026-09-22", "kind": "Openings", "text": "Opening soon, late summer 2026 (date passed)", "filled": "past", "description": "SIDNEY FEDERAL CREDIT UNION: Opening soon, late summer 2026 (date passed)"}, {"label": "PLANET FITNESS", "date": "2026-10-31", "kind": "Openings", "text": "Opening soon, October 2026 (date passed)", "filled": "past", "description": "PLANET FITNESS: Opening soon, October 2026 (date passed)"}, {"label": "BYRNE DAIRY & DELI", "date": "2026-11-18", "kind": "Openings", "text": "Opening soon, November 18, 2026 (date passed)", "filled": "past", "description": "BYRNE DAIRY & DELI: Opening soon, November 18, 2026 (date passed)"}, {"label": "AQUARIUM", "date": "2026-12-20", "kind": "Openings", "text": "Proposed, fall 2026", "filled": "upcoming", "description": "AQUARIUM: Proposed, fall 2026"}, {"label": "RESCUE MISSION", "date": "2026-12-31", "kind": "Openings", "text": "Planned, December 2026", "filled": "upcoming", "description": "RESCUE MISSION: Planned, December 2026"}, {"label": "TRADER JOE\u2019S", "date": "2026-12-31", "kind": "Openings", "text": "Opening soon, by the end of 2026", "filled": "upcoming", "description": "TRADER JOE\u2019S: Opening soon, by the end of 2026"}, {"label": "SUPER IMPERIAL MARKET", "date": "2027-06-20", "kind": "Openings", "text": "Opening soon, spring 2027", "filled": "upcoming", "description": "SUPER IMPERIAL MARKET: Opening soon, spring 2027"}, {"label": "VILLAGE BAGEL CO.", "date": "2027-06-20", "kind": "Openings", "text": "Opening soon, spring 2027", "filled": "upcoming", "description": "VILLAGE BAGEL CO.: Opening soon, spring 2027"}]}, "description": "Timeline: projects not yet open: upcoming dates first, then the most recently passed (hollow). OSWEGO HEALTH MEDICAL PRACTICE: Opening soon, March 2, 2026 (date passed). JMA WIRELESS: Planned, July 2026 (date passed). BURLINGTON STORES INC.: Opening soon, September 18, 2026 (date passed). ERIE BOULEVARD DELI: Proposed, summer 2026 (date passed). SIDNEY FEDERAL CREDIT UNION: Opening soon, late summer 2026 (date passed). PLANET FITNESS: Opening soon, October 2026 (date passed). BYRNE DAIRY & DELI: Opening soon, November 18, 2026 (date passed). AQUARIUM: Proposed, fall 2026. RESCUE MISSION: Planned, December 2026. TRADER JOE\u2019S: Opening soon, by the end of 2026. SUPER IMPERIAL MARKET: Opening soon, spring 2027. VILLAGE BAGEL CO.: Opening soon, spring 2027.", "height": 360, "title": {"text": "21 projects with a promised date; 16 already passed", "subtitle": "Projects not yet open: upcoming dates first, then the most recently passed (hollow)"}, "width": 290, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"}
+{
+ "config": {
+  "view": {
+   "continuousWidth": 300,
+   "continuousHeight": 300,
+   "stroke": null
+  },
+  "axis": {
+   "labelFontSize": 14,
+   "titleFontSize": 14,
+   "labelColor": "#191919",
+   "titleColor": "#555555",
+   "domainColor": "#c2c2c2",
+   "tickColor": "#c2c2c2",
+   "grid": false,
+   "labelLimit": 210
+  },
+  "background": "#ffffff",
+  "concat": {
+   "spacing": 16
+  },
+  "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+  "header": {
+   "labelFontSize": 15,
+   "labelFontWeight": 600,
+   "labelColor": "#191919",
+   "titleFontSize": 0
+  },
+  "padding": 12,
+  "text": {
+   "fontSize": 14,
+   "color": "#191919"
+  },
+  "title": {
+   "fontSize": 18,
+   "fontWeight": 600,
+   "color": "#191919",
+   "anchor": "start",
+   "offset": 12,
+   "subtitleFontSize": 14,
+   "subtitleColor": "#555555",
+   "subtitleLineHeight": 18
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "rule",
+    "color": "#767676",
+    "strokeDash": [
+     5,
+     4
+    ],
+    "strokeWidth": 1.5
+   },
+   "encoding": {
+    "description": {
+     "field": "label",
+     "type": "nominal"
+    },
+    "x": {
+     "field": "today",
+     "type": "temporal"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "now()",
+     "as": "today"
+    },
+    {
+     "calculate": "'Today, ' + timeFormat(now(), '%b %-d, %Y')",
+     "as": "label"
+    }
+   ]
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "aria": false,
+    "baseline": "bottom",
+    "color": "#767676",
+    "dx": 4,
+    "dy": -4,
+    "fontSize": 13,
+    "fontWeight": 600
+   },
+   "encoding": {
+    "text": {
+     "field": "label",
+     "type": "nominal"
+    },
+    "x": {
+     "field": "today",
+     "type": "temporal"
+    },
+    "y": {
+     "value": 0
+    }
+   },
+   "transform": [
+    {
+     "calculate": "now()",
+     "as": "today"
+    },
+    {
+     "calculate": "'Today, ' + timeFormat(now(), '%b %-d, %Y')",
+     "as": "label"
+    }
+   ]
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "label": "OSWEGO HEALTH MEDICAL PRACTICE",
+      "date": "2026-03-02",
+      "kind": "Openings",
+      "text": "Opening soon, March 2, 2026 (date passed)",
+      "when": "Opening soon, March 2, 2026",
+      "company": "OSWEGO HEALTH MEDICAL PRACTICE",
+      "href": "../../companies/oswego-health-medical-practice.html"
+     },
+     {
+      "label": "JMA WIRELESS",
+      "date": "2026-07-31",
+      "kind": "Openings",
+      "text": "Planned, July 2026 (date passed)",
+      "when": "Planned, July 2026",
+      "company": "JMA WIRELESS",
+      "href": "../../companies/jma-wireless.html"
+     },
+     {
+      "label": "BURLINGTON STORES INC.",
+      "date": "2026-09-18",
+      "kind": "Openings",
+      "text": "Opening soon, September 18, 2026 (date passed)",
+      "when": "Opening soon, September 18, 2026",
+      "company": "BURLINGTON STORES INC.",
+      "href": "../../companies/burlington-stores-inc.html"
+     },
+     {
+      "label": "ERIE BOULEVARD DELI",
+      "date": "2026-09-22",
+      "kind": "Openings",
+      "text": "Proposed, summer 2026 (date passed)",
+      "when": "Proposed, summer 2026",
+      "company": "ERIE BOULEVARD DELI",
+      "href": "../../companies/erie-boulevard-deli.html"
+     },
+     {
+      "label": "SIDNEY FEDERAL CREDIT UNION",
+      "date": "2026-09-22",
+      "kind": "Openings",
+      "text": "Opening soon, late summer 2026 (date passed)",
+      "when": "Opening soon, late summer 2026",
+      "company": "SIDNEY FEDERAL CREDIT UNION",
+      "href": "../../companies/sidney-federal-credit-union.html"
+     },
+     {
+      "label": "PLANET FITNESS",
+      "date": "2026-10-31",
+      "kind": "Openings",
+      "text": "Opening soon, October 2026 (date passed)",
+      "when": "Opening soon, October 2026",
+      "company": "PLANET FITNESS",
+      "href": "../../companies/planet-fitness.html"
+     },
+     {
+      "label": "BYRNE DAIRY & DELI",
+      "date": "2026-11-18",
+      "kind": "Openings",
+      "text": "Opening soon, November 18, 2026 (date passed)",
+      "when": "Opening soon, November 18, 2026",
+      "company": "BYRNE DAIRY & DELI",
+      "href": "../../companies/byrne-dairy-deli.html"
+     },
+     {
+      "label": "AQUARIUM",
+      "date": "2026-12-20",
+      "kind": "Openings",
+      "text": "Proposed, fall 2026",
+      "when": "Proposed, fall 2026",
+      "company": "AQUARIUM",
+      "href": "../../companies/aquarium.html"
+     },
+     {
+      "label": "RESCUE MISSION",
+      "date": "2026-12-31",
+      "kind": "Openings",
+      "text": "Planned, December 2026",
+      "when": "Planned, December 2026",
+      "company": "RESCUE MISSION",
+      "href": "../../companies/rescue-mission.html"
+     },
+     {
+      "label": "TRADER JOE’S",
+      "date": "2026-12-31",
+      "kind": "Openings",
+      "text": "Opening soon, by the end of 2026",
+      "when": "Opening soon, by the end of 2026",
+      "company": "TRADER JOE’S",
+      "href": "../../companies/trader-joe.html"
+     },
+     {
+      "label": "SUPER IMPERIAL MARKET",
+      "date": "2027-06-20",
+      "kind": "Openings",
+      "text": "Opening soon, spring 2027",
+      "when": "Opening soon, spring 2027",
+      "company": "SUPER IMPERIAL MARKET",
+      "href": "../../companies/super-imperial-market.html"
+     },
+     {
+      "label": "VILLAGE BAGEL CO.",
+      "date": "2027-06-20",
+      "kind": "Openings",
+      "text": "Opening soon, spring 2027",
+      "when": "Opening soon, spring 2027",
+      "company": "VILLAGE BAGEL CO.",
+      "href": "../../companies/village-bagel-co.html"
+     }
+    ]
+   },
+   "mark": {
+    "type": "point",
+    "cursor": "pointer",
+    "opacity": 1,
+    "size": 160,
+    "strokeWidth": 2.5
+   },
+   "encoding": {
+    "color": {
+     "field": "kind",
+     "legend": {
+      "labelFontSize": 14,
+      "orient": "top",
+      "title": null
+     },
+     "scale": {
+      "domain": [
+       "Openings"
+      ],
+      "range": [
+       "#257de0"
+      ]
+     },
+     "type": "nominal"
+    },
+    "description": {
+     "field": "description",
+     "type": "nominal"
+    },
+    "fill": {
+     "condition": {
+      "test": "!datum.passed",
+      "field": "kind",
+      "legend": null,
+      "scale": {
+       "domain": [
+        "Openings"
+       ],
+       "range": [
+        "#257de0"
+       ]
+      },
+      "type": "nominal"
+     },
+     "value": "#ffffff"
+    },
+    "href": {
+     "field": "href",
+     "type": "nominal"
+    },
+    "shape": {
+     "field": "kind",
+     "legend": null,
+     "scale": {
+      "domain": [
+       "Openings"
+      ],
+      "range": [
+       "circle"
+      ]
+     },
+     "type": "nominal"
+    },
+    "tooltip": [
+     {
+      "field": "label",
+      "title": "Employer",
+      "type": "nominal"
+     },
+     {
+      "field": "shown",
+      "title": "When",
+      "type": "nominal"
+     }
+    ],
+    "x": {
+     "axis": {
+      "format": "%b %Y",
+      "grid": true,
+      "gridColor": "#e7e7e7",
+      "labelAngle": 0,
+      "tickCount": 4
+     },
+     "field": "date",
+     "title": null,
+     "type": "temporal"
+    },
+    "y": {
+     "field": "label",
+     "sort": [
+      "OSWEGO HEALTH MEDICAL PRACTICE",
+      "JMA WIRELESS",
+      "BURLINGTON STORES INC.",
+      "ERIE BOULEVARD DELI",
+      "SIDNEY FEDERAL CREDIT UNION",
+      "PLANET FITNESS",
+      "BYRNE DAIRY & DELI",
+      "AQUARIUM",
+      "RESCUE MISSION",
+      "TRADER JOE’S",
+      "SUPER IMPERIAL MARKET",
+      "VILLAGE BAGEL CO."
+     ],
+     "title": null,
+     "type": "nominal"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "toDate(datum.date) < now()",
+     "as": "passed"
+    },
+    {
+     "calculate": "datum.when + (datum.passed ? ' (date passed)' : '')",
+     "as": "shown"
+    },
+    {
+     "calculate": "datum.company + ': ' + datum.shown",
+     "as": "description"
+    }
+   ]
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "label": "OSWEGO HEALTH MEDICAL PRACTICE",
+      "date": "2026-03-02",
+      "kind": "Openings",
+      "text": "Opening soon, March 2, 2026 (date passed)",
+      "when": "Opening soon, March 2, 2026",
+      "company": "OSWEGO HEALTH MEDICAL PRACTICE",
+      "href": "../../companies/oswego-health-medical-practice.html"
+     },
+     {
+      "label": "JMA WIRELESS",
+      "date": "2026-07-31",
+      "kind": "Openings",
+      "text": "Planned, July 2026 (date passed)",
+      "when": "Planned, July 2026",
+      "company": "JMA WIRELESS",
+      "href": "../../companies/jma-wireless.html"
+     },
+     {
+      "label": "BURLINGTON STORES INC.",
+      "date": "2026-09-18",
+      "kind": "Openings",
+      "text": "Opening soon, September 18, 2026 (date passed)",
+      "when": "Opening soon, September 18, 2026",
+      "company": "BURLINGTON STORES INC.",
+      "href": "../../companies/burlington-stores-inc.html"
+     },
+     {
+      "label": "ERIE BOULEVARD DELI",
+      "date": "2026-09-22",
+      "kind": "Openings",
+      "text": "Proposed, summer 2026 (date passed)",
+      "when": "Proposed, summer 2026",
+      "company": "ERIE BOULEVARD DELI",
+      "href": "../../companies/erie-boulevard-deli.html"
+     },
+     {
+      "label": "SIDNEY FEDERAL CREDIT UNION",
+      "date": "2026-09-22",
+      "kind": "Openings",
+      "text": "Opening soon, late summer 2026 (date passed)",
+      "when": "Opening soon, late summer 2026",
+      "company": "SIDNEY FEDERAL CREDIT UNION",
+      "href": "../../companies/sidney-federal-credit-union.html"
+     },
+     {
+      "label": "PLANET FITNESS",
+      "date": "2026-10-31",
+      "kind": "Openings",
+      "text": "Opening soon, October 2026 (date passed)",
+      "when": "Opening soon, October 2026",
+      "company": "PLANET FITNESS",
+      "href": "../../companies/planet-fitness.html"
+     },
+     {
+      "label": "BYRNE DAIRY & DELI",
+      "date": "2026-11-18",
+      "kind": "Openings",
+      "text": "Opening soon, November 18, 2026 (date passed)",
+      "when": "Opening soon, November 18, 2026",
+      "company": "BYRNE DAIRY & DELI",
+      "href": "../../companies/byrne-dairy-deli.html"
+     },
+     {
+      "label": "AQUARIUM",
+      "date": "2026-12-20",
+      "kind": "Openings",
+      "text": "Proposed, fall 2026",
+      "when": "Proposed, fall 2026",
+      "company": "AQUARIUM",
+      "href": "../../companies/aquarium.html"
+     },
+     {
+      "label": "RESCUE MISSION",
+      "date": "2026-12-31",
+      "kind": "Openings",
+      "text": "Planned, December 2026",
+      "when": "Planned, December 2026",
+      "company": "RESCUE MISSION",
+      "href": "../../companies/rescue-mission.html"
+     },
+     {
+      "label": "TRADER JOE’S",
+      "date": "2026-12-31",
+      "kind": "Openings",
+      "text": "Opening soon, by the end of 2026",
+      "when": "Opening soon, by the end of 2026",
+      "company": "TRADER JOE’S",
+      "href": "../../companies/trader-joe.html"
+     },
+     {
+      "label": "SUPER IMPERIAL MARKET",
+      "date": "2027-06-20",
+      "kind": "Openings",
+      "text": "Opening soon, spring 2027",
+      "when": "Opening soon, spring 2027",
+      "company": "SUPER IMPERIAL MARKET",
+      "href": "../../companies/super-imperial-market.html"
+     },
+     {
+      "label": "VILLAGE BAGEL CO.",
+      "date": "2027-06-20",
+      "kind": "Openings",
+      "text": "Opening soon, spring 2027",
+      "when": "Opening soon, spring 2027",
+      "company": "VILLAGE BAGEL CO.",
+      "href": "../../companies/village-bagel-co.html"
+     }
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "aria": false,
+    "color": "#191919",
+    "dx": 12,
+    "fontSize": 13
+   },
+   "encoding": {
+    "text": {
+     "field": "shown",
+     "type": "nominal"
+    },
+    "x": {
+     "axis": {
+      "format": "%b %Y",
+      "grid": true,
+      "gridColor": "#e7e7e7",
+      "labelAngle": 0,
+      "tickCount": 4
+     },
+     "field": "date",
+     "title": null,
+     "type": "temporal"
+    },
+    "y": {
+     "field": "label",
+     "sort": [
+      "OSWEGO HEALTH MEDICAL PRACTICE",
+      "JMA WIRELESS",
+      "BURLINGTON STORES INC.",
+      "ERIE BOULEVARD DELI",
+      "SIDNEY FEDERAL CREDIT UNION",
+      "PLANET FITNESS",
+      "BYRNE DAIRY & DELI",
+      "AQUARIUM",
+      "RESCUE MISSION",
+      "TRADER JOE’S",
+      "SUPER IMPERIAL MARKET",
+      "VILLAGE BAGEL CO."
+     ],
+     "title": null,
+     "type": "nominal"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "toDate(datum.date) < now()",
+     "as": "passed"
+    },
+    {
+     "calculate": "datum.when + (datum.passed ? ' (date passed)' : '')",
+     "as": "shown"
+    },
+    {
+     "calculate": "datum.company + ': ' + datum.shown",
+     "as": "description"
+    }
+   ]
+  }
+ ],
+ "data": {
+  "values": [
+   {}
+  ]
+ },
+ "description": "Timeline: projects not yet open: upcoming dates first, then the most recently passed (hollow). OSWEGO HEALTH MEDICAL PRACTICE: Opening soon, March 2, 2026 (date passed). JMA WIRELESS: Planned, July 2026 (date passed). BURLINGTON STORES INC.: Opening soon, September 18, 2026 (date passed). ERIE BOULEVARD DELI: Proposed, summer 2026 (date passed). SIDNEY FEDERAL CREDIT UNION: Opening soon, late summer 2026 (date passed). PLANET FITNESS: Opening soon, October 2026 (date passed). BYRNE DAIRY & DELI: Opening soon, November 18, 2026 (date passed). AQUARIUM: Proposed, fall 2026. RESCUE MISSION: Planned, December 2026. TRADER JOE’S: Opening soon, by the end of 2026. SUPER IMPERIAL MARKET: Opening soon, spring 2027. VILLAGE BAGEL CO.: Opening soon, spring 2027.",
+ "height": 360,
+ "title": {
+  "text": "21 projects with a promised date; 16 already passed",
+  "subtitle": "Projects not yet open: upcoming dates first, then the most recently passed (hollow)"
+ },
+ "width": 290,
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"
+}

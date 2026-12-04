@@ -195,6 +195,50 @@ def _is_name(name: str, run_length: int) -> bool:
     return not (run_length == 1 and name.split(" ")[0].strip(".,") in NOT_COMPANY_NAMES)
 
 
+NAMES_CONFIG = Path(__file__).resolve().parents[1] / "config" / "names.toml"
+_POSSESSIVE_END = re.compile(r"['’]S$")
+
+
+@cache
+def name_rules(path: Path = NAMES_CONFIG) -> tuple[frozenset[str], dict[str, str]]:
+    """Read the possessive rule's words and the name corrections.
+
+    Args:
+        path: The TOML file.
+
+    Returns:
+        (owned_words, corrections), with correction keys using straight apostrophes.
+    """
+    raw = tomllib.loads(path.read_text(encoding="utf-8"))
+    corrections = {k.replace("’", "'"): v for k, v in raw.get("corrections", {}).items()}
+    return frozenset(raw["possessive"]["owned_words"]), corrections
+
+
+def tidy_name(name: str, next_word: str) -> str:
+    """Apply `config/names.toml`: corrections, then the possessive rule.
+
+    Args:
+        name: Company name as found.
+        next_word: The word right after the name in the text.
+
+    Returns:
+        The name to use.
+
+    Examples:
+        >>> tidy_name("LOCKHEED MARTIN’S", "plant")
+        'LOCKHEED MARTIN'
+        >>> tidy_name("TRADER JOE’S", "grocery")
+        'TRADER JOE’S'
+    """
+    owned, corrections = name_rules()
+    fixed = corrections.get(name.replace("’", "'"))
+    if fixed:
+        return fixed
+    if _POSSESSIVE_END.search(name) and next_word.lower().strip(".,;:") in owned:
+        return name[:-2]
+    return name
+
+
 def find_company(text: str) -> str:
     """Find the first upper-case company name in an entry.
 
@@ -226,7 +270,7 @@ def find_company(text: str) -> str:
         run = _trim_run(tokens[i:j], at_sentence_start)
         name = " ".join(run).strip(" ,")
         if _is_name(name, len(run)):
-            return name
+            return tidy_name(name, tokens[j] if j < len(tokens) else "")
         i = j
     return ""
 

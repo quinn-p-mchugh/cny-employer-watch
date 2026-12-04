@@ -1,42 +1,35 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <style>
-    #vis.vega-embed {
-      width: 100%;
-      display: flex;
-    }
-
-    #vis.vega-embed details,
-    #vis.vega-embed details summary {
-      position: relative;
-    }
-  </style>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48 projects are on the way, not yet open</title>
+<style>
+body { margin: 0; background: #ffffff; color: #191919; font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+.hint { margin: 4px 12px 8px; color: #555555; font-size: 14px; }
+details { margin: 0 12px 12px; font-size: 14px; }
+summary { cursor: pointer; color: #1b64be; min-height: 24px; }
+details li { margin: 4px 0; }
+:focus-visible { outline: 3px solid #1b64be; outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; }
+a { color: #1b64be; }
+svg a:focus-visible path, svg a:focus-visible rect { stroke: #191919; stroke-width: 3px; }
+img { max-width: 100%; height: auto; }
+</style>
 </head>
 <body>
-  <div id="vis"></div>
-  <script>
-    (function(vegaEmbed) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"labelFontSize": 14, "titleFontSize": 14, "labelColor": "#191919", "titleColor": "#555555", "domainColor": "#c2c2c2", "tickColor": "#c2c2c2", "grid": false, "labelLimit": 210}, "background": "#ffffff", "concat": {"spacing": 16}, "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif", "header": {"labelFontSize": 15, "labelFontWeight": 600, "labelColor": "#191919", "titleFontSize": 0}, "padding": 12, "text": {"fontSize": 14, "color": "#191919"}, "title": {"fontSize": 18, "fontWeight": 600, "color": "#191919", "anchor": "start", "offset": 12, "subtitleFontSize": 14, "subtitleColor": "#555555", "subtitleLineHeight": 18}}, "layer": [{"mark": {"type": "bar", "color": "#257de0", "cornerRadiusEnd": 4, "height": 18}, "encoding": {"description": {"field": "description", "type": "nominal"}, "tooltip": [{"field": "label", "type": "nominal"}, {"field": "text", "type": "nominal"}], "x": {"axis": null, "field": "value", "scale": {"domainMin": 0}, "title": null, "type": "quantitative"}, "y": {"field": "label", "sort": ["Proposed", "Planned", "Approved", "Under construction", "Opening soon", "Opened", "Completed"], "title": null, "type": "nominal"}}}, {"mark": {"type": "text", "align": "left", "aria": false, "color": "#191919", "dx": 6, "fontSize": 14}, "encoding": {"text": {"field": "text", "type": "nominal"}, "x": {"axis": null, "field": "value", "scale": {"domainMin": 0}, "title": null, "type": "quantitative"}, "y": {"field": "label", "sort": ["Proposed", "Planned", "Approved", "Under construction", "Opening soon", "Opened", "Completed"], "title": null, "type": "nominal"}}}], "data": {"values": [{"label": "Proposed", "value": 13, "text": "13", "description": "Proposed: 13 projects"}, {"label": "Planned", "value": 13, "text": "13", "description": "Planned: 13 projects"}, {"label": "Approved", "value": 3, "text": "3", "description": "Approved: 3 projects"}, {"label": "Under construction", "value": 2, "text": "2", "description": "Under construction: 2 projects"}, {"label": "Opening soon", "value": 17, "text": "17", "description": "Opening soon: 17 projects"}, {"label": "Opened", "value": 18, "text": "18", "description": "Opened: 18 projects"}, {"label": "Completed", "value": 3, "text": "3", "description": "Completed: 3 projects"}]}, "description": "Bar chart: openings and expansions by stage, from first proposal to open. Proposed: 13. Planned: 13. Approved: 3. Under construction: 2. Opening soon: 17. Opened: 18. Completed: 3.", "height": 210, "title": {"text": "48 projects are on the way, not yet open", "subtitle": ["Openings and expansions by stage, from first proposal to open"]}, "width": 350, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
-      var embedOpt = {"mode": "vega-lite"};
-
-      function showError(el, error){
-          el.innerHTML = ('<div style="color:red;">'
-                          + '<p>JavaScript Error: ' + error.message + '</p>'
-                          + "<p>This usually means there's a typo in your chart specification. "
-                          + "See the javascript console for the full traceback.</p>"
-                          + '</div>');
-          throw error;
-      }
-      const el = document.getElementById('vis');
-      vegaEmbed("#vis", spec, embedOpt)
-        .catch(error => showError(el, error));
-    })(vegaEmbed);
-
-  </script>
+<div id="chart" role="figure" aria-label="48 projects are on the way, not yet open"></div>
+<p class="hint">Select a bar or point to see those employers.
+<a href="../../tables/2026-11-23.html" target="_top">Open the full table</a>.</p>
+<details><summary>Show the employers behind each bar or point</summary><ul><li><a href="../../tables/2026-11-23.html?stage=Proposed&amp;kind=Opening" target="_top">Proposed: 13 projects</a></li><li><a href="../../tables/2026-11-23.html?stage=Planned&amp;kind=Opening" target="_top">Planned: 13 projects</a></li><li><a href="../../tables/2026-11-23.html?stage=Approved&amp;kind=Opening" target="_top">Approved: 3 projects</a></li><li><a href="../../tables/2026-11-23.html?stage=Under+construction&amp;kind=Opening" target="_top">Under construction: 2 projects</a></li><li><a href="../../tables/2026-11-23.html?stage=Opening+soon&amp;kind=Opening" target="_top">Opening soon: 17 projects</a></li><li><a href="../../tables/2026-11-23.html?stage=Opened&amp;kind=Opening" target="_top">Opened: 18 projects</a></li><li><a href="../../tables/2026-11-23.html?stage=Completed&amp;kind=Opening" target="_top">Completed: 3 projects</a></li></ul></details>
+<div class="sr-only"><p>48 projects are on the way, not yet open. In numbers:</p><ul><li>Proposed: 13.</li><li>Planned: 13.</li><li>Approved: 3.</li><li>Under construction: 2.</li><li>Opening soon: 17.</li><li>Opened: 18.</li><li>Completed: 3.</li></ul></div>
+<noscript><img src="pipeline.png" alt="Bar chart: openings and expansions by stage, from first proposal to open. Proposed: 13. Planned: 13. Approved: 3. Under construction: 2. Opening soon: 17. Opened: 18. Completed: 3."></noscript>
+<script src="../vendor/vega-1.9.0.js"></script>
+<script>
+vegaEmbed("#chart", {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"labelFontSize": 14, "titleFontSize": 14, "labelColor": "#191919", "titleColor": "#555555", "domainColor": "#c2c2c2", "tickColor": "#c2c2c2", "grid": false, "labelLimit": 210}, "background": "#ffffff", "concat": {"spacing": 16}, "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif", "header": {"labelFontSize": 15, "labelFontWeight": 600, "labelColor": "#191919", "titleFontSize": 0}, "padding": 12, "text": {"fontSize": 14, "color": "#191919"}, "title": {"fontSize": 18, "fontWeight": 600, "color": "#191919", "anchor": "start", "offset": 12, "subtitleFontSize": 14, "subtitleColor": "#555555", "subtitleLineHeight": 18}}, "layer": [{"mark": {"type": "bar", "color": "#257de0", "cornerRadiusEnd": 4, "cursor": "pointer", "height": 18}, "encoding": {"description": {"field": "description", "type": "nominal"}, "href": {"field": "href", "type": "nominal"}, "tooltip": [{"field": "label", "type": "nominal"}, {"field": "text", "type": "nominal"}], "x": {"axis": null, "field": "value", "scale": {"domainMin": 0}, "title": null, "type": "quantitative"}, "y": {"field": "label", "sort": ["Proposed", "Planned", "Approved", "Under construction", "Opening soon", "Opened", "Completed"], "title": null, "type": "nominal"}}}, {"mark": {"type": "text", "align": "left", "aria": false, "color": "#191919", "dx": 6, "fontSize": 14}, "encoding": {"text": {"field": "text", "type": "nominal"}, "x": {"axis": null, "field": "value", "scale": {"domainMin": 0}, "title": null, "type": "quantitative"}, "y": {"field": "label", "sort": ["Proposed", "Planned", "Approved", "Under construction", "Opening soon", "Opened", "Completed"], "title": null, "type": "nominal"}}}], "data": {"values": [{"label": "Proposed", "value": 13, "text": "13", "description": "Proposed: 13 projects", "href": "../../tables/2026-11-23.html?stage=Proposed&kind=Opening"}, {"label": "Planned", "value": 13, "text": "13", "description": "Planned: 13 projects", "href": "../../tables/2026-11-23.html?stage=Planned&kind=Opening"}, {"label": "Approved", "value": 3, "text": "3", "description": "Approved: 3 projects", "href": "../../tables/2026-11-23.html?stage=Approved&kind=Opening"}, {"label": "Under construction", "value": 2, "text": "2", "description": "Under construction: 2 projects", "href": "../../tables/2026-11-23.html?stage=Under+construction&kind=Opening"}, {"label": "Opening soon", "value": 17, "text": "17", "description": "Opening soon: 17 projects", "href": "../../tables/2026-11-23.html?stage=Opening+soon&kind=Opening"}, {"label": "Opened", "value": 18, "text": "18", "description": "Opened: 18 projects", "href": "../../tables/2026-11-23.html?stage=Opened&kind=Opening"}, {"label": "Completed", "value": 3, "text": "3", "description": "Completed: 3 projects", "href": "../../tables/2026-11-23.html?stage=Completed&kind=Opening"}]}, "description": "Bar chart: openings and expansions by stage, from first proposal to open. Proposed: 13. Planned: 13. Approved: 3. Under construction: 2. Opening soon: 17. Opened: 18. Completed: 3.", "height": 210, "title": {"text": "48 projects are on the way, not yet open", "subtitle": ["Openings and expansions by stage, from first proposal to open"]}, "width": 350, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"}, {renderer: "svg", actions: false, loader: {target: "_top"}})
+  .catch(err => { document.getElementById("chart").innerHTML =
+    '<img src="pipeline.png" alt="Bar chart: openings and expansions by stage, from first proposal to open. Proposed: 13. Planned: 13. Approved: 3. Under construction: 2. Opening soon: 17. Opened: 18. Completed: 3.">'; console.error(err); });
+</script>
 </body>
 </html>

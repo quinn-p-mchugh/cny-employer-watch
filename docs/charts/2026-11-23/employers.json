@@ -1,1 +1,394 @@
-{"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"labelFontSize": 14, "titleFontSize": 14, "labelColor": "#191919", "titleColor": "#555555", "domainColor": "#c2c2c2", "tickColor": "#c2c2c2", "grid": false, "labelLimit": 210}, "background": "#ffffff", "concat": {"spacing": 16}, "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif", "header": {"labelFontSize": 15, "labelFontWeight": 600, "labelColor": "#191919", "titleFontSize": 0}, "padding": 12, "text": {"fontSize": 14, "color": "#191919"}, "title": {"fontSize": 18, "fontWeight": 600, "color": "#191919", "anchor": "start", "offset": 12, "subtitleFontSize": 14, "subtitleColor": "#555555", "subtitleLineHeight": 18}}, "vconcat": [{"layer": [{"mark": {"type": "bar", "color": "#257de0", "cornerRadiusEnd": 4, "height": 18}, "encoding": {"description": {"field": "description", "type": "nominal"}, "tooltip": [{"field": "label", "type": "nominal"}, {"field": "text", "type": "nominal"}], "x": {"axis": null, "field": "value", "scale": {"domainMin": 0}, "title": null, "type": "quantitative"}, "y": {"field": "label", "sort": ["TTM TECHNOLOGIES", "ISPICE", "ONONDAGA HOTEL", "OXBOW HILL SOLAR", "BYRNE DAIRY", "CARVANA", "HIDDEN LEVEL INC.", "ONSEMI"], "title": null, "type": "nominal"}}, "title": {"text": "Adding the most jobs", "anchor": "start", "fontSize": 15}}, {"mark": {"type": "text", "align": "left", "aria": false, "color": "#191919", "dx": 6, "fontSize": 14}, "encoding": {"text": {"field": "text", "type": "nominal"}, "x": {"axis": null, "field": "value", "scale": {"domainMin": 0}, "title": null, "type": "quantitative"}, "y": {"field": "label", "sort": ["TTM TECHNOLOGIES", "ISPICE", "ONONDAGA HOTEL", "OXBOW HILL SOLAR", "BYRNE DAIRY", "CARVANA", "HIDDEN LEVEL INC.", "ONSEMI"], "title": null, "type": "nominal"}}, "title": {"text": "Adding the most jobs", "anchor": "start", "fontSize": 15}}], "data": {"values": [{"label": "TTM TECHNOLOGIES", "value": 400, "text": "400", "description": "TTM TECHNOLOGIES: 400 job addeds"}, {"label": "ISPICE", "value": 350, "text": "350", "description": "ISPICE: 350 job addeds"}, {"label": "ONONDAGA HOTEL", "value": 330, "text": "330", "description": "ONONDAGA HOTEL: 330 job addeds"}, {"label": "OXBOW HILL SOLAR", "value": 330, "text": "330", "description": "OXBOW HILL SOLAR: 330 job addeds"}, {"label": "BYRNE DAIRY", "value": 224, "text": "224", "description": "BYRNE DAIRY: 224 job addeds"}, {"label": "CARVANA", "value": 200, "text": "200", "description": "CARVANA: 200 job addeds"}, {"label": "HIDDEN LEVEL INC.", "value": 100, "text": "100", "description": "HIDDEN LEVEL INC.: 100 job addeds"}, {"label": "ONSEMI", "value": 100, "text": "100", "description": "ONSEMI: 100 job addeds"}]}, "height": 240, "width": 350}, {"layer": [{"mark": {"type": "bar", "color": "#f47230", "cornerRadiusEnd": 4, "height": 18}, "encoding": {"description": {"field": "description", "type": "nominal"}, "tooltip": [{"field": "label", "type": "nominal"}, {"field": "text", "type": "nominal"}], "x": {"axis": null, "field": "value", "scale": {"domainMin": 0}, "title": null, "type": "quantitative"}, "y": {"field": "label", "sort": ["MARQUARDT SWITCHES", "PIEDMONT AIRLINES", "OSWEGO BEVERAGE COMPANY", "NOVANTA CORPORATION", "LABORATORY ALLIANCE OF CENTRA\u2026", "FULTON THERMAL CORP.", "FEDEX", "INTERFAITH WORKS OF CENTRAL N\u2026"], "title": null, "type": "nominal"}}, "title": {"text": "Cutting the most jobs", "anchor": "start", "fontSize": 15}}, {"mark": {"type": "text", "align": "left", "aria": false, "color": "#191919", "dx": 6, "fontSize": 14}, "encoding": {"text": {"field": "text", "type": "nominal"}, "x": {"axis": null, "field": "value", "scale": {"domainMin": 0}, "title": null, "type": "quantitative"}, "y": {"field": "label", "sort": ["MARQUARDT SWITCHES", "PIEDMONT AIRLINES", "OSWEGO BEVERAGE COMPANY", "NOVANTA CORPORATION", "LABORATORY ALLIANCE OF CENTRA\u2026", "FULTON THERMAL CORP.", "FEDEX", "INTERFAITH WORKS OF CENTRAL N\u2026"], "title": null, "type": "nominal"}}, "title": {"text": "Cutting the most jobs", "anchor": "start", "fontSize": 15}}], "data": {"values": [{"label": "MARQUARDT SWITCHES", "value": 180, "text": "180", "description": "MARQUARDT SWITCHES: 180 job losts"}, {"label": "PIEDMONT AIRLINES", "value": 88, "text": "88", "description": "PIEDMONT AIRLINES: 88 job losts"}, {"label": "OSWEGO BEVERAGE COMPANY", "value": 59, "text": "59", "description": "OSWEGO BEVERAGE COMPANY: 59 job losts"}, {"label": "NOVANTA CORPORATION", "value": 49, "text": "49", "description": "NOVANTA CORPORATION: 49 job losts"}, {"label": "LABORATORY ALLIANCE OF CENTRA\u2026", "value": 45, "text": "45", "description": "LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC: 45 job losts"}, {"label": "FULTON THERMAL CORP.", "value": 32, "text": "32", "description": "FULTON THERMAL CORP.: 32 job losts"}, {"label": "FEDEX", "value": 22, "text": "22", "description": "FEDEX: 22 job losts"}, {"label": "INTERFAITH WORKS OF CENTRAL N\u2026", "value": 19, "text": "19", "description": "INTERFAITH WORKS OF CENTRAL NEW YORK: 19 job losts"}]}, "height": 240, "width": 350}], "description": "Bar charts: largest stated figure per employer. Adding: TTM TECHNOLOGIES, 400. Adding: ISPICE, 350. Adding: ONONDAGA HOTEL, 330. Adding: OXBOW HILL SOLAR, 330. Adding: BYRNE DAIRY, 224. Adding: CARVANA, 200. Adding: HIDDEN LEVEL INC., 100. Adding: ONSEMI, 100. Cutting: MARQUARDT SWITCHES, 180. Cutting: PIEDMONT AIRLINES, 88. Cutting: OSWEGO BEVERAGE COMPANY, 59. Cutting: NOVANTA CORPORATION, 49. Cutting: LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC, 45. Cutting: FULTON THERMAL CORP., 32. Cutting: FEDEX, 22. Cutting: INTERFAITH WORKS OF CENTRAL NEW YORK, 19. Projects over 5,000 jobs (MICRON TECHNOLOGY INC.) left out; 3 older items left out.", "title": {"text": "The biggest moves, by stated jobs", "subtitle": ["Largest stated figure per employer", "Projects over 5,000 jobs (MICRON TECHNOLOGY INC.) left out; 3 older items left out."]}, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"}
+{
+ "config": {
+  "view": {
+   "continuousWidth": 300,
+   "continuousHeight": 300,
+   "stroke": null
+  },
+  "axis": {
+   "labelFontSize": 14,
+   "titleFontSize": 14,
+   "labelColor": "#191919",
+   "titleColor": "#555555",
+   "domainColor": "#c2c2c2",
+   "tickColor": "#c2c2c2",
+   "grid": false,
+   "labelLimit": 210
+  },
+  "background": "#ffffff",
+  "concat": {
+   "spacing": 16
+  },
+  "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+  "header": {
+   "labelFontSize": 15,
+   "labelFontWeight": 600,
+   "labelColor": "#191919",
+   "titleFontSize": 0
+  },
+  "padding": 12,
+  "text": {
+   "fontSize": 14,
+   "color": "#191919"
+  },
+  "title": {
+   "fontSize": 18,
+   "fontWeight": 600,
+   "color": "#191919",
+   "anchor": "start",
+   "offset": 12,
+   "subtitleFontSize": 14,
+   "subtitleColor": "#555555",
+   "subtitleLineHeight": 18
+  }
+ },
+ "vconcat": [
+  {
+   "layer": [
+    {
+     "mark": {
+      "type": "bar",
+      "color": "#257de0",
+      "cornerRadiusEnd": 4,
+      "cursor": "pointer",
+      "height": 18
+     },
+     "encoding": {
+      "description": {
+       "field": "description",
+       "type": "nominal"
+      },
+      "href": {
+       "field": "href",
+       "type": "nominal"
+      },
+      "tooltip": [
+       {
+        "field": "label",
+        "type": "nominal"
+       },
+       {
+        "field": "text",
+        "type": "nominal"
+       }
+      ],
+      "x": {
+       "axis": null,
+       "field": "value",
+       "scale": {
+        "domainMin": 0
+       },
+       "title": null,
+       "type": "quantitative"
+      },
+      "y": {
+       "field": "label",
+       "sort": [
+        "TTM TECHNOLOGIES",
+        "ISPICE",
+        "ONONDAGA HOTEL",
+        "OXBOW HILL SOLAR",
+        "BYRNE DAIRY",
+        "CARVANA",
+        "HIDDEN LEVEL INC.",
+        "ONSEMI"
+       ],
+       "title": null,
+       "type": "nominal"
+      }
+     },
+     "title": {
+      "text": "Adding the most jobs",
+      "anchor": "start",
+      "fontSize": 15
+     }
+    },
+    {
+     "mark": {
+      "type": "text",
+      "align": "left",
+      "aria": false,
+      "color": "#191919",
+      "dx": 6,
+      "fontSize": 14
+     },
+     "encoding": {
+      "text": {
+       "field": "text",
+       "type": "nominal"
+      },
+      "x": {
+       "axis": null,
+       "field": "value",
+       "scale": {
+        "domainMin": 0
+       },
+       "title": null,
+       "type": "quantitative"
+      },
+      "y": {
+       "field": "label",
+       "sort": [
+        "TTM TECHNOLOGIES",
+        "ISPICE",
+        "ONONDAGA HOTEL",
+        "OXBOW HILL SOLAR",
+        "BYRNE DAIRY",
+        "CARVANA",
+        "HIDDEN LEVEL INC.",
+        "ONSEMI"
+       ],
+       "title": null,
+       "type": "nominal"
+      }
+     },
+     "title": {
+      "text": "Adding the most jobs",
+      "anchor": "start",
+      "fontSize": 15
+     }
+    }
+   ],
+   "data": {
+    "values": [
+     {
+      "label": "TTM TECHNOLOGIES",
+      "value": 400,
+      "text": "400",
+      "href": "../../companies/ttm-technologies.html",
+      "description": "TTM TECHNOLOGIES: 400 new jobs"
+     },
+     {
+      "label": "ISPICE",
+      "value": 350,
+      "text": "350",
+      "href": "../../companies/ispice.html",
+      "description": "ISPICE: 350 new jobs"
+     },
+     {
+      "label": "ONONDAGA HOTEL",
+      "value": 330,
+      "text": "330",
+      "href": "../../companies/onondaga-hotel.html",
+      "description": "ONONDAGA HOTEL: 330 new jobs"
+     },
+     {
+      "label": "OXBOW HILL SOLAR",
+      "value": 330,
+      "text": "330",
+      "href": "../../companies/oxbow-hill-solar.html",
+      "description": "OXBOW HILL SOLAR: 330 new jobs"
+     },
+     {
+      "label": "BYRNE DAIRY",
+      "value": 224,
+      "text": "224",
+      "href": "../../companies/byrne-dairy.html",
+      "description": "BYRNE DAIRY: 224 new jobs"
+     },
+     {
+      "label": "CARVANA",
+      "value": 200,
+      "text": "200",
+      "href": "../../companies/carvana.html",
+      "description": "CARVANA: 200 new jobs"
+     },
+     {
+      "label": "HIDDEN LEVEL INC.",
+      "value": 100,
+      "text": "100",
+      "href": "../../companies/hidden-level-inc.html",
+      "description": "HIDDEN LEVEL INC.: 100 new jobs"
+     },
+     {
+      "label": "ONSEMI",
+      "value": 100,
+      "text": "100",
+      "href": "../../companies/onsemi.html",
+      "description": "ONSEMI: 100 new jobs"
+     }
+    ]
+   },
+   "height": 240,
+   "width": 350
+  },
+  {
+   "layer": [
+    {
+     "mark": {
+      "type": "bar",
+      "color": "#f47230",
+      "cornerRadiusEnd": 4,
+      "cursor": "pointer",
+      "height": 18
+     },
+     "encoding": {
+      "description": {
+       "field": "description",
+       "type": "nominal"
+      },
+      "href": {
+       "field": "href",
+       "type": "nominal"
+      },
+      "tooltip": [
+       {
+        "field": "label",
+        "type": "nominal"
+       },
+       {
+        "field": "text",
+        "type": "nominal"
+       }
+      ],
+      "x": {
+       "axis": null,
+       "field": "value",
+       "scale": {
+        "domainMin": 0
+       },
+       "title": null,
+       "type": "quantitative"
+      },
+      "y": {
+       "field": "label",
+       "sort": [
+        "MARQUARDT SWITCHES",
+        "PIEDMONT AIRLINES",
+        "OSWEGO BEVERAGE COMPANY",
+        "NOVANTA CORPORATION",
+        "LABORATORY ALLIANCE OF CENTRA…",
+        "FULTON THERMAL CORP.",
+        "FEDEX",
+        "INTERFAITH WORKS OF CENTRAL N…"
+       ],
+       "title": null,
+       "type": "nominal"
+      }
+     },
+     "title": {
+      "text": "Cutting the most jobs",
+      "anchor": "start",
+      "fontSize": 15
+     }
+    },
+    {
+     "mark": {
+      "type": "text",
+      "align": "left",
+      "aria": false,
+      "color": "#191919",
+      "dx": 6,
+      "fontSize": 14
+     },
+     "encoding": {
+      "text": {
+       "field": "text",
+       "type": "nominal"
+      },
+      "x": {
+       "axis": null,
+       "field": "value",
+       "scale": {
+        "domainMin": 0
+       },
+       "title": null,
+       "type": "quantitative"
+      },
+      "y": {
+       "field": "label",
+       "sort": [
+        "MARQUARDT SWITCHES",
+        "PIEDMONT AIRLINES",
+        "OSWEGO BEVERAGE COMPANY",
+        "NOVANTA CORPORATION",
+        "LABORATORY ALLIANCE OF CENTRA…",
+        "FULTON THERMAL CORP.",
+        "FEDEX",
+        "INTERFAITH WORKS OF CENTRAL N…"
+       ],
+       "title": null,
+       "type": "nominal"
+      }
+     },
+     "title": {
+      "text": "Cutting the most jobs",
+      "anchor": "start",
+      "fontSize": 15
+     }
+    }
+   ],
+   "data": {
+    "values": [
+     {
+      "label": "MARQUARDT SWITCHES",
+      "value": 180,
+      "text": "180",
+      "href": "../../companies/marquardt-switches.html",
+      "description": "MARQUARDT SWITCHES: 180 lost jobs"
+     },
+     {
+      "label": "PIEDMONT AIRLINES",
+      "value": 88,
+      "text": "88",
+      "href": "../../companies/piedmont-airlines.html",
+      "description": "PIEDMONT AIRLINES: 88 lost jobs"
+     },
+     {
+      "label": "OSWEGO BEVERAGE COMPANY",
+      "value": 59,
+      "text": "59",
+      "href": "../../companies/oswego-beverage-company.html",
+      "description": "OSWEGO BEVERAGE COMPANY: 59 lost jobs"
+     },
+     {
+      "label": "NOVANTA CORPORATION",
+      "value": 49,
+      "text": "49",
+      "href": "../../companies/novanta-corporation.html",
+      "description": "NOVANTA CORPORATION: 49 lost jobs"
+     },
+     {
+      "label": "LABORATORY ALLIANCE OF CENTRA…",
+      "value": 45,
+      "text": "45",
+      "href": "../../companies/laboratory-alliance-of-central-new-york-llc.html",
+      "description": "LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC: 45 lost jobs"
+     },
+     {
+      "label": "FULTON THERMAL CORP.",
+      "value": 32,
+      "text": "32",
+      "href": "../../companies/fulton-thermal-corp.html",
+      "description": "FULTON THERMAL CORP.: 32 lost jobs"
+     },
+     {
+      "label": "FEDEX",
+      "value": 22,
+      "text": "22",
+      "href": "../../companies/fedex.html",
+      "description": "FEDEX: 22 lost jobs"
+     },
+     {
+      "label": "INTERFAITH WORKS OF CENTRAL N…",
+      "value": 19,
+      "text": "19",
+      "href": "../../companies/interfaith-works-of-central-new-york.html",
+      "description": "INTERFAITH WORKS OF CENTRAL NEW YORK: 19 lost jobs"
+     }
+    ]
+   },
+   "height": 240,
+   "width": 350
+  }
+ ],
+ "description": "Bar charts: largest stated figure per employer. Adding: TTM TECHNOLOGIES, 400. Adding: ISPICE, 350. Adding: ONONDAGA HOTEL, 330. Adding: OXBOW HILL SOLAR, 330. Adding: BYRNE DAIRY, 224. Adding: CARVANA, 200. Adding: HIDDEN LEVEL INC., 100. Adding: ONSEMI, 100. Cutting: MARQUARDT SWITCHES, 180. Cutting: PIEDMONT AIRLINES, 88. Cutting: OSWEGO BEVERAGE COMPANY, 59. Cutting: NOVANTA CORPORATION, 49. Cutting: LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC, 45. Cutting: FULTON THERMAL CORP., 32. Cutting: FEDEX, 22. Cutting: INTERFAITH WORKS OF CENTRAL NEW YORK, 19. Projects over 5,000 jobs (MICRON TECHNOLOGY INC.) left out; 3 older items left out.",
+ "title": {
+  "text": "The biggest moves, by stated jobs",
+  "subtitle": [
+   "Largest stated figure per employer",
+   "Projects over 5,000 jobs (MICRON TECHNOLOGY INC.) left out; 3 older items left out."
+  ]
+ },
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"
+}

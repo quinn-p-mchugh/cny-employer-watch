@@ -30,12 +30,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from cew.archive import archive_pdf, archived_pdfs
-from cew.charts import ChartContext, site_markdown, write_charts
+from cew.charts import VENDOR_DIR, ChartContext, site_markdown, write_charts
 from cew.checks import edition_problems
 from cew.compare import compare_editions
 from cew.fetch import download_current
 from cew.history import build_history, write_history_csv
-from cew.knowledge import track_companies, write_knowledge
+from cew.knowledge import profile_slugs, track_companies, write_knowledge
 from cew.models import Edition
 from cew.newsletter.config import Settings, load_settings
 from cew.newsletter.render import NewsletterInput, chart_gallery, render_newsletter, write_newsletter
@@ -276,7 +276,7 @@ def remove_orphans(paths: Paths) -> None:
         *(paths.root / "docs" / "tables").glob("*.html"),
     ]
     for folder in paths.charts.glob("*") if paths.charts.exists() else []:
-        if folder.is_dir() and folder.name not in archived:
+        if folder.is_dir() and folder.name not in archived and folder.name != VENDOR_DIR:
             print(f"Removing {folder.relative_to(paths.root)}: its PDF is no longer archived.")
             shutil.rmtree(folder)
     for path in derived:
@@ -285,12 +285,13 @@ def remove_orphans(paths: Paths) -> None:
             path.unlink()
 
 
-def chart_context(editions: list[Edition], settings: Settings) -> ChartContext:
+def chart_context(editions: list[Edition], settings: Settings, profiles: dict[str, str] | None = None) -> ChartContext:
     """Set up charts for the last of `editions`.
 
     Args:
         editions: Editions up to and including the one charted, oldest first.
         settings: Newsletter settings, for the chart filters.
+        profiles: Entry key to company profile slug, for drill-down links.
 
     Returns:
         The chart context.
@@ -302,6 +303,7 @@ def chart_context(editions: list[Edition], settings: Settings) -> ChartContext:
         megaproject_jobs=settings.charts.megaproject_jobs,
         recent_years=settings.charts.recent_years,
         upcoming_days=settings.promises.upcoming_days,
+        profiles=profiles or {},
     )
 
 
@@ -321,13 +323,14 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
     reports, summaries = write_reports(paths, site, editions)
     write_history_csv(build_history(editions), paths.data / "entries.csv")
     settings = load_settings(paths.root / "newsletter.toml")
+    slugs = profile_slugs(write_knowledge(paths.root, site, editions))
     extras = {}
     for i, ed in enumerate(editions):
-        write_table(paths.root / "docs", ed)
-        charts = write_charts(paths.charts / ed.edition_id, chart_context(editions[: i + 1], settings))
+        ctx = chart_context(editions[: i + 1], settings, slugs.get(ed.edition_id))
+        write_table(paths.root / "docs", ed, ctx.comparison, ctx.profiles)
+        charts = write_charts(paths.charts / ed.edition_id, ctx)
         extras[ed.edition_id] = table_link(ed.edition_id) + site_markdown(charts, ed.edition_id)
     write_site(paths.root, site, editions, reports, summaries, extras)
-    write_knowledge(paths.root, site, editions)
     shutil.copy(paths.data / "entries.csv", paths.root / "docs" / "data" / "entries.csv")
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
 
@@ -354,7 +357,8 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
     edition, previous = editions[index], editions[index - 1] if index else None
     tracks = {t.latest.key: t for t in track_companies(editions[: index + 1]) if t.last_seen == target}
     settings = load_settings(paths.root / "newsletter.toml")
-    charts = write_charts(paths.charts / target, chart_context(editions[: index + 1], settings))
+    slugs = profile_slugs(track_companies(editions[: index + 1])).get(target, {})
+    charts = write_charts(paths.charts / target, chart_context(editions[: index + 1], settings, slugs))
     inp = NewsletterInput(
         edition=edition,
         previous=previous,

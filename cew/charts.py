@@ -32,13 +32,18 @@ Honest-scale rules for jobs figures:
 
 from __future__ import annotations
 
+import html
+import json
+import re
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import urlencode
 
 import altair as alt
+import vl_convert as vlc
 
 from cew.compare import Comparison
 from cew.dates import latest_year
@@ -115,6 +120,7 @@ class ChartContext:
             at least this recent relative to the edition's year (1 means
             this year or last year).
         upcoming_days: How far ahead the "coming up" timeline looks.
+        profiles: Entry key to company profile slug, for drill-down links.
     """
 
     editions: list[Edition]
@@ -122,6 +128,33 @@ class ChartContext:
     megaproject_jobs: int = 5000
     recent_years: int = 1
     upcoming_days: int = 180
+    profiles: dict[str, str] = field(default_factory=dict)
+
+    def table_url(self, edition_id: str | None = None, **filters: str) -> str:
+        """Link from a chart page to the employer table, filtered.
+
+        Args:
+            edition_id: Which edition's table; the charted one by default.
+            **filters: Table filters by name (kind, category, county, town,
+                stage, theme, status, q, sort). Empty values are left out.
+
+        Returns:
+            A relative URL.
+        """
+        query = urlencode({k: v for k, v in filters.items() if v})
+        return f"../../tables/{edition_id or self.edition.edition_id}.html" + (f"?{query}" if query else "")
+
+    def profile_url(self, entry: Entry) -> str:
+        """Link from a chart page to an employer's profile, or the table searched for it.
+
+        Args:
+            entry: An entry in the charted edition.
+
+        Returns:
+            A relative URL.
+        """
+        slug = self.profiles.get(entry.key)
+        return f"../../companies/{slug}.html" if slug else self.table_url(q=entry.company)
 
     @property
     def edition(self) -> Edition:
@@ -333,8 +366,8 @@ def _panels_chart(rows: list[dict], panels: list[Panel], title: str, subtitle: s
         base = base.transform_filter(alt.datum.panel == panel.title)
         y = alt.Y("label:N", sort=order, title=None, axis=alt.Axis() if i == 0 else None)
         x = alt.X("value:Q", title=None, axis=None, scale=alt.Scale(domainMin=0))
-        bars = base.mark_bar(height=18, cornerRadiusEnd=4, color=panel.color).encode(
-            y=y, x=x, description=alt.Description("description:N"),
+        bars = base.mark_bar(height=18, cornerRadiusEnd=4, color=panel.color, cursor="pointer").encode(
+            y=y, x=x, description=alt.Description("description:N"), href=alt.Href("href:N"),
             tooltip=[alt.Tooltip("label:N", title="Row"), alt.Tooltip("text:N", title=panel.title)],
         )  # fmt: skip
         labels = base.mark_text(align="left", dx=6, fontSize=14, color=INK, aria=False).encode(y=y, x=x, text="text:N")
@@ -362,9 +395,10 @@ def _single_bars(rows: list[dict], title: str, subtitle: str, color: str = OPENI
     base = alt.Chart(alt.Data(values=rows))
     y = alt.Y("label:N", sort=order, title=None)
     x = alt.X("value:Q", title=None, axis=None, scale=alt.Scale(domainMin=0))
-    bars = base.mark_bar(height=18, cornerRadiusEnd=4, color=color).encode(
-        y=y, x=x, description=alt.Description("description:N"), tooltip=[alt.Tooltip("label:N"), alt.Tooltip("text:N")]
-    )
+    bars = base.mark_bar(height=18, cornerRadiusEnd=4, color=color, cursor="pointer").encode(
+        y=y, x=x, description=alt.Description("description:N"), href=alt.Href("href:N"),
+        tooltip=[alt.Tooltip("label:N"), alt.Tooltip("text:N")],
+    )  # fmt: skip
     labels = base.mark_text(align="left", dx=6, fontSize=14, color=INK, aria=False).encode(y=y, x=x, text="text:N")
     return (
         (bars + labels)
@@ -423,10 +457,20 @@ def sectors_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
     panels = [
         Panel("Openings", OPENINGS_COLOR, "opening"),
         Panel("Closings", CLOSINGS_COLOR, "closing"),
-        Panel("Jobs added", OPENINGS_COLOR, "job added"),
-        Panel("Jobs lost", CLOSINGS_COLOR, "job lost"),
+        Panel("Jobs added", OPENINGS_COLOR, "new job"),
+        Panel("Jobs lost", CLOSINGS_COLOR, "lost job"),
     ]
-    rows = [{"label": c, "panel": p.title, "value": by_cat[c][p.title]} for c in shown for p in panels]
+    links = {
+        "Openings": {"kind": "Opening"},
+        "Closings": {"kind": "Closing"},
+        "Jobs added": {"kind": "Opening", "sort": "jobs-desc"},
+        "Jobs lost": {"kind": "Closing", "sort": "jobs-asc"},
+    }
+    rows = [
+        {"label": c, "panel": p.title, "value": by_cat[c][p.title],
+         "href": ctx.table_url(category="" if c == OTHER else c, **links[p.title])}
+        for c in shown for p in panels
+    ]  # fmt: skip
     lead = max(shown, key=lambda c: by_cat[c]["Jobs added"] - by_cat[c]["Jobs lost"])
     title = f"{lead}: the most jobs added, as stated"
     note = jobs.note(ctx.megaproject_jobs)
@@ -471,7 +515,14 @@ def changes_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
         Panel("Updated", OPENINGS_COLOR, "updated entry"),
         Panel("Dropped", CLOSINGS_COLOR, "dropped entry"),
     ]
-    rows = [{"label": k, "panel": p.title, "value": tally[k][p.title]} for k in order for p in panels]
+
+    def link(category: str, panel: str) -> str:
+        if panel == "Dropped":
+            return ctx.table_url(ctx.editions[-2].edition_id, category=category)
+        return ctx.table_url(category=category, status=panel)
+
+    rows = [{"label": k, "panel": p.title, "value": tally[k][p.title], "href": link(k, p.title)}
+            for k in order for p in panels]  # fmt: skip
     title = f"{len(c.added)} new, {len(c.changed)} updated, {len(c.removed)} dropped since the last edition"
     subtitle = f"Changes by industry since the edition updated {ctx.editions[-2].edition_date}"
     lines = [
@@ -482,7 +533,7 @@ def changes_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
 
 
 def _timeline(
-    entries: list[Entry], name: str, title: str, subtitle: str, today: date, audience: str
+    entries: list[Entry], name: str, title: str, subtitle: str, ctx: ChartContext, audience: str
 ) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
     """Named events placed on a date axis, one row each, labeled in words.
 
@@ -495,7 +546,7 @@ def _timeline(
         name: Chart name.
         title: Takeaway title.
         subtitle: What is shown.
-        today: The edition date, to mark past dates.
+        ctx: Chart context, for the edition date and profile links.
         audience: Who the chart is for.
 
     Returns:
@@ -503,6 +554,7 @@ def _timeline(
     """
     if not entries:
         return None
+    today = ctx.today
     now = today.isoformat()
     upcoming = sorted((e for e in entries if e.expected_date >= now), key=lambda e: e.expected_date)
     passed = sorted((e for e in entries if e.expected_date < now), key=lambda e: e.expected_date, reverse=True)
@@ -514,10 +566,16 @@ def _timeline(
         text = f"{stage}, {e.expected_when}" + (" (date passed)" if past else "")
         rows.append({
             "label": _name(e), "date": e.expected_date, "kind": _kind(e.section), "text": text,
-            "filled": "past" if past else "upcoming", "description": f"{e.company}: {text}",
+            "when": f"{stage}, {e.expected_when}", "company": e.company, "href": ctx.profile_url(e),
         })  # fmt: skip
     order = [r["label"] for r in rows]
-    base = alt.Chart(alt.Data(values=rows))
+    # "Date passed" and the hollow marker are worked out when the chart is
+    # drawn, against the same "today" as the today line, so they always agree.
+    base = alt.Chart(alt.Data(values=rows)).transform_calculate(
+        passed="toDate(datum.date) < now()",
+        shown=f"datum.when + (datum.passed ? '{DATE_PASSED}' : '')",
+        description="datum.company + ': ' + datum.shown",
+    )
     y = alt.Y("label:N", sort=order, title=None)
     x = alt.X(
         "date:T", title=None, axis=alt.Axis(format="%b %Y", labelAngle=0, tickCount=4, grid=True, gridColor="#e7e7e7")
@@ -525,26 +583,53 @@ def _timeline(
     kinds = [k for k in ("Openings", "Closings") if any(r["kind"] == k for r in rows)]
     colors = {"Openings": OPENINGS_COLOR, "Closings": CLOSINGS_COLOR}
     kind_scale = alt.Scale(domain=kinds, range=[colors[k] for k in kinds])
-    points = base.mark_point(size=160, strokeWidth=2.5, opacity=1).encode(
+    points = base.mark_point(size=160, strokeWidth=2.5, opacity=1, cursor="pointer").encode(
+        href=alt.Href("href:N"),
         y=y, x=x,
         color=alt.Color("kind:N", scale=kind_scale, legend=alt.Legend(title=None, orient="top", labelFontSize=14)),
         shape=alt.Shape("kind:N", scale=alt.Scale(domain=kinds, range=["circle" if k == "Openings" else "square"
                                                                        for k in kinds]),
                         legend=None),
-        fill=alt.condition(alt.datum.filled == "upcoming", alt.Color("kind:N", scale=kind_scale, legend=None),
+        fill=alt.condition("!datum.passed", alt.Color("kind:N", scale=kind_scale, legend=None),
                            alt.value(SURFACE)),
         description=alt.Description("description:N"),
-        tooltip=[alt.Tooltip("label:N", title="Employer"), alt.Tooltip("text:N", title="When")],
+        tooltip=[alt.Tooltip("label:N", title="Employer"), alt.Tooltip("shown:N", title="When")],
     )  # fmt: skip
-    labels = base.mark_text(align="left", dx=12, fontSize=13, color=INK, aria=False).encode(y=y, x=x, text="text:N")
+    labels = base.mark_text(align="left", dx=12, fontSize=13, color=INK, aria=False).encode(y=y, x=x, text="shown:N")
     chart = (
-        (points + labels)
+        (today_line() + points + labels)
         .properties(width=WIDTH - LABEL_WIDTH - 60, height=ROW_HEIGHT * len(rows),
                     title=alt.TitleParams(title, subtitle=subtitle))
         .configure(**_theme())
     )  # fmt: skip
     lines = [f"{r['label']}: {r['text']}." for r in rows]
     return chart, _info(name, title, subtitle, lines, audience, "Timeline")
+
+
+DATE_PASSED = " (date passed)"
+TODAY_COLOR = "#767676"
+"""Mid gray: 4.5:1 on white for the label, light enough that the line does not hide text it crosses."""
+
+
+def today_line() -> alt.LayerChart:
+    """A dashed vertical line at today's date, labeled with the date.
+
+    "Today" is when the chart is drawn: the reader's date on the site, the
+    build date in a newsletter image. The label spells the date out so an
+    image read later is not misleading.
+
+    Returns:
+        The line and its label, to layer under a timeline.
+    """
+    base = alt.Chart(alt.Data(values=[{}])).transform_calculate(
+        today="now()", label="'Today, ' + timeFormat(now(), '%b %-d, %Y')"
+    )
+    rule = base.mark_rule(color=TODAY_COLOR, strokeDash=[5, 4], strokeWidth=1.5).encode(
+        x="today:T", description=alt.Description("label:N")
+    )
+    label = base.mark_text(align="left", baseline="bottom", dx=4, dy=-4, fontSize=13, color=TODAY_COLOR,
+                           fontWeight=600, aria=False).encode(x="today:T", y=alt.value(0), text="label:N")  # fmt: skip
+    return rule + label
 
 
 def upcoming_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
@@ -561,7 +646,7 @@ def upcoming_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | N
     months = ctx.upcoming_days // 30
     title = f"{_openings_or_closings(len(due))} due in the next {months} months"
     subtitle = "Dates as the report gives them; seasons and years are placed at their end"
-    return _timeline(due, "upcoming", title, subtitle, ctx.today, "Job seekers, recruiters")
+    return _timeline(due, "upcoming", title, subtitle, ctx, "Job seekers, recruiters")
 
 
 def projects_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
@@ -580,7 +665,7 @@ def projects_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | N
     if passed:
         title += f"; {passed} already passed"
     subtitle = "Projects not yet open: upcoming dates first, then the most recently passed (hollow)"
-    return _timeline(projects, "projects", title, subtitle, ctx.today, "Contractors, real estate")
+    return _timeline(projects, "projects", title, subtitle, ctx, "Contractors, real estate")
 
 
 def layoffs_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
@@ -609,7 +694,7 @@ def layoffs_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
         if e.warn_notice:
             parts.append("WARN")
         rows.append({
-            "label": _name(e),
+            "label": _name(e), "href": ctx.profile_url(e),
             "value": n, "text": " · ".join(parts),
             "description": f"{e.company}, {when(e)[1] or 'date not stated'}: "
                            f"{plural(n, 'worker') if n else 'number of workers not stated'}"
@@ -641,7 +726,8 @@ def towns_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None
     shown = [t for t, _ in totals.most_common(MAX_ROWS)]
     counts = Counter((e.town, _kind(e.section)) for e in entries if e.town in shown)
     panels = [Panel("Openings", OPENINGS_COLOR, "opening"), Panel("Closings", CLOSINGS_COLOR, "closing")]
-    rows = [{"label": t, "panel": p.title, "value": counts[(t, p.title)]} for t in shown for p in panels]
+    rows = [{"label": t, "panel": p.title, "value": counts[(t, p.title)],
+             "href": ctx.table_url(town=t, kind=p.title.removesuffix("s"))} for t in shown for p in panels]  # fmt: skip
     title = f"{shown[0]} had the most openings and closings" if shown else "Openings and closings by town"
     skipped = len(_business(ctx.edition.entries)) - len(entries)
     subtitle = f"Report entries by town, {len(shown)} busiest towns" + (
@@ -675,7 +761,7 @@ def reasons_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
     )
     examples = {t: [e.company for e in layoffs if (e.reason_theme or "Other reason") == t and e.reason]
                 for t in ordered}  # fmt: skip
-    rows = [{"label": t, "value": themes[t], "text": str(themes[t]),
+    rows = [{"label": t, "value": themes[t], "text": str(themes[t]), "href": ctx.table_url(theme=t),
              "description": f"{t}: {_layoffs_or_closings(themes[t])} ({', '.join(examples[t])})"}
             for t in ordered]  # fmt: skip
     title = f"{ordered[0]} was the reason given most often"
@@ -704,23 +790,27 @@ def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | 
         return None
 
     def bars(entries: list[Entry], value: Callable[[Entry], int], noun: str, color: str, heading: str) -> alt.Chart:
-        rows = [{"label": _name(e), "value": value(e), "text": f"{value(e):,}",
+        rows = [{"label": _name(e), "value": value(e), "text": f"{value(e):,}", "href": ctx.profile_url(e),
                  "description": f"{e.company}: {plural(value(e), noun)}"} for e in entries]  # fmt: skip
         order = [r["label"] for r in rows]
         base = alt.Chart(alt.Data(values=rows), title=alt.TitleParams(heading, fontSize=15, anchor="start"))
         y = alt.Y("label:N", sort=order, title=None)
         x = alt.X("value:Q", title=None, axis=None, scale=alt.Scale(domainMin=0))
-        b = base.mark_bar(height=18, cornerRadiusEnd=4, color=color).encode(
-            y=y, x=x, description=alt.Description("description:N"), tooltip=["label:N", "text:N"]
+        b = base.mark_bar(height=18, cornerRadiusEnd=4, color=color, cursor="pointer").encode(
+            href=alt.Href("href:N"),
+            y=y,
+            x=x,
+            description=alt.Description("description:N"),
+            tooltip=["label:N", "text:N"],
         )
         t = base.mark_text(align="left", dx=6, fontSize=14, color=INK, aria=False).encode(y=y, x=x, text="text:N")
         return (b + t).properties(width=WIDTH - LABEL_WIDTH, height=ROW_HEIGHT * max(len(rows), 1))
 
     parts = []
     if adding:
-        parts.append(bars(adding, jobs_added, "job added", OPENINGS_COLOR, "Adding the most jobs"))
+        parts.append(bars(adding, jobs_added, "new job", OPENINGS_COLOR, "Adding the most jobs"))
     if cutting:
-        parts.append(bars(cutting, jobs_lost, "job lost", CLOSINGS_COLOR, "Cutting the most jobs"))
+        parts.append(bars(cutting, jobs_lost, "lost job", CLOSINGS_COLOR, "Cutting the most jobs"))
     note = jobs.note(ctx.megaproject_jobs)
     title = "The biggest moves, by stated jobs"
     subtitle = "Largest stated figure per employer" + (f"\n{note}." if note else "")
@@ -751,7 +841,11 @@ def counties_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | N
     shown = sorted(totals, key=lambda c: (c == "County not stated", -totals[c], c))
     counts = Counter((e.county or "County not stated", _kind(e.section)) for e in entries)
     panels = [Panel("Openings", OPENINGS_COLOR, "opening"), Panel("Closings", CLOSINGS_COLOR, "closing")]
-    rows = [{"label": c, "panel": p.title, "value": counts[(c, p.title)]} for c in shown for p in panels]
+    rows = [
+        {"label": c, "panel": p.title, "value": counts[(c, p.title)],
+         "href": ctx.table_url(county="Not stated" if c == "County not stated" else c, kind=p.title.removesuffix("s"))}
+        for c in shown for p in panels
+    ]  # fmt: skip
     title = f"{shown[0]} County had the most activity"
     subtitle = "Report entries by county, this edition"
     lines = [
@@ -773,7 +867,13 @@ def pipeline_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | N
     """
     counts = Counter(e.stage for e in ctx.edition.in_section(Section.EXPANSIONS))
     rows = [
-        {"label": s.label, "value": n, "text": str(n), "description": f"{s.label}: {plural(n, 'project')}"}
+        {
+            "label": s.label,
+            "value": n,
+            "text": str(n),
+            "description": f"{s.label}: {plural(n, 'project')}",
+            "href": ctx.table_url(stage=s.label, kind="Opening"),
+        }
         for s in pipeline_stages()
         for n in [counts.get(s.id, 0)]
     ]
@@ -801,7 +901,8 @@ def trend_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None
     recent = ctx.editions[-MAX_ROWS:]
     counts = Counter((ed.edition_id, _kind(e.section)) for ed in recent for e in _business(ed.entries))
     panels = [Panel("Openings", OPENINGS_COLOR, "opening"), Panel("Closings", CLOSINGS_COLOR, "closing")]
-    rows = [{"label": ed.edition_id, "panel": p.title, "value": counts[(ed.edition_id, p.title)]}
+    rows = [{"label": ed.edition_id, "panel": p.title, "value": counts[(ed.edition_id, p.title)],
+             "href": f"../../editions/{ed.edition_id}.html"}
             for ed in recent for p in panels]  # fmt: skip
     title = "Openings and closings over recent editions"
     subtitle = "Report entries per edition, oldest first"
@@ -833,26 +934,154 @@ CHARTS: dict[str, Callable[[ChartContext], tuple[alt.TopLevelMixin, ChartInfo] |
 # ------------------------------------------------------------------ output
 
 
-def save(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path) -> ChartInfo:
+VENDOR_DIR = "vendor"
+"""Folder under `docs/charts/` holding the shared chart library."""
+
+_SCRIPT = re.compile(r"<script[^>]*>(.*?)</script>", re.DOTALL)
+
+
+def vendor_script(charts_root: Path) -> str:
+    """Write the chart library once and return its file name.
+
+    The library (Vega, Vega-Lite and vega-embed) comes bundled inside
+    vl-convert, so the site never loads code from an outside server. The
+    file name carries vl-convert's version; older copies are removed.
+
+    Args:
+        charts_root: The `docs/charts/` folder.
+
+    Returns:
+        The file name, such as "vega-1.9.0.post1.js".
+    """
+    folder = charts_root / VENDOR_DIR
+    name = f"vega-{vlc.__version__}.js"
+    path = folder / name
+    if not path.exists():
+        folder.mkdir(parents=True, exist_ok=True)
+        page = vlc.vegalite_to_html({"mark": "point"}, bundle=True)
+        path.write_text(_SCRIPT.findall(page)[0], encoding="utf-8")
+        for old in folder.glob("vega-*.js"):
+            if old != path:
+                old.unlink()
+    return name
+
+
+def drill_links(spec: dict) -> list[tuple[str, str]]:
+    """Every drill-down link in a chart, with words describing its bar or point.
+
+    These are listed under the chart as ordinary links, because chart
+    marks cannot be reached with a keyboard.
+
+    Args:
+        spec: The Vega-Lite spec.
+
+    Returns:
+        (text, url) pairs in chart order, without repeats or empty count bars.
+    """
+    found: list[tuple[str, str]] = []
+
+    def walk(node: object) -> None:
+        if isinstance(node, dict):
+            for row in node.get("values", []) if isinstance(node.get("values"), list) else []:
+                # A zero in a count panel is an empty bar; an employer row with no stated figure still counts.
+                empty = row.get("panel") is not None and row.get("value") == 0
+                if isinstance(row, dict) and row.get("href") and not empty:
+                    name = row.get("company", row.get("label", ""))
+                    text = row.get("description") or f"{name}: {row.get('when', '')}"
+                    found.append((text.rstrip(": "), row["href"]))
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(spec)
+    return list(dict.fromkeys(found))
+
+
+def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str) -> str:
+    """An interactive chart page that works offline and with assistive technology.
+
+    Links in the chart open in the whole window, not inside the frame that
+    embeds the page. Without JavaScript the page shows the PNG and its numbers.
+
+    Args:
+        spec: The Vega-Lite spec.
+        info: The chart's words.
+        library: Path from this page to the shared library.
+        table_url: Link to the employer table.
+
+    Returns:
+        A complete HTML document.
+    """
+    e = html.escape
+    numbers = "".join(f"<li>{e(line)}</li>" for line in info.lines)
+    links = "".join(f'<li><a href="{e(url)}" target="_top">{e(text)}</a></li>' for text, url in drill_links(spec))
+    link_list = (
+        f"<details><summary>Show the employers behind each bar or point</summary><ul>{links}</ul></details>"
+        if links
+        else ""
+    )
+    spec_json = json.dumps(spec, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(info.title)}</title>
+<style>
+body {{ margin: 0; background: #ffffff; color: #191919; font: 16px/1.5 {FONT}; }}
+.hint {{ margin: 4px 12px 8px; color: #555555; font-size: 14px; }}
+details {{ margin: 0 12px 12px; font-size: 14px; }}
+summary {{ cursor: pointer; color: #1b64be; min-height: 24px; }}
+details li {{ margin: 4px 0; }}
+:focus-visible {{ outline: 3px solid #1b64be; outline-offset: 2px; }}
+.sr-only {{ position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; }}
+a {{ color: #1b64be; }}
+svg a:focus-visible path, svg a:focus-visible rect {{ stroke: #191919; stroke-width: 3px; }}
+img {{ max-width: 100%; height: auto; }}
+</style>
+</head>
+<body>
+<div id="chart" role="figure" aria-label="{e(info.title)}"></div>
+<p class="hint">Select a bar or point to see those employers.
+<a href="{e(table_url)}" target="_top">Open the full table</a>.</p>
+{link_list}
+<div class="sr-only"><p>{e(info.title)}. In numbers:</p><ul>{numbers}</ul></div>
+<noscript><img src="{e(info.name)}.png" alt="{e(info.alt)}"></noscript>
+<script src="{e(library)}"></script>
+<script>
+vegaEmbed("#chart", {spec_json}, {{renderer: "svg", actions: false, loader: {{target: "_top"}}}})
+  .catch(err => {{ document.getElementById("chart").innerHTML =
+    '<img src="{e(info.name)}.png" alt="{e(info.alt).replace("'", "&#39;")}">'; console.error(err); }});
+</script>
+</body>
+</html>
+"""
+
+
+def save(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, table_url: str = "") -> ChartInfo:
     """Write a chart as PNG, interactive HTML and its Vega-Lite spec.
 
     Args:
         chart: The chart.
         info: Its words; `files` is filled in.
-        folder: Output folder; created if missing.
+        folder: Output folder (`docs/charts/<edition>/`); created if missing.
+        table_url: Link to the employer table, for the page's hint.
 
     Returns:
         `info`, with `files` set.
     """
     folder.mkdir(parents=True, exist_ok=True)
     chart = chart.properties(description=info.alt)
-    for ext in ("png", "html", "json"):
-        path = folder / f"{info.name}.{ext}"
-        if ext == "png":
-            chart.save(path, scale_factor=PNG_SCALE)
-        else:
-            chart.save(path)
-        info.files[ext] = path
+    spec = chart.to_dict()
+    library = f"../{VENDOR_DIR}/{vendor_script(folder.parent)}"
+    paths = {ext: folder / f"{info.name}.{ext}" for ext in ("png", "html", "json")}
+    chart.save(paths["png"], scale_factor=PNG_SCALE)
+    paths["json"].write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    paths["html"].write_text(chart_page(spec, info, library, table_url), encoding="utf-8")
+    info.files.update(paths)
     return info
 
 
@@ -873,7 +1102,7 @@ def write_charts(folder: Path, ctx: ChartContext) -> list[ChartInfo]:
     for build in CHARTS.values():
         built = build(ctx)
         if built:
-            written.append(save(*built, folder))
+            written.append(save(*built, folder, ctx.table_url()))
     keep = {p for info in written for p in info.files.values()}
     for stale in folder.glob("*.*") if folder.exists() else []:
         if stale not in keep:
@@ -881,7 +1110,7 @@ def write_charts(folder: Path, ctx: ChartContext) -> list[ChartInfo]:
     return written
 
 
-IFRAME_EXTRA_HEIGHT = 170
+IFRAME_EXTRA_HEIGHT = 240
 """Room for the title, subtitle, panel headers and padding above the rows."""
 
 
