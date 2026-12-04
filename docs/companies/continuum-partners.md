@@ -1,26 +1,26 @@
 ---
-title: "CONTINUUM PARTNERS"
+title: "Continuum Partners"
 ---
 
-# CONTINUUM PARTNERS
+# Continuum Partners
 
-Summary line: **CONTINUUM PARTNERS** (DeWitt, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Construction and development
-- **Town:** DeWitt
-- **County:** Onondaga
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+Denver-based **Continuum Partners** and a group of Syracuse builders have been selected to redevelop the closed ShoppingTown Mall in DeWitt (Onondaga County). The Syracuse builders include Sposato Cos., Hayner Hoyt Construction and Dalpos Architects. The developers propose to turn the old mall into a walkable mixed-use neighborhood with housing, shops, restaurants, public gathering places, hospitality offerings, and a technology and office campus.
+
+## Key facts
+
+- **Industry:** Construction and development
+- **Where:** DeWitt, Onondaga County
+- **Part of the report:** Openings and expansions
 - **Stage:** Approved
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-Denver-based CONTINUUM PARTNERS and a group of Syracuse builders have been selected to redevelop the closed ShoppingTown Mall in DeWitt (Onondaga County). The Syracuse builders include Sposato Cos., Hayner Hoyt Construction and Dalpos Architects. The developers propose to turn the old mall into a walkable mixed-use neighborhood with housing, shops, restaurants, public gathering places, hospitality offerings, and a technology and office campus.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/continuum-partners.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/continuum-partners.md)

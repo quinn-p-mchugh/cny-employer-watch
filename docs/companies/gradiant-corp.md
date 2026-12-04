@@ -1,32 +1,32 @@
 ---
-title: "GRADIANT CORP."
+title: "Gradiant Corp."
 ---
 
-# GRADIANT CORP.
+# Gradiant Corp.
 
-Summary line: **GRADIANT CORP.** (Syracuse, Onondaga): 75 employees
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Semiconductors and technology
-- **Town:** Syracuse
-- **County:** Onondaga
-- **Addresses:** 250 S. Clinton Street
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Gradiant Corp.** has opened a new office in downtown Syracuse (Onondaga County) at 250 S. Clinton Street. The company deploys machines, such as an advanced membrane system, to purify and recycle water for semiconductor fabs and data centers. The company will have 75 employees in Syracuse by spring 2027. Positions at the company include technical sales, engineers and operations staff.
+
+## Key facts
+
+- **Industry:** Semiconductors and technology
+- **Where:** Syracuse, Onondaga County
+- **Address:** 250 S. Clinton Street
+- **Part of the report:** Openings and expansions
 - **Stage:** Opened
-- **Promised date:** spring 2027
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Expected:** spring 2027
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- 75 employees (jobs new)
+- **New jobs:** 75 employees
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-GRADIANT CORP. has opened a new office in downtown Syracuse (Onondaga County) at 250 S. Clinton Street. The company deploys machines, such as an advanced membrane system, to purify and recycle water for semiconductor fabs and data centers. The company will have 75 employees in Syracuse by spring 2027. Positions at the company include technical sales, engineers and operations staff.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/gradiant-corp.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/gradiant-corp.md)

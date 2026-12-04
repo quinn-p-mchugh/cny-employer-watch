@@ -1,28 +1,28 @@
 ---
-title: "M. LEMP JEWELERS"
+title: "M. Lemp Jewelers"
 ---
 
-# M. LEMP JEWELERS
+# M. Lemp Jewelers
 
-Summary line: **M. LEMP JEWELERS** (Syracuse, Onondaga): due to the retirement of its owner
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Retail
-- **Town:** Syracuse
-- **County:** Onondaga
-- **Addresses:** 300 S. Warren Street
-- **Section:** Layoffs, Closings
+## What the latest report says
+
+**M. Lemp Jewelers** jewelry store at 300 S. Warren Street in downtown Syracuse (Onondaga County) is closing due to the retirement of its owner.
+
+## Key facts
+
+- **Industry:** Retail
+- **Where:** Syracuse, Onondaga County
+- **Address:** 300 S. Warren Street
+- **Part of the report:** Layoffs and closings
 - **Stage:** Closing
 - **Reason given:** due to the retirement of its owner
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Layoffs, Closings
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-M. LEMP JEWELERS jewelry store at 300 S. Warren Street in downtown Syracuse (Onondaga County) is closing due to the retirement of its owner.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/m-lemp-jewelers.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/m-lemp-jewelers.md)

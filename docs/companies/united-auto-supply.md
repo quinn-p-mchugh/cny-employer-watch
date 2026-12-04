@@ -1,34 +1,34 @@
 ---
-title: "UNITED AUTO SUPPLY"
+title: "United Auto Supply"
 ---
 
-# UNITED AUTO SUPPLY
+# United Auto Supply
 
-Summary line: **UNITED AUTO SUPPLY** (Geddes, Onondaga): 100 new jobs; 600 people
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Manufacturing
-- **Town:** Geddes
-- **County:** Onondaga
-- **Addresses:** 1200 State Fair Blvd.
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**United Auto Supply** completed a $20 million expansion at its distribution operations in Ranalli Industrial Park at 1200 State Fair Blvd. in Geddes (Onondaga County) that created 100 new jobs. The auto parts distributor/retailer received $1.5 million in tax exemptions from the Onondaga County Industrial Development Agency for the project. The company currently employs 600 people at the site.
+
+## Key facts
+
+- **Industry:** Manufacturing
+- **Where:** Geddes, Onondaga County
+- **Address:** 1200 State Fair Blvd.
+- **Part of the report:** Openings and expansions
 - **Stage:** Completed
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- $20 million (money)
-- 100 new jobs (jobs new)
-- $1.5 million (money)
-- 600 people (jobs existing)
+- **Money:** $20 million
+- **New jobs:** 100 new jobs
+- **Money:** $1.5 million
+- **Current jobs:** 600 people
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-UNITED AUTO SUPPLY completed a $20 million expansion at its distribution operations in Ranalli Industrial Park at 1200 State Fair Blvd. in Geddes (Onondaga County) that created 100 new jobs. The auto parts distributor/retailer received $1.5 million in tax exemptions from the Onondaga County Industrial Development Agency for the project. The company currently employs 600 people at the site.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/united-auto-supply.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/united-auto-supply.md)

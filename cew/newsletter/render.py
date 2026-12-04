@@ -282,8 +282,8 @@ def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str
     lines = ["---", "", fill(settings.footer, site_url=inp.site.url), ""]
     table = f"{inp.site.url}/tables/{inp.edition.edition_id}.html"
     lines.append(
-        f"[Search every employer in this edition]({table}) · [Full report]({inp.report_url}) · "
-        f"[Original DOL PDF]({inp.pdf_url})"
+        f"You can [search every business in this report]({table}), read [the full report]({inp.report_url}) "
+        f"or see [the state's original PDF]({inp.pdf_url})."
     )
     if writer.used_models:
         lines += [

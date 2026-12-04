@@ -1,32 +1,32 @@
 ---
-title: "EMPIRE POLYMER SOLUTIONS"
+title: "Empire Polymer Solutions"
 ---
 
-# EMPIRE POLYMER SOLUTIONS
+# Empire Polymer Solutions
 
-Summary line: **EMPIRE POLYMER SOLUTIONS** (Van Buren, Onondaga): 30 to 70 people; $16.50 an hour
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Manufacturing
-- **Town:** Van Buren
-- **County:** Onondaga
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Empire Polymer Solutions** in Van Buren (Onondaga County) plans to increase its employment from 30 to 70 people by 2025. The company recycles used industrial and consumer plastic products. Entry-level wages for production workers at the facility start at $16.50 an hour.
+
+## Key facts
+
+- **Industry:** Manufacturing
+- **Where:** Van Buren, Onondaga County
+- **Part of the report:** Openings and expansions
 - **Stage:** Planned
-- **Promised date:** by 2025
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Expected:** by 2025
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- 30 to 70 people (jobs new)
-- $16.50 an hour (wage)
+- **New jobs:** 30 to 70 people
+- **Pay:** $16.50 an hour
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-EMPIRE POLYMER SOLUTIONS in Van Buren (Onondaga County) plans to increase its employment from 30 to 70 people by 2025. The company recycles used industrial and consumer plastic products. Entry-level wages for production workers at the facility start at $16.50 an hour.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/empire-polymer-solutions.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/empire-polymer-solutions.md)

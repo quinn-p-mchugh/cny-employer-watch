@@ -40,8 +40,8 @@ def test_write_knowledge(tmp_path):
     write_knowledge(tmp_path, SiteInfo("owner/repo"), editions)
     profile = (tmp_path / "docs" / "companies" / "acme.md").read_text()
     assert not (tmp_path / "data" / "companies").exists()  # one copy only
-    assert "# ACME INC" in profile
-    assert "no (last listed 2026-12-17)" in profile
+    assert "# Acme Inc" in profile
+    assert "It is not in the latest report; it was last listed on December 17, 2026." in profile
     assert "~~March~~ **April**" in profile
     assert json.loads((tmp_path / "data" / "graph.json").read_text())["format"] == "node-link"
     assert "raw.githubusercontent.com/owner/repo/main/data/graph.json" in (tmp_path / "docs" / "llms.txt").read_text()
@@ -64,9 +64,9 @@ def test_profiles_are_published_on_the_site(tmp_path):
     (tmp_path / "docs").mkdir()
     tracks = write_knowledge(tmp_path, SiteInfo("owner/repo"), three_editions())
     page = (tmp_path / "docs" / "companies" / "acme.md").read_text()
-    assert page.startswith('---\ntitle: "ACME INC"\n---')
-    assert "### [2026-11-23 (Test 2026)](../editions/2026-11-23.html)" in page
+    assert page.startswith('---\ntitle: "Acme Inc"\n---')
+    assert "### [The Test 2026 report (November 23, 2026)](../editions/2026-11-23.html)" in page
     assert "https://github.com/owner/repo/blob/main/docs/companies/acme.md" in page
     index = (tmp_path / "docs" / "companies" / "index.md").read_text()
-    assert "- [ACME INC](acme.html) (last listed 2026-12-17)" in index
+    assert "- [Acme Inc](acme.html) (last listed December 17, 2026)" in index
     assert profile_slugs(tracks)["2026-12-17"] == {"ACME INC": "acme"}

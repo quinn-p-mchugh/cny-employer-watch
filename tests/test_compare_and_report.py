@@ -50,14 +50,16 @@ def test_word_diff():
 
 def test_entry_line():
     entry = make_entry("FEDEX", "x", Section.LAYOFFS, county="Onondaga", workers_affected=22, warn_notice=True)
-    assert entry_line(entry) == "**FEDEX** (Onondaga): 22 workers affected; WARN notice"
+    assert entry_line(entry) == "**Fedex** in Onondaga County: 22 workers affected, with a WARN notice filed."
 
 
 def test_report_sections_for_a_comparison():
     old, new = two_editions()
     ctx = ReportContext(new, old, compare_editions(old, new), "new.pdf", "old.pdf")
     report = render_report(ctx)
-    for heading in ("## New entries (1)", "## Removed entries (1)", "## Changed entries (1)", "## Moved between"):
+    for heading in ("Added", "Dropped", "Updated"):
+        assert f"## {heading} since the last report" in report
+    for heading in ("## Moved to another part",):
         assert heading in report
     assert "A will open in **March** 2027." in report
     assert "—" not in report  # published as-is, so no em dashes

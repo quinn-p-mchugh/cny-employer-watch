@@ -1,33 +1,33 @@
 ---
-title: "TRADER JOE’S"
+title: "Trader Joe’s"
 ---
 
-# TRADER JOE’S
+# Trader Joe’s
 
-Summary line: **TRADER JOE’S** (Camillus, Onondaga): $18 to $21 an hour; an additional $10 an hour
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Retail
-- **Town:** Camillus
-- **County:** Onondaga
-- **Addresses:** 3515 W. Genesee Street
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+A new **Trader Joe’s** grocery store will open at 3515 W. Genesee Street in the Fairmount Fair Plaza in Camillus (Onondaga County) by the end of 2026. The company has started hiring crew members and assistant managers. Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays.
+
+## Key facts
+
+- **Industry:** Retail
+- **Where:** Camillus, Onondaga County
+- **Address:** 3515 W. Genesee Street
+- **Part of the report:** Openings and expansions
 - **Stage:** Opening soon
-- **Promised date:** by the end of 2026
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Expected:** by the end of 2026
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- $18 to $21 an hour (wage)
-- an additional $10 an hour (wage)
+- **Pay:** $18 to $21 an hour
+- **Pay:** an additional $10 an hour
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-A new TRADER JOE'S grocery store will open at 3515 W. Genesee Street in the Fairmount Fair Plaza in Camillus (Onondaga County) by the end of 2026. The company has started hiring crew members and assistant managers. Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/trader-joe.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/trader-joe.md)

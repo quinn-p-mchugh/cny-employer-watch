@@ -1,28 +1,28 @@
 ---
-title: "VILLAGE BAGEL CO."
+title: "Village Bagel Co."
 ---
 
-# VILLAGE BAGEL CO.
+# Village Bagel Co.
 
-Summary line: **VILLAGE BAGEL CO.** (Baldwinsville, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Food and drink
-- **Town:** Baldwinsville
-- **County:** Onondaga
-- **Addresses:** 24 E. Genesee Street
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+Bagel shop **Village Bagel Co.** will open at 24 E. Genesee Street in Baldwinsville (Onondaga County) in spring 2027.
+
+## Key facts
+
+- **Industry:** Food and drink
+- **Where:** Baldwinsville, Onondaga County
+- **Address:** 24 E. Genesee Street
+- **Part of the report:** Openings and expansions
 - **Stage:** Opening soon
-- **Promised date:** spring 2027
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Expected:** spring 2027
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-Bagel shop VILLAGE BAGEL CO. will open at 24 E. Genesee Street in Baldwinsville (Onondaga County) in spring 2027.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/village-bagel-co.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/village-bagel-co.md)

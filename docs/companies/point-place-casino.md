@@ -1,32 +1,32 @@
 ---
-title: "POINT PLACE CASINO"
+title: "Point Place Casino"
 ---
 
-# POINT PLACE CASINO
+# Point Place Casino
 
-Summary line: **POINT PLACE CASINO** (Bridgeport, Madison)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Hotels and tourism
-- **Town:** Bridgeport
-- **County:** Madison
-- **Addresses:** 450 State Route 31
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+The Oneida Indian Nation-owned **Point Place Casino** at 450 State Route 31 in Bridgeport (Madison County) has undergone a $50 million expansion. The expansion includes a new 100-room hotel, a larger gaming floor and a new restaurant.
+
+## Key facts
+
+- **Industry:** Hotels and tourism
+- **Where:** Bridgeport, Madison County
+- **Address:** 450 State Route 31
+- **Part of the report:** Openings and expansions
 - **Stage:** Completed
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- $50 million (money)
-- 100-room (rooms)
+- **Money:** $50 million
+- **Rooms:** 100-room
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-The Oneida Indian Nation-owned POINT PLACE CASINO at 450 State Route 31 in Bridgeport (Madison County) has undergone a $50 million expansion. The expansion includes a new 100-room hotel, a larger gaming floor and a new restaurant.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/point-place-casino.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/point-place-casino.md)

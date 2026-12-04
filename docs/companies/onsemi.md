@@ -4,28 +4,28 @@ title: "onsemi"
 
 # onsemi
 
-Summary line: **onsemi** (DeWitt, Onondaga): 80 to 100 workers
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Manufacturing
-- **Town:** DeWitt
-- **County:** Onondaga
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**onsemi** has purchased the former NexGen Power Systems fabrication plant in DeWitt (Onondaga County) from New York State for $20 million. The company produces semiconductor chips that help power automobiles and industrial automation. It plans to hire 80 to 100 workers at the site to make semiconductor components. The company is already advertising job openings for engineers and technicians.
+
+## Key facts
+
+- **Industry:** Manufacturing
+- **Where:** DeWitt, Onondaga County
+- **Part of the report:** Openings and expansions
 - **Stage:** Bought or sold
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- $20 million (money)
-- 80 to 100 workers (jobs new)
+- **Money:** $20 million
+- **New jobs:** 80 to 100 workers
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-ONSEMI has purchased the former NexGen Power Systems fabrication plant in DeWitt (Onondaga County) from New York State for $20 million. The company produces semiconductor chips that help power automobiles and industrial automation. It plans to hire 80 to 100 workers at the site to make semiconductor components. The company is already advertising job openings for engineers and technicians.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/onsemi.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/onsemi.md)

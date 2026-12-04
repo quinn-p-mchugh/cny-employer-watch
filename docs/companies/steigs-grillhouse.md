@@ -1,27 +1,27 @@
 ---
-title: "STEIGS GRILLHOUSE"
+title: "Steigs Grillhouse"
 ---
 
-# STEIGS GRILLHOUSE
+# Steigs Grillhouse
 
-Summary line: **STEIGS GRILLHOUSE** (Manlius, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Food and drink
-- **Town:** Manlius
-- **County:** Onondaga
-- **Addresses:** 228 E. Seneca Street
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Steigs Grillhouse** restaurant opened on August 12, 2026, at 228 E. Seneca Street in the village of Manlius (Onondaga County). It features steaks, burgers, cheesesteaks, bratwursts and more.
+
+## Key facts
+
+- **Industry:** Food and drink
+- **Where:** Manlius, Onondaga County
+- **Address:** 228 E. Seneca Street
+- **Part of the report:** Openings and expansions
 - **Stage:** Opened
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-STEIGS GRILLHOUSE restaurant opened on August 12, 2026, at 228 E. Seneca Street in the village of Manlius (Onondaga County). It features steaks, burgers, cheesesteaks, bratwursts and more.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/steigs-grillhouse.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/steigs-grillhouse.md)

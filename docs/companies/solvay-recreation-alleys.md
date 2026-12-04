@@ -1,27 +1,27 @@
 ---
-title: "SOLVAY RECREATION ALLEYS"
+title: "Solvay Recreation Alleys"
 ---
 
-# SOLVAY RECREATION ALLEYS
+# Solvay Recreation Alleys
 
-Summary line: **SOLVAY RECREATION ALLEYS** (Solvay, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Fitness and recreation
-- **Town:** Solvay
-- **County:** Onondaga
-- **Addresses:** 1737 Milton Avenue
-- **Section:** Layoffs, Closings
+## What the latest report says
+
+**Solvay Recreation Alleys** bowling alley has closed indefinitely. It is located at 1737 Milton Avenue in Solvay (Onondaga County).
+
+## Key facts
+
+- **Industry:** Fitness and recreation
+- **Where:** Solvay, Onondaga County
+- **Address:** 1737 Milton Avenue
+- **Part of the report:** Layoffs and closings
 - **Stage:** Closed
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Layoffs, Closings
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-SOLVAY RECREATION ALLEYS bowling alley has closed indefinitely. It is located at 1737 Milton Avenue in Solvay (Onondaga County).
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/solvay-recreation-alleys.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/solvay-recreation-alleys.md)

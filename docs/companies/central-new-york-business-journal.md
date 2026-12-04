@@ -1,29 +1,30 @@
 ---
-title: "CENTRAL NEW YORK BUSINESS JOURNAL"
+title: "Central New York Business Journal"
 ---
 
-# CENTRAL NEW YORK BUSINESS JOURNAL
+# Central New York Business Journal
 
-Summary line: **CENTRAL NEW YORK BUSINESS JOURNAL**: 12 workers affected
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Media and communications
-- **Section:** Layoffs, Closings
+## What the latest report says
+
+The **Central New York Business Journal** ceased its business news operations with its final weekly January 26, 2026, issue. The business employed around 12 workers.
+
+## Key facts
+
+- **Industry:** Media and communications
+- **Part of the report:** Layoffs and closings
 - **Stage:** Closed
-- **Workers affected (as stated):** 12
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Workers affected:** 12
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- around 12 workers (jobs existing)
+- **Current jobs:** around 12 workers
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Layoffs, Closings
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-The CENTRAL NEW YORK BUSINESS JOURNAL ceased its business news operations with its final weekly January 26, 2026, issue. The business employed around 12 workers.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/central-new-york-business-journal.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/central-new-york-business-journal.md)

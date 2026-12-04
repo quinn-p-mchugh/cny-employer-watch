@@ -1,21 +1,22 @@
 # CNY Employer Watch
 
-Every edition of NYS DOL's Central New York Expansions, Contractions and Labor Disputes report, archived and compared: who is opening, expanding, closing and laying off.
+A plain guide to who is opening, growing, closing and cutting jobs in Central New York, from every New York State Department of Labor report on the region's employers.
 
-NYS DOL's website keeps only the current edition of this report. This site keeps all of them, and lists what changed between editions.
+The New York State Department of Labor keeps a short report on employers in Cayuga, Cortland, Madison, Onondaga and Oswego counties: who is opening, expanding, closing or laying people off. It updates the report twice a month, on its [labor data press release days](https://dol.ny.gov/labor-data-press-release-schedule), and its website only keeps the latest version. This site keeps every report, shows what changed between them, and puts it all in plain words.
 
-**Latest:** [November 2026 edition, updated 2026-11-23](editions/2026-11-23.html)
+**Start here:** [the November 2026 report, updated November 23, 2026](editions/2026-11-23.html), or [search every business in it](tables/2026-11-23.html).
 
-## All editions
+## Every report
 
-- [November 2026, updated 2026-11-23](editions/2026-11-23.html) ([original PDF](https://github.com/quinn-p-mchugh/cny-employer-watch/raw/main/archive/2026-11-23.pdf))
+- [The November 2026 report, updated November 23, 2026](editions/2026-11-23.html) ([the state's original](https://github.com/quinn-p-mchugh/cny-employer-watch/raw/main/archive/2026-11-23.pdf))
 
-## Data
+## More ways to explore
 
-- [entries.csv](data/entries.csv): every entry ever seen, with first and last edition it appeared in.
-- [Source code and raw files](https://github.com/quinn-p-mchugh/cny-employer-watch)
-- [RSS feed](feed.xml)
+- [Company profiles](companies/): each business's history across reports.
+- [Download the data](data/entries.csv) as a spreadsheet (CSV): one row per business, with the first and last report it appeared in.
+- [Follow by RSS](feed.xml) to hear about each new report.
+- [How this works, and the code behind it](https://github.com/quinn-p-mchugh/cny-employer-watch).
 
 ## About
 
-Source: [NYS Department of Labor, Central NY Expansions, Contractions and Labor Disputes](https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes). The original PDFs are DOL's work. Summaries and data here are generated automatically by pattern matching and may contain errors; check the original PDF before relying on a figure.
+Everything here comes from the state's report, which is on the [Department of Labor's website](https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes). Figures are the ones the report gives, picked out of its text automatically, so mistakes are possible. Check the original before relying on a single figure.

@@ -1,26 +1,27 @@
 ---
-title: "TESLA ELECTRIC CAR SERVICE CENTER"
+title: "Tesla Electric Car Service Center"
 ---
 
-# TESLA ELECTRIC CAR SERVICE CENTER
+# Tesla Electric Car Service Center
 
-Summary line: **TESLA ELECTRIC CAR SERVICE CENTER** (Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Energy and utilities
-- **County:** Onondaga
-- **Addresses:** 5427 North Burdick Street
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+The first electric vehicle-only service center in Onondaga County, **Tesla Electric Car Service Center**, is located at 5427 North Burdick Street in the town of Manlius.
+
+## Key facts
+
+- **Industry:** Energy and utilities
+- **Where:** Onondaga County
+- **Address:** 5427 North Burdick Street
+- **Part of the report:** Openings and expansions
 - **Stage:** Opened
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-The first electric vehicle-only service center in Onondaga County, TESLA ELECTRIC CAR SERVICE CENTER, is located at 5427 North Burdick Street in the town of Manlius.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/tesla-electric-car-service-center.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/tesla-electric-car-service-center.md)

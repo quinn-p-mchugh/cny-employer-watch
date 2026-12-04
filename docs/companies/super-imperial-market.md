@@ -1,31 +1,31 @@
 ---
-title: "SUPER IMPERIAL MARKET"
+title: "Super Imperial Market"
 ---
 
-# SUPER IMPERIAL MARKET
+# Super Imperial Market
 
-Summary line: **SUPER IMPERIAL MARKET** (Syracuse, Onondaga): around 35 employees
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Retail
-- **Town:** Syracuse
-- **County:** Onondaga
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Super Imperial Market** grocery store will open in spring 2027 in the Valley Plaza on South Salina Street in Syracuse (Onondaga County) with around 35 employees.
+
+## Key facts
+
+- **Industry:** Retail
+- **Where:** Syracuse, Onondaga County
+- **Part of the report:** Openings and expansions
 - **Stage:** Opening soon
-- **Promised date:** spring 2027
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Expected:** spring 2027
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- around 35 employees (jobs new)
+- **New jobs:** around 35 employees
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-SUPER IMPERIAL MARKET grocery store will open in spring 2027 in the Valley Plaza on South Salina Street in Syracuse (Onondaga County) with around 35 employees.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/super-imperial-market.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/super-imperial-market.md)

@@ -8,11 +8,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from cew.models import Edition
+from cew.prose import long_date
 
 SITE_TITLE = "CNY Employer Watch"
 SITE_DESCRIPTION = (
-    "Every edition of NYS DOL's Central New York Expansions, Contractions and Labor "
-    "Disputes report, archived and compared: who is opening, expanding, closing and laying off."
+    "A plain guide to who is opening, growing, closing and cutting jobs in Central New York, "
+    "from every New York State Department of Labor report on the region's employers."
 )
 DOL_PAGE = "https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes"
 JEKYLL_THEME = "jekyll-theme-primer"
@@ -85,9 +86,9 @@ def write_edition_pages(
     folder = docs / "editions"
     folder.mkdir(parents=True, exist_ok=True)
     for ed in editions:
-        front_matter = f'---\ntitle: "{ed.edition_month} edition (updated {ed.edition_date})"\n---\n\n'
+        front_matter = f'---\ntitle: "The {ed.edition_month} report (updated {long_date(ed.edition_date)})"\n---\n\n'
         (folder / f"{ed.edition_id}.md").write_text(
-            front_matter + reports[ed.edition_id] + "\n\n" + extras.get(ed.edition_id, "") + "\n[All editions](../)\n",
+            front_matter + reports[ed.edition_id] + "\n\n" + extras.get(ed.edition_id, "") + "\n[All reports](../)\n",
             encoding="utf-8",
         )
 
@@ -108,33 +109,40 @@ def index_markdown(site: SiteInfo, editions: list[Edition]) -> str:
         "",
         SITE_DESCRIPTION,
         "",
-        "NYS DOL's website keeps only the current edition of this report. This site keeps all of "
-        "them, and lists what changed between editions.",
+        "The New York State Department of Labor keeps a short report on employers in Cayuga, "
+        "Cortland, Madison, Onondaga and Oswego counties: who is opening, expanding, closing or "
+        "laying people off. It updates the report twice a month, on its "
+        "[labor data press release days](https://dol.ny.gov/labor-data-press-release-schedule), "
+        "and its website only keeps the latest version. "
+        "This site keeps every report, shows what changed between them, and puts it all in plain words.",
         "",
-        f"**Latest:** [{latest.edition_month} edition, updated {latest.edition_date}]"
-        f"(editions/{latest.edition_id}.html)",
+        f"**Start here:** [the {latest.edition_month} report, updated {long_date(latest.edition_date)}]"
+        f"(editions/{latest.edition_id}.html), or "
+        f"[search every business in it](tables/{latest.edition_id}.html).",
         "",
-        "## All editions",
+        "## Every report",
         "",
     ]
     for ed in reversed(editions):
         lines.append(
-            f"- [{ed.edition_month}, updated {ed.edition_date}](editions/{ed.edition_id}.html) "
-            f"([original PDF]({site.pdf_url(ed.edition_id)}))"
+            f"- [The {ed.edition_month} report, updated {long_date(ed.edition_date)}](editions/{ed.edition_id}.html) "
+            f"([the state's original]({site.pdf_url(ed.edition_id)}))"
         )
     lines += [
         "",
-        "## Data",
+        "## More ways to explore",
         "",
-        "- [entries.csv](data/entries.csv): every entry ever seen, with first and last edition it appeared in.",
-        f"- [Source code and raw files](https://github.com/{site.repo})",
-        "- [RSS feed](feed.xml)",
+        "- [Company profiles](companies/): each business's history across reports.",
+        "- [Download the data](data/entries.csv) as a spreadsheet (CSV): one row per business, "
+        "with the first and last report it appeared in.",
+        "- [Follow by RSS](feed.xml) to hear about each new report.",
+        f"- [How this works, and the code behind it](https://github.com/{site.repo}).",
         "",
         "## About",
         "",
-        f"Source: [NYS Department of Labor, Central NY Expansions, Contractions and Labor Disputes]({DOL_PAGE}). "
-        "The original PDFs are DOL's work. Summaries and data here are generated automatically by "
-        "pattern matching and may contain errors; check the original PDF before relying on a figure.",
+        f"Everything here comes from the state's report, which is on the [Department of Labor's website]({DOL_PAGE}). "
+        "Figures are the ones the report gives, picked out of its text automatically, so mistakes are "
+        "possible. Check the original before relying on a single figure.",
         "",
     ]
     return "\n".join(lines)
@@ -156,7 +164,7 @@ def feed_xml(site: SiteInfo, editions: list[Edition], summaries: dict[str, str],
     items = []
     for ed in reversed(editions[-FEED_ITEM_LIMIT:]):
         link = f"{site.url}/editions/{ed.edition_id}.html"
-        title = html.escape(f"{ed.edition_month} edition, updated {ed.edition_date}")
+        title = html.escape(f"The {ed.edition_month} report, updated {long_date(ed.edition_date)}")
         summary = html.escape(summaries.get(ed.edition_id, ""))
         items.append(
             f"<item><title>{title}</title><link>{link}</link><guid>{link}</guid>"

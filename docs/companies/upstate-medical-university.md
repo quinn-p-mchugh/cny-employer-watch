@@ -1,32 +1,32 @@
 ---
-title: "UPSTATE MEDICAL UNIVERSITY"
+title: "Upstate Medical University"
 ---
 
-# UPSTATE MEDICAL UNIVERSITY
+# Upstate Medical University
 
-Summary line: **UPSTATE MEDICAL UNIVERSITY** (DeWitt, Onondaga): 25 new jobs; Another 10 new jobs
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Health care
-- **Town:** DeWitt
-- **County:** Onondaga
-- **Addresses:** 6624 Fly Road
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Upstate Medical University** has broken ground on a new UPSTATE PATHOLOGY INSTITUTE at 6624 Fly Road in the town of DeWitt (Onondaga County). The new clinical pathology laboratory facility will add 25 new jobs in its first year of operation. Another 10 new jobs will be added in each of the following two years.
+
+## Key facts
+
+- **Industry:** Health care
+- **Where:** DeWitt, Onondaga County
+- **Address:** 6624 Fly Road
+- **Part of the report:** Openings and expansions
 - **Stage:** Under construction
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- 25 new jobs (jobs new)
-- Another 10 new jobs (jobs new)
+- **New jobs:** 25 new jobs
+- **New jobs:** Another 10 new jobs
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-UPSTATE MEDICAL UNIVERSITY has broken ground on a new UPSTATE PATHOLOGY INSTITUTE at 6624 Fly Road in the town of DeWitt (Onondaga County). The new clinical pathology laboratory facility will add 25 new jobs in its first year of operation. Another 10 new jobs will be added in each of the following two years.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/upstate-medical-university.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/upstate-medical-university.md)

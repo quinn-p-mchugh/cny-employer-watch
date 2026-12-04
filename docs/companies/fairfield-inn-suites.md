@@ -1,33 +1,33 @@
 ---
-title: "FAIRFIELD INN & SUITES"
+title: "Fairfield Inn & Suites"
 ---
 
-# FAIRFIELD INN & SUITES
+# Fairfield Inn & Suites
 
-Summary line: **FAIRFIELD INN & SUITES** (Clay, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Hotels and tourism
-- **Town:** Clay
-- **County:** Onondaga
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+Liverpool Lodging Ventures LLC is planning to build a 162-room, dual-branded Marriott hotel in Clay (Onondaga County). The hotel would be two hotels in one, including a **Fairfield Inn & Suites** and a RESIDENCE INN. The company has applied to the Onondaga County Industrial Development Agency for $2.5 million in tax breaks for the $24.1 million project.
+
+## Key facts
+
+- **Industry:** Hotels and tourism
+- **Where:** Clay, Onondaga County
+- **Part of the report:** Openings and expansions
 - **Stage:** Planned
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- 162-room (rooms)
-- two hotels (locations)
-- $2.5 million (money)
-- $24.1 million (money)
+- **Rooms:** 162-room
+- **Locations:** two hotels
+- **Money:** $2.5 million
+- **Money:** $24.1 million
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-Liverpool Lodging Ventures LLC is planning to build a 162-room, dual-branded Marriott hotel in Clay (Onondaga County). The hotel would be two hotels in one, including a FAIRFIELD INN & SUITES and a RESIDENCE INN. The company has applied to the Onondaga County Industrial Development Agency for $2.5 million in tax breaks for the $24.1 million project.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/fairfield-inn-suites.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/fairfield-inn-suites.md)

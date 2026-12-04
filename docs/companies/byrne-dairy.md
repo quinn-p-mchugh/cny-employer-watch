@@ -1,32 +1,32 @@
 ---
-title: "BYRNE DAIRY"
+title: "Byrne Dairy"
 ---
 
-# BYRNE DAIRY
+# Byrne Dairy
 
-Summary line: **BYRNE DAIRY** (Cortlandville, Cortland): 224 new jobs
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Manufacturing
-- **Town:** Cortlandville
-- **County:** Cortland
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Byrne Dairy** is planning a $120 million expansion at its plant in Cortlandville (Cortland County). The expansion would be done in phases over several months. The company wants to add more than 252,000 feet to its facility and the expansion could add 224 new jobs to the plant. The company's plans have been submitted to the Cortlandville Planning Board.
+
+## Key facts
+
+- **Industry:** Manufacturing
+- **Where:** Cortlandville, Cortland County
+- **Part of the report:** Openings and expansions
 - **Stage:** Planned
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- $120 million (money)
-- more than 252,000 feet (feet)
-- 224 new jobs (jobs new)
+- **Money:** $120 million
+- **Size or length:** more than 252,000 feet
+- **New jobs:** 224 new jobs
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-BYRNE DAIRY is planning a $120 million expansion at its plant in Cortlandville (Cortland County). The expansion would be done in phases over several months. The company wants to add more than 252,000 feet to its facility and the expansion could add 224 new jobs to the plant. The company's plans have been submitted to the Cortlandville Planning Board.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/byrne-dairy.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/byrne-dairy.md)

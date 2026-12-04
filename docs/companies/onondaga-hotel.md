@@ -1,33 +1,33 @@
 ---
-title: "ONONDAGA HOTEL"
+title: "Onondaga Hotel"
 ---
 
-# ONONDAGA HOTEL
+# Onondaga Hotel
 
-Summary line: **ONONDAGA HOTEL** (Syracuse, Onondaga): 330 construction jobs; 52 permanent jobs
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Construction and development
-- **Town:** Syracuse
-- **County:** Onondaga
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+A new 240-room **Onondaga Hotel** is being planned at the corner of East Fayette Street and South Warren Street in downtown Syracuse (Onondaga County). Sun Development and Management Companies would build the new hotel. Sun is one of the largest Hilton hotel developers in the nation. The project would result in 330 construction jobs and 52 permanent jobs.
+
+## Key facts
+
+- **Industry:** Construction and development
+- **Where:** Syracuse, Onondaga County
+- **Part of the report:** Openings and expansions
 - **Stage:** Planned
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- 240-room (rooms)
-- one (locations)
-- 330 construction jobs (jobs new)
-- 52 permanent jobs (jobs new)
+- **Rooms:** 240-room
+- **Locations:** one
+- **New jobs:** 330 construction jobs
+- **New jobs:** 52 permanent jobs
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-A new 240-room ONONDAGA HOTEL is being planned at the corner of East Fayette Street and South Warren Street in downtown Syracuse (Onondaga County). Sun Development and Management Companies would build the new hotel. Sun is one of the largest Hilton hotel developers in the nation. The project would result in 330 construction jobs and 52 permanent jobs.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/onondaga-hotel.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/onondaga-hotel.md)

@@ -1,27 +1,27 @@
 ---
-title: "MI RANCHO ALEGRE"
+title: "Mi Rancho Alegre"
 ---
 
-# MI RANCHO ALEGRE
+# Mi Rancho Alegre
 
-Summary line: **MI RANCHO ALEGRE** (Bridgeport, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Food and drink
-- **Town:** Bridgeport
-- **County:** Onondaga
-- **Addresses:** 7991 Route 31
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Mi Rancho Alegre** Mexican restaurant opened in October 2026 at 7991 Route 31 in Bridgeport (Onondaga County). The restaurant features tacos, chimichangas, enchiladas, quesadillas, and specialty drinks, among other offerings.
+
+## Key facts
+
+- **Industry:** Food and drink
+- **Where:** Bridgeport, Onondaga County
+- **Address:** 7991 Route 31
+- **Part of the report:** Openings and expansions
 - **Stage:** Opened
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-MI RANCHO ALEGRE Mexican restaurant opened in October 2026 at 7991 Route 31 in Bridgeport (Onondaga County). The restaurant features tacos, chimichangas, enchiladas, quesadillas, and specialty drinks, among other offerings.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/mi-rancho-alegre.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/mi-rancho-alegre.md)

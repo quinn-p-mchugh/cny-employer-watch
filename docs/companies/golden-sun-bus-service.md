@@ -1,30 +1,31 @@
 ---
-title: "GOLDEN SUN BUS SERVICE"
+title: "Golden Sun Bus Service"
 ---
 
-# GOLDEN SUN BUS SERVICE
+# Golden Sun Bus Service
 
-Summary line: **GOLDEN SUN BUS SERVICE** (Oswego): at least six new bus drivers
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Education and childcare
-- **County:** Oswego
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Golden Sun Bus Service** is looking to hire at least six new bus drivers or trainees by mid-July 2026. The company primarily transports students in the Fulton City School District (Oswego County).
+
+## Key facts
+
+- **Industry:** Education and childcare
+- **Where:** Oswego County
+- **Part of the report:** Openings and expansions
 - **Stage:** Hiring
-- **Promised date:** July 2026
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Expected:** July 2026
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- at least six new bus drivers (jobs new)
+- **New jobs:** at least six new bus drivers
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-GOLDEN SUN BUS SERVICE is looking to hire at least six new bus drivers or trainees by mid-July 2026. The company primarily transports students in the Fulton City School District (Oswego County).
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/golden-sun-bus-service.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/golden-sun-bus-service.md)

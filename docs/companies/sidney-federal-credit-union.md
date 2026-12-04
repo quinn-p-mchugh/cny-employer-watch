@@ -1,32 +1,32 @@
 ---
-title: "SIDNEY FEDERAL CREDIT UNION"
+title: "Sidney Federal Credit Union"
 ---
 
-# SIDNEY FEDERAL CREDIT UNION
+# Sidney Federal Credit Union
 
-Summary line: **SIDNEY FEDERAL CREDIT UNION** (Syracuse, Onondaga): three full-time staff members
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Finance and professional services
-- **Town:** Syracuse
-- **County:** Onondaga
-- **Addresses:** 500 S. Salina St.
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Sidney Federal Credit Union** plans on opening a branch office in late summer 2026 on the first floor of the Chimes Building at 500 S. Salina St. in downtown Syracuse (Onondaga County). Customers will be advised by certified financial counselors and three full-time staff members.
+
+## Key facts
+
+- **Industry:** Finance and professional services
+- **Where:** Syracuse, Onondaga County
+- **Address:** 500 S. Salina St.
+- **Part of the report:** Openings and expansions
 - **Stage:** Opening soon
-- **Promised date:** late summer 2026
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Expected:** late summer 2026
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- three full-time staff members (jobs)
+- **Jobs:** three full-time staff members
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-SIDNEY FEDERAL CREDIT UNION plans on opening a branch office in late summer 2026 on the first floor of the Chimes Building at 500 S. Salina St. in downtown Syracuse (Onondaga County). Customers will be advised by certified financial counselors and three full-time staff members.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/sidney-federal-credit-union.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/sidney-federal-credit-union.md)

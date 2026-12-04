@@ -1,31 +1,32 @@
 ---
-title: "TEMPO BY HILTON"
+title: "Tempo by Hilton"
 ---
 
-# TEMPO BY HILTON
+# Tempo by Hilton
 
-Summary line: **TEMPO BY HILTON** (Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Hotels and tourism
-- **County:** Onondaga
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+Cor Development Co. plans to build a high-end **Tempo by Hilton** hotel in the Syracuse Inner Harbor (Onondaga County). The $83 million hotel would have 227 rooms, a restaurant and a patio bar. Cor will apply for site approval of the hotel later in 2025. Construction could begin in spring 2026.
+
+## Key facts
+
+- **Industry:** Hotels and tourism
+- **Where:** Onondaga County
+- **Part of the report:** Openings and expansions
 - **Stage:** Planned
-- **Promised date:** in 2025
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
+- **Expected:** in 2025
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- $83 million (money)
-- 227 rooms (rooms)
+- **Money:** $83 million
+- **Rooms:** 227 rooms
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-Cor Development Co. plans to build a high-end TEMPO BY HILTON hotel in the Syracuse Inner Harbor (Onondaga County). The $83 million hotel would have 227 rooms, a restaurant and a patio bar. Cor will apply for site approval of the hotel later in 2025. Construction could begin in spring 2026.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/tempo-by-hilton.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/tempo-by-hilton.md)

@@ -1,31 +1,31 @@
 ---
-title: "RANALLI SUPER DC, LLC"
+title: "Ranalli Super DC, LLC"
 ---
 
-# RANALLI SUPER DC, LLC
+# Ranalli Super DC, LLC
 
-Summary line: **RANALLI SUPER DC, LLC** (Lysander, Onondaga)
+First listed on November 23, 2026. It is in the latest report.
 
-- **Category:** Semiconductors and technology
-- **Town:** Lysander
-- **County:** Onondaga
-- **Section:** Expansions, Openings, Recalls
+## What the latest report says
+
+**Ranalli Super DC, LLC** has requested a connection to the electric transmission network that would allow it to draw up to 300 megawatts for a data center. The data center would be built on 120 acres of vacant land at the corner of Hencle Boulevard and Oswego Road in Lysander (Onondaga County). The company is projected to connect to the grid in 2028.
+
+## Key facts
+
+- **Industry:** Semiconductors and technology
+- **Where:** Lysander, Onondaga County
+- **Part of the report:** Openings and expansions
 - **Stage:** Proposed
-- **In the latest edition:** yes
-- **First listed in this archive:** 2026-11-23
-- **Editions listed in:** 1
 
-## Figures in the latest entry
+## Figures in the latest report
 
-- up to 300 megawatts (power mw)
-- 120 acres (acres)
+- **Power:** up to 300 megawatts
+- **Land:** 120 acres
 
-## Timeline
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 
-### [2026-11-23 (November 2026)](../editions/2026-11-23.html), Expansions, Openings, Recalls
+Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-RANALLI SUPER DC, LLC has requested a connection to the electric transmission network that would allow it to draw up to 300 megawatts for a data center. The data center would be built on 120 acres of vacant land at the corner of Hencle Boulevard and Oswego Road in Lysander (Onondaga County). The company is projected to connect to the grid in 2028.
-
-Source: NYS DOL, Central New York Expansions, Contractions and Labor Disputes.
-
-[Every employer in the 2026-11-23 edition](../tables/2026-11-23.html) · [All company profiles](./) · [Plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/ranalli-super-dc-llc.md)
+- [Every business in the November 2026 report](../tables/2026-11-23.html)
+- [All company profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/ranalli-super-dc-llc.md)
