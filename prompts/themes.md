@@ -1,4 +1,4 @@
-Write one paragraph on the patterns in this edition of the report ({edition_month}): which industries are growing or shrinking, the reasons businesses gave for closing or cutting jobs, and where projects stand (proposed, under construction, opened). Name a company only as an example of a pattern.
+Write one paragraph on the bigger picture in this report ({edition_month}). Help readers see the patterns: which kinds of businesses are growing or shrinking, where projects stand, and what businesses say about why they are closing. Mention a company only as an example of a pattern.
 
 Data:
 {data}

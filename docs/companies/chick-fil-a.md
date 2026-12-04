@@ -1,10 +1,10 @@
 ---
-title: "CHICK-FIL-A"
+title: "Chick-fil-A"
 ---
 
-# CHICK-FIL-A
+# Chick-fil-A
 
-Summary line: **CHICK-FIL-A** (Fairmount, Onondaga)
+Summary line: **Chick-fil-A** (Fairmount, Onondaga)
 
 - **Category:** Food and drink
 - **Town:** Fairmount

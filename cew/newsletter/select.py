@@ -92,6 +92,8 @@ def matches(entry: Entry, audience: Audience, settings: Settings) -> bool:
         return False
     if audience.categories and entry.category not in audience.categories:
         return False
+    if audience.stages and entry.stage not in audience.stages:
+        return False
     return not audience.fact_kinds or bool(entry.facts_of(*audience.fact_kinds))
 
 

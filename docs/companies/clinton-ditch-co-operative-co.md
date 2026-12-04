@@ -1,10 +1,10 @@
 ---
-title: "CLINTON’S DITCH CO-OPERATIVE CO."
+title: "Clinton's Ditch Co-op"
 ---
 
-# CLINTON’S DITCH CO-OPERATIVE CO.
+# Clinton's Ditch Co-op
 
-Summary line: **CLINTON’S DITCH CO-OPERATIVE CO.** (Cicero, Onondaga): 15 new jobs; 299 people
+Summary line: **Clinton's Ditch Co-op** (Cicero, Onondaga): 15 new jobs; 299 people
 
 - **Category:** Other
 - **Town:** Cicero

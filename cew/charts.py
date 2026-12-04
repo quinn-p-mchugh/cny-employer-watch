@@ -474,7 +474,7 @@ def sectors_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
         for c in shown for p in panels
     ]  # fmt: skip
     lead = max(shown, key=lambda c: by_cat[c]["Jobs added"] - by_cat[c]["Jobs lost"])
-    title = f"{lead}: the most jobs added, as stated"
+    title = f"{lead} is adding the most jobs"
     note = jobs.note(ctx.megaproject_jobs)
     subtitle = "Report entries and stated jobs by industry, this edition\n" + (note + "." if note else "")
     lines = [

@@ -1,6 +1,6 @@
-Write the opening paragraph for this edition of the newsletter ({edition_month}, updated {edition_date}).
+Write "the short version" for this issue: one paragraph that tells a busy reader what the state's latest report (updated {edition_date}) says about Central New York's economy.
 
-Say in plain words what changed in Central New York's employer news since the last edition: the overall balance of openings and closings and one or two of the largest items. If this is the first edition being compared, describe what the report covers instead.
+Start with the overall picture, then the one or two developments that matter most, then anything that suggests a pattern. Use the facts below; you may reorder and connect them, but do not add new ones.
 
 Data:
 {data}

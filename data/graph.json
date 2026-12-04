@@ -162,7 +162,7 @@
   {
    "id": "company:carmax-auto-superstores-inc",
    "type": "company",
-   "label": "CARMAX AUTO SUPERSTORES INC.",
+   "label": "CarMax Auto Superstores Inc.",
    "profile": "docs/companies/carmax-auto-superstores-inc.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
@@ -214,7 +214,7 @@
   {
    "id": "company:chick-fil-a",
    "type": "company",
-   "label": "CHICK-FIL-A",
+   "label": "Chick-fil-A",
    "profile": "docs/companies/chick-fil-a.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
@@ -227,7 +227,7 @@
   {
    "id": "company:clinton-ditch-co-operative-co",
    "type": "company",
-   "label": "CLINTON’S DITCH CO-OPERATIVE CO.",
+   "label": "Clinton's Ditch Co-op",
    "profile": "docs/companies/clinton-ditch-co-operative-co.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
@@ -484,7 +484,7 @@
   {
    "id": "company:mcfarland-johnson",
    "type": "company",
-   "label": "MCFARLAND JOHNSON",
+   "label": "McFarland Johnson",
    "profile": "docs/companies/mcfarland-johnson.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
@@ -555,7 +555,7 @@
   {
    "id": "company:onsemi",
    "type": "company",
-   "label": "ONSEMI",
+   "label": "onsemi",
    "profile": "docs/companies/onsemi.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
@@ -933,7 +933,7 @@
   {
    "id": "company:countrymax",
    "type": "company",
-   "label": "COUNTRYMAX",
+   "label": "CountryMax",
    "profile": "docs/companies/countrymax.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
@@ -957,7 +957,7 @@
   {
    "id": "company:fedex",
    "type": "company",
-   "label": "FEDEX",
+   "label": "FedEx",
    "profile": "docs/companies/fedex.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"

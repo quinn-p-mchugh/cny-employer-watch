@@ -39,6 +39,10 @@ class Audience:
         max_items: Most entries for this audience; 0 uses the newsletter's `max_items`.
         recent_only: Leave out entries whose latest mentioned year is older
             than `[charts] recent_years` allows (old news DOL still carries).
+        useful_for: Who the section helps most, shown in italics under its heading.
+        stages: Only entries at these stages (see `config/events.toml`); empty for any.
+        style: "sentences" (readable sentences, the default) or "list"
+            (one compact line of figures per entry).
     """
 
     id: str
@@ -55,6 +59,9 @@ class Audience:
     group_by: str = ""
     max_items: int = 0
     recent_only: bool = False
+    useful_for: str = ""
+    stages: tuple[str, ...] = ()
+    style: str = "sentences"
 
 
 @dataclass(frozen=True)
@@ -153,7 +160,7 @@ def _charts(raw: dict) -> ChartSettings:
     return settings
 
 
-SECTION_NAMES = ("intro", "glance", "charts", "stories", "themes", "audiences", "promises")
+SECTION_NAMES = ("summary", "intro", "glance", "charts", "stories", "themes", "audiences", "promises", "howto")
 """Parts of the newsletter, for `[layout] order`."""
 
 
@@ -181,6 +188,7 @@ class Settings:
         themes_prompt: Themes prompt template file.
         themes_words: Themes paragraph word limit.
         order: Section order, from `SECTION_NAMES`.
+        how_to_read: Closing note on where the facts come from and how to read them.
         charts: Chart settings.
         intro_enabled: Whether to write an intro paragraph.
         intro_prompt: Intro prompt template file.
@@ -207,6 +215,7 @@ class Settings:
     themes_prompt: str
     themes_words: int
     order: tuple[str, ...]
+    how_to_read: str
     charts: ChartSettings
     intro_enabled: bool
     intro_prompt: str
@@ -233,6 +242,8 @@ def _audience(raw: dict) -> Audience:
     unknown = set(audience.fields) - ITEM_FIELDS
     if unknown:
         raise ConfigError(f"Audience {audience.id!r}: unknown fields {sorted(unknown)}.")
+    if audience.style not in ("sentences", "list"):
+        raise ConfigError(f'Audience {audience.id!r}: style must be "sentences" or "list".')
     if audience.group_by not in ("", "category"):
         raise ConfigError(f'Audience {audience.id!r}: group_by must be "category" or empty.')
     if audience.rank_by not in RANKINGS:
@@ -281,6 +292,7 @@ def load_settings(path: Path) -> Settings:
         themes_prompt=themes.get("prompt", "prompts/themes.md"),
         themes_words=themes.get("words", 90),
         order=order,
+        how_to_read=raw.get("how_to_read", {}).get("text", ""),
         charts=_charts(raw.get("charts", {})),
         intro_enabled=intro.get("enabled", True),
         intro_prompt=intro.get("prompt", "prompts/intro.md"),

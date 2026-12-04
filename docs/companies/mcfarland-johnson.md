@@ -1,10 +1,10 @@
 ---
-title: "MCFARLAND JOHNSON"
+title: "McFarland Johnson"
 ---
 
-# MCFARLAND JOHNSON
+# McFarland Johnson
 
-Summary line: **MCFARLAND JOHNSON** (Salina, Onondaga): five employees
+Summary line: **McFarland Johnson** (Salina, Onondaga): five employees
 
 - **Category:** Construction and development
 - **Town:** Salina

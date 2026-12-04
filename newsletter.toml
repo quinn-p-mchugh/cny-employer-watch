@@ -1,64 +1,78 @@
-# Newsletter settings. Edit this file to change what the newsletter says
-# and who it speaks to; no code changes are needed.
+# Newsletter settings
 #
-# The lists of companies come straight from the parsed report, so they are
-# always accurate. An AI model (free, through OpenRouter) writes only the
-# short intro and one short paragraph per audience. If that fails, the
-# draft is sent without those paragraphs.
+# This file controls what the newsletter says, in what order, and for whom.
+# Edit it on GitHub; the next draft follows it. No code changes are needed.
+#
+# How the newsletter is written: every fact, name and figure comes from the
+# state's report. The pipeline turns each item into plain sentences on its
+# own. A free AI model (through OpenRouter) then writes the connecting
+# paragraphs: the short version at the top, a few short stories, and one
+# guiding paragraph per section. Each paragraph is checked, and any that
+# uses a number or name not in the report is thrown out. If the AI step
+# fails, the newsletter still reads well without those paragraphs.
 
 [newsletter]
 name = "CNY Employer Watch"
-tagline = "Who is opening, expanding, closing and laying off in Central New York."
-# Counties to include. Leave empty for all five.
+tagline = "A plain guide to who is opening, growing, closing and cutting jobs in Central New York."
+# Counties to cover. Leave the list empty for all five.
 counties = []
-# Most companies listed under each audience.
-max_items = 10
-# Most figures shown for one field of a list line ("9,000 direct jobs; ...").
+# The most businesses listed in a section, unless the section sets its own.
+max_items = 8
+# Used by sections in the compact "list" style: the most figures per line.
 max_figures = 3
-# false: a company is listed only under the first audience it fits, so
-# readers do not see the same company six times. true: list it everywhere.
+# false: a business appears only once, in the first part it fits, so readers
+# don't see it repeated. true: it can appear in several sections.
 repeat_companies = false
-# Shown at the end of every issue.
+# Closing line of every issue. {site_url} becomes the website address.
 footer = """\
-Source: the New York State Department of Labor's *Central New York Expansions, Contractions and \
-Labor Disputes* report. Figures are what DOL's text states, pulled out automatically; check the \
-original before relying on one. Past editions, data and code: {site_url}"""
-# Optional: added after the footer, for example your Substack subscribe link.
+Every item comes from the New York State Department of Labor's report on Central New York \
+employers. Past issues, every chart and a searchable list of every business are at {site_url}."""
+# Optional: added at the very end, for example your Substack subscribe link.
 subscribe_line = ""
 
+[how_to_read]
+# A short note near the end explaining where the facts come from.
+# {edition_date} becomes the report's date; {site_url} the website address.
+text = """\
+Every item here comes from the state Department of Labor's report on Central New York employers, \
+updated {edition_date}. The report describes each business in a short paragraph; this newsletter \
+keeps its facts and puts them in plain words. Job counts, pay and dollar amounts are the ones the \
+report gives. Many items give no figures, so totals undercount. A WARN notice is the advance \
+warning New York requires before larger layoffs and closings. To check anything, or to see every \
+item, visit {site_url}."""
+
 [llm]
-# Set to false to always send drafts without AI-written paragraphs.
+# Set to false to send drafts without AI-written paragraphs.
 enabled = true
-# Name of the environment variable (a GitHub Actions secret) with your key.
+# Name of the GitHub Actions secret that holds your OpenRouter key.
 api_key_env = "OPENROUTER_API_KEY"
-# Tried first, in this order, if OpenRouter lists them as free when the
-# newsletter is built. Any other free model is tried after these, so
-# nothing breaks when these are retired. Each draft issue's Notes say
-# which model wrote each paragraph; copy ones that work well into here.
+# Models to try first, in this order, when OpenRouter lists them as free.
+# Any other free model is tried after these, so nothing breaks when one is
+# retired. Each draft issue's Notes say which model wrote each paragraph;
+# copy ones that write well into this list.
 preferred_models = []
-# Skip models with a smaller context window than this (tokens).
+# Skip models that can't read this much text at once (in tokens).
 min_context_tokens = 16000
-# Models to try for each paragraph before giving up on it.
+# How many models to try for each paragraph before giving up on it.
 attempts_per_paragraph = 5
-# Hard cap on requests per run. Free accounts get 50 a day, and failed
-# requests count.
+# The most requests per run. Free accounts get 50 a day, and failed
+# requests count toward that.
 max_requests = 40
 temperature = 0.3
 timeout_seconds = 90
 system_prompt = "prompts/system.md"
 
 [style]
-# Passed to the model, and checked: a paragraph with a banned phrase is
-# rejected and rewritten by the next model.
-tone = "plain, warm and specific, like a well-informed neighbor; no hype"
+# How the AI should sound. A paragraph using a banned phrase is thrown out
+# and the next model tries again.
+tone = "plain, warm and specific, like a well-informed neighbor explaining the news over coffee; no hype"
 banned_phrases = [
     "—", "game-changer", "game changer", "exciting", "thrilled", "delve", "landscape",
     "in today's", "buzzing", "boom", "skyrocket", "unprecedented", "stay tuned",
 ]
-
-# Capitalized words a paragraph may use even when the data it was given
-# does not contain them. Any other name not in the data gets the paragraph
-# rejected, which stops a model from inventing companies or places.
+# Capitalized words the AI may use even when the report data doesn't contain
+# them. Any other name not in the data gets the paragraph thrown out, which
+# stops the AI from inventing businesses or places.
 allowed_names = [
     "Central", "New York", "NY", "CNY", "Upstate", "Syracuse", "Onondaga", "Oswego", "Cayuga",
     "Cortland", "Madison", "County", "Counties", "State", "DOL", "Department", "Labor", "WARN",
@@ -66,157 +80,133 @@ allowed_names = [
     "October", "November", "December", "Spring", "Summer", "Fall", "Winter", "I",
 ]
 
-# The order of the newsletter's parts. Remove a name to leave a part out.
 [layout]
-order = ["intro", "glance", "charts", "stories", "themes", "audiences", "promises"]
+# The parts of the newsletter, in order. Remove a name to leave a part out.
+#   summary    the short version: what this report says, in a paragraph
+#   charts     the chart(s) chosen below
+#   stories    what's happening: the biggest developments as short stories
+#   themes     the bigger picture: patterns, and why businesses are closing
+#   audiences  the sections below (who's hiring, who's cutting, what's being built)
+#   promises   coming up, and promised dates that have passed
+#   howto      how to read this: where the facts come from
+#   glance     (optional) a few counts as bullet points
+order = ["summary", "charts", "stories", "themes", "audiences", "promises", "howto"]
 
 [charts]
-# Charts in the draft, in order. Every chart is made for every edition and
-# shown on the site; the ones not listed here are offered at the bottom of
-# the draft issue, ready to paste in. Each has alt text, its numbers in
-# words underneath, and a link to an interactive version.
+# Charts in the newsletter, in order. Every chart is made for every report
+# and shown on the website; the ones not listed here are offered in the
+# draft issue, ready to paste in.
 #
-#   lead       sectors on a first edition, changes after that
-#   sectors    openings, closings and stated jobs added and lost, by industry
-#   changes    new, updated and dropped entries by industry (2nd edition on)
-#   upcoming   openings and closings due in the next months, by employer
-#   layoffs    layoffs and closings in date order, with workers affected
+#   lead       sectors on a first report, changes after that
+#   sectors    openings, closings and jobs added and lost, by industry
+#   changes    new, updated and dropped businesses by industry
+#   upcoming   openings and closings due in the next few months
+#   layoffs    layoffs and closings, newest first, with workers affected
 #   towns      openings and closings in the busiest towns
 #   projects   projects not yet open, by promised date
-#   reasons    reasons given for layoffs and closings
-#   employers  employers adding and cutting the most jobs
-#   pipeline   projects by stage, proposed to opened
+#   reasons    why businesses say they are closing
+#   employers  businesses adding and cutting the most jobs
+#   pipeline   projects by stage, from proposed to open
 #   counties   openings and closings by county
-#   trend      openings and closings per edition (3rd edition on)
+#   trend      openings and closings over recent reports
 include = ["lead"]
-# Jobs figures above this are left out of jobs bars and named instead,
-# so one huge project does not flatten every other bar.
+# Projects promising more jobs than this (such as Micron's 9,000) are left
+# out of jobs charts and named instead, so one project doesn't dwarf the rest.
 megaproject_jobs = 5000
-# Jobs figures count only from entries that mention a year this recent
-# (1: this year or last), so old news DOL still carries does not inflate them.
+# Jobs figures count only from items that mention a year this recent
+# (1 means this year or last), so old news the report still carries
+# doesn't inflate them.
 recent_years = 1
 
 [intro]
+# The short version at the top.
 enabled = true
 prompt = "prompts/intro.md"
 words = 90
 
-# One block per audience, in the order they appear in the newsletter.
-#
-#   sections:   report sections to draw from: "expansions", "layoffs".
-#   fact_kinds: only entries with at least one of these figures (see
-#               docs/DATA.md for kinds). Leave empty for no filter.
-#   categories: only these industry categories. Leave empty for all.
-#   fields:     what each list line shows, in order. Choices: place,
-#               category, stage, role, reason, jobs_new, jobs_lost, jobs_existing,
-#               jobs_retained, wage, money, area, address, expected, warn,
-#               union, status, and context (DOL's own first sentence, shown
-#               in italics under the line).
-#   rank_by:    "jobs" (any jobs figure), "new_jobs", "money" or
-#               "workers_affected", largest first.
-#   group_by:   "category" to list entries under industry subheadings.
-#   max_items:  most entries for this audience (default: the one above).
-#   recent_only: true to leave out old news DOL still carries.
-
-[[audience]]
-id = "job_seekers"
-title = "For job seekers"
-enabled = true
-words = 80
-focus = "who is hiring, how many people, the pay when stated, and when hiring starts"
-sections = ["expansions"]
-fact_kinds = ["jobs_new", "wage"]
-categories = []
-fields = ["place", "stage", "role", "jobs_new", "wage", "expected", "status", "context"]
-rank_by = "new_jobs"
-# The report rarely names roles, so the list is grouped by industry and
-# readers can skip to their field. "role" shows a role when one is named.
-group_by = "category"
-max_items = 20
-# Leave out old news DOL still carries (see [charts] recent_years).
-recent_only = true
-
-[[audience]]
-id = "recruiters"
-title = "For recruiters and staffing firms"
-enabled = true
-words = 80
-focus = "experienced workers becoming available from layoffs and closings, and employers that will need to hire"
-sections = ["layoffs"]
-fact_kinds = []
-categories = []
-fields = ["place", "category", "stage", "jobs_lost", "reason", "warn", "union", "expected", "status", "context"]
-rank_by = "workers_affected"
-
-[[audience]]
-id = "real_estate"
-title = "For real estate and property owners"
-enabled = true
-words = 80
-focus = "sites being built, expanded or left empty, with addresses and project sizes"
-sections = ["expansions", "layoffs"]
-fact_kinds = ["area_sqft", "acres", "housing_units", "rooms", "locations", "money", "feet"]
-categories = []
-fields = ["place", "stage", "address", "area", "money", "expected", "status", "context"]
-rank_by = "money"
-
-[[audience]]
-id = "construction"
-title = "For contractors and the building trades"
-enabled = true
-words = 70
-focus = "projects that need building, renovating or fitting out, their size and timing"
-sections = ["expansions"]
-fact_kinds = ["area_sqft", "acres", "money", "housing_units", "rooms", "floors"]
-categories = ["Construction and development", "Manufacturing", "Semiconductors and technology", "Hotels and tourism", "Health care"]
-fields = ["place", "stage", "area", "money", "jobs_new", "expected", "status", "context"]
-rank_by = "money"
-
-[[audience]]
-id = "b2b"
-title = "For businesses that sell to businesses"
-enabled = true
-words = 70
-focus = "new and growing businesses that will need suppliers and services such as payroll, insurance, signs, cleaning and IT"
-sections = ["expansions"]
-fact_kinds = []
-categories = []
-fields = ["place", "category", "stage", "jobs_new", "expected", "status", "context"]
-rank_by = "jobs"
-
-[[audience]]
-id = "workforce"
-title = "For career centers, colleges and workforce boards"
-enabled = true
-words = 70
-focus = "workers who need retraining or placement after layoffs, and the skills growing employers want"
-sections = ["layoffs", "expansions"]
-fact_kinds = ["jobs_lost", "jobs_new", "jobs_existing"]
-categories = []
-fields = ["place", "category", "stage", "jobs_lost", "jobs_new", "reason", "warn", "status", "context"]
-rank_by = "jobs"
-
 [stories]
-# The edition's biggest developments, each retold in a few sentences by the
-# model from that entry's text alone. If the model fails or is rejected, DOL's
-# own first sentences are used instead, credited.
+# What's happening: the report's biggest developments, each told in a few
+# sentences under a plain headline. Old news is left out.
 enabled = true
 count = 4
-# Keep at least this many stories for layoffs or closings, when there are any.
+# Keep at least this many stories about layoffs or closings, when there are any.
 min_layoff_stories = 1
 words = 70
 prompt = "prompts/story.md"
 
 [themes]
-# One paragraph on patterns across the edition (industries, reasons given,
-# stages), above a plain list of the reasons businesses gave for closing.
+# The bigger picture: patterns across the report, and the reasons businesses
+# give for closing or cutting jobs.
 enabled = true
 prompt = "prompts/themes.md"
 words = 90
 
 [promises]
-# Dates coming up within `upcoming_days`, and promised dates already past.
+# Coming up: dates within this many days, and promised dates already past.
 enabled = true
 upcoming_days = 180
 max_upcoming = 8
 max_overdue = 6
+
+# The sections, one block each, in the order they appear.
+#
+#   title       the section's heading
+#   useful_for  who it helps most, shown in italics under the heading
+#   focus       what the AI's guiding paragraph should help readers see
+#   sections    which part of the report to draw from: "expansions", "layoffs"
+#   fact_kinds  only items with one of these kinds of figures (see docs/DATA.md);
+#               leave empty for no filter
+#   categories  only these industries; leave empty for all
+#   stages      only items at these stages (see config/events.toml); empty for all
+#   fields      what to add after the report's own sentence: jobs_new,
+#               jobs_lost, wage, money, role, reason, expected
+#   rank_by     what puts an item near the top: "new_jobs", "jobs",
+#               "money" or "workers_affected"
+#   group_by    "category" to list items under industry headings
+#   style       "sentences" (readable, the default) or "list" (one compact line)
+#   recent_only true to leave out old news the report still carries
+
+[[audience]]
+id = "hiring"
+title = "Who's hiring"
+useful_for = "job seekers, recruiters and career centers"
+enabled = true
+words = 70
+focus = "which employers are adding jobs, in what kinds of work, how many, the pay when it's given, and when hiring starts"
+sections = ["expansions"]
+fact_kinds = ["jobs_new", "wage"]
+categories = []
+fields = ["jobs_new", "role", "wage", "expected"]
+rank_by = "new_jobs"
+group_by = "category"
+recent_only = true
+max_items = 12
+
+[[audience]]
+id = "cutting"
+title = "Who's cutting jobs or closing"
+useful_for = "people affected, recruiters looking for experienced workers, and career centers"
+enabled = true
+words = 70
+focus = "which employers are closing or laying people off, how many workers are affected, why, and when"
+sections = ["layoffs"]
+fact_kinds = []
+categories = []
+fields = ["jobs_lost", "reason", "expected"]
+rank_by = "workers_affected"
+
+[[audience]]
+id = "building"
+title = "What's being built or proposed"
+useful_for = "contractors, real estate professionals and businesses looking for new customers"
+enabled = true
+words = 70
+focus = "which projects are proposed, approved, under construction or about to open, where, how big, and when"
+sections = ["expansions"]
+fact_kinds = ["money", "area_sqft", "acres", "housing_units", "rooms", "floors", "locations"]
+categories = []
+# Only projects at a building stage, not contracts or sales.
+stages = ["proposed", "planned", "approved", "under_construction", "opening_soon", "expanding", "completed"]
+fields = ["money", "expected"]
+rank_by = "money"
+recent_only = true

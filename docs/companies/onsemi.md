@@ -1,10 +1,10 @@
 ---
-title: "ONSEMI"
+title: "onsemi"
 ---
 
-# ONSEMI
+# onsemi
 
-Summary line: **ONSEMI** (DeWitt, Onondaga): 80 to 100 workers
+Summary line: **onsemi** (DeWitt, Onondaga): 80 to 100 workers
 
 - **Category:** Manufacturing
 - **Town:** DeWitt
