@@ -118,12 +118,22 @@ def new_entry(paragraph: str, section: Section, seen: dict[str, int]) -> Entry:
     Returns:
         A new entry. `low_confidence` is set when no company name is found.
     """
-    company = extract.find_company(paragraph)
-    low_confidence = not company
+    printed = extract.find_company(paragraph)
+    low_confidence = not printed
     if low_confidence:
-        company = paragraph[:FALLBACK_NAME_LENGTH]
-    key = unique_key(extract.company_key(company), seen)
-    return Entry(key=key, company=company, section=section, text=paragraph, low_confidence=low_confidence)
+        printed = paragraph[:FALLBACK_NAME_LENGTH]
+    # The key comes from the name as printed, so adding a correction to
+    # config/names.toml later changes only how the name is shown: matching
+    # across editions and profile page addresses stay the same.
+    key = unique_key(extract.company_key(printed), seen)
+    return Entry(
+        key=key,
+        company=extract.tidy_name(printed),
+        name_as_printed=printed,
+        section=section,
+        text=paragraph,
+        low_confidence=low_confidence,
+    )
 
 
 def split_entries(paragraphs: list[str]) -> SplitResult:
@@ -179,7 +189,7 @@ def enrich(entry: Entry, as_of: date) -> None:
     entry.category = categorize(entry.text)
     entry.expected_date, entry.expected_when = promised_date(entry.text)
     entry.event_date, entry.event_when = event_date(entry.text)
-    entry.facts = extract_facts(entry.text, entry.section, entry.company)
+    entry.facts = extract_facts(entry.text, entry.section, entry.name_as_printed or entry.company)
     entry.stage = stage_of(entry.text, entry.section)
     entry.reason = find_reason(entry.text)
     entry.reason_theme = reason_theme(entry.reason)

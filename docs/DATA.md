@@ -24,8 +24,9 @@ One file per edition. The edition id is the "Latest update on" date, with `-2`, 
 
 | Field | Meaning |
 |---|---|
-| `key` | Matching key from the company name, such as `TRADER JOE`. Repeated names get ` #2`. |
-| `company` | Company name as printed |
+| `key` | Matching key from the name as printed, such as `TRADER JOE`. Repeated names get ` #2`. Name corrections never change it, so matching and profile addresses stay stable. |
+| `company` | Company name to show: as printed, unless `config/names.toml` corrects it |
+| `name_as_printed` | Company name exactly as the report prints it |
 | `section` | `expansions`, `layoffs` or `labor_disputes` |
 | `text` | The whole entry, with quotes straightened |
 | `county` | First of the five counties named, or empty |

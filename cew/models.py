@@ -74,7 +74,8 @@ class Entry:
     Attributes:
         key: Stable identifier used to match the entry across editions,
             derived from the company name (for example "TRADER JOE").
-        company: Company name as printed (for example "TRADER JOE'S").
+        company: Company name to show: as printed (for example "TRADER JOE'S"),
+            unless `config/names.toml` corrects it.
         section: Report section the entry appears in.
         text: Full paragraph text, normalized.
         county: County named in the entry, or "" when none is stated.
@@ -101,6 +102,8 @@ class Entry:
         union: Union named in the entry, or "".
         stale_flags: Sentences that promise a date already past.
         low_confidence: True when no company name could be found.
+        name_as_printed: Company name exactly as the report prints it. The
+            key comes from this, so corrections never change keys.
     """
 
     key: str
@@ -127,6 +130,7 @@ class Entry:
     union: str = ""
     stale_flags: list[str] = field(default_factory=list)
     low_confidence: bool = False
+    name_as_printed: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize to a JSON-ready dict.

@@ -10,7 +10,7 @@ from cew import extract
         ("M. LEMP JEWELERS jewelry store", "M. LEMP JEWELERS"),
         ("7 BREW drive-thru coffee shop", "7 BREW"),
         ("SRC, INC. has been awarded", "SRC, INC."),
-        ("that the U.S. Navy has awarded LOCKHEED MARTIN’S plant", "LOCKHEED MARTIN"),
+        ("that the U.S. Navy has awarded LOCKHEED MARTIN’S plant", "LOCKHEED MARTIN’S"),
         ("A new TRADER JOE’S grocery store will open", "TRADER JOE’S"),
         ("WENDY'S fast-food restaurant opened", "WENDY'S"),
         ("Liverpool Lodging Ventures LLC plans a FAIRFIELD INN & SUITES hotel", "FAIRFIELD INN & SUITES"),
@@ -95,3 +95,10 @@ def test_find_union(text, union):
 def test_has_warn_notice():
     assert extract.has_warn_notice("filed a WARN notice with the state")
     assert not extract.has_warn_notice("a warning")
+
+
+def test_corrections_change_only_listed_names():
+    assert extract.tidy_name("LOCKHEED MARTIN’S") == "LOCKHEED MARTIN"
+    assert extract.tidy_name("LOCKHEED MARTIN'S") == "LOCKHEED MARTIN"
+    assert extract.tidy_name("TRADER JOE’S") == "TRADER JOE’S"
+    assert extract.tidy_name("MARTIN'S DELI") == "MARTIN'S DELI"

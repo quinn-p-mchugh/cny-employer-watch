@@ -8,12 +8,12 @@
 - Company profile pages on the site (`docs/companies/`), linked from charts and the table.
 - The table reads filters and sort order from its link and keeps the link in step; new filters for town, reason given and status since the last edition.
 - A dashed "today" line on timelines; "date passed" markers follow it.
-- `config/names.toml`: possessive rule and name corrections.
+- `config/names.toml`: company name corrections.
 
 ### Changed
 
 - Chart pages load the chart library from the site (`docs/charts/vendor/`), not an outside server.
-- "LOCKHEED MARTIN'S plant" now gives the company name "LOCKHEED MARTIN".
+- "LOCKHEED MARTIN'S" is shown as "LOCKHEED MARTIN", through `config/names.toml`. Other names are used as printed.
 
 ## 0.4.0 (2026-12-01)
 
