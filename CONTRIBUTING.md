@@ -1,5 +1,7 @@
 # Contributing and repairs
 
+New here? Read [How it works](README.md#how-it-works) in the README, then [ARCHITECTURE.md](ARCHITECTURE.md) for the modules, data types and a run step by step.
+
 ## When the parser breaks
 
 DOL writes the report in Word and edits it by hand. Most breakages come from a layout change. The pipeline then holds the edition back and opens a "Pipeline needs a look" issue, so nothing wrong is published.

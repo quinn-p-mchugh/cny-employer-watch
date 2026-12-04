@@ -18,6 +18,92 @@ A GitHub Actions workflow runs twice each weekday afternoon:
 
 The facts and lists come only from DOL's own wording. A free AI model writes just the short summary paragraphs in the newsletter, and the workflow throws out any paragraph that uses a number not in the report. Without an AI key, or if every model fails, the draft goes out without those paragraphs.
 
+## How it works
+
+Two diagrams, from the outside in. [ARCHITECTURE.md](ARCHITECTURE.md) continues with the code's components, its data types and a run step by step. The levels follow the [C4 model](https://c4model.com/).
+
+### Level 1: the system and the people and services around it
+
+```mermaid
+flowchart LR
+    accTitle: Level 1, system context
+    accDescr: NYS DOL publishes the report PDF. CNY Employer Watch, running on GitHub, archives and analyzes it, asks OpenRouter's free AI models for short paragraphs, and publishes a website and a newsletter draft. The maintainer gets the draft by email and posts it to Substack, which sends it to readers. Readers also use the website. Contributors change code and settings through GitHub.
+
+    dol["NYS Department of Labor<br/><i>publishes the report PDF<br/>on its website</i>"]:::external
+    system["<b>CNY Employer Watch</b><br/><i>archives every edition, finds what<br/>changed, publishes a site and drafts<br/>the newsletter; runs on GitHub</i>"]:::system
+    ai["OpenRouter<br/><i>free AI models write<br/>short paragraphs only</i>"]:::external
+    you(["Maintainer<br/><i>reviews and sends<br/>each issue</i>"]):::person
+    substack["Substack<br/><i>emails the newsletter</i>"]:::external
+    readers(["Readers<br/><i>job seekers, recruiters, real estate,<br/>contractors, businesses, career centers</i>"]):::person
+    contrib(["Contributors<br/><i>improve code and<br/>word lists</i>"]):::person
+
+    dol -- "PDF, downloaded twice<br/>each weekday" --> system
+    system -- "edition facts" --> ai
+    ai -- "paragraphs, checked<br/>before use" --> system
+    system -- "draft, as a GitHub<br/>issue email" --> you
+    you -- "paste and publish" --> substack
+    substack -- "newsletter" --> readers
+    system -- "website: reports, charts,<br/>table, profiles, data" --> readers
+    contrib -- "pull requests" --> system
+
+    classDef system fill:#1b64be,stroke:#0e3d7e,color:#ffffff
+    classDef external fill:#666666,stroke:#3d3d3d,color:#ffffff
+    classDef person fill:#0e3d7e,stroke:#0b2a57,color:#ffffff
+```
+
+In words: the system downloads DOL's PDF, works out what changed, and publishes two things. One is a **website** anyone can browse. The other is a **newsletter draft** it emails to you as a GitHub issue; you paste it into Substack, which sends it to subscribers. Free AI models only write short summary paragraphs, and any paragraph using a number or name not in the report is thrown out.
+
+### Level 2: the moving parts
+
+```mermaid
+flowchart TB
+    accTitle: Level 2, containers
+    accDescr: Three GitHub Actions workflows run the pipeline. Watch DOL report runs the pipeline command line on a schedule, reading DOL's site, the archive and the settings, calling OpenRouter, writing data, site and drafts back to the repository, and opening issues. Publish site deploys the docs folder to GitHub Pages after each watch run. CI tests pull requests. The repository holds the archived PDFs, parsed data, site files, drafts and plain-text settings.
+
+    subgraph github["GitHub"]
+        direction TB
+        subgraph actions["GitHub Actions"]
+            watch["<b>Watch DOL report</b><br/>watch.yml<br/><i>weekday afternoons, twice</i>"]:::container
+            publish["<b>Publish site</b><br/>pages.yml<br/><i>after each watch run</i>"]:::container
+            ci["<b>CI</b><br/>ci.yml<br/><i>tests every pull request</i>"]:::container
+        end
+        cli["<b>pipeline.py</b><br/>Python command line:<br/>fetch, inbox, build, newsletter<br/><i>package: cew/</i>"]:::container
+        subgraph repo["Repository files"]
+            direction LR
+            archive[("archive/<br/>DOL's PDFs")]:::store
+            config[("config/, newsletter.toml,<br/>prompts/<br/>plain-text settings")]:::store
+            data[("data/<br/>parsed editions,<br/>knowledge graph")]:::store
+            docs[("docs/<br/>the website: reports, charts,<br/>table, profiles, CSV, RSS")]:::store
+            drafts[("newsletter/<br/>drafts")]:::store
+        end
+        issues["Issues<br/><i>drafts and problems,<br/>emailed to you</i>"]:::container
+        pages["GitHub Pages<br/><i>the public site</i>"]:::container
+    end
+
+    dol["NYS DOL website"]:::external
+    ai["OpenRouter API"]:::external
+
+    watch -- runs --> cli
+    cli -- "download" --> dol
+    cli -- "paragraphs" --> ai
+    cli -- "reads" --> archive & config
+    cli -- "writes" --> archive & data & docs & drafts
+    watch -- "commits, then opens" --> issues
+    publish -- "builds docs/ and deploys" --> pages
+    ci -- "runs tests on" --> cli
+
+    classDef container fill:#1b64be,stroke:#0e3d7e,color:#ffffff
+    classDef store fill:#ffffff,stroke:#1b64be,color:#191919
+    classDef external fill:#666666,stroke:#3d3d3d,color:#ffffff
+```
+
+In words:
+
+- **Watch DOL report** (`.github/workflows/watch.yml`) runs the `pipeline.py` command line: `inbox` and `fetch` to archive a new PDF, `build` to re-parse every edition and rewrite the data and site, and `newsletter` to write the draft. It commits the results and opens issues.
+- **Publish site** (`.github/workflows/pages.yml`) deploys `docs/` to GitHub Pages after each watch run.
+- **CI** (`.github/workflows/ci.yml`) runs the tests and lint on every pull request.
+- **The repository** is the only storage. `archive/` holds DOL's PDFs, the source of everything else. `data/` and `docs/` are rebuilt from the PDFs on every build. `config/`, `newsletter.toml` and `prompts/` are plain-text settings anyone can edit on GitHub.
+
 ## What the newsletter contains
 
 In this order by default; `[layout] order` in `newsletter.toml` changes it.
@@ -178,34 +264,7 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 
 ## Code layout
 
-Each module does one job, in pipeline order:
-
-| Module | Job |
-|---|---|
-| `cew/fetch.py` | Download the PDF from DOL, with retries |
-| `cew/archive.py` | Validate and store it as `archive/<update-date>.pdf` |
-| `cew/layout.py` | PDF word positions to paragraphs in reading order |
-| `cew/entries.py` | Paragraphs to entries, joining entries split across columns |
-| `cew/extract.py` | Company, county, town, addresses, union |
-| `cew/nlp.py` | Loads spaCy's English model once |
-| `cew/facts.py` | Every number in an entry, and what it counts |
-| `cew/categories.py` | Industry category |
-| `cew/dates.py` | Promised dates and overdue promises |
-| `cew/parse.py` | One PDF to an `Edition` |
-| `cew/checks.py` | Sanity checks that hold back a bad parse |
-| `cew/compare.py` | Added, removed, changed, renamed and moved entries |
-| `cew/stats.py` | Counts for tables and the feed |
-| `cew/report.py` | Markdown report, one function per section |
-| `cew/history.py` | `entries.csv` across all editions |
-| `cew/site.py` | GitHub Pages site and RSS feed |
-| `cew/events.py` | Stage and stated reason |
-| `cew/charts.py` | Accessible charts: PNG, interactive HTML and spec |
-| `cew/table.py` | Searchable, sortable table of every entry |
-| `cew/knowledge.py` | Company profiles, graph and llms.txt |
-| `cew/newsletter/` | Settings, entry selection, OpenRouter client, paragraph checks, draft |
-| `pipeline.py` | Command line that wires them together |
-
-Shared types live in `cew/models.py`. Docstrings follow the Google style, and `ruff` enforces them.
+Each module does one job, in pipeline order. [ARCHITECTURE.md](ARCHITECTURE.md) lists them all, with a component diagram and the data types they pass along. Shared types live in `cew/models.py`. Docstrings follow the Google style, and `ruff` enforces them.
 
 ## Limitations
 
