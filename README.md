@@ -46,7 +46,7 @@ One newsletter, with a section for each reader. Each section's filters, fields a
 ## Setup (one time, about 15 minutes)
 
 1. **Settings > Actions > General > Workflow permissions:** choose **Read and write permissions**.
-2. **Settings > Pages:** Source **Deploy from a branch**, branch `main`, folder `/docs`.
+2. **Settings > Pages:** under "Build and deployment", set Source to **GitHub Actions**. Then **Actions > Publish site > Run workflow** once. The site appears at `https://<owner>.github.io/<repo>/` within a few minutes. (Not "Deploy from a branch": GitHub does not rebuild that kind of site when a workflow commits, so it would miss new editions. `.github/workflows/pages.yml` publishes after every watch run instead.)
 3. **AI summaries (optional, free):**
    1. Make an account at [openrouter.ai](https://openrouter.ai) and create an API key. No payment is needed for free models.
    2. In this repo, go to **Settings > Secrets and variables > Actions > New repository secret**. Name it `OPENROUTER_API_KEY` and paste the key.
