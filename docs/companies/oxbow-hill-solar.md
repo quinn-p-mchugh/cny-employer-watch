@@ -13,7 +13,7 @@ The **Oxbow Hill Solar** project by Cypress Creek Renewables has received its fi
 ## Key facts
 
 - **Industry:** Energy and utilities
-- **Where:** Madison County
+- **Where:** Fenner, Madison County
 - **Part of the report:** Openings and expansions
 - **Stage:** Approved
 

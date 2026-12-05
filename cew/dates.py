@@ -10,6 +10,7 @@ MONTHS = {name.lower(): number for number, name in enumerate(calendar.month_name
 """Month name (lower case) to month number."""
 
 SEASON_ENDS = {"spring": (6, 20), "summer": (9, 22), "fall": (12, 20), "autumn": (12, 20), "winter": (3, 20)}
+SEASON_STARTS = {"spring": (3, 20), "summer": (6, 21), "fall": (9, 22), "autumn": (9, 22), "winter": (12, 21)}
 """Last (month, day) of each season; winter ends in the following year."""
 
 FUTURE_CUES = re.compile(
@@ -62,6 +63,41 @@ def period_end(match: re.Match[str]) -> date | None:
     except ValueError:
         return None
     return None
+
+
+def earliest_date(when: str, end: str) -> str:
+    """The first day a promised period could arrive, for "is it coming up soon?".
+
+    A promise is stored by the end of its period, so "spring 2027" is not
+    called late before June 20. To ask whether it may happen soon, its
+    start counts instead.
+
+    Args:
+        when: The promise as written, such as "spring 2027" or "March 2027".
+        end: Its stored end date, ISO.
+
+    Returns:
+        The ISO start date of the season or month, or `end` for anything else.
+
+    Examples:
+        >>> earliest_date("spring 2027", "2027-06-20")
+        '2027-03-20'
+        >>> earliest_date("winter 2027", "2028-03-20")
+        '2027-12-21'
+        >>> earliest_date("March 2027", "2027-03-31")
+        '2027-03-01'
+        >>> earliest_date("by the end of 2026", "2026-12-31")
+        '2026-12-31'
+    """
+    match = DATE_PATTERN.search(when)
+    if not match or not end:
+        return end
+    if match.group("season_year"):
+        month, day = SEASON_STARTS[match.group("season").lower()]
+        return date(int(match.group("season_year")), month, day).isoformat()
+    if match.group("month_year") and not match.group("day"):
+        return end[:8] + "01"
+    return end
 
 
 def split_sentences(text: str) -> list[str]:

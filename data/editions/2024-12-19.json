@@ -10,7 +10,7 @@
    "section": "expansions",
    "text": "Onondaga County Executive Ryan McMahon has proposed building an $85 million AQUARIUM at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Preparation work on the land has started. Work on the foundation began in May 2024 and the aquarium is slated to open in summer 2026. The 80,000-square-foot aquarium would create hundreds of construction jobs and permanent jobs.",
    "county": "Onondaga",
-   "town": "",
+   "town": "Syracuse",
    "addresses": [],
    "category": "Hotels and tourism",
    "expected_date": "2026-09-22",
@@ -962,7 +962,7 @@
    "section": "expansions",
    "text": "It was reported on July 20, 2022, that Onondaga County has entered a contract to sell the closed ShoppingTown Mall property in DeWitt to OHB Redev LLC for $8 million. The deal is contingent on OHB acquiring the former Sears and Macy's stores at the mall since they are independently owned. OHB will redevelop the property into a $400 million project called DISTRICT EAST which focuses on turning the property into five distinct but blended areas that include housing, entertainment, restaurants, hospitality, retail, and office space. Approximately 950 construction jobs would be created over the course of the redevelopment and almost 1,500 on-site jobs are projected once the redevelopment is completed. Once started, construction could last five to seven years.",
    "county": "Onondaga",
-   "town": "",
+   "town": "DeWitt",
    "addresses": [],
    "category": "Construction and development",
    "expected_date": "",
@@ -1007,7 +1007,7 @@
      "qualifier": "approximately",
      "unit": "job",
      "verb": "create",
-     "phrase": "Approximately 950 construction jobs",
+     "phrase": "approximately 950 construction jobs",
      "sentence": "Approximately 950 construction jobs would be created over the course of the redevelopment and almost 1,500 on-site jobs are projected once the redevelopment is completed."
     },
     {
@@ -1036,7 +1036,7 @@
    "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
-    "Approximately 950 construction jobs",
+    "approximately 950 construction jobs",
     "almost 1,500 on-site jobs"
    ],
    "money_mentions": [
@@ -1855,7 +1855,7 @@
      "qualifier": "at least",
      "unit": "job",
      "verb": "come",
-     "phrase": "At least 350 new jobs",
+     "phrase": "at least 350 new jobs",
      "sentence": "At least 350 new jobs will be coming to the City of Cortland (Cortland County) over the next five years as ISPICE, a leading company in processing, supplying, and importing spices, will move into the former Voyant manufacturing facility."
     },
     {
@@ -1874,7 +1874,7 @@
    "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
-    "At least 350 new jobs"
+    "at least 350 new jobs"
    ],
    "money_mentions": [],
    "wage_mentions": [],
@@ -2873,7 +2873,7 @@
    "company": "SKANEATELES LODGE",
    "section": "expansions",
    "text": "Developer Norm Swanson is proposing to build an 88-room Hilton Brand hotel called SKANEATELES LODGE at 1046 Old Seneca Turnpike in the town of Skaneateles. He is seeking $1.2 million in tax breaks for the project. The hotel is scheduled to open in fall 2023. It would open with 34 full-time or full-time equivalent jobs, including managerial, service, and clerical positions. By the third year of operation, it would have 49 jobs.",
-   "county": "",
+   "county": "Onondaga",
    "town": "Skaneateles",
    "addresses": [
     "1046 Old Seneca Turnpike"
@@ -3217,7 +3217,7 @@
    "section": "expansions",
    "text": "The first electric vehicle-only service center in Onondaga County, TESLA ELECTRIC CAR SERVICE CENTER, is located at 5427 North Burdick Street in the town of Manlius.",
    "county": "Onondaga",
-   "town": "",
+   "town": "Manlius",
    "addresses": [
     "5427 North Burdick Street"
    ],
@@ -3821,7 +3821,7 @@
    "section": "layoffs",
    "text": "Discount furniture and mattress chain AMERICAN FREIGHT FURNITURE AND MATTRESS is going out of business and closing two local Onondaga County stores. The stores are located at 4124 NYS 31 in Clay and at 2410 Erie Blvd. East in Syracuse. The closings are due to \"sustained inflation and macroeconomic challenges facing the large durable goods sector.\"",
    "county": "Onondaga",
-   "town": "Syracuse",
+   "town": "Clay",
    "addresses": [
     "4124 NYS 31",
     "2410 Erie Blvd. East"

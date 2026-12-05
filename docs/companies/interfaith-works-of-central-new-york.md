@@ -13,7 +13,7 @@ First listed on November 23, 2026. It is in the latest report.
 ## Key facts
 
 - **Industry:** Nonprofit and social services
-- **Where:** Syracuse
+- **Where:** Syracuse, Onondaga County
 - **Part of the report:** Layoffs and closings
 - **Stage:** Layoffs
 - **Reason given:** due to cuts in federal government aid for refugee resettlement programs across the nation

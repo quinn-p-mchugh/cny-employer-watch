@@ -13,7 +13,7 @@ Discount furniture and mattress chain **American Freight Furniture and Mattress*
 ## Key facts
 
 - **Industry:** Retail
-- **Where:** Syracuse, Onondaga County
+- **Where:** Clay, Onondaga County
 - **Address:** 4124 NYS 31; 2410 Erie Blvd. East
 - **Part of the report:** Layoffs and closings
 - **Stage:** Closing

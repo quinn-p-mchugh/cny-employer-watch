@@ -13,7 +13,7 @@ Video game retailer **Gamestop** has closed stores in Camillus, Clay, Oswego, an
 ## Key facts
 
 - **Industry:** Retail
-- **Where:** Camillus
+- **Where:** Camillus, Onondaga County
 - **Part of the report:** Layoffs and closings
 - **Stage:** Closed
 

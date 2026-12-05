@@ -7,7 +7,7 @@ from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 from cew.charts import is_recent
-from cew.dates import split_sentences
+from cew.dates import earliest_date, split_sentences
 from cew.events import stage_headline, stage_label
 from cew.models import Entry, Section
 from cew.newsletter.select import STATUS_ORDER, Item, entry_status, model_data
@@ -211,7 +211,12 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     horizon = (today + timedelta(days=p.upcoming_days)).isoformat()
     dated = [e for e in inp.edition.entries if e.expected_date]
     upcoming = sorted(
-        (e for e in dated if today.isoformat() <= e.expected_date <= horizon), key=lambda e: e.expected_date
+        (
+            e
+            for e in dated
+            if today.isoformat() <= e.expected_date and earliest_date(e.expected_when, e.expected_date) <= horizon
+        ),
+        key=lambda e: e.expected_date,
     )
     overdue = sorted((e for e in dated if e.expected_date < today.isoformat()), key=lambda e: e.expected_date)
     if not upcoming and not overdue:
@@ -224,6 +229,7 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
             f"{place_phrase(e)} ({(stage_label(e.stage) or 'expected').lower()})."
             for e in upcoming[: p.max_upcoming]
         ]
+        lines += _more_line(len(upcoming) - p.max_upcoming, inp)
         lines.append("")
     if overdue:
         lines += [
@@ -234,8 +240,16 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
             f"- **{display_name(e.company)}**{place_phrase(e)} was due {e.expected_when}{_listed_for(inp, e)}."
             for e in overdue[: p.max_overdue]
         ]
+        lines += _more_line(len(overdue) - p.max_overdue, inp)
         lines.append("")
     return lines
+
+
+def _more_line(hidden: int, inp: NewsletterInput) -> list[str]:
+    """A closing list line saying how many items were left out, and where they are."""
+    if hidden <= 0:
+        return []
+    return [f"- And {hidden} more, listed in [the full report]({inp.report_url})."]
 
 
 def _listed_for(inp: NewsletterInput, entry: Entry) -> str:

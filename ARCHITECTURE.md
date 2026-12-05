@@ -89,6 +89,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cew/checks.py` | Sanity checks that hold back a bad parse |
 | `cew/compare.py` | Added, removed, changed, renamed and moved entries |
 | `cew/stats.py` | Counts for tables and the feed |
+| `cew/prose.py` | Plain English from parsed data: readable names, dates, places and pay |
 | `cew/report.py` | Markdown report, one function per section |
 | `cew/history.py` | `docs/data/entries.csv` across all editions |
 | `cew/site.py` | GitHub Pages home page and RSS feed |
@@ -100,6 +101,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cew/newsletter/sections.py` | Top stories, patterns and promises to watch |
 | `cew/newsletter/openrouter.py` | Lists free models and calls them |
 | `cew/newsletter/writer.py` | Asks for paragraphs and rejects ones that break the rules |
+| `cew/newsletter/plain.py` | Sentences built from the data alone, so the draft reads well without AI |
 | `cew/newsletter/render.py` | Assembles the draft and the chart gallery |
 | `pipeline.py` | Command line that wires them together |
 

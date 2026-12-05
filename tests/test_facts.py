@@ -114,3 +114,8 @@ def test_number_words(text, value):
 def test_vague_amounts_have_no_value():
     (fact,) = extract_facts("The project will create hundreds of jobs.", EXP)
     assert (fact.kind, fact.value, fact.phrase) == ("jobs_new", None, "hundreds of jobs")
+
+
+def test_sentence_start_qualifier_is_lowered():
+    facts = extract_facts("The lab will add 25 new jobs. Another 10 new jobs will be added later.", EXP, "")
+    assert [f.phrase for f in facts if f.kind == "jobs_new"] == ["25 new jobs", "another 10 new jobs"]

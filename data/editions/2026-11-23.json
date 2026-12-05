@@ -52,7 +52,7 @@
    "section": "expansions",
    "text": "AMAZON is proposing to build another warehouse in Onondaga County at 7526 and 7546 Morgan Road in Clay. It would be about 234,000 square feet. The company would use the new building to ship household goods items using independently contracted delivery vans instead of Amazon trucks. The town of Clay planning board is currently reviewing the application.",
    "county": "Onondaga",
-   "town": "",
+   "town": "Clay",
    "addresses": [
     "7526 and 7546 Morgan Road"
    ],
@@ -195,7 +195,7 @@
    "section": "expansions",
    "text": "Onondaga County Executive Ryan McMahon proposed building an $85 million AQUARIUM at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Work on the foundation began in May 2024 and the aquarium is slated to open in fall 2026. The 80,000-square-foot aquarium will create hundreds of construction jobs and permanent jobs. ZoOceanarium is the company that will run the aquarium for the county.",
    "county": "Onondaga",
-   "town": "",
+   "town": "Syracuse",
    "addresses": [],
    "category": "Hotels and tourism",
    "expected_date": "2026-12-20",
@@ -1559,7 +1559,7 @@
      "qualifier": "at least",
      "unit": "job",
      "verb": "come",
-     "phrase": "At least 350 new jobs",
+     "phrase": "at least 350 new jobs",
      "sentence": "At least 350 new jobs will be coming to the City of Cortland (Cortland County) over the next five years as ISPICE, a leading company in processing, supplying, and importing spices, moves into the former Voyant manufacturing facility."
     },
     {
@@ -1578,7 +1578,7 @@
    "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
-    "At least 350 new jobs"
+    "at least 350 new jobs"
    ],
    "money_mentions": [],
    "wage_mentions": [],
@@ -2044,7 +2044,7 @@
      "qualifier": "more than",
      "unit": "professional",
      "verb": "work",
-     "phrase": "More than 180 skilled-trade professionals",
+     "phrase": "more than 180 skilled-trade professionals",
      "sentence": "More than 180 skilled-trade professionals have also worked on the Micron project so far."
     },
     {
@@ -2064,7 +2064,7 @@
      "qualifier": "up to",
      "unit": "worker",
      "verb": "be",
-     "phrase": "Up to 4,200 construction workers",
+     "phrase": "up to 4,200 construction workers",
      "sentence": "Up to 4,200 construction workers will be on site at peak periods according to Micron."
     }
    ],
@@ -2079,9 +2079,9 @@
     "88 job listings",
     "40 people",
     "dozens of open positions",
-    "More than 180 skilled-trade professionals",
+    "more than 180 skilled-trade professionals",
     "about 3,000 construction workers",
-    "Up to 4,200 construction workers"
+    "up to 4,200 construction workers"
    ],
    "money_mentions": [
     "$100 billion",
@@ -2226,7 +2226,7 @@
    "company": "ONONDAGA COMMUNITY COLLEGE",
    "section": "expansions",
    "text": "ONONDAGA COMMUNITY COLLEGE (OCC) held a job fair on October 3, 2026, from noon to 3:00 pm at the Whitney Applied Technology Center on its campus in Syracuse. The college is recruiting adjunct professors for the upcoming spring semester in 26 of its departments.",
-   "county": "",
+   "county": "Onondaga",
    "town": "Syracuse",
    "addresses": [],
    "category": "Education and childcare",
@@ -2472,7 +2472,7 @@
    "section": "expansions",
    "text": "The OXBOW HILL SOLAR project by Cypress Creek Renewables has received its final siting permit from the state. The project will install a 140-megawatt solar array at the Fenner Wind Farm in Madison County. The project will create 330 jobs during construction.",
    "county": "Madison",
-   "town": "",
+   "town": "Fenner",
    "addresses": [],
    "category": "Energy and utilities",
    "expected_date": "",
@@ -2522,7 +2522,7 @@
    "section": "expansions",
    "text": "PLANET FITNESS plans to open a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) at the end of October 2026.",
    "county": "Onondaga",
-   "town": "",
+   "town": "Camillus",
    "addresses": [
     "5301 W. Genesee Street"
    ],
@@ -3335,7 +3335,7 @@
    "section": "expansions",
    "text": "Cor Development Co. plans to build a high-end TEMPO BY HILTON hotel in the Syracuse Inner Harbor (Onondaga County). The $83 million hotel would have 227 rooms, a restaurant and a patio bar. Cor will apply for site approval of the hotel later in 2025. Construction could begin in spring 2026.",
    "county": "Onondaga",
-   "town": "",
+   "town": "Syracuse",
    "addresses": [],
    "category": "Hotels and tourism",
    "expected_date": "2025-12-31",
@@ -3388,7 +3388,7 @@
    "section": "expansions",
    "text": "The first electric vehicle-only service center in Onondaga County, TESLA ELECTRIC CAR SERVICE CENTER, is located at 5427 North Burdick Street in the town of Manlius.",
    "county": "Onondaga",
-   "town": "",
+   "town": "Manlius",
    "addresses": [
     "5427 North Burdick Street"
    ],
@@ -4012,7 +4012,7 @@
      "qualifier": "another",
      "unit": "job",
      "verb": "add",
-     "phrase": "Another 10 new jobs",
+     "phrase": "another 10 new jobs",
      "sentence": "Another 10 new jobs will be added in each of the following two years."
     },
     {
@@ -4032,7 +4032,7 @@
    "workers_affected": null,
    "job_mentions": [
     "25 new jobs",
-    "Another 10 new jobs"
+    "another 10 new jobs"
    ],
    "money_mentions": [],
    "wage_mentions": [],
@@ -4194,7 +4194,7 @@
    "section": "layoffs",
    "text": "Discount furniture and mattress chain AMERICAN FREIGHT FURNITURE AND MATTRESS is going out of business and closing two local Onondaga County stores. The stores are located at 4124 NYS 31 in Clay and at 2410 Erie Blvd. East in Syracuse. The closings are due to \"sustained inflation and macroeconomic challenges facing the large durable goods sector.\"",
    "county": "Onondaga",
-   "town": "Syracuse",
+   "town": "Clay",
    "addresses": [
     "4124 NYS 31",
     "2410 Erie Blvd. East"
@@ -4361,7 +4361,7 @@
    "section": "layoffs",
    "text": "On September 18, 2026, CRUNCH FITNESS will close its gym location in the DeWitt Town Center at 3179 Erie Boulevard (Onondaga County).",
    "county": "Onondaga",
-   "town": "",
+   "town": "DeWitt",
    "addresses": [
     "3179 Erie Boulevard"
    ],
@@ -4498,7 +4498,7 @@
    "company": "INTERFAITH WORKS OF CENTRAL NEW YORK",
    "section": "layoffs",
    "text": "INTERFAITH WORKS OF CENTRAL NEW YORK has laid off 19 employees due to cuts in federal government aid for refugee resettlement programs across the nation. The nonprofit agency helps refugees start a new life in Syracuse.",
-   "county": "",
+   "county": "Onondaga",
    "town": "Syracuse",
    "addresses": [],
    "category": "Nonprofit and social services",

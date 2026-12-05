@@ -13,7 +13,7 @@ First listed on November 23, 2026. It is in the latest report.
 ## Key facts
 
 - **Industry:** Fitness and recreation
-- **Where:** Onondaga County
+- **Where:** Camillus, Onondaga County
 - **Address:** 5301 W. Genesee Street
 - **Part of the report:** Openings and expansions
 - **Stage:** Opening soon

@@ -2,7 +2,7 @@
 
 An open archive of NYS DOL's **Central New York Expansions, Contractions and Labor Disputes** report, a plain record of what changed between editions, and a ready-to-paste newsletter for each new edition. It covers who is opening, expanding, closing and laying off in Cayuga, Cortland, Madison, Onondaga and Oswego counties.
 
-DOL's website keeps only the current edition. This repo keeps every one.
+DOL's report page shows only the current edition. This repo keeps every one.
 
 ## What it does
 
@@ -106,28 +106,25 @@ In words:
 
 ## What the newsletter contains
 
-In this order by default; `[layout] order` in `newsletter.toml` changes it.
+A plain-language guide, about 1,800 words, in this order by default; `[layout] order` in `newsletter.toml` changes it.
 
-1. **Intro:** a short AI-written opening on the edition as a whole.
-2. **At a glance:** counts of openings, closings, workers affected and WARN notices.
-3. **Chart:** one by default, the sector scorecard on a first edition and "what changed" after that. The other charts are offered at the bottom of the draft issue, ready to paste in (see below).
-4. **Top stories:** the edition's biggest developments, each retold in two or three sentences from that entry's text, with its place, stage and main figures. If the AI step fails, DOL's own first sentences are used, credited.
-5. **Patterns this edition:** an AI paragraph on industries, stages and the reasons businesses gave, then the plain list of reasons given for layoffs and closings ("due to recent tariffs").
-6. **A section per audience** (below). Each line shows what is happening (stage, figures, dates) and DOL's own first sentence in italics.
-7. **Promises to watch:** openings and closings due in the next six months, and promised dates that have passed without the report saying what happened.
+1. **The short version:** a paragraph on the report as a whole.
+2. **Chart:** one by default, the sector scorecard on a first edition and "what changed" after that. The other charts are offered at the bottom of the draft issue, ready to paste in (see below).
+3. **What's happening:** the biggest developments, each told in a few sentences under a plain headline. If the AI step fails, DOL's own first sentences are used.
+4. **The bigger picture:** patterns across the report, and the reasons businesses give for closing or cutting jobs.
+5. **A section per reader** (below). Each item is written as sentences: what is happening, then figures and dates the first sentence leaves out.
+6. **Coming up:** openings, closings and layoffs due in the next six months, and promised dates that have passed without the report saying what happened.
+7. **How to read this:** where the facts come from, and what a WARN notice is.
 
 ## Who the newsletter is for
 
-One newsletter, with a section for each reader. Each section's filters, fields and order are set in `newsletter.toml`. A company is listed once, under the first section it fits (`repeat_companies` changes this):
+One newsletter, with a section for each group of readers. Each section's filters, fields and order are set in an `[[audience]]` block in `newsletter.toml`. A company is listed once, in the first part it fits (`repeat_companies` changes this):
 
-| Section | What it lists |
-|---|---|
-| Job seekers | Employers hiring, how many, pay when stated, when |
-| Recruiters and staffing firms | Layoffs and closings, WARN notices, unions |
-| Real estate and property owners | Sites being built, expanded or emptied, with addresses and project sizes |
-| Contractors and the building trades | Projects with square footage, acreage, dollars and timing |
-| Businesses that sell to businesses | New and growing businesses that will need suppliers |
-| Career centers, colleges and workforce boards | Workers needing retraining, and what growing employers want |
+| Section | Most useful for | What it lists |
+|---|---|---|
+| Who's hiring | Job seekers, recruiters and career centers | Employers adding jobs, grouped by industry: how many, the roles named, pay when stated, when |
+| Who's cutting jobs or closing | People affected, recruiters and career centers | Layoffs and closings, largest first: workers affected, the reason given, when |
+| What's being built or proposed | Contractors, real estate and businesses looking for customers | Projects from proposed to completed, largest investment first: where, how big, when |
 
 ## Setup (one time, about 15 minutes)
 
@@ -212,7 +209,7 @@ Everything below is plain text. Edit it on GitHub and the next run uses it.
 | `config/facts.toml` | Which nouns and verbs make a number a jobs figure, money, pay, square feet and so on |
 | `config/categories.toml` | Industry categories and their keywords |
 | `config/events.toml` | Stages (proposed, opened, closing and so on), the words that start a stated reason, and reason themes |
-| `config/places.toml` | Words that mean a name is a building or office, not a town |
+| `config/places.toml` | Words that mean a name is a building or office, not a town; the region's towns and their counties; named sites and their towns |
 | `config/names.toml` | Company name corrections, such as "LOCKHEED MARTIN'S" to "LOCKHEED MARTIN". Names not listed are used as printed. |
 
 To make a section for a new audience, copy an `[[audience]]` block in `newsletter.toml` and change its title, focus and filters.
@@ -227,7 +224,7 @@ To make a section for a new audience, copy an `[[audience]]` block in `newslette
 ## Data for people and AI tools
 
 - `data/editions/<date>.json`: every entry with all extracted fields. See [docs/DATA.md](docs/DATA.md).
-- `docs/data/entries.csv`: one row per company ever listed, with first and last edition.
+- `docs/data/entries.csv`: one row per item ever listed, with its first and last edition. A company with two sites, such as two Starbucks, has two rows.
 - `docs/companies/<company>.md`: one profile per company with its history across editions (a page on the site, plain Markdown on GitHub).
 - `data/graph.json`: companies, towns, counties, categories, unions and editions as nodes and edges. NetworkX, Gephi and Cytoscape can read this node-link layout.
 - `docs/llms.txt`: an index of these files for AI tools ([llms.txt convention](https://llmstxt.org)).
@@ -271,7 +268,7 @@ Each module does one job, in pipeline order. [ARCHITECTURE.md](ARCHITECTURE.md) 
 - The parser reads a two-column Word layout by word position. DOL edits the document by hand, so layout changes can break it. The sanity checks hold back an edition that parses badly, and the tests pin the November 2026 edition's counts.
 - Figures are what the report states, found by pattern matching and grammar parsing. They are not official employment statistics.
 - "Possibly stale wording" is a hint list, not a verdict.
-- The archive starts with the November 2026 edition. "First listed" means first listed in this archive.
+- The archive starts with the December 2024 edition and has gaps where an edition could not be found. "First listed" means first listed in this archive.
 
 ## Licenses
 

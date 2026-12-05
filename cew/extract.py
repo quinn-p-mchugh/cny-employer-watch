@@ -70,6 +70,65 @@ def place_rules(path: Path = PLACES_CONFIG) -> tuple[frozenset[str], frozenset[s
     return frozenset(raw["not_place_words"]), frozenset(raw["not_places"])
 
 
+@cache
+def known_places(path: Path = PLACES_CONFIG) -> dict[str, str]:
+    """Read the region's place names and the county each is in.
+
+    Args:
+        path: The TOML file.
+
+    Returns:
+        Place name to county, with "" for a place in more than one county.
+    """
+    raw = tomllib.loads(path.read_text(encoding="utf-8"))
+    table = dict(raw.get("known_places", {}))
+    shared = table.pop("both_counties", [])
+    places = {name: county for county, names in table.items() for name in names}
+    places.update(dict.fromkeys(shared, ""))
+    return places
+
+
+@cache
+def landmarks(path: Path = PLACES_CONFIG) -> dict[str, str]:
+    """Read named sites and the town each is in.
+
+    Args:
+        path: The TOML file.
+
+    Returns:
+        Site name to town.
+    """
+    return dict(tomllib.loads(path.read_text(encoding="utf-8")).get("landmarks", {}))
+
+
+@cache
+def _known_place_pattern() -> re.Pattern[str]:
+    """Match a known place after "in", "of", "at" or "near", not followed by another name."""
+    names = "|".join(re.escape(n) for n in sorted(known_places(), key=len, reverse=True))
+    return re.compile(
+        r"\b(?:in|of|at|near)\s+(?:the\s+|downtown\s+)?(?:(?i:town|village|city|hamlet)\s+of\s+)?"
+        rf"({names})(?=['’]s\b|[^\w\s'’]|\s+[a-z]|\s*$)"
+    )
+
+
+def town_county(town: str) -> str:
+    """The county a known town is in.
+
+    Args:
+        town: A place name.
+
+    Returns:
+        The county, or "" if the place is unknown or spans counties.
+
+    Examples:
+        >>> town_county("Clay")
+        'Onondaga'
+        >>> town_county("Bridgeport")
+        ''
+    """
+    return known_places().get(town, "")
+
+
 _STREET_TYPE = (
     r"(?:Street|St\.|Road|Rd\.|Avenue|Ave\.|Boulevard|Blvd\.|Drive|Dr\.|Lane|Ln\.|Parkway|Pkwy\.?|Way|"
     r"Place|Pl\.|Court|Ct\.|Circle|Highway|Hwy\.?|Turnpike|Plaza|Terrace|Trail|Pike|Row|Square)"
@@ -308,7 +367,9 @@ def find_town(text: str, county: str = "") -> str:
     """Find the town, village or city an entry is in.
 
     DOL usually writes "in Cicero (Onondaga County)". When it does not,
-    the first place name spaCy finds is used ("in Syracuse").
+    a place from `config/places.toml` is used ("in Clay", "in the town of
+    Manlius"), then a named site's town ("the Camillus Commons plaza"),
+    then the first place name spaCy finds.
 
     Args:
         text: Entry text.
@@ -323,6 +384,10 @@ def find_town(text: str, county: str = "") -> str:
         'Cicero'
         >>> find_town("in downtown Syracuse (Onondaga County)")
         'Syracuse'
+        >>> find_town("in Onondaga County at 7526 Morgan Road in Clay.")
+        'Clay'
+        >>> find_town("students in the Fulton City School District (Oswego County).")
+        ''
     """
     for match in _TOWN_BEFORE_COUNTY.finditer(text):
         if county and match.group(2) != county:
@@ -330,6 +395,12 @@ def find_town(text: str, county: str = "") -> str:
         place = clean_place(match.group(1))
         if place:
             return place
+    for match in _known_place_pattern().finditer(text):
+        if not county or town_county(match.group(1)) in (county, ""):
+            return match.group(1)
+    for site, town in landmarks().items():
+        if site in text and (not county or town_county(town) in (county, "")):
+            return town
     from cew.nlp import parse  # spaCy loads slowly; only load it when needed
 
     places = (clean_place(e.text) for e in parse(text).ents if e.label_ == "GPE")

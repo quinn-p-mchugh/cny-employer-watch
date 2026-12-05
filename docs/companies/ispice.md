@@ -19,7 +19,7 @@ At least 350 new jobs will be coming to the City of Cortland (Cortland County) o
 
 ## Figures in the latest report
 
-- **New jobs:** At least 350 new jobs
+- **New jobs:** at least 350 new jobs
 
 ## History
 

@@ -13,7 +13,7 @@ First listed on November 23, 2026. It is in the latest report.
 ## Key facts
 
 - **Industry:** Education and childcare
-- **Where:** Syracuse
+- **Where:** Syracuse, Onondaga County
 - **Part of the report:** Openings and expansions
 - **Stage:** Hiring
 

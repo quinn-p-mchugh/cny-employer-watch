@@ -18,3 +18,45 @@ not_places = [
     "New York", "New York State", "NYS", "NY", "Central New York", "CNY", "U.S.", "US",
     "United States", "America", "Mexico", "Canada",
 ]
+
+# Cities, towns, villages and hamlets in the five counties. When DOL does not
+# write "(County)" after a place, as in "at 7526 Morgan Road in Clay", a name
+# from this list after "in", "of", "at" or "near" is taken as the town, and
+# its county fills in a missing county. Names that are also common words or
+# other places ("Mexico", "Lincoln", "Onondaga") are left out on purpose.
+[known_places]
+Cayuga = [
+    "Auburn", "Aurelius", "Aurora", "Brutus", "Cato", "Fair Haven", "Fleming", "Ledyard", "Mentz",
+    "Meridian", "Montezuma", "Moravia", "Owasco", "Port Byron", "Scipio", "Sempronius", "Sennett",
+    "Springport", "Summerhill", "Throop", "Union Springs", "Weedsport",
+]
+Cortland = [
+    "Cincinnatus", "Cortland", "Cortlandville", "Cuyler", "Freetown", "Harford", "Homer", "Lapeer",
+    "Marathon", "McGraw", "Preble", "Solon", "Truxton", "Virgil", "Willet",
+]
+Madison = [
+    "Brookfield", "Canastota", "Cazenovia", "Chittenango", "DeRuyter", "Fenner", "Georgetown",
+    "Lenox", "Morrisville", "Munnsville", "Oneida", "Smithfield", "Stockbridge", "Wampsville",
+]
+Onondaga = [
+    "Baldwinsville", "Brewerton", "Camillus", "Cicero", "Clay", "DeWitt", "East Syracuse", "Elbridge",
+    "Fabius", "Fairmount", "Fayetteville", "Geddes", "Jamesville", "Jordan", "Kirkville", "LaFayette",
+    "Liverpool", "Lysander", "Manlius", "Marcellus", "Mattydale", "Minoa", "Nedrow", "North Syracuse",
+    "Otisco", "Pompey", "Salina", "Skaneateles", "Solvay", "Spafford", "Syracuse", "Tully", "Van Buren",
+    "Warners",
+]
+Oswego = [
+    "Central Square", "Constantia", "Fulton", "Granby", "Lacona", "Minetto", "Oswego", "Palermo",
+    "Phoenix", "Pulaski", "Sandy Creek", "Schroeppel", "Scriba", "Volney", "West Monroe",
+]
+# Places in more than one county. They count as a town but never set the county.
+both_counties = ["Bridgeport"]
+
+# Named sites and the town they are in, for entries that name only the site,
+# such as "in the Camillus Commons plaza".
+[landmarks]
+"Inner Harbor" = "Syracuse"
+"Destiny USA" = "Syracuse"
+"Camillus Commons" = "Camillus"
+"DeWitt Town Center" = "DeWitt"
+"Fenner Wind Farm" = "Fenner"

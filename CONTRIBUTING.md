@@ -51,6 +51,7 @@ Scanned PDFs (pictures of pages with no text, such as photocopier scans) are not
 | A jobs figure is under "Unclassified numbers", or has the wrong kind | `config/facts.toml` | Add the counted noun to `[nouns] jobs`, or the verb to the right `[verbs]` list |
 | An entry has the wrong industry | `config/categories.toml` | Add or move a keyword |
 | A building or office shows up as a town | `config/places.toml` | Add the word to `not_place_words` |
+| An entry has no town, though the text names one | `config/places.toml` | Add the place to its county in `[known_places]`, or a named site to `[landmarks]` |
 | An acronym is read as a company name | `cew/extract.py` | Add it to `NOT_COMPANY_NAMES` |
 
 Words in `config/facts.toml` are dictionary forms: `worker`, not `workers`; `hire`, not `hired`. To see the forms spaCy uses for a sentence:

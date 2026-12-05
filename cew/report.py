@@ -14,7 +14,7 @@ from dataclasses import dataclass
 
 from cew.compare import Comparison
 from cew.models import Edition, Entry, Section
-from cew.prose import bold_name, display_name, first_sentence, join_words, long_date, readable_text
+from cew.prose import bold_name, display_name, first_sentence, join_words, long_date, pay_phrase, readable_text
 from cew.stats import NO_COUNTY, EditionStats, edition_stats
 
 SOURCE_TITLE = "Central New York Expansions, Contractions and Labor Disputes"
@@ -110,7 +110,7 @@ def _facts(entry: Entry) -> list[str]:
     if entry.section is not Section.LAYOFFS and entry.job_mentions:
         facts.append(join_words(entry.job_mentions[:MAX_JOB_MENTIONS]))
     if entry.wage_mentions:
-        facts.append("pay of " + join_words(entry.wage_mentions[:MAX_WAGE_MENTIONS], "or"))
+        facts.append(pay_phrase(entry, MAX_WAGE_MENTIONS))
     return facts
 
 

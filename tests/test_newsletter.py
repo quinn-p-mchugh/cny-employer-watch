@@ -252,3 +252,25 @@ def test_readable_names_and_dates():
     expected = ["Trader Joe’s", "SRC, Inc.", "New York Bus Sales", "The Castle", "JMA Wireless"]
     assert [display_name(n) for n in names] == expected
     assert long_date("2026-11-23") == "November 23, 2026"
+
+
+def test_figures_read_right(nov2026, monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
+    building = text[text.index("## What's being built") : text.index("## Coming up")]
+    assert "The report mentions $24.1 million." in building  # the project, not its $2.5 million tax break
+    coming = text[text.index("## Coming up") : text.index("## How to read this")]
+    assert "Spring 2027: **Super Imperial Market**" in coming  # due within six months of its start
+    assert "- And " in coming and "more, listed in [the full report](report)." in coming
+
+
+def test_pay_premium_is_added_not_offered_instead():
+    from conftest import make_entry
+
+    from cew.facts import extract_facts
+    from cew.prose import pay_phrase
+
+    text = "Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays."
+    entry = make_entry("TJ", text)
+    entry.facts = extract_facts(text, entry.section, "")
+    assert pay_phrase(entry) == "pay of $18 to $21 an hour, plus an additional $10 an hour"

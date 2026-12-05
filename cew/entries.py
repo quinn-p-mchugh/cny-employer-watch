@@ -185,6 +185,7 @@ def enrich(entry: Entry, as_of: date) -> None:
     entry.text = extract.normalize(entry.text)
     entry.county = extract.find_county(entry.text)
     entry.town = extract.find_town(entry.text, entry.county)
+    entry.county = entry.county or extract.town_county(entry.town)
     entry.addresses = extract.find_addresses(entry.text)
     entry.category = categorize(entry.text)
     entry.expected_date, entry.expected_when = promised_date(entry.text)

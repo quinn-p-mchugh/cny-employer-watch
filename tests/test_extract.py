@@ -102,3 +102,20 @@ def test_corrections_change_only_listed_names():
     assert extract.tidy_name("LOCKHEED MARTIN'S") == "Lockheed Martin"
     assert extract.tidy_name("TRADER JOE’S") == "TRADER JOE’S"
     assert extract.tidy_name("MARTIN'S DELI") == "MARTIN'S DELI"
+
+
+@pytest.mark.parametrize(
+    ("text", "town", "county"),
+    [
+        ("AMAZON is proposing a warehouse in Onondaga County at 7526 Morgan Road in Clay.", "Clay", "Onondaga"),
+        ("The center is at 5427 North Burdick Street in the town of Manlius.", "Manlius", "Onondaga"),
+        ("PLANET FITNESS will open in the Camillus Commons plaza (Onondaga County).", "Camillus", "Onondaga"),
+        ("The proposal is for Syracuse's Inner Harbor.", "Syracuse", "Onondaga"),
+        ("The college held a job fair at Onondaga Community College in Syracuse.", "Syracuse", "Onondaga"),
+        ("It transports students in the Fulton City School District (Oswego County).", "", "Oswego"),
+    ],
+)
+def test_town_without_a_county_after_it(text, town, county):
+    found_county = extract.find_county(text)
+    found_town = extract.find_town(text, found_county)
+    assert (found_town, found_county or extract.town_county(found_town)) == (town, county)

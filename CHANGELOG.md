@@ -4,6 +4,14 @@
 
 ### Fixed
 
+- Pay given as a premium ("an additional $10 an hour" for Sundays) is added to the base pay, not offered as an alternative to it.
+- Building projects show their largest dollar figure, the project's cost, not the first one the report mentions (often a tax break).
+- Figures that start a sentence are written in lower case mid-list ("and another 10 new jobs").
+- Towns are found when DOL names the place without a county after it ("in Clay", "in the town of Manlius") or names only a site ("the Camillus Commons plaza"), from new `[known_places]` and `[landmarks]` lists in `config/places.toml`. A town fills in a missing county.
+- "Coming up" includes promises such as "spring 2027" when the season starts within six months, and says how many more items are in the full report when the lists are cut short.
+- The watch workflow fails, instead of reporting success, when it cannot push its commit after three tries. Its commit message separates edition ids with spaces.
+- Chart alt text keeps month names capitalized ("since the report of January 22, 2025").
+- `ruff` refuses to run at a version other than the one CI uses, so local checks match CI.
 - Scanned PDFs with no text layer are now refused as unsupported scans, instead of failing with "No 'Latest update on' date on page 1". See CONTRIBUTING.md, "Scanned PDFs".
 
 ### Removed

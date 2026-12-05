@@ -13,7 +13,7 @@ Onondaga County Executive Ryan McMahon proposed building an $85 million **Aquari
 ## Key facts
 
 - **Industry:** Hotels and tourism
-- **Where:** Onondaga County
+- **Where:** Syracuse, Onondaga County
 - **Part of the report:** Openings and expansions
 - **Stage:** Proposed
 - **Expected:** fall 2026

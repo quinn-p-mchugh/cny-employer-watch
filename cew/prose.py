@@ -159,6 +159,32 @@ def join_words(items: list[str], last: str = "and") -> str:
     return ", ".join(items[:-1]) + f" {last} " + items[-1]
 
 
+ADDED_PAY = ("an additional", "additional", "another", "an extra", "extra")
+"""Qualifiers that mark a pay figure as a premium on top of base pay."""
+
+
+def pay_phrase(entry: Entry, limit: int = 2) -> str:
+    """The entry's pay as a phrase, with premiums added rather than offered as an alternative.
+
+    Base rates are alternatives ("$17 an hour or $40,000 a year"); a rate
+    the report gives as "an additional $10 an hour" comes on top of them.
+
+    Args:
+        entry: An entry with wage facts.
+        limit: The most base rates to list.
+
+    Returns:
+        For example "pay of $18 to $21 an hour, plus an additional $10 an
+        hour", or "" when no pay is stated.
+    """
+    wages = entry.facts_of("wage")
+    base = [f.phrase for f in wages if f.qualifier.lower() not in ADDED_PAY][:limit]
+    added = [f.phrase for f in wages if f.qualifier.lower() in ADDED_PAY][:1]
+    if not base:
+        return join_words(added)
+    return "pay of " + join_words(base, "or") + "".join(f", plus {a}" for a in added)
+
+
 def place_phrase(entry: Entry) -> str:
     """Where an entry is, for a sentence: " in Cicero", " in Oswego County", or "".
 

@@ -13,7 +13,7 @@ The first electric vehicle-only service center in Onondaga County, **Tesla Elect
 ## Key facts
 
 - **Industry:** Energy and utilities
-- **Where:** Onondaga County
+- **Where:** Manlius, Onondaga County
 - **Address:** 5427 North Burdick Street
 - **Part of the report:** Openings and expansions
 - **Stage:** Opened

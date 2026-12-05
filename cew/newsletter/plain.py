@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 from cew.charts import filter_jobs, jobs_added, jobs_lost
 from cew.models import Entry, Section
 from cew.newsletter.select import Item, named_roles
-from cew.prose import bold_name, display_name, first_sentence, join_words, long_date, place_phrase
+from cew.prose import bold_name, display_name, first_sentence, join_words, long_date, pay_phrase, place_phrase
 
 if TYPE_CHECKING:
     from cew.charts import ChartContext
@@ -99,10 +99,10 @@ def _jobs_lost_phrase(entry: Entry) -> list[str]:
 FIGURES = {
     "jobs_new": lambda e: [f.phrase for f in e.facts_of("jobs_new")][:2],
     "jobs_lost": _jobs_lost_phrase,
-    "wage": lambda e: ["pay of " + join_words([f.phrase for f in e.facts_of("wage")][:2], "or")]
-    if e.facts_of("wage")
+    "wage": lambda e: [pay_phrase(e)] if e.facts_of("wage") else [],
+    "money": lambda e: [max(e.facts_of("money"), key=lambda f: f.value_max or f.value or 0).phrase]
+    if e.facts_of("money")
     else [],
-    "money": lambda e: [f.phrase for f in e.facts_of("money")][:1],
     "role": lambda e: named_roles(e)[:1],
 }
 """How each list field becomes a phrase for the "The report mentions ..." sentence."""

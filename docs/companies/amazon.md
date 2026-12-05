@@ -13,7 +13,7 @@ First listed on November 23, 2026. It is in the latest report.
 ## Key facts
 
 - **Industry:** Logistics and transportation
-- **Where:** Onondaga County
+- **Where:** Clay, Onondaga County
 - **Address:** 7526 and 7546 Morgan Road
 - **Part of the report:** Openings and expansions
 - **Stage:** Proposed

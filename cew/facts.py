@@ -431,8 +431,29 @@ def classify(doc: Doc, span: NumberSpan, section: Section, rules: Rules) -> Fact
                 fact.kind = kind
             if noun is not None and 0 <= noun.i - end < ADDRESS_LOOKAHEAD:
                 end = noun.i + 1
-    fact.phrase = doc[start:end].text
+    fact.phrase = _lower_sentence_start(doc, start, span.start, doc[start:end].text)
     return fact
+
+
+def _lower_sentence_start(doc: Doc, start: int, number_start: int, phrase: str) -> str:
+    """Lower-case a qualifier capitalized only because it starts the sentence.
+
+    "Another 10 new jobs will be added" gives the phrase "another 10 new
+    jobs", so it reads right in the middle of a list.
+
+    Args:
+        doc: Parsed text.
+        start: Index of the phrase's first token.
+        number_start: Index of the number's first token.
+        phrase: The phrase as printed.
+
+    Returns:
+        The phrase, with its first letter lowered when that is safe.
+    """
+    first = doc[start]
+    if start < number_start and first.is_sent_start and first.is_title and first.pos_ != "PROPN":
+        return phrase[:1].lower() + phrase[1:]
+    return phrase
 
 
 def is_size_modifier(doc: Doc, span: NumberSpan, noun: Token | None) -> bool:

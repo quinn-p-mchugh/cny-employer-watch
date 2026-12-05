@@ -90,13 +90,18 @@ jobs:
             echo "committed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -m "Archive and process edition ${{ steps.fetch.outputs.editions }}${{ steps.inbox.outputs.editions }}"
+          editions="$(echo ${{ steps.fetch.outputs.editions }} ${{ steps.inbox.outputs.editions }})"
+          git commit -m "Archive and process edition${editions:+ $editions}"
           # Someone may have pushed while this ran; replay on top and retry.
           for attempt in 1 2 3; do
-            git pull --rebase --quiet && git push && break
+            if git pull --rebase --quiet && git push; then
+              echo "committed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             sleep $((attempt * 10))
           done
-          echo "committed=true" >> "$GITHUB_OUTPUT"
+          echo "::error::Could not push after 3 attempts."
+          exit 1
 
       - name: Open an issue for problems a person should look at
         if: always() && hashFiles('problems.md') != ''

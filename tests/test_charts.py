@@ -145,7 +145,7 @@ def test_bars_link_to_the_filtered_table_and_profiles(nov_charts):
     assert any("sort=jobs-desc" in url for _, url in sectors)
     assert all(not text.endswith(": 0 openings") for text, _ in sectors)  # empty bars have no link
     towns = dict(drill_links(nov_charts["towns"].spec))
-    assert towns["Syracuse: 17 openings"] == "../../tables/2026-11-23.html?town=Syracuse&kind=Opening"
+    assert towns["Syracuse: 19 openings"] == "../../tables/2026-11-23.html?town=Syracuse&kind=Opening"
 
 
 def test_employer_marks_link_to_profiles(nov2026, tmp_path):

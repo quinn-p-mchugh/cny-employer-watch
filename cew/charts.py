@@ -428,7 +428,8 @@ def _layoffs_or_closings(n: int) -> str:
 
 def _info(name: str, title: str, subtitle: str, lines: list[str], audience: str, form: str) -> ChartInfo:
     """Build a chart's words: alt text from its form, subtitle and lines."""
-    first_line = subtitle.split("\n")[0].rstrip(".").lower()
+    first_line = subtitle.split("\n")[0].rstrip(".")
+    first_line = first_line[:1].lower() + first_line[1:]  # keep month and place names capitalized
     alt_text = f"{form}: {first_line}. " + " ".join(lines)
     return ChartInfo(name, title, alt_text, lines, audience)
 

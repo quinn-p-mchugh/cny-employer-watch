@@ -32,9 +32,9 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 - **New jobs:** 88 job listings
 - **New jobs:** 40 people
 - **New jobs:** dozens of open positions
-- **Current jobs:** More than 180 skilled-trade professionals
+- **Current jobs:** more than 180 skilled-trade professionals
 - **New jobs:** about 3,000 construction workers
-- **New jobs:** Up to 4,200 construction workers
+- **New jobs:** up to 4,200 construction workers
 
 ## History
 

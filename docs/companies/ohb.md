@@ -13,14 +13,14 @@ It was reported on July 20, 2022, that Onondaga County has entered a contract to
 ## Key facts
 
 - **Industry:** Construction and development
-- **Where:** Onondaga County
+- **Where:** DeWitt, Onondaga County
 - **Part of the report:** Openings and expansions
 
 ## Figures in the latest report
 
 - **Money:** $8 million
 - **Money:** $400 million
-- **New jobs:** Approximately 950 construction jobs
+- **New jobs:** approximately 950 construction jobs
 - **Jobs:** almost 1,500 on-site jobs
 
 ## History

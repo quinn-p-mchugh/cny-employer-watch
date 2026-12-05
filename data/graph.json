@@ -15,6 +15,11 @@
    "label": "Onondaga"
   },
   {
+   "id": "town:syracuse",
+   "type": "town",
+   "label": "Syracuse"
+  },
+  {
    "id": "category:hotels-and-tourism",
    "type": "category",
    "label": "Hotels and tourism"
@@ -75,11 +80,6 @@
    "profile": "docs/companies/barnes-noble.md",
    "first_seen": "2024-12-19",
    "last_seen": "2025-01-22"
-  },
-  {
-   "id": "town:syracuse",
-   "type": "town",
-   "label": "Syracuse"
   },
   {
    "id": "company:bash-potato",
@@ -755,6 +755,11 @@
    "last_seen": "2026-11-23"
   },
   {
+   "id": "town:manlius",
+   "type": "town",
+   "label": "Manlius"
+  },
+  {
    "id": "category:energy-and-utilities",
    "type": "category",
    "label": "Energy and utilities"
@@ -1133,11 +1138,6 @@
    "last_seen": "2025-01-22"
   },
   {
-   "id": "town:manlius",
-   "type": "town",
-   "label": "Manlius"
-  },
-  {
    "id": "company:boss-by-hugo-boss",
    "type": "company",
    "label": "BOSS BY HUGO BOSS",
@@ -1364,6 +1364,11 @@
    "profile": "docs/companies/oxbow-hill-solar.md",
    "first_seen": "2026-11-23",
    "last_seen": "2026-11-23"
+  },
+  {
+   "id": "town:fenner",
+   "type": "town",
+   "label": "Fenner"
   },
   {
    "id": "company:planet-fitness",
@@ -1751,8 +1756,13 @@
  "edges": [
   {
    "source": "company:aquarium",
-   "target": "county:onondaga",
+   "target": "town:syracuse",
    "type": "located_in"
+  },
+  {
+   "source": "town:syracuse",
+   "target": "county:onondaga",
+   "type": "in_county"
   },
   {
    "source": "company:aquarium",
@@ -1818,11 +1828,6 @@
    "source": "company:barnes-noble",
    "target": "town:syracuse",
    "type": "located_in"
-  },
-  {
-   "source": "town:syracuse",
-   "target": "county:onondaga",
-   "type": "in_county"
   },
   {
    "source": "company:barnes-noble",
@@ -2338,7 +2343,7 @@
   },
   {
    "source": "company:ohb",
-   "target": "county:onondaga",
+   "target": "town:dewitt",
    "type": "located_in"
   },
   {
@@ -3393,6 +3398,11 @@
   },
   {
    "source": "company:skaneateles-lodge",
+   "target": "town:skaneateles",
+   "type": "located_in"
+  },
+  {
+   "source": "company:skaneateles-lodge",
    "target": "category:hotels-and-tourism",
    "type": "in_category"
   },
@@ -3578,8 +3588,13 @@
   },
   {
    "source": "company:tesla-electric-car-service-center",
-   "target": "county:onondaga",
+   "target": "town:manlius",
    "type": "located_in"
+  },
+  {
+   "source": "town:manlius",
+   "target": "county:onondaga",
+   "type": "in_county"
   },
   {
    "source": "company:tesla-electric-car-service-center",
@@ -3859,7 +3874,7 @@
   },
   {
    "source": "company:american-freight-furniture-and-mattress",
-   "target": "town:syracuse",
+   "target": "town:clay",
    "type": "located_in"
   },
   {
@@ -4581,11 +4596,6 @@
    "type": "located_in"
   },
   {
-   "source": "town:manlius",
-   "target": "county:onondaga",
-   "type": "in_county"
-  },
-  {
    "source": "company:starbucks-3",
    "target": "category:food-and-drink",
    "type": "in_category"
@@ -4611,6 +4621,11 @@
    "target": "edition:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
+  },
+  {
+   "source": "company:gamestop",
+   "target": "town:camillus",
+   "type": "located_in"
   },
   {
    "source": "company:gamestop",
@@ -4657,7 +4672,7 @@
   },
   {
    "source": "company:amazon",
-   "target": "county:onondaga",
+   "target": "town:clay",
    "type": "located_in"
   },
   {
@@ -4965,6 +4980,11 @@
   },
   {
    "source": "company:onondaga-community-college",
+   "target": "town:syracuse",
+   "type": "located_in"
+  },
+  {
+   "source": "company:onondaga-community-college",
    "target": "category:education-and-childcare",
    "type": "in_category"
   },
@@ -5009,8 +5029,13 @@
   },
   {
    "source": "company:oxbow-hill-solar",
-   "target": "county:madison",
+   "target": "town:fenner",
    "type": "located_in"
+  },
+  {
+   "source": "town:fenner",
+   "target": "county:madison",
+   "type": "in_county"
   },
   {
    "source": "company:oxbow-hill-solar",
@@ -5026,7 +5051,7 @@
   },
   {
    "source": "company:planet-fitness",
-   "target": "county:onondaga",
+   "target": "town:camillus",
    "type": "located_in"
   },
   {
@@ -5280,7 +5305,7 @@
   },
   {
    "source": "company:tempo-by-hilton",
-   "target": "county:onondaga",
+   "target": "town:syracuse",
    "type": "located_in"
   },
   {
@@ -5488,7 +5513,7 @@
   },
   {
    "source": "company:crunch-fitness",
-   "target": "county:onondaga",
+   "target": "town:dewitt",
    "type": "located_in"
   },
   {
@@ -5551,6 +5576,11 @@
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 32
+  },
+  {
+   "source": "company:interfaith-works-of-central-new-york",
+   "target": "town:syracuse",
+   "type": "located_in"
   },
   {
    "source": "company:interfaith-works-of-central-new-york",

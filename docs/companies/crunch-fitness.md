@@ -13,7 +13,7 @@ On September 18, 2026, **Crunch Fitness** will close its gym location in the DeW
 ## Key facts
 
 - **Industry:** Fitness and recreation
-- **Where:** Onondaga County
+- **Where:** DeWitt, Onondaga County
 - **Address:** 3179 Erie Boulevard
 - **Part of the report:** Layoffs and closings
 - **Stage:** Closing

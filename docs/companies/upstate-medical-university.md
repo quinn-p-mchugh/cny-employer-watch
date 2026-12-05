@@ -21,7 +21,7 @@ First listed on November 23, 2026. It is in the latest report.
 ## Figures in the latest report
 
 - **New jobs:** 25 new jobs
-- **New jobs:** Another 10 new jobs
+- **New jobs:** another 10 new jobs
 
 Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
 

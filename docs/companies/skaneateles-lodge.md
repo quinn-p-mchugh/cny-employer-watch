@@ -13,7 +13,7 @@ Developer Norm Swanson is proposing to build an 88-room Hilton Brand hotel calle
 ## Key facts
 
 - **Industry:** Hotels and tourism
-- **Where:** Skaneateles
+- **Where:** Skaneateles, Onondaga County
 - **Address:** 1046 Old Seneca Turnpike
 - **Part of the report:** Openings and expansions
 - **Stage:** Proposed
