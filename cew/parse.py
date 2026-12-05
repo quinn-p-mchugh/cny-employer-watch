@@ -26,6 +26,36 @@ class NotTheReportError(ValueError):
     """Raised when a PDF is not the Expansions/Contractions report."""
 
 
+class ScannedPdfError(NotTheReportError):
+    """Raised when a PDF has no text to read, such as a photocopier scan."""
+
+
+SCANNED_HINT = (
+    "Page 1 has no text, so this looks like a scanned image. "
+    "Add a text layer with OCR (`ocrmypdf --deskew --clean --tesseract-config config/ocr.cfg in.pdf out.pdf`) "
+    "and archive the result. "
+    'See CONTRIBUTING.md, "Scanned PDFs".'
+)
+
+
+def page_one_text(pdf: pdfplumber.PDF) -> str:
+    """Return page 1's text, refusing PDFs that have none.
+
+    Args:
+        pdf: An open PDF.
+
+    Returns:
+        Text of page 1.
+
+    Raises:
+        ScannedPdfError: If page 1 has no text layer.
+    """
+    text = pdf.pages[0].extract_text() or ""
+    if not text.strip():
+        raise ScannedPdfError(SCANNED_HINT)
+    return text
+
+
 def parse_update_date(page_text: str) -> date:
     """Read the "Latest update on" date from page 1's text.
 
@@ -77,11 +107,12 @@ def read_update_date(path: Path) -> date:
         The "Latest update on" date.
 
     Raises:
+        ScannedPdfError: If page 1 has no text.
         NotTheReportError: If page 1 lacks the update line or the
             section heading.
     """
     with pdfplumber.open(path) as pdf:
-        text = pdf.pages[0].extract_text() or ""
+        text = page_one_text(pdf)
     if "EXPANSIONS" not in text.upper():
         raise NotTheReportError("Page 1 does not look like the Expansions/Contractions report.")
     return parse_update_date(text)
@@ -97,12 +128,13 @@ def parse_pdf(path: Path) -> Edition:
         The parsed edition, with every entry's facts filled in.
 
     Raises:
+        ScannedPdfError: If page 1 has no text.
         NotTheReportError: If the PDF has no "Latest update on" line.
     """
     path = Path(path)
     with pdfplumber.open(path) as pdf:
         first = pdf.pages[0]
-        update = parse_update_date(first.extract_text() or "")
+        update = parse_update_date(page_one_text(pdf))
         header_words = [w for w in first.extract_words() if w["top"] < HEADER_MAX_TOP]
         month_label, month_found = find_edition_month(header_words, update)
         paragraphs = read_paragraphs(pdf)
