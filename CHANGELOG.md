@@ -14,6 +14,18 @@
 - `ruff` refuses to run at a version other than the one CI uses, so local checks match CI.
 - Scanned PDFs with no text layer are now refused as unsupported scans, instead of failing with "No 'Latest update on' date on page 1". See CONTRIBUTING.md, "Scanned PDFs".
 
+### Added
+
+- A "Job fairs and other events" block near the top of the newsletter: job fairs, public hearings and similar events, date first, upcoming before recently held. Keywords, the look-back window (60 days) and the note are set in `[events]` in `newsletter.toml`.
+- `past_days`, `upcoming_title` and `past_title` for newsletter sections. The Layoffs section is split into "Upcoming" and "Past", and leaves out layoffs dated more than 90 days before the report.
+
+### Changed
+
+- Section titles: "Who's hiring" is now "Hiring", "Who's cutting jobs or closing" is "Layoffs", and "What's being built or proposed" is "Projects and construction".
+- Only the newest edition gets a newsletter draft. Older editions added later are archived and published on the site without one.
+- While a "Pipeline needs a look" issue is open, new problems are added to it as comments instead of opening another issue.
+- Company profiles that share a name show the town in their title ("Starbucks, Camillus").
+
 ### Removed
 
 - The June, August and October 2024 editions from `archive/`. They were photocopier scans with no text, so they could not be parsed.

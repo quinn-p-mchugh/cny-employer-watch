@@ -14,7 +14,7 @@ A GitHub Actions workflow runs twice each weekday afternoon:
 4. **Check** each edition looks sane. One that does not (far too few entries, an empty section) is held back and an issue is opened, so a broken parse is never published.
 5. **Compare** each edition with the one before it: new, removed, changed and renamed entries (with a word-level diff), section moves, county counts, the stated-layoff total, and promises whose date has passed.
 6. **Publish** a GitHub Pages site in `docs/`: a report per edition, charts, a searchable table, company profiles, a cumulative `entries.csv` and an RSS feed, plus a knowledge graph in `data/`.
-7. **Draft the newsletter** for each new edition in `newsletter/`, and open an issue containing it, so it arrives by email ready to paste into Substack.
+7. **Draft the newsletter** for the newest edition in `newsletter/`, and open an issue containing it, so it arrives by email ready to paste into Substack. Older editions added later (a backfill) are archived and published on the site but get no draft.
 
 The facts and lists come only from DOL's own wording. A free AI model writes just the short summary paragraphs in the newsletter, and the workflow throws out any paragraph that uses a number not in the report. Without an AI key, or if every model fails, the draft goes out without those paragraphs.
 
@@ -109,12 +109,13 @@ In words:
 A plain-language guide, about 1,800 words, in this order by default; `[layout] order` in `newsletter.toml` changes it.
 
 1. **The short version:** a paragraph on the report as a whole.
-2. **Chart:** one by default, the sector scorecard on a first edition and "what changed" after that. The other charts are offered at the bottom of the draft issue, ready to paste in (see below).
-3. **What's happening:** the biggest developments, each told in a few sentences under a plain headline. If the AI step fails, DOL's own first sentences are used.
-4. **The bigger picture:** patterns across the report, and the reasons businesses give for closing or cutting jobs.
-5. **A section per reader** (below). Each item is written as sentences: what is happening, then figures and dates the first sentence leaves out.
-6. **Coming up:** openings, closings and layoffs due in the next six months, and promised dates that have passed without the report saying what happened.
-7. **How to read this:** where the facts come from, and what a WARN notice is.
+2. **Job fairs and other events:** job fairs, public hearings and similar events the report mentions, date first, upcoming before recently held. Events held more than 60 days before the report are left out (`[events]` in `newsletter.toml`).
+3. **Chart:** one by default, the sector scorecard on a first edition and "what changed" after that. The other charts are offered at the bottom of the draft issue, ready to paste in (see below).
+4. **What's happening:** the biggest developments, each told in a few sentences under a plain headline. If the AI step fails, DOL's own first sentences are used.
+5. **The bigger picture:** patterns across the report, and the reasons businesses give for closing or cutting jobs.
+6. **A section per reader** (below). Each item is written as sentences: what is happening, then figures and dates the first sentence leaves out.
+7. **Coming up:** openings, closings and layoffs due in the next six months, and promised dates that have passed without the report saying what happened.
+8. **How to read this:** where the facts come from, and what a WARN notice is.
 
 ## Who the newsletter is for
 
@@ -122,9 +123,9 @@ One newsletter, with a section for each group of readers. Each section's filters
 
 | Section | Most useful for | What it lists |
 |---|---|---|
-| Who's hiring | Job seekers, recruiters and career centers | Employers adding jobs, grouped by industry: how many, the roles named, pay when stated, when |
-| Who's cutting jobs or closing | People affected, recruiters and career centers | Layoffs and closings, largest first: workers affected, the reason given, when |
-| What's being built or proposed | Contractors, real estate and businesses looking for customers | Projects from proposed to completed, largest investment first: where, how big, when |
+| Hiring | Job seekers, recruiters and career centers | Employers adding jobs, grouped by industry: how many, the roles named, pay when stated, when |
+| Layoffs | People affected, recruiters and career centers | Layoffs and closings under "Upcoming" and "Past": workers affected, the reason given, when. Past ones more than 90 days old (`past_days`) are left out |
+| Projects and construction | Contractors, real estate and businesses looking for customers | Projects from proposed to completed, largest investment first: where, how big, when |
 
 ## Setup (one time, about 15 minutes)
 
@@ -154,7 +155,7 @@ The workflow only opens an issue when something needs a person:
 |---|---|
 | Newsletter draft | Paste it into Substack (above). |
 | Download from DOL failed | DOL's site blocked GitHub or was down. Download the PDF in a browser and upload it to `inbox/` (Add file > Upload files). Any file name works. |
-| Pipeline needs a look | An upload was not the report, a PDF would not parse, or an edition failed the sanity checks. The issue says which. If DOL changed the layout, see [CONTRIBUTING.md](CONTRIBUTING.md). |
+| Pipeline needs a look | An upload was not the report, a PDF would not parse, or an edition failed the sanity checks. The issue says which. Later problems are added as comments while it is open. If DOL changed the layout, see [CONTRIBUTING.md](CONTRIBUTING.md). |
 | No new DOL edition in 45 days | GitHub turns off scheduled workflows after 60 days without a commit. Check DOL's page; upload a PDF to `inbox/` if there is a new one. |
 
 Each report also lists **Unclassified numbers**: figures the parser could not label. If one should have been a jobs figure, add its noun or verb to `config/facts.toml`. No code changes are needed.

@@ -69,15 +69,22 @@ jobs:
         if: steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
         run: python pipeline.py build
 
-      - name: Write newsletter drafts for new editions
+      - name: Write a newsletter draft for the newest edition
+        # Only the newest archived edition gets a draft. Older editions
+        # added later (a backfill) are archived and published on the site,
+        # but readers don't need a newsletter about old news.
+        id: draft
         if: steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true'
         env:
           # Optional. Without it, drafts are written without AI paragraphs.
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
+          newest=$(python -c "from pathlib import Path; from cew.archive import archived_pdfs; print(archived_pdfs(Path('archive'))[-1].stem)")
           for id in ${{ steps.fetch.outputs.editions }} ${{ steps.inbox.outputs.editions }}; do
+            [ "$id" = "$newest" ] || continue
             python pipeline.py newsletter --edition "$id"
             [ -f newsletter-notes.md ] && mv newsletter-notes.md "notes-$id.md"
+            echo "edition=$id" >> "$GITHUB_OUTPUT"
           done
 
       - name: Commit
@@ -113,12 +120,19 @@ jobs:
             echo
             echo "If DOL changed the report's layout, see CONTRIBUTING.md, \"When the parser breaks\"."
           } > issue.md
-          gh issue create --title "Pipeline needs a look ($(date -u +%Y-%m-%d))" --body-file issue.md
+          # One open issue at a time: later problems are added as comments.
+          title="Pipeline needs a look"
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file issue.md
+          else
+            gh issue create --title "$title" --body-file issue.md
+          fi
 
-      - name: Open an issue with the newsletter draft for each new edition
-        if: steps.commit.outputs.committed == 'true' && (steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true')
+      - name: Open an issue with the newsletter draft
+        if: steps.commit.outputs.committed == 'true' && steps.draft.outputs.edition != ''
         run: |
-          for id in ${{ steps.fetch.outputs.editions }} ${{ steps.inbox.outputs.editions }}; do
+          for id in ${{ steps.draft.outputs.edition }}; do
             # Held-back editions have no draft; the problems issue covers them.
             [ -f "newsletter/$id.md" ] || continue
             {

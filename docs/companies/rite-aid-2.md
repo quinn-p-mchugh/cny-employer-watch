@@ -1,8 +1,8 @@
 ---
-title: "Rite Aid"
+title: "Rite Aid, Auburn"
 ---
 
-# Rite Aid
+# Rite Aid, Auburn
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 

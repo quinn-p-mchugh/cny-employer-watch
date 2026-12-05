@@ -43,6 +43,12 @@ class Audience:
         stages: Only entries at these stages (see `config/events.toml`); empty for any.
         style: "sentences" (readable sentences, the default) or "list"
             (one compact line of figures per entry).
+        past_days: When above 0, split the section into upcoming and past
+            items by the item's date, and leave out items dated more than
+            this many days before the report. Undated items are kept only
+            when new or updated since the last report.
+        upcoming_title: Heading over items dated on or after the report's date.
+        past_title: Heading over the rest; "{days}" becomes `past_days`.
     """
 
     id: str
@@ -62,6 +68,9 @@ class Audience:
     useful_for: str = ""
     stages: tuple[str, ...] = ()
     style: str = "sentences"
+    past_days: int = 0
+    upcoming_title: str = "Upcoming"
+    past_title: str = "Past (last {days} days; earlier ones not included)"
 
 
 @dataclass(frozen=True)
@@ -127,6 +136,28 @@ class PromiseSettings:
     max_overdue: int = 6
 
 
+@dataclass(frozen=True)
+class EventSettings:
+    """Settings for the job fairs and events block.
+
+    Attributes:
+        enabled: Whether to include the block.
+        title: Its heading.
+        keywords: Phrases that mark a sentence as an event, case ignored.
+        past_days: Events held up to this many days before the report are
+            listed as recently held; older ones are left out.
+        max_items: Most events listed.
+        note: A line under the heading.
+    """
+
+    enabled: bool = True
+    title: str = "Job fairs and other events"
+    keywords: tuple[str, ...] = ("job fair", "career fair", "hiring event", "public hearing")
+    past_days: int = 60
+    max_items: int = 8
+    note: str = ""
+
+
 LEAD_CHART = "lead"
 """Chart name meaning "sectors" on a first edition and "changes" after that."""
 
@@ -160,7 +191,9 @@ def _charts(raw: dict) -> ChartSettings:
     return settings
 
 
-SECTION_NAMES = ("summary", "intro", "glance", "charts", "stories", "themes", "audiences", "promises", "howto")
+SECTION_NAMES = (
+    "summary", "intro", "glance", "events", "charts", "stories", "themes", "audiences", "promises", "howto",
+)  # fmt: skip
 """Parts of the newsletter, for `[layout] order`."""
 
 
@@ -184,6 +217,7 @@ class Settings:
             data does not contain them.
         stories: Top-story settings.
         promises: Promises-to-watch settings.
+        events: Job fairs and events settings.
         themes_enabled: Whether to include the themes section.
         themes_prompt: Themes prompt template file.
         themes_words: Themes paragraph word limit.
@@ -211,6 +245,7 @@ class Settings:
     allowed_names: tuple[str, ...]
     stories: StorySettings
     promises: PromiseSettings
+    events: EventSettings
     themes_enabled: bool
     themes_prompt: str
     themes_words: int
@@ -288,6 +323,7 @@ def load_settings(path: Path) -> Settings:
         allowed_names=tuple(style.get("allowed_names", [])),
         stories=StorySettings(**raw.get("stories", {})),
         promises=PromiseSettings(**raw.get("promises", {})),
+        events=EventSettings(**{k: tuple(v) if isinstance(v, list) else v for k, v in raw.get("events", {}).items()}),
         themes_enabled=themes.get("enabled", True),
         themes_prompt=themes.get("prompt", "prompts/themes.md"),
         themes_words=themes.get("words", 90),

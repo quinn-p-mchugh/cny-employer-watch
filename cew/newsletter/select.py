@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date, timedelta
 
 from cew.charts import is_recent
 from cew.compare import Comparison
-from cew.dates import split_sentences
+from cew.dates import DATE_PATTERN, period_end, split_sentences
 from cew.events import stage_label
 from cew.knowledge import Track
 from cew.models import Edition, Entry
@@ -97,6 +98,61 @@ def matches(entry: Entry, audience: Audience, settings: Settings) -> bool:
     return not audience.fact_kinds or bool(entry.facts_of(*audience.fact_kinds))
 
 
+def item_date(entry: Entry) -> str:
+    """When an item happens: the latest date in its first sentence, or its event or promised date.
+
+    "Between August 3, 2026 and August 28, 2026" gives August 28, when the
+    last workers go.
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        An ISO date, or "" if the entry gives none.
+    """
+    sentences = split_sentences(entry.text)
+    found = [period_end(m) for m in DATE_PATTERN.finditer(sentences[0] if sentences else "") if m.group("month_year")]
+    dates = [d.isoformat() for d in found if d] + [d for d in (entry.event_date, entry.expected_date) if d]
+    return max(dates, default="")
+
+
+def in_window(item: Item, audience: Audience, as_of: str) -> bool:
+    """Whether an item is recent enough for a section with `past_days`.
+
+    Args:
+        item: The item.
+        audience: Its section.
+        as_of: The report's date, ISO.
+
+    Returns:
+        True when the section has no window, the item is dated within it
+        or later, or it is undated but new or updated since the last report.
+    """
+    if not audience.past_days:
+        return True
+    when = item_date(item.entry)
+    if not when:
+        return item.status in ("new", "changed")
+    return when >= (date.fromisoformat(as_of) - timedelta(days=audience.past_days)).isoformat()
+
+
+def split_by_date(items: list[Item], as_of: str) -> tuple[list[Item], list[Item]]:
+    """Split items into upcoming (soonest first) and past (latest first, undated last).
+
+    Args:
+        items: Chosen items.
+        as_of: The report's date, ISO.
+
+    Returns:
+        (upcoming, past).
+    """
+    upcoming = sorted((i for i in items if item_date(i.entry) >= as_of), key=lambda i: item_date(i.entry))
+    dated = sorted(
+        (i for i in items if "" < item_date(i.entry) < as_of), key=lambda i: item_date(i.entry), reverse=True
+    )
+    return upcoming, dated + [i for i in items if not item_date(i.entry)]
+
+
 def choose_items(
     edition: Edition,
     comparison: Comparison,
@@ -131,6 +187,7 @@ def choose_items(
         and matches(e, audience, settings)
         and (not audience.recent_only or is_recent(e, year, settings.charts.recent_years))
     ]
+    items = [i for i in items if in_window(i, audience, edition.edition_date)]
     items.sort(key=lambda i: (STATUS_ORDER[i.status], -rank_value(i.entry, audience.rank_by)))
     chosen = items[: audience.max_items or settings.max_items]
     if already_listed is not None:

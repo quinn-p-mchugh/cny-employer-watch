@@ -1,8 +1,8 @@
 ---
-title: "Rite Aid"
+title: "Rite Aid, Liverpool"
 ---
 
-# Rite Aid
+# Rite Aid, Liverpool
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 

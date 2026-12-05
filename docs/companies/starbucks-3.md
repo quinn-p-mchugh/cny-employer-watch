@@ -1,8 +1,8 @@
 ---
-title: "Starbucks"
+title: "Starbucks, Manlius"
 ---
 
-# Starbucks
+# Starbucks, Manlius
 
 First listed on January 22, 2025. It is not in the latest report; it was last listed on January 22, 2025.
 

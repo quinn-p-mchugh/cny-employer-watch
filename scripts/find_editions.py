@@ -11,6 +11,12 @@ report page, downloads each PDF, and copies new, readable editions to inbox/.
 Files already in archive/ (same bytes or same text), scans and other PDFs
 are skipped and listed in backfill-manifest.json. Commit the new files in
 inbox/ and the watch workflow archives and processes them.
+
+As of December 2026, DOL answers "Access denied" (403) for every past
+edition and serves only the current one. scripts/dol-locked-editions.txt
+lists the 125 locked files found then, from June 2021 on. The Wayback
+Machine refused connections from cloud machines, so run this from a home
+connection.
 """
 
 from __future__ import annotations

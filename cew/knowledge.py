@@ -204,7 +204,39 @@ def _status(track: Track, latest_edition: str) -> str:
     return f"{listed} It is not in the latest report; it was last listed on {long_date(track.last_seen[:10])}."
 
 
-def company_profile(track: Track, latest_edition: str, link: Link = lambda _: "") -> str:
+def profile_titles(tracks: list[Track]) -> dict[str, str]:
+    """Name each profile, adding the place when several share a name.
+
+    Two Starbucks become "Starbucks, North Syracuse" and "Starbucks,
+    Camillus". If the town is shared too, the street address is added.
+
+    Args:
+        tracks: Company tracks.
+
+    Returns:
+        Slug to title.
+    """
+
+    def where(t: Track, detail: int) -> str:
+        e = t.latest
+        parts = [e.town or (f"{e.county} County" if e.county else "")]
+        if detail > 1:
+            parts.append(e.addresses[0] if e.addresses else "")
+        return ", ".join(x for x in parts if x)
+
+    titles = {t.slug: display_name(t.latest.company) for t in tracks}
+    for detail in (1, 2):
+        counts: dict[str, int] = {}
+        for title in titles.values():
+            counts[title] = counts.get(title, 0) + 1
+        for t in tracks:
+            base = display_name(t.latest.company)
+            if counts[titles[t.slug]] > 1 and where(t, detail):
+                titles[t.slug] = f"{base}, {where(t, detail)}"
+    return titles
+
+
+def company_profile(track: Track, latest_edition: str, link: Link = lambda _: "", title: str = "") -> str:
     """Write one company's profile in plain words.
 
     Args:
@@ -212,6 +244,7 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
         latest_edition: Id of the newest edition, to say whether the
             company is still listed.
         link: Address of each edition's page, for the history headings.
+        title: The page heading; the company's name when empty.
 
     Returns:
         Markdown.
@@ -230,7 +263,7 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
         ("Expected", e.expected_when),
         ("WARN notice filed", "yes" if e.warn_notice else ""),
     ]
-    lines = [f"# {display_name(e.company)}", "", _status(track, latest_edition), ""]
+    lines = [f"# {title or display_name(e.company)}", "", _status(track, latest_edition), ""]
     lines += ["## What the latest report says", "", bold_name(readable_text(e.text, e), e), ""]
     lines += ["## Key facts", "", *[f"- **{name}:** {value}" for name, value in details if value], ""]
     facts = _fact_lines(e)
@@ -364,19 +397,21 @@ def profile_slugs(tracks: list[Track]) -> dict[str, dict[str, str]]:
     return slugs
 
 
-def site_profile(track: Track, latest_edition: str, repo: str) -> str:
+def site_profile(track: Track, latest_edition: str, repo: str, title: str = "") -> str:
     """A company profile as a site page, with links to its editions and the table.
 
     Args:
         track: The company's entries.
         latest_edition: Id of the newest edition.
         repo: GitHub "owner/name", for the data file link.
+        title: The page title (see `profile_titles`); the company's name when empty.
 
     Returns:
         Markdown with front matter.
     """
-    title = display_name(track.latest.company).replace('"', "'")
-    body = company_profile(track, latest_edition, lambda ed: f"../editions/{ed.edition_id}.html")
+    title = title or display_name(track.latest.company)
+    body = company_profile(track, latest_edition, lambda ed: f"../editions/{ed.edition_id}.html", title)
+    title = title.replace('"', "'")
     last = next(a.edition for a in reversed(track.appearances))
     links = [
         f"[Every business in the {last.edition_month} report](../tables/{last.edition_id}.html)",
@@ -401,9 +436,10 @@ def site_index(tracks: list[Track], latest_edition: str) -> str:
              "say about it and how that changed from one report to the next. Businesses no longer in the "
              f"latest report ({long_date(latest_edition[:10])}) show when they were last listed.",
              ""]  # fmt: skip
-    for track in sorted(tracks, key=lambda t: display_name(t.latest.company).lower()):
+    titles = profile_titles(tracks)
+    for track in sorted(tracks, key=lambda t: titles[t.slug].lower()):
         marker = "" if track.last_seen == latest_edition else f" (last listed {long_date(track.last_seen[:10])})"
-        lines.append(f"- [{display_name(track.latest.company)}]({track.slug}.html){marker}")
+        lines.append(f"- [{titles[track.slug]}]({track.slug}.html){marker}")
     return "\n".join([*lines, "", "[Back to the home page](../)", ""])
 
 
@@ -423,8 +459,10 @@ def write_knowledge(root: Path, site: SiteInfo, editions: list[Edition]) -> list
     pages = root / "docs" / "companies"
     shutil.rmtree(pages, ignore_errors=True)
     pages.mkdir(parents=True)
+    titles = profile_titles(tracks)
     for track in tracks:
-        (pages / f"{track.slug}.md").write_text(site_profile(track, latest, site.repo), encoding="utf-8")
+        page = site_profile(track, latest, site.repo, titles[track.slug])
+        (pages / f"{track.slug}.md").write_text(page, encoding="utf-8")
     (pages / "index.md").write_text(site_index(tracks, latest), encoding="utf-8")
     (root / "data").mkdir(parents=True, exist_ok=True)
     (root / "data" / "graph.json").write_text(

@@ -110,7 +110,7 @@ def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
 def test_draft_lists_each_company_once(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    lists = text[text.index("## Who's hiring") : text.index("## Coming up")]
+    lists = text[text.index("## Hiring") : text.index("## Coming up")]
     assert "**Micron" not in lists  # already a story
     assert lists.count("**TTM Technologies**") == 1
 
@@ -119,8 +119,8 @@ def test_draft_sections_follow_layout_order(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     headings = [
-        "## The short version", "## What's happening", "## The bigger picture", "## Who's hiring",
-        "## Who's cutting jobs or closing", "## What's being built or proposed", "## Coming up", "## How to read this",
+        "## The short version", "## What's happening", "## The bigger picture", "## Hiring",
+        "## Layoffs", "## Projects and construction", "## Coming up", "## How to read this",
     ]  # fmt: skip
     assert [text.index(h) for h in headings] == sorted(text.index(h) for h in headings)
     assert "tariffs and trade (Fulton Thermal Corp.)" in text
@@ -231,7 +231,7 @@ def test_lead_chart_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monk
 def test_job_seekers_grouped_by_industry_without_old_news(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    seekers = text[text.index("## Who's hiring") : text.index("## Who's cutting")]
+    seekers = text[text.index("## Hiring") : text.index("## Layoffs")]
     assert "*Most useful for job seekers, recruiters and career centers.*" in seekers
     assert "**Manufacturing**\n\n- **TTM Technologies** opened" in seekers
     assert "Trammell Crow" not in seekers
@@ -240,7 +240,7 @@ def test_job_seekers_grouped_by_industry_without_old_news(nov2026, monkeypatch):
 def test_building_section_skips_contracts_and_sales(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    building = text[text.index("## What's being built") : text.index("## Coming up")]
+    building = text[text.index("## Projects and construction") : text.index("## Coming up")]
     assert "Lotte" not in building and "SRC" not in building
     assert "**Rescue Mission** will build" in building
 
@@ -257,7 +257,7 @@ def test_readable_names_and_dates():
 def test_figures_read_right(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    building = text[text.index("## What's being built") : text.index("## Coming up")]
+    building = text[text.index("## Projects and construction") : text.index("## Coming up")]
     assert "The report mentions $24.1 million." in building  # the project, not its $2.5 million tax break
     coming = text[text.index("## Coming up") : text.index("## How to read this")]
     assert "Spring 2027: **Super Imperial Market**" in coming  # due within six months of its start
@@ -274,3 +274,36 @@ def test_pay_premium_is_added_not_offered_instead():
     entry = make_entry("TJ", text)
     entry.facts = extract_facts(text, entry.section, "")
     assert pay_phrase(entry) == "pay of $18 to $21 an hour, plus an additional $10 an hour"
+
+
+def test_layoffs_split_into_upcoming_and_recent_past(nov2026, monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
+    layoffs = text[text.index("## Layoffs") : text.index("## Projects and construction")]
+    upcoming = layoffs[layoffs.index("### Upcoming") : layoffs.index("### Past")]
+    assert "**Novanta Corporation**" in upcoming
+    past = layoffs[layoffs.index("### Past (last 90 days; earlier layoffs not included)") :]
+    assert "**Piedmont Airlines**" in past
+    assert "**FedEx**" in past  # its layoffs ran to August 28, within 90 days
+    assert "Fulton Thermal" not in layoffs  # May 2025
+    assert "Maurer Funeral Home" not in layoffs  # August 24, 91 days before the report
+
+
+def test_events_list_job_fairs_date_first(nov2026, monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
+    events = text[text.index("## Job fairs and other events") : text.index("## What's happening")]
+    assert "- **October 21, 2026** (held): Bechtel Corp. will hold a job fair" in events
+    assert "(listed under **Micron Technology Inc.**)" in events
+    assert "- **October 3, 2026** (held): **Onondaga Community College**" in events
+    assert "June 5, 2024" not in events  # older than past_days
+
+
+def test_undated_event_sentence_joins_the_one_before():
+    from conftest import make_entry
+
+    from cew.newsletter.sections import find_events
+
+    entry = make_entry("X", "X held a job fair on June 5, 2026. The job fair was held at the CNY Works Career Center.")
+    (event,) = find_events([entry], ("job fair",))
+    assert event.iso == "2026-06-05" and event.text.endswith("CNY Works Career Center.")

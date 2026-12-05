@@ -1,8 +1,8 @@
 ---
-title: "Starbucks"
+title: "Starbucks, North Syracuse"
 ---
 
-# Starbucks
+# Starbucks, North Syracuse
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 

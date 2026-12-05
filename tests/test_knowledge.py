@@ -70,3 +70,20 @@ def test_profiles_are_published_on_the_site(tmp_path):
     index = (tmp_path / "docs" / "companies" / "index.md").read_text()
     assert "- [Acme Inc](acme.html) (last listed December 17, 2026)" in index
     assert profile_slugs(tracks)["2026-12-17"] == {"ACME INC": "acme"}
+
+
+def test_shared_names_get_their_town():
+    from cew.knowledge import profile_titles
+
+    editions = [
+        make_edition(
+            "2026-11-23",
+            [
+                make_entry("STARBUCKS", "A STARBUCKS opens in Camillus.", town="Camillus", company="STARBUCKS"),
+                make_entry("STARBUCKS 2", "A STARBUCKS opens in Manlius.", town="Manlius", company="STARBUCKS"),
+                make_entry("SAAB", "SAAB opened in DeWitt.", town="DeWitt"),
+            ],
+        )
+    ]
+    titles = sorted(profile_titles(track_companies(editions)).values())
+    assert titles == ["Saab", "Starbucks, Camillus", "Starbucks, Manlius"]

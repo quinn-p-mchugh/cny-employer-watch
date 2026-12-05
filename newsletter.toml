@@ -83,6 +83,7 @@ allowed_names = [
 [layout]
 # The parts of the newsletter, in order. Remove a name to leave a part out.
 #   summary    the short version: what this report says, in a paragraph
+#   events     job fairs, public hearings and other dated events (see [events])
 #   charts     the chart(s) chosen below
 #   stories    what's happening: the biggest developments as short stories
 #   themes     the bigger picture: patterns, and why businesses are closing
@@ -90,7 +91,7 @@ allowed_names = [
 #   promises   coming up, and promised dates that have passed
 #   howto      how to read this: where the facts come from
 #   glance     (optional) a few counts as bullet points
-order = ["summary", "charts", "stories", "themes", "audiences", "promises", "howto"]
+order = ["summary", "events", "charts", "stories", "themes", "audiences", "promises", "howto"]
 
 [charts]
 # Charts in the newsletter, in order. Every chart is made for every report
@@ -141,6 +142,24 @@ enabled = true
 prompt = "prompts/themes.md"
 words = 90
 
+[events]
+# Job fairs, public hearings and other dated events the report mentions,
+# date first, upcoming before recently held. A sentence counts as an event
+# when it contains one of the keywords (case ignored).
+enabled = true
+title = "Job fairs and other events"
+keywords = [
+    "job fair", "career fair", "hiring event", "hiring fair", "open interview", "open house",
+    "information session", "info session", "recruiting event", "recruitment event",
+    "public hearing", "public meeting",
+]
+# Events held up to this many days before the report are listed as held;
+# older ones are left out.
+past_days = 60
+max_items = 8
+# A line under the heading. {days} becomes past_days.
+note = "Dates and places are as the report gives them. Check with the employer or organizer before you go. Events held more than {days} days before the report are not included."
+
 [promises]
 # Coming up: dates within this many days, and promised dates already past.
 enabled = true
@@ -165,10 +184,14 @@ max_overdue = 6
 #   group_by    "category" to list items under industry headings
 #   style       "sentences" (readable, the default) or "list" (one compact line)
 #   recent_only true to leave out old news the report still carries
+#   past_days   above 0 to split the section into "Upcoming" and "Past" by
+#               each item's date, leaving out items older than this many days
+#               (undated items stay only if new or updated since last report)
+#   upcoming_title, past_title  headings for that split; {days} is past_days
 
 [[audience]]
 id = "hiring"
-title = "Who's hiring"
+title = "Hiring"
 useful_for = "job seekers, recruiters and career centers"
 enabled = true
 words = 70
@@ -184,7 +207,7 @@ max_items = 12
 
 [[audience]]
 id = "cutting"
-title = "Who's cutting jobs or closing"
+title = "Layoffs"
 useful_for = "people affected, recruiters looking for experienced workers, and career centers"
 enabled = true
 words = 70
@@ -194,10 +217,15 @@ fact_kinds = []
 categories = []
 fields = ["jobs_lost", "reason", "expected"]
 rank_by = "workers_affected"
+# Split into upcoming and past layoffs. Past ones dated more than this many
+# days before the report are left out; the "Past" heading says so.
+past_days = 90
+upcoming_title = "Upcoming"
+past_title = "Past (last {days} days; earlier layoffs not included)"
 
 [[audience]]
 id = "building"
-title = "What's being built or proposed"
+title = "Projects and construction"
 useful_for = "contractors, real estate professionals and businesses looking for new customers"
 enabled = true
 words = 70

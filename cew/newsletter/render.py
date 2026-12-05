@@ -13,8 +13,8 @@ from cew.models import Edition, Section
 from cew.newsletter import openrouter
 from cew.newsletter.config import LEAD_CHART, Audience, Settings
 from cew.newsletter.plain import how_to_read, item_sentence, section_lead, summary_sentences
-from cew.newsletter.sections import promises_section, stories_section, themes_section
-from cew.newsletter.select import Item, choose_items, item_line, model_data, rank_value
+from cew.newsletter.sections import events_section, promises_section, stories_section, themes_section
+from cew.newsletter.select import Item, choose_items, item_line, model_data, rank_value, split_by_date
 from cew.newsletter.writer import Writer, fill
 from cew.prose import long_date
 from cew.site import SiteInfo
@@ -150,10 +150,18 @@ def audience_section(
         lines += [lead, ""]
     if paragraph:
         lines += [paragraph, ""]
-    if audience.group_by == "category":
-        lines += grouped_lines(items, audience, inp.edition.edition_date, settings.max_figures)
+    as_of = inp.edition.edition_date
+    if audience.past_days:
+        upcoming, past = split_by_date(items, as_of)
+        for title, group in ((audience.upcoming_title, upcoming), (audience.past_title, past)):
+            if group:
+                lines += [f"### {fill(title, days=audience.past_days)}", ""]
+                lines += [_line(i, audience, as_of, settings.max_figures) for i in group]
+                lines.append("")
+    elif audience.group_by == "category":
+        lines += grouped_lines(items, audience, as_of, settings.max_figures)
     else:
-        lines += [_line(i, audience, inp.edition.edition_date, settings.max_figures) for i in items]
+        lines += [_line(i, audience, as_of, settings.max_figures) for i in items]
     return [*lines, ""]
 
 
@@ -420,6 +428,7 @@ def _part(name: str, inp: NewsletterInput, settings: Settings, writer: Writer, l
         "stories": lambda: stories_section(inp, settings, writer, listed),
         "themes": lambda: themes_section(inp, settings, writer),
         "promises": lambda: promises_section(inp, settings),
+        "events": lambda: events_section(inp, settings),
         "audiences": lambda: [
             line for a in settings.audiences for line in audience_section(inp, a, settings, writer, listed)
         ],
