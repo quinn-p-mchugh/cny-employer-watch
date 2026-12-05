@@ -32,9 +32,7 @@ class ScannedPdfError(NotTheReportError):
 
 SCANNED_HINT = (
     "Page 1 has no text, so this looks like a scanned image. "
-    "Add a text layer with OCR (`ocrmypdf --deskew --clean --tesseract-config config/ocr.cfg in.pdf out.pdf`) "
-    "and archive the result. "
-    'See CONTRIBUTING.md, "Scanned PDFs".'
+    "Scanned PDFs are not supported; use a PDF with text, such as the one DOL publishes."
 )
 
 

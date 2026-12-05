@@ -42,17 +42,7 @@ The sanity limits live in `cew/checks.py`. Change them only if DOL's report real
 
 ## Scanned PDFs
 
-Older editions sometimes exist only as photocopier scans: pictures of pages with no text. The parser reads text, so it refuses them with "Page 1 has no text, so this looks like a scanned image."
-
-Add a text layer with [OCRmyPDF](https://ocrmypdf.readthedocs.io/) (free; needs Tesseract and unpaper):
-
-```bash
-ocrmypdf --rotate-pages --deskew --clean --tesseract-config config/ocr.cfg scan.pdf archive/2024-06-03.pdf
-```
-
-`--clean` only cleans the copy Tesseract reads; the page images stay as scanned. `config/ocr.cfg` stops Tesseract from reading the wide gaps in justified text as dashes or bars, which the report never prints and which split company names.
-
-Name the file by its "Latest update on" date, then run `python pipeline.py build`. OCR still misreads the odd letter (for example `O'REILLY` as `Q'REILLY`). Compare the new edition's company names with its neighbours and fix any you find before relying on its comparisons.
+Scanned PDFs (pictures of pages with no text, such as photocopier scans) are not supported. The parser reads text, so it refuses them with "Page 1 has no text, so this looks like a scanned image." OCR was tried and misread enough company names to break matching across editions. Use a PDF with text instead, such as the one DOL publishes.
 
 ## Fixing a field without code
 

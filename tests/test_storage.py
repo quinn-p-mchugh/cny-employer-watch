@@ -102,7 +102,7 @@ def blank_pdf() -> bytes:
 def test_scanned_pdf_is_named_as_such(tmp_path):
     path = tmp_path / "scan.pdf"
     path.write_bytes(blank_pdf())
-    with pytest.raises(ScannedPdfError, match="OCR"):
+    with pytest.raises(ScannedPdfError, match="not supported"):
         parse_pdf(path)
-    with pytest.raises(ScannedPdfError, match="OCR"):
+    with pytest.raises(ScannedPdfError, match="not supported"):
         archive_pdf(path.read_bytes(), "scan", tmp_path / "archive")

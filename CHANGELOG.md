@@ -4,7 +4,11 @@
 
 ### Fixed
 
-- Scanned PDFs with no text layer are now reported as scans, with the OCR command to fix them, instead of "No 'Latest update on' date on page 1". See CONTRIBUTING.md, "Scanned PDFs".
+- Scanned PDFs with no text layer are now refused as unsupported scans, instead of failing with "No 'Latest update on' date on page 1". See CONTRIBUTING.md, "Scanned PDFs".
+
+### Removed
+
+- The June, August and October 2024 editions from `archive/`. They were photocopier scans with no text, so they could not be parsed.
 
 ### Changed
 
