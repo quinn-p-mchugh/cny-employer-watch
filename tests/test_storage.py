@@ -10,7 +10,7 @@ from cew.archive import archive_pdf, archived_pdfs, next_edition_id
 from cew.fetch import find_pdf_link
 from cew.history import build_history, write_history_csv
 from cew.models import Edition
-from cew.parse import NotTheReportError
+from cew.parse import NotTheReportError, ScannedPdfError, parse_pdf
 from cew.site import SiteInfo, feed_xml, index_markdown
 
 
@@ -76,3 +76,33 @@ def test_reissues_sort_after_the_original(tmp_path):
     for name in ("2026-11-23-2", "2026-12-17", "2026-11-23"):
         (tmp_path / f"{name}.pdf").write_bytes(b"x")
     assert [p.stem for p in archived_pdfs(tmp_path)] == ["2026-11-23", "2026-11-23-2", "2026-12-17"]
+
+
+def blank_pdf() -> bytes:
+    """Build a one-page PDF with no text, like a photocopier scan."""
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R >>",
+        b"<< /Length 0 >>\nstream\n\nendstream",
+    ]
+    out = bytearray(b"%PDF-1.4\n")
+    offsets = []
+    for n, body in enumerate(objects, 1):
+        offsets.append(len(out))
+        out += b"%d 0 obj\n" % n + body + b"\nendobj\n"
+    out += b"%" + b"x" * 25_000 + b"\n"  # pad past the minimum size check
+    xref = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objects) + 1)
+    out += b"".join(b"%010d 00000 n \n" % o for o in offsets)
+    out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objects) + 1, xref)
+    return bytes(out)
+
+
+def test_scanned_pdf_is_named_as_such(tmp_path):
+    path = tmp_path / "scan.pdf"
+    path.write_bytes(blank_pdf())
+    with pytest.raises(ScannedPdfError, match="not supported"):
+        parse_pdf(path)
+    with pytest.raises(ScannedPdfError, match="not supported"):
+        archive_pdf(path.read_bytes(), "scan", tmp_path / "archive")

@@ -2,6 +2,14 @@
 
 ## 0.6.0 (unreleased)
 
+### Fixed
+
+- Scanned PDFs with no text layer are now refused as unsupported scans, instead of failing with "No 'Latest update on' date on page 1". See CONTRIBUTING.md, "Scanned PDFs".
+
+### Removed
+
+- The June, August and October 2024 editions from `archive/`. They were photocopier scans with no text, so they could not be parsed.
+
 ### Changed
 
 - The newsletter is now a plain-language guide: a short version at the top; short stories under plain headlines; the bigger picture; three reader-focused sections (who's hiring, who's cutting jobs or closing, what's being built or proposed), each item written as sentences; what's coming up; and a short "how to read this". About 1,800 words instead of 3,100.

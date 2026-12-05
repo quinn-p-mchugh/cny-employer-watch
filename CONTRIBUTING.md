@@ -40,6 +40,10 @@ DOL writes the report in Word and edits it by hand. Most breakages come from a l
 
 The sanity limits live in `cew/checks.py`. Change them only if DOL's report really has shrunk.
 
+## Scanned PDFs
+
+Scanned PDFs (pictures of pages with no text, such as photocopier scans) are not supported. The parser reads text, so it refuses them with "Page 1 has no text, so this looks like a scanned image." OCR was tried and misread enough company names to break matching across editions. Use a PDF with text instead, such as the one DOL publishes.
+
 ## Fixing a field without code
 
 | Symptom | File | Fix |
