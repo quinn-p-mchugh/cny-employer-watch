@@ -14,6 +14,7 @@ from cew.newsletter import openrouter
 from cew.newsletter.config import LEAD_CHART, Audience, Settings
 from cew.newsletter.digest import (
     Updates,
+    about_section,
     blocks,
     brief_section,
     candidates,
@@ -194,7 +195,9 @@ def _block_lines(block, inp: NewsletterInput, audience: Audience, settings: Sett
     if audience.style == "list":
         lines += [item_line(i, audience, as_of, settings.max_figures) for i in block.items]
     else:
-        lines += [line(i, audience.fields, as_of, updates.text.get(i.entry.key, "")) for i in block.items]
+        lines += [
+            line(i, audience.fields, as_of, updates.text.get(i.entry.key, ""), settings.marks) for i in block.items
+        ]
     return [*lines, *more_line(block.hidden, inp.report_url), ""]
 
 
@@ -429,6 +432,7 @@ def _part(
         return [text for a in chosen for text in audience_section(inp, a, settings, writer, listed, updates)]
     placed = {p.removeprefix("audience:") for p in settings.order if p.startswith("audience:")}
     parts = {
+        "about": lambda: about_section(inp, settings),
         "brief": lambda: brief_section(inp, settings, updates),
         "changes": lambda: changes_section(inp, settings, updates, listed),
         "summary": lambda: summary(inp, settings, writer),

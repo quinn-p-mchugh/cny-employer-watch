@@ -94,9 +94,10 @@ def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, notes = render_newsletter(newsletter_input(nov2026), SETTINGS)
     assert "From the state's report updated November 23, 2026." in text
-    assert "## In 60 seconds\n\n- **Hiring:** Micron Technology Inc., Clay: 9,000 direct jobs" in text
-    assert "- **Project:** Anheuser-Busch" in text  # Micron is not repeated
-    assert "(new)" not in text  # a first report has nothing to compare
+    assert "**How this works.**" in text and "**🔄 Updated** means a fact changed" in text
+    assert "## In 60 seconds\n\n- **Hiring:** **Micron Technology Inc.**, Clay: 9,000 direct jobs" in text
+    assert "- **Project:** **Anheuser-Busch**, Baldwinsville: $13 million. Anheuser-Busch has" in text
+    assert "(🆕 New)" not in text  # a first report has nothing to compare
     assert "- **Carvana**, Cicero: $17 to $35 an hour; 200 full-time jobs. Online used-car retailer Carvana" in text
     body = text.split("\n---\n")[0]
     assert "MICRON TECHNOLOGY" not in body and "updated 2026-11-23" not in body  # no shouting names or ISO dates
@@ -277,7 +278,7 @@ def test_line_keeps_possessive_in_the_reports_sentence():
         name_as_printed="LOCKHEED MARTIN'S",
     )  # fmt: skip
     assert line(Item(entry, "new"), (), "2026-11-23") == (
-        "- **Lockheed Martin**, Salina (new): The Navy awarded Lockheed Martin's plant in Salina a contract."
+        "- **Lockheed Martin**, Salina (🆕 New): The Navy awarded Lockheed Martin's plant in Salina a contract."
     )
 
 
@@ -344,6 +345,8 @@ def test_what_changed_names_the_change_and_skips_wording_only():
     assert updates.wording_only == ["CAFE"]
     text = "\n".join(changes_section(inp, SETTINGS, updates, set()))
     assert "## What changed since December 19, 2024" in text
+    assert "1 business is **🆕 New**, 1 is **🔄 Updated** and 2 are **➖ Off the list**." in text
+    assert "### ➖ Off the list" in text
     assert "1 more had wording changes only." in text
     assert "**Never confirmed**\n\n- **Baghdad**: last listed as opening soon, due January 30, 2024." in text
     assert "- **Nexgen**: last listed as closed. Now mentioned under **Onsemi**." in text

@@ -38,6 +38,27 @@ url = ""
 top = "*Two minutes to help: [tell us what would make this more useful to you]({url}).*"
 bottom = "What would make this more useful to you? [Tell us in one question]({url})."
 
+[about]
+# A short note under the title for new and returning readers: what this
+# is, and what each status means. {new}, {updated} and {dropped} become the
+# status names with their marks; {site_url} the website address.
+text = """\
+**How this works.** The New York State Department of Labor keeps a running list of Central New York \
+employers that are opening, growing, closing or laying people off, and updates it every so often. \
+Each issue tells you what changed since the state's last update, so you don't have to compare the lists \
+yourself. {new} means the business wasn't on the last list. {updated} means a fact changed, such as a \
+date, a job count or a project's stage; the old value is crossed out. {dropped} means the state stopped \
+listing it, which usually means it's old news, not that plans fell through. Everything else was on the \
+last list too and hasn't changed."""
+
+[status_marks]
+# Emoji shown before the words "New", "Updated" and "Off the list". The
+# words are always shown, so the status never rests on the emoji alone.
+# Leave one empty ("") to show only the word.
+new = "🆕"
+updated = "🔄"
+dropped = "➖"
+
 [brief]
 # "In 60 seconds": what changed since the last report, then the top item
 # of each section below, and the biggest change. The most bullets shown:
@@ -108,6 +129,7 @@ allowed_names = [
 
 [layout]
 # The parts of the newsletter, in order. Remove a name to leave a part out.
+#   about      how this works: what the newsletter is and what each status means
 #   brief      in 60 seconds: what changed, and the top item of each section
 #   events     job fairs, public hearings and other dated events (see [events])
 #   audience:<id>  one section below, such as "audience:hiring"
@@ -122,7 +144,7 @@ allowed_names = [
 #   glance     (optional) a few counts as bullet points
 # Charts are linked from the footer; add "charts" to put the ones chosen
 # below in the draft.
-order = ["brief", "audience:hiring", "events", "audience:cutting", "audience:building", "changes", "promises"]
+order = ["about", "brief", "audience:hiring", "events", "audience:cutting", "audience:building", "changes", "promises"]
 
 [charts]
 # Charts in the newsletter, in order. Every chart is made for every report

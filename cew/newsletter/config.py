@@ -88,6 +88,33 @@ class SurveySettings:
 
 
 @dataclass(frozen=True)
+class StatusMarks:
+    """Emoji shown before the words "New", "Updated" and "Off the list".
+
+    The words are always shown too, so the status never rests on the emoji
+    alone. Leave a mark empty to show only the word.
+
+    Attributes:
+        new: Mark for businesses not in the last report.
+        updated: Mark for businesses with a changed fact.
+        dropped: Mark for businesses the report no longer lists.
+    """
+
+    new: str = "🆕"
+    updated: str = "🔄"
+    dropped: str = "➖"
+
+    def tag(self, status: str) -> str:
+        """The mark and word for a status: "🆕 New", "🔄 Updated", "➖ Off the list"."""
+        mark, word = {
+            "new": (self.new, "New"),
+            "updated": (self.updated, "Updated"),
+            "dropped": (self.dropped, "Off the list"),
+        }[status]
+        return f"{mark} {word}".strip()
+
+
+@dataclass(frozen=True)
 class ChangeSettings:
     """The "What changed" part: updates not shown above, and items that left the report.
 
@@ -285,7 +312,7 @@ def _charts(raw: dict) -> ChartSettings:
 
 
 SECTION_NAMES = (
-    "brief", "summary", "intro", "glance", "events", "charts", "stories", "themes", "audiences", "changes",
+    "about", "brief", "summary", "intro", "glance", "events", "charts", "stories", "themes", "audiences", "changes",
     "promises", "howto",
 )  # fmt: skip
 """Parts of the newsletter, for `[layout] order`."""
@@ -315,6 +342,10 @@ class Settings:
         changes: "What changed" settings.
         survey: Reader survey link.
         brief_items: Most bullets in "In 60 seconds".
+        marks: Emoji for each status.
+        about: A short note under the title on what the newsletter is and
+            how to read the statuses; "{new}", "{updated}", "{dropped}" and
+            "{site_url}" are filled in.
         themes_enabled: Whether to include the themes section.
         themes_prompt: Themes prompt template file.
         themes_words: Themes paragraph word limit.
@@ -347,6 +378,8 @@ class Settings:
     changes: ChangeSettings
     survey: SurveySettings
     brief_items: int
+    marks: StatusMarks
+    about: str
     themes_enabled: bool
     themes_prompt: str
     themes_words: int
@@ -436,6 +469,8 @@ def load_settings(path: Path) -> Settings:
         changes=ChangeSettings(**raw.get("changes", {})),
         survey=SurveySettings(**raw.get("survey", {})),
         brief_items=raw.get("brief", {}).get("max_items", 5),
+        marks=StatusMarks(**raw.get("status_marks", {})),
+        about=raw.get("about", {}).get("text", ""),
         themes_enabled=themes.get("enabled", True),
         themes_prompt=themes.get("prompt", "prompts/themes.md"),
         themes_words=themes.get("words", 90),

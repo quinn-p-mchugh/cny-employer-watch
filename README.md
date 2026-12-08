@@ -106,18 +106,21 @@ In words:
 
 ## What the newsletter contains
 
-A scannable guide built around what changed since the last report, in this order by default; `[layout] order` in `newsletter.toml` changes it. Each business gets one line that starts with its name and town, then "(new)" or "(updated)", then what changed, then the figures a reader acts on (pay, jobs, workers affected, dollars), DOL's own first sentence, and a date or next step.
+A scannable guide built around what changed since the last report, in this order by default; `[layout] order` in `newsletter.toml` changes it. Each business gets one line that starts with its name and town, then its status, "(🆕 New)" or "(🔄 Updated)", then what changed, then the figures a reader acts on (pay, jobs, workers affected, dollars), DOL's own first sentence, and a date or next step.
 
-1. **In 60 seconds:** how many businesses are new, updated and off the list since the last report, the top hiring, layoff and project item, and the biggest change.
-2. **Hiring now:** employers the report says are hiring, recruiting or holding a job fair within the last 90 days, pay first. Then **Jobs announced, hiring later**, with construction-only jobs marked as temporary.
-3. **Job fairs and other events:** upcoming job fairs, public hearings and similar events, date first, with a link to the state's Central New York career fair directory.
-4. **Layoffs:** "Upcoming" and "Past" (90 days), with workers affected, WARN notice, reason and date, and where laid-off workers can get help.
-5. **Projects and construction:** "Approved or under construction" and "Proposed or planned", with the project's cost and its next step, such as a planning board review.
-6. **What changed since the last report:** other updates, each saying what changed, and the businesses that left the report, split into "never confirmed" (last listed as not yet done) and the rest.
-7. **Coming up:** at most five dates in the next six months.
-8. A footer with links to the searchable table, the full report and DOL's PDF, and a reader survey link when `[survey] url` is set.
+1. **How this works:** a short note for new and returning readers on where the list comes from and what New, Updated and Off the list mean (`[about]`).
+2. **In 60 seconds:** how many businesses are new, updated and off the list since the last report, then the top hiring, layoff and project item and the biggest change, each with its figures and a sentence on what it is.
+3. **Hiring now:** employers the report says are hiring, recruiting or holding a job fair within the last 90 days, pay first. Then **Jobs announced, hiring later**, with construction-only jobs marked as temporary.
+4. **Job fairs and other events:** upcoming job fairs, public hearings and similar events, date first, with a link to the state's Central New York career fair directory.
+5. **Layoffs:** "Upcoming" and "Past" (90 days), with workers affected, WARN notice, reason and date, and where laid-off workers can get help.
+6. **Projects and construction:** "Approved or under construction" and "Proposed or planned", with the project's cost and its next step, such as a planning board review.
+7. **What changed since the last report:** other updates, each saying what changed, and the businesses that left the report, split into "never confirmed" (last listed as not yet done) and the rest.
+8. **Coming up:** at most five dates in the next six months.
+9. A footer with links to the searchable table, the full report and DOL's PDF, and a reader survey link when `[survey] url` is set.
 
 **How an update is found.** The report often rewords a paragraph without changing any fact. An item counts as updated only when its stage, promised date, new jobs, workers affected, pay, largest dollar figure, WARN notice or report section changed (`cew/newsletter/changes.py`). The line then names the change, for example "Expected date moved from ~~November 2024~~ to **January 9, 2025**". The words "from" and "to" stay, so the line still reads right if the strikethrough is lost when pasted or read aloud. `redline = false` in `[changes]` turns the strikethrough off. Wording-only edits are counted and left to the full report, which marks every changed word.
+
+**Status marks.** Each status has an emoji (`[status_marks]`) and always its name too, so nobody has to know the emoji to read it. Set a mark to `""` to show only the name. Screen readers read both, for example "new button New".
 
 **Gaps in the archive.** When the previous archived report is more than 45 days older (`gap_days`), the counts say reports in between are missing, since the changes then add up several reports.
 

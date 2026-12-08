@@ -21,6 +21,7 @@ from cew.dates import split_sentences
 from cew.events import stage_label
 from cew.models import Edition, Entry
 from cew.newsletter.changes import change_text, deltas, is_pending
+from cew.newsletter.config import StatusMarks
 from cew.newsletter.select import Item, in_window, item_date, matches, named_roles, rank_value
 from cew.newsletter.writer import fill
 from cew.prose import display_name, long_date, pay_phrase, readable_text
@@ -225,7 +226,7 @@ def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str) -> lis
     return extra
 
 
-def line(item: Item, fields: tuple[str, ...], as_of: str, update: str = "") -> str:
+def line(item: Item, fields: tuple[str, ...], as_of: str, update: str = "", marks: StatusMarks | None = None) -> str:
     """One business as a Markdown list line.
 
     Args:
@@ -233,27 +234,33 @@ def line(item: Item, fields: tuple[str, ...], as_of: str, update: str = "") -> s
         fields: What to show, from the audience.
         as_of: The report's date, ISO.
         update: What changed since the last report, if anything.
+        marks: Emoji for the status; the word is always shown.
 
     Returns:
-        For example "- **Carvana**, Cicero (new): $17 to $35 an hour; 200
+        For example "- **Carvana**, Cicero (🆕 New): $17 to $35 an hour; 200
         full-time jobs. Online used-car retailer Carvana plans ...".
     """
+    e = item.entry
+    parts = [update] if update else []
+    figs = figures(e, fields)
+    if figs:
+        text = "; ".join(figs)
+        parts.append(text[:1].upper() + text[1:] + ".")
+    parts.append(short_sentence(e))
+    parts += _extras(e, fields, " ".join(parts), as_of)
+    return f"- {_head(item, marks)}: " + " ".join(parts)
+
+
+def _head(item: Item, marks: StatusMarks | None) -> str:
+    """The business, its town and its status: "**Carvana**, Cicero (🆕 New)"."""
     e = item.entry
     head = f"**{display_name(e.company)}**"
     place = where(e)
     if place:
         head += f", {place}"
     if item.status in ("new", "updated"):
-        head += f" ({item.status})"
-    parts = [update] if update else []
-    figs = figures(e, fields)
-    if figs:
-        text = "; ".join(figs)
-        parts.append(text[:1].upper() + text[1:] + ".")
-    sentence = short_sentence(e)
-    parts.append(sentence)
-    parts += _extras(e, fields, " ".join(parts), as_of)
-    return f"- {head}: " + " ".join(parts)
+        head += f" ({(marks or StatusMarks()).tag(item.status)})"
+    return head
 
 
 @dataclass(frozen=True)
@@ -358,13 +365,19 @@ def more_line(hidden: int, report_url: str) -> list[str]:
     return [f"- And {hidden} more in [the full report]({report_url})."] if hidden > 0 else []
 
 
-def brief_bullet(label: str, item: Item, fields: tuple[str, ...]) -> str:
-    """One "In 60 seconds" bullet: the label, the business and its figures."""
-    e = item.entry
-    place = f", {where(e)}" if where(e) else ""
-    figs = figures(e, fields, 1)[:2]
-    what = "; ".join(figs) if figs else (stage_label(e.stage) or "listed").lower()
-    return f"- **{label}:** {display_name(e.company)}{place}: {what}."
+BRIEF_SENTENCE_CHARS = 160
+"""The report's sentence in an "In 60 seconds" bullet is cut near this length."""
+
+
+def brief_bullet(label: str, item: Item, fields: tuple[str, ...], marks: StatusMarks, update: str = "") -> str:
+    """One "In 60 seconds" bullet: the label, the business, what changed, its figures and what it is."""
+    figs = figures(item.entry, fields, 1)[:2]
+    parts = [update] if update else []
+    if figs:
+        text = "; ".join(figs)
+        parts.append(text[:1].upper() + text[1:] + ".")
+    parts.append(short_sentence(item.entry, BRIEF_SENTENCE_CHARS))
+    return f"- **{label}:** {_head(item, marks)}: " + " ".join(parts)
 
 
 def report_gap(inp: NewsletterInput, gap_days: int) -> int:
@@ -376,18 +389,23 @@ def report_gap(inp: NewsletterInput, gap_days: int) -> int:
 
 
 def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) -> str:
-    """Counts of new, updated and dropped items since the last report, with a gap warning."""
-    c = inp.comparison
+    """Counts of new, updated and dropped businesses since the last report, with a gap warning."""
+    c, m = inp.comparison, settings.marks
     since = long_date(inp.previous.edition_date) if inp.previous else ""
+
+    def count(n: int, status: str, noun: bool = False) -> str:
+        what = (" business" if n == 1 else " businesses") if noun else ""
+        return f"{n}{what} {'is' if n == 1 else 'are'} **{m.tag(status)}**"
+
     text = (
-        f"Since the report of {since}: {len(c.added)} new, {len(updates.text)} updated, "
-        f"{len(c.removed)} off the list."
+        f"Since the state's report of {since}, {count(len(c.added), 'new', noun=True)}, "
+        f"{count(len(updates.text), 'updated')} and {count(len(c.removed), 'dropped')}."
     )
     gap = report_gap(inp, settings.changes.gap_days)
     if gap:
         text += (
-            f" Reports from the {round(gap / 30.4)} months in between are not in our archive, "
-            "so these changes add up several reports."
+            f" That report is {round(gap / 30.4)} months older than this one, and the reports in between are "
+            "not in our archive, so these numbers add up several reports' worth of changes."
         )
     return text
 
@@ -405,8 +423,7 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
     """
     bullets = []
     if not inp.comparison.baseline:
-        since = long_date(inp.previous.edition_date) if inp.previous else ""
-        bullets.append(f"- **Since {since}:** " + counts_sentence(inp, updates, settings).split(": ", 1)[1])
+        bullets.append(f"- **What changed:** {counts_sentence(inp, updates, settings)}")
     as_of = inp.edition.edition_date
     used: set[str] = set()
     for audience in settings.audiences:
@@ -416,22 +433,24 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
             label = audience.brief_label or audience.title
             top = min(choices, key=lambda i: (STATUS_RANK[i.status], -rank_value(i.entry, audience.rank_by)))
             used.add(top.entry.key)
-            bullets.append(brief_bullet(label, top, audience.fields))
-    best = _biggest_update(inp, updates)
+            bullets.append(
+                brief_bullet(label, top, audience.fields, settings.marks, updates.text.get(top.entry.key, ""))
+            )
+    best = _biggest_update(inp, updates, used)
     if best:
-        e = best
-        place = f", {where(e)}" if where(e) else ""
-        bullets.append(f"- **Biggest change:** {display_name(e.company)}{place}: {updates.text[e.key]}")
+        item = Item(best, "updated")
+        fields = ("jobs_new", "wage", "jobs_lost", "money")
+        bullets.append(brief_bullet("Biggest change", item, fields, settings.marks, updates.text[best.key]))
     if not bullets:
         return []
     return ["## In 60 seconds", "", *bullets[: settings.brief_items], ""]
 
 
-def _biggest_update(inp: NewsletterInput, updates: Updates) -> Entry | None:
-    """The update that matters most: a stage change, then a date change, then the largest business."""
+def _biggest_update(inp: NewsletterInput, updates: Updates, used: set[str]) -> Entry | None:
+    """The update that matters most, not already in a bullet: a stage change, then a date, then the largest."""
     by_key = inp.edition.by_key()
     ranked = []
-    for key in updates.text:
+    for key in (k for k in updates.text if k not in used):
         e, old = by_key[key], updates.previous[key]
         kinds = {d.field for d in deltas(old, e)}
         order = 0 if "stage" in kinds or "warn" in kinds else 1 if "date" in kinds else 2
@@ -481,9 +500,9 @@ def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, 
     by_key = inp.edition.by_key()
     rest = [k for k in updates.text if k not in listed]
     if rest or updates.wording_only:
-        lines += ["### Other updates", ""]
+        lines += [f"### {(settings.marks.updated + ' Other updates').strip()}", ""]
         fields = ("jobs_new", "wage", "jobs_lost", "money", "expected")
-        lines += [line(Item(by_key[k], "updated"), fields, as_of, updates.text[k]) for k in rest]
+        lines += [line(Item(by_key[k], "updated"), fields, as_of, updates.text[k], settings.marks) for k in rest]
         if updates.wording_only:
             lines.append(
                 f"- {len(updates.wording_only)} more had wording changes only. "
@@ -493,7 +512,7 @@ def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, 
     before = inp.previous.by_key()
     gone = [before[k] for k in inp.comparison.removed if k in before]
     if gone:
-        lines += ["### Off the list", ""]
+        lines += [f"### {settings.marks.tag('dropped')}", ""]
         if cfg.dropped_note:
             lines += [cfg.dropped_note, ""]
         for title, pending in (("Never confirmed", True), ("Happened, or old news", False)):
@@ -504,6 +523,29 @@ def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, 
                 lines += more_line(len(group) - cfg.max_dropped, inp.report_url)
                 lines.append("")
     return lines
+
+
+def about_section(inp: NewsletterInput, settings: Settings) -> list[str]:
+    """A short note under the title: what this is, and what each status means.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+
+    Returns:
+        Markdown lines, or none when `[about] text` is empty.
+    """
+    if not settings.about:
+        return []
+    m = settings.marks
+    text = fill(
+        settings.about.strip(),
+        new=f"**{m.tag('new')}**",
+        updated=f"**{m.tag('updated')}**",
+        dropped=f"**{m.tag('dropped')}**",
+        site_url=inp.site.url,
+    )
+    return [text, ""]
 
 
 def survey_line(text: str, url: str) -> list[str]:
