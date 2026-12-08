@@ -6,7 +6,7 @@ title: "Outback Steakhouse"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## What the latest report says
+## Last mentioned in the January 2025 report
 
 **Outback Steakhouse** restaurant at 3946 Route 31 in Clay (Onondaga County) closed on August 25, 2024, due to its lease expiring.
 

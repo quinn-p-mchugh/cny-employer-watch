@@ -6,7 +6,7 @@ title: "Mcgraw Box Brewing"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## What the latest report says
+## Last mentioned in the January 2025 report
 
 **Mcgraw Box Brewing** opened a craft brewery taproom at 3703 Brewerton Road in North Syracuse (Onondaga County).
 

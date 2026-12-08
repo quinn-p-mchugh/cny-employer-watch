@@ -6,7 +6,7 @@ title: "Crowne Plaza Hotel"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## What the latest report says
+## Last mentioned in the January 2025 report
 
 The **Crowne Plaza Hotel** in Syracuse (Onondaga County) has closed abruptly, displacing over 100 workers. There are plans to convert the hotel into apartments.
 
@@ -20,7 +20,7 @@ The **Crowne Plaza Hotel** in Syracuse (Onondaga County) has closed abruptly, di
 - **Stage:** Closed
 - **Workers affected:** 100
 
-## Figures in the latest report
+## Figures in the January 2025 report
 
 - **Jobs lost or affected:** over 100 workers
 

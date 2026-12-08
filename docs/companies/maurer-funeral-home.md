@@ -6,7 +6,7 @@ title: "Maurer Funeral Home"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 On August 24, 2026, **Maurer Funeral Home** closed its two locations in Onondaga County (Baldwinsville and Liverpool). The company had been in business for almost 100 years. The owner of the business is retiring and there is no one else to take over the business. The company employed eight people.
 
@@ -20,7 +20,7 @@ On August 24, 2026, **Maurer Funeral Home** closed its two locations in Onondaga
 - **Stage:** Closed
 - **Workers affected:** 8
 
-## Figures in the latest report
+## Figures in the November 2026 report
 
 - **Locations:** two locations
 - **Current jobs:** eight people

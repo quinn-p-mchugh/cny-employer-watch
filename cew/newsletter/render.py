@@ -304,7 +304,10 @@ def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str
     Returns:
         Markdown lines.
     """
-    lines = ["---", "", fill(settings.footer, site_url=inp.site.url), ""]
+    lines = ["---", ""]
+    if settings.pitch.bottom.strip():
+        lines += [settings.pitch.bottom.strip(), ""]
+    lines += [fill(settings.footer, site_url=inp.site.url), ""]
     table = f"{inp.site.url}/tables/{inp.edition.edition_id}.html"
     lines.append(
         f"You can [search every business in this report]({table}), read [the full report]({inp.report_url}) "
@@ -343,6 +346,7 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         f"*{settings.tagline} From the state's report updated {long_date(inp.edition.edition_date)}.*",
         "",
         *survey_line(settings.survey.top, settings.survey.url),
+        *([settings.pitch.top.strip(), ""] if settings.pitch.top.strip() else []),
     ]
     if not settings.survey.url:
         writer.notes.append("No survey link: set `[survey] url` in newsletter.toml to add one at the top and end.")

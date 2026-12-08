@@ -92,6 +92,21 @@ class SurveySettings:
 
 
 @dataclass(frozen=True)
+class PitchSettings:
+    """A note on who makes the newsletter and how to work with them.
+
+    Attributes:
+        top: Line under the newsletter's title; "" for none.
+        bottom: Paragraph at the end of the newsletter; "" for none.
+        site: Footer on every page of the website; "" for none.
+    """
+
+    top: str = ""
+    bottom: str = ""
+    site: str = ""
+
+
+@dataclass(frozen=True)
 class StatusMarks:
     """Emoji shown before the words "New", "Updated" and "Off the list".
 
@@ -361,6 +376,7 @@ class Settings:
         survey: Reader survey link.
         brief_items: Most bullets in "In 60 seconds".
         marks: Emoji for each status.
+        pitch: Who makes the newsletter, at its top and end and in the site footer.
         about: A short note under the title on what the newsletter is and
             how to read the statuses; "{new}", "{updated}", "{dropped}" and
             "{site_url}" are filled in.
@@ -399,6 +415,7 @@ class Settings:
     survey: SurveySettings
     brief_items: int
     marks: StatusMarks
+    pitch: PitchSettings
     about: str
     themes_enabled: bool
     themes_prompt: str
@@ -500,6 +517,7 @@ def load_settings(path: Path) -> Settings:
         survey=SurveySettings(**raw.get("survey", {})),
         brief_items=raw.get("brief", {}).get("max_items", 5),
         marks=_marks(raw.get("status_marks", {})),
+        pitch=PitchSettings(**raw.get("pitch", {})),
         about=raw.get("about", {}).get("text", ""),
         themes_enabled=themes.get("enabled", True),
         themes_prompt=themes.get("prompt", "prompts/themes.md"),

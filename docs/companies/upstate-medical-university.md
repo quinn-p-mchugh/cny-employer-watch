@@ -6,7 +6,7 @@ title: "Upstate Medical University"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 **Upstate Medical University** has broken ground on a new UPSTATE PATHOLOGY INSTITUTE at 6624 Fly Road in the town of DeWitt (Onondaga County). The new clinical pathology laboratory facility will add 25 new jobs in its first year of operation. Another 10 new jobs will be added in each of the following two years.
 
@@ -20,7 +20,7 @@ First listed on November 23, 2026. It is in the latest report.
 - **Part of the report:** Openings and expansions
 - **Stage:** Under construction
 
-## Figures in the latest report
+## Figures in the November 2026 report
 
 - **New jobs:** 25 new jobs
 - **New jobs:** another 10 new jobs

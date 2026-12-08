@@ -6,7 +6,7 @@ title: "M. Lemp Jewelers"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 **M. Lemp Jewelers** jewelry store at 300 S. Warren Street in downtown Syracuse (Onondaga County) is closing due to the retirement of its owner.
 

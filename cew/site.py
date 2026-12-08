@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -178,6 +179,88 @@ def feed_xml(site: SiteInfo, editions: list[Edition], summaries: dict[str, str],
         + "".join(items)
         + "</channel></rss>\n"
     )
+
+
+LAYOUT = """\
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+{% seo %}
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+    {% include head-custom.html %}
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      {% if site.title and site.title != page.title %}
+      <h1><a href="{{ "/" | absolute_url }}">{{ site.title }}</a></h1>
+      {% endif %}
+
+      {{ content }}
+
+      {% include pitch.html %}
+    </div>
+  </body>
+</html>
+"""
+"""The Primer theme's page layout, with the site footer from `[pitch] site` added.
+
+Written by the build so the footer appears on every Markdown page. The
+theme's GitHub "Improve this page" footer and its heading-link script
+(loaded from an outside server) are left out.
+"""
+
+LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+
+
+def markdown_links_to_html(text: str) -> str:
+    """Escape text and turn its Markdown links into HTML links.
+
+    Args:
+        text: Plain text with "[words](https://...)" links.
+
+    Returns:
+        HTML.
+
+    Examples:
+        >>> markdown_links_to_html("Hi & [book a time](https://cal.com/x).")
+        'Hi &amp; <a href="https://cal.com/x">book a time</a>.'
+    """
+    escaped = html.escape(text, quote=False)
+    return LINK.sub(lambda m: f'<a href="{html.escape(m.group(2))}">{m.group(1)}</a>', escaped)
+
+
+def footer_html(text: str) -> str:
+    """The site footer as HTML, or "" when there is no text.
+
+    Args:
+        text: The `[pitch] site` text, with Markdown links.
+
+    Returns:
+        A `<footer>` element.
+    """
+    if not text.strip():
+        return ""
+    return (
+        '<footer class="site-pitch" style="border-top:1px solid #d0d7de;margin-top:3em;padding-top:1em;'
+        f'font-size:0.9em;color:#57606a"><p>{markdown_links_to_html(text.strip())}</p></footer>'
+    )
+
+
+def write_layout(docs: Path, pitch: str) -> None:
+    """Write the page layout and its footer include.
+
+    Args:
+        docs: The `docs/` folder.
+        pitch: The `[pitch] site` text.
+    """
+    (docs / "_layouts").mkdir(parents=True, exist_ok=True)
+    (docs / "_includes").mkdir(parents=True, exist_ok=True)
+    (docs / "_layouts" / "default.html").write_text(LAYOUT, encoding="utf-8")
+    (docs / "_includes" / "pitch.html").write_text(footer_html(pitch) + "\n", encoding="utf-8")
 
 
 def write_site(

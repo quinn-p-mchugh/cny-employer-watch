@@ -6,7 +6,7 @@ title: "D. Parker Steak & Seafood"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## What the latest report says
+## Last mentioned in the January 2025 report
 
 **D. Parker Steak & Seafood** restaurant will open by the end of 2024 on the first floor of the City Center building at the corner of Jefferson and Clinton streets in downtown Syracuse (Onondaga County).
 

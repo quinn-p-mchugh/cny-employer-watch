@@ -6,7 +6,7 @@ title: "Amazon"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 **Amazon** is proposing to build another warehouse in Onondaga County at 7526 and 7546 Morgan Road in Clay. It would be about 234,000 square feet. The company would use the new building to ship household goods items using independently contracted delivery vans instead of Amazon trucks. The town of Clay planning board is currently reviewing the application.
 
@@ -20,7 +20,7 @@ First listed on November 23, 2026. It is in the latest report.
 - **Part of the report:** Openings and expansions
 - **Stage:** Proposed
 
-## Figures in the latest report
+## Figures in the November 2026 report
 
 - **Building size:** about 234,000 square feet
 

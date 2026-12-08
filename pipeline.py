@@ -41,7 +41,7 @@ from cew.newsletter.config import Settings, load_settings
 from cew.newsletter.render import NewsletterInput, chart_gallery, render_newsletter, write_newsletter
 from cew.parse import NotTheReportError, parse_pdf
 from cew.report import ReportContext, render_report
-from cew.site import SiteInfo, write_site
+from cew.site import SiteInfo, footer_html, write_layout, write_site
 from cew.stats import one_line_summary
 from cew.table import table_link, write_table
 
@@ -319,10 +319,11 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
     extras = {}
     for i, ed in enumerate(editions):
         ctx = chart_context(editions[: i + 1], settings, slugs.get(ed.edition_id))
-        write_table(paths.root / "docs", ed, ctx.comparison, ctx.profiles)
+        write_table(paths.root / "docs", ed, ctx.comparison, ctx.profiles, footer_html(settings.pitch.site))
         charts = write_charts(paths.charts / ed.edition_id, ctx)
         extras[ed.edition_id] = table_link(ed.edition_id) + site_markdown(charts, ed.edition_id)
     write_site(paths.root, site, editions, reports, summaries, extras)
+    write_layout(paths.root / "docs", settings.pitch.site)
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
 
 

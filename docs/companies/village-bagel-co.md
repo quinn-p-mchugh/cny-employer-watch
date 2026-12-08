@@ -6,7 +6,7 @@ title: "Village Bagel Co."
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 Bagel shop **Village Bagel Co.** will open at 24 E. Genesee Street in Baldwinsville (Onondaga County) in spring 2027.
 

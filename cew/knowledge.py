@@ -179,7 +179,7 @@ def _entry_link(link: Link, appearance: Appearance) -> str:
 
 
 def latest_change(track: Track, latest_edition: str, link: Link) -> list[str]:
-    """What changed in the latest report, for a company listed before with different wording.
+    """What changed in a company's last report, compared with the report that listed it before.
 
     The facts that changed come first, in plain words ("Stage changed from
     planned to opened"); then the paragraph word by word, removed words
@@ -191,10 +191,11 @@ def latest_change(track: Track, latest_edition: str, link: Link) -> list[str]:
         link: Address of each edition's page.
 
     Returns:
-        Markdown lines, or none when the company is not in the latest report,
-        is new in it, or its text is unchanged.
+        Markdown lines, or none when the company was listed only once or its
+        text did not change. Companies no longer listed get it too: it shows
+        their last update before they dropped off.
     """
-    if len(track.appearances) < 2 or track.last_seen != latest_edition:
+    if len(track.appearances) < 2:
         return []
     before, now = track.appearances[-2], track.appearances[-1]
     if same_text(before.entry.text, now.entry.text):
@@ -202,7 +203,7 @@ def latest_change(track: Track, latest_edition: str, link: Link) -> list[str]:
     url = _entry_link(link, before)
     since = edition_heading(before.edition)
     since = "t" + since[1:]
-    lines = ["## What changed in the latest report", ""]
+    lines = ["## What changed since the last report", ""]
     lines += [f"Compared with [{since}]({url}):" if url else f"Compared with {since}:", ""]
     facts = change_text(before.entry, now.entry)
     if facts:
@@ -306,7 +307,14 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
     ]
     lines = [f"# {title or display_name(e.company)}", "", _status(track, latest_edition), ""]
     lines += latest_change(track, latest_edition, link)
-    lines += ["## What the latest report says", "", bold_name(readable_text(e.text, e), e), ""]
+    last = track.appearances[-1].edition
+    newest = " (latest report)" if track.last_seen == latest_edition else ""
+    lines += [
+        f"## Last mentioned in the {last.edition_month} report{newest}",
+        "",
+        bold_name(readable_text(e.text, e), e),
+        "",
+    ]
     url = _entry_link(link, track.appearances[-1])
     if url:
         heading = edition_heading(track.appearances[-1].edition)
@@ -314,7 +322,7 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
     lines += ["## Key facts", "", *[f"- **{name}:** {value}" for name, value in details if value], ""]
     facts = _fact_lines(e)
     if facts:
-        lines += ["## Figures in the latest report", "", *facts, ""]
+        lines += [f"## Figures in the {last.edition_month} report", "", *facts, ""]
     if len(track.appearances) > 1:
         lines += ["## History", "", *_timeline(track, link)]
     else:

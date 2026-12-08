@@ -6,7 +6,7 @@ title: "Gradiant Corp."
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 **Gradiant Corp.** has opened a new office in downtown Syracuse (Onondaga County) at 250 S. Clinton Street. The company deploys machines, such as an advanced membrane system, to purify and recycle water for semiconductor fabs and data centers. The company will have 75 employees in Syracuse by spring 2027. Positions at the company include technical sales, engineers and operations staff.
 
@@ -21,7 +21,7 @@ First listed on November 23, 2026. It is in the latest report.
 - **Stage:** Opened
 - **Expected:** spring 2027
 
-## Figures in the latest report
+## Figures in the November 2026 report
 
 - **New jobs:** 75 employees
 

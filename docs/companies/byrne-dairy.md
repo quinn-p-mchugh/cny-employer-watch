@@ -6,7 +6,7 @@ title: "Byrne Dairy"
 
 Listed in 2 reports since January 22, 2025. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 **Byrne Dairy** is planning a $120 million expansion at its plant in Cortlandville (Cortland County). The expansion would be done in phases over several months. The company wants to add more than 252,000 feet to its facility and the expansion could add 224 new jobs to the plant. The company's plans have been submitted to the Cortlandville Planning Board.
 
@@ -19,7 +19,7 @@ Listed in 2 reports since January 22, 2025. It is in the latest report.
 - **Part of the report:** Openings and expansions
 - **Stage:** Planned
 
-## Figures in the latest report
+## Figures in the November 2026 report
 
 - **Money:** $120 million
 - **Size or length:** more than 252,000 feet

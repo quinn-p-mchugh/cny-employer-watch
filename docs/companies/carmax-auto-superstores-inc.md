@@ -6,7 +6,7 @@ title: "CarMax Auto Superstores Inc."
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 National used-car retailer **CarMax Auto Superstores Inc.** plans to open a location at 7687-7785 Frontage Road in Cicero (Onondaga County).
 

@@ -6,7 +6,7 @@ title: "Athleta"
 
 First listed on December 19, 2024. It is not in the latest report; it was last listed on December 19, 2024.
 
-## What the latest report says
+## Last mentioned in the December 2024 report
 
 **Athleta**, a national fitness clothing chain, opened a new store in the Towne Center at Fayetteville (Onondaga County).
 

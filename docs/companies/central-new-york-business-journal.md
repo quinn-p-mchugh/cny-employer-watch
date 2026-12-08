@@ -6,7 +6,7 @@ title: "Central New York Business Journal"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 The **Central New York Business Journal** ceased its business news operations with its final weekly January 26, 2026, issue. The business employed around 12 workers.
 
@@ -19,7 +19,7 @@ The **Central New York Business Journal** ceased its business news operations wi
 - **Stage:** Closed
 - **Workers affected:** 12
 
-## Figures in the latest report
+## Figures in the November 2026 report
 
 - **Current jobs:** around 12 workers
 

@@ -6,7 +6,7 @@ title: "Our Family to Yours"
 
 First listed on December 19, 2024. It is not in the latest report; it was last listed on December 19, 2024.
 
-## What the latest report says
+## Last mentioned in the December 2024 report
 
 The family-run breakfast place **Our Family to Yours** CAFÉ at 219 County Route 57 in Phoenix (Oswego County) closed on January 27, 2024.
 

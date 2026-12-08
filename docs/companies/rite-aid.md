@@ -6,7 +6,7 @@ title: "Rite Aid, Liverpool"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## What the latest report says
+## Last mentioned in the January 2025 report
 
 **Rite Aid** will close its Liverpool (Onondaga County) distribution center by July 2025 and move its operations to Perryman, Maryland to increase efficiency. The distribution center is located at 7245 Henry Clay Blvd.
 

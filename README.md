@@ -210,7 +210,7 @@ Substack may not carry images over when you paste. If a chart is missing, drag i
 
 **Searchable table.** Each edition gets `docs/tables/<edition>.html`: every entry, searchable and filterable by type, industry, county, town, stage, reason given, "since last edition" and "pay stated", and sortable by employer, type, stage, industry, jobs or date. Filters and sort order are kept in the link (for example `?category=Manufacturing&kind=Opening&sort=jobs-desc`), so a filtered view can be shared or bookmarked. Employer names link to their profiles. It works with a keyboard and screen reader and needs no outside scripts. The newsletter footer links to it.
 
-**Company profiles.** `docs/companies/<company>.html` shows each employer's details, figures and history across editions; `docs/companies/` lists them all. When the latest report changed a business's entry, the page opens with "What changed in the latest report": the facts that changed in plain words, then the paragraph word by word. Each history heading and "See it in the ... report" links to the business's own line in that report.
+**Company profiles.** `docs/companies/<company>.html` shows each employer's details, figures and history across editions; `docs/companies/` lists them all. When a business's entry changed in the last report that listed it, the page opens with "What changed since the last report": the facts that changed in plain words, then the paragraph word by word. Then comes "Last mentioned in the November 2026 report (latest report)", or the month it was last listed, with the full paragraph. Each history heading and "See it in the ... report" links to the business's own line in that report.
 
 **Report pages.** Each edition's page ends with "Every item in this report", every entry as it reads now, each with an anchor (`#entry-<key>`) that profiles link to.
 
@@ -220,7 +220,7 @@ Everything below is plain text. Edit it on GitHub and the next run uses it.
 
 | File | Controls |
 |---|---|
-| `newsletter.toml` | Name, tagline, footer, survey link, counties, items per section, subsections, which parts and charts appear and in what order, what each line shows, strikethrough for changes, AI settings, tone, banned phrases, allowed names |
+| `newsletter.toml` | Name, tagline, footer, the note on who makes it (`[pitch]`, also the site footer), survey link, counties, items per section, subsections, which parts and charts appear and in what order, what each line shows, strikethrough for changes, AI settings, tone, banned phrases, allowed names |
 | `prompts/*.md` | What the AI is asked to write. `system.md` holds the rules for every paragraph. |
 | `config/facts.toml` | Which nouns and verbs make a number a jobs figure, money, pay, square feet and so on |
 | `config/categories.toml` | Industry categories and their keywords |

@@ -6,7 +6,7 @@ title: "Burlington Stores Inc."
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 Discount retailer **Burlington Stores Inc.** plans to open a new location in the TL shopping plaza at 5671 Circle Drive East in Cicero (Onondaga County) on September 18, 2026.
 

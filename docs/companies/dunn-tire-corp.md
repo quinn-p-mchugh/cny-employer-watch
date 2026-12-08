@@ -6,7 +6,7 @@ title: "Dunn Tire Corp."
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## What the latest report says
+## Last mentioned in the January 2025 report
 
 It was reported on January 28, 2022, that **Dunn Tire Corp.** is planning to build a $5.9 million tire warehouse in Hancock Airpark in Cicero (Onondaga County). It will replace a smaller distribution facility on Steelway Boulevard in Clay (Onondaga County). The new facility will employ 50 people, which is 11 more than the current facility. The facility will distribute tires to car dealers, service stations and other customers. The Onondaga County Industrial Development Agency has approved $572,325 in tax breaks for the new warehouse.
 
@@ -19,7 +19,7 @@ It was reported on January 28, 2022, that **Dunn Tire Corp.** is planning to bui
 - **Part of the report:** Openings and expansions
 - **Stage:** Planned
 
-## Figures in the latest report
+## Figures in the January 2025 report
 
 - **Money:** $5.9 million
 - **New jobs:** 50 people

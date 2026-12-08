@@ -6,7 +6,7 @@ title: "PPC Broadband"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## What the latest report says
+## Last mentioned in the January 2025 report
 
 **PPC Broadband** at 6176 E. Molloy Road in DeWitt (Onondaga County) is adding 200 jobs by the end of 2024 as the company grows and brings back manufacturing jobs from overseas. The company makes components for broadband connections. Employment at the company stood at 350 in 2021 and will reach 550 by the end of 2024.
 
@@ -20,7 +20,7 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 - **Part of the report:** Openings and expansions
 - **Expected:** by the end of 2024
 
-## Figures in the latest report
+## Figures in the January 2025 report
 
 - **New jobs:** 200 jobs
 

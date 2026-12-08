@@ -6,7 +6,7 @@ title: "Cayuga Home for Children"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 According to a WARN notice filed with the state, **Cayuga Home for Children** will lay off 14 employees on June 30, 2026. The layoff is due to contract loss/termination and economic funding loss. The social services organization is located at 101 Hamilton Avenue in Auburn (Cayuga County) and employs a total of 106 people.
 
@@ -24,7 +24,7 @@ According to a WARN notice filed with the state, **Cayuga Home for Children** wi
 - **Expected:** June 30, 2026
 - **WARN notice filed:** yes
 
-## Figures in the latest report
+## Figures in the November 2026 report
 
 - **Jobs lost or affected:** 14 employees
 - **Current jobs:** 106 people

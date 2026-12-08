@@ -6,13 +6,13 @@ title: "Ispice"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
-## What changed in the latest report
+## What changed since the last report
 
 Compared with [the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-ispice):
 
 - **Word by word** (removed words struck through, added words in bold): At least 350 new jobs will … in processing, supplying, and importing spices, ~~will move~~ **moves** into the former Voyant manufacturing facility.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 At least 350 new jobs will be coming to the City of Cortland (Cortland County) over the next five years as **Ispice**, a leading company in processing, supplying, and importing spices, moves into the former Voyant manufacturing facility.
 
@@ -25,7 +25,7 @@ At least 350 new jobs will be coming to the City of Cortland (Cortland County) o
 - **Part of the report:** Openings and expansions
 - **Stage:** Opening soon
 
-## Figures in the latest report
+## Figures in the November 2026 report
 
 - **New jobs:** at least 350 new jobs
 

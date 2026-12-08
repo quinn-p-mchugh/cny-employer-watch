@@ -6,7 +6,7 @@ title: "The Mizpah"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 **The Mizpah** wine bar and event space opened in downtown Syracuse (Onondaga County) in mid-July 2026. It opened in the old Mizpah Tower building in Columbus Circle.
 

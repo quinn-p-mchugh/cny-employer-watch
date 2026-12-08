@@ -6,7 +6,7 @@ title: "Steigs Grillhouse"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 **Steigs Grillhouse** restaurant opened on August 12, 2026, at 228 E. Seneca Street in the village of Manlius (Onondaga County). It features steaks, burgers, cheesesteaks, bratwursts and more.
 

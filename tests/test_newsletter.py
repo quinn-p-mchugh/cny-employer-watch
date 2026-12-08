@@ -421,3 +421,22 @@ def test_limits_apply_per_status_and_finished_projects_stay_in_their_section():
         ("Approved or under construction", ["DONE"], 0),
         ("Proposed or planned (watch for hearings)", ["N1", "U1", "L1"], 2),
     ]
+
+
+def test_pitch_at_top_and_end(nov2026, monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
+    top, end = text.split("\n---\n")
+    assert "[Book a time to chat](https://cal.com/quinnm)" in top[: top.index("## In 60 seconds")]
+    assert end.lstrip().startswith("**About this newsletter.**")
+
+
+def test_site_footer_on_every_page(tmp_path):
+    from cew.site import write_layout
+
+    write_layout(tmp_path, "Made by Q & co. [Book a time](https://cal.com/quinnm).")
+    assert "{% include pitch.html %}" in (tmp_path / "_layouts" / "default.html").read_text()
+    footer = (tmp_path / "_includes" / "pitch.html").read_text()
+    assert "Made by Q &amp; co. <a href=\"https://cal.com/quinnm\">Book a time</a>." in footer
+    write_layout(tmp_path, "")
+    assert (tmp_path / "_includes" / "pitch.html").read_text() == "\n"

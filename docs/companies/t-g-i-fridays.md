@@ -6,7 +6,7 @@ title: "T.G.I. Fridays"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## What the latest report says
+## Last mentioned in the January 2025 report
 
 **T.G.I. Fridays** restaurant at Destiny USA mall in Syracuse (Onondaga County) closed abruptly on October 24, 2024.
 

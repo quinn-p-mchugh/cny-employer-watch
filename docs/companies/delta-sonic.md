@@ -6,7 +6,7 @@ title: "Delta Sonic"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 **Delta Sonic** has proposed building a large car wash, gas station and convenience store at 3809 Route 31 in Clay (Onondaga County).
 

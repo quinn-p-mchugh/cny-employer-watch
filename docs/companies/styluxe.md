@@ -6,7 +6,7 @@ title: "Styluxe"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 **Styluxe**, a women's clothing store selling second-hand designer clothing and shoes, is closing its store at Destiny USA mall in Syracuse (Onondaga County).
 

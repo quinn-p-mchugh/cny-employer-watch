@@ -6,7 +6,7 @@ title: "Popeyes"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 Developer Liberty Restaurants wants to build a **Popeyes** restaurant on Grant Avenue in Auburn (Cayuga County).
 

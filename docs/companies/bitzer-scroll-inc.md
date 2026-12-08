@@ -6,7 +6,7 @@ title: "Bitzer Scroll Inc."
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## What the latest report says
+## Last mentioned in the January 2025 report
 
 **Bitzer Scroll Inc.** is getting a $5 million federal grant to increase its production of electric heat pump components at its factory in DeWitt (Onondaga County). The expansion is expected to create 20 new jobs. The company currently employs 150 people at its factory.
 
@@ -19,7 +19,7 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 - **Part of the report:** Openings and expansions
 - **Stage:** Funding or contract
 
-## Figures in the latest report
+## Figures in the January 2025 report
 
 - **Money:** $5 million
 - **New jobs:** 20 new jobs

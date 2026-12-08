@@ -6,7 +6,7 @@ title: "Onondaga Hotel"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 A new 240-room **Onondaga Hotel** is being planned at the corner of East Fayette Street and South Warren Street in downtown Syracuse (Onondaga County). Sun Development and Management Companies would build the new hotel. Sun is one of the largest Hilton hotel developers in the nation. The project would result in 330 construction jobs and 52 permanent jobs.
 
@@ -19,7 +19,7 @@ A new 240-room **Onondaga Hotel** is being planned at the corner of East Fayette
 - **Part of the report:** Openings and expansions
 - **Stage:** Planned
 
-## Figures in the latest report
+## Figures in the November 2026 report
 
 - **Rooms:** 240-room
 - **Locations:** one

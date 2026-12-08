@@ -6,7 +6,7 @@ title: "Drakos Urgent Care"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## What the latest report says
+## Last mentioned in the January 2025 report
 
 A **Drakos Urgent Care** medical facility opened in February 2024 at 5586 Legionnaire Drive in Cicero (Onondaga County). The facility employs up to 10 new workers, including medical providers, nurses, and support staff. Drakos Urgent Care will also open a new location in fall 2024 in Camillus Commons (Onondaga County). The company is looking to hire dozens of new medical professionals for the site including physicians and patient care technicians.
 
@@ -21,7 +21,7 @@ A **Drakos Urgent Care** medical facility opened in February 2024 at 5586 Legion
 - **Stage:** Opened
 - **Expected:** fall 2024
 
-## Figures in the latest report
+## Figures in the January 2025 report
 
 - **New jobs:** up to 10 new workers
 - **New jobs:** dozens of new medical professionals

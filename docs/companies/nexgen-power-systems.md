@@ -6,7 +6,7 @@ title: "Nexgen Power Systems"
 
 First listed on December 19, 2024. It is not in the latest report; it was last listed on December 19, 2024.
 
-## What the latest report says
+## Last mentioned in the December 2024 report
 
 **Nexgen Power Systems** in the Collamer Crossing Business Park in DeWitt (Onondaga County) closed in mid-December 2023. The startup technology company closed since it was not able to obtain new venture financing. It specialized in research and development and the production of semiconductors for power systems.
 

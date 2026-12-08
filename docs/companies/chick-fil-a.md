@@ -6,14 +6,14 @@ title: "Chick-fil-A"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
-## What changed in the latest report
+## What changed since the last report
 
 Compared with [the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-chick-fil-a):
 
 - **Facts:** Stage changed from ~~approved~~ to **proposed**.
 - **Word by word** (removed words struck through, added words in bold): A Chick-fil-A ~~drive-thru~~ restaurant ~~has been approved by the town of DeWitt planning board. It will be located at the corner of Erie Boulevard East and Bridge~~ **location is being proposed on West Genesee** Street in ~~DeWitt~~ **Fairmount in the Camillus Commons Plaza** (Onondaga County). ~~It is now under construction.~~
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 A **Chick-fil-A** restaurant location is being proposed on West Genesee Street in Fairmount in the Camillus Commons Plaza (Onondaga County).
 

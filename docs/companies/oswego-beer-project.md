@@ -6,7 +6,7 @@ title: "Oswego Beer Project"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 Developer Strategic Domains LLC plans to open a craft brewery called **Oswego Beer Project** at 246 W. Seneca Street in the City of Oswego (Oswego County). Empire State Development has awarded the project $500,000 in state grants and tax credits.
 
@@ -20,7 +20,7 @@ Developer Strategic Domains LLC plans to open a craft brewery called **Oswego Be
 - **Part of the report:** Openings and expansions
 - **Stage:** Opening soon
 
-## Figures in the latest report
+## Figures in the November 2026 report
 
 - **Money:** $500,000
 

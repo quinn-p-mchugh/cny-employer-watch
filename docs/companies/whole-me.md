@@ -6,7 +6,7 @@ title: "Whole Me"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## What the latest report says
+## Last mentioned in the January 2025 report
 
 In March 2024, **Whole Me** opened a preschool for deaf and hard-of-hearing children at 990 James Street in Syracuse (Onondaga County). Whole Me is a local non-profit organization that supports the deaf and hard-of-hearing community.
 

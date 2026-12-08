@@ -6,7 +6,7 @@ title: "Inn Between Restaurant"
 
 First listed on January 22, 2025. It is not in the latest report; it was last listed on January 22, 2025.
 
-## What the latest report says
+## Last mentioned in the January 2025 report
 
 The **Inn Between Restaurant** at 2290 W. Genesee Turnpike (Route 5) in Camillus (Onondaga County) closed on January 18, 2025.
 

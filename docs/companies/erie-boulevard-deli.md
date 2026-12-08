@@ -6,7 +6,7 @@ title: "Erie Boulevard Deli"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 **Erie Boulevard Deli** is being proposed at 3350 Erie Boulevard East in DeWitt (Onondaga County). The town of DeWitt Planning Board is now reviewing the site plan for the proposed take-out deli and small grocery and convenience store. After the project secures approvals, it plans to open before summer 2026.
 

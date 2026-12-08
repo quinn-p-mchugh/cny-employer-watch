@@ -326,7 +326,11 @@ def table_link(edition_id: str) -> str:
 
 
 def write_table(
-    docs: Path, edition: Edition, comparison: Comparison | None = None, profiles: dict[str, str] | None = None
+    docs: Path,
+    edition: Edition,
+    comparison: Comparison | None = None,
+    profiles: dict[str, str] | None = None,
+    footer: str = "",
 ) -> Path:
     """Write an edition's table page.
 
@@ -335,6 +339,7 @@ def write_table(
         edition: The edition.
         comparison: Its comparison with the previous edition, for the status filter.
         profiles: Entry key to company profile slug.
+        footer: HTML added at the end of the page, such as the site footer.
 
     Returns:
         The page's path.
@@ -343,5 +348,7 @@ def write_table(
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{edition.edition_id}.html"
     page = table_page(edition, f"../editions/{edition.edition_id}.html", comparison, profiles)
+    if footer:
+        page = page.replace("</main>", f"{footer}\n</main>", 1)
     path.write_text(page, encoding="utf-8")
     return path

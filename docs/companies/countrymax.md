@@ -6,7 +6,7 @@ title: "CountryMax"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## What the latest report says
+## Last mentioned in the November 2026 report (latest report)
 
 **CountryMax** is closing its store at 5808 Crabtree Lane in Cicero (Onondaga County) on September 30, 2026. The store sells pet supplies, bird feed and lawn and garden products. All employees of the store have been offered jobs at other locations of the business. The closing is due to challenges the location is experiencing regarding customer access, parking and product deliveries.
 

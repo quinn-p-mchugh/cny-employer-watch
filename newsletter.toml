@@ -42,6 +42,20 @@ url = ""
 top = "*Two minutes to help: [tell us what would make this more useful to you]({url}).*"
 bottom = "What would make this more useful to you? [Tell us in one question]({url})."
 
+[pitch]
+# Who makes this, and how to work with them. top goes under the newsletter's
+# title, bottom at its end, site in the footer of every website page.
+# Markdown links work in all three. Leave one empty ("") to leave it out.
+top = "*CNY Employer Watch is free, built and maintained by Quinn McHugh, a Syracuse operations consultant for manufacturers and nonprofits. [Book a time to chat](https://cal.com/quinnm).*"
+bottom = """\
+**About this newsletter.** CNY Employer Watch is built and maintained for free by Quinn McHugh, an \
+operations consultant in Syracuse. Quinn works with manufacturers and mission-driven organizations to \
+find bottlenecks, connect disconnected systems and automate routine work, so a team that is hiring, \
+growing or doing more with fewer people can keep up. If that sounds like your shop or organization, or \
+a client you recruit for, [book a time to chat](https://cal.com/quinnm) or \
+[see how Quinn works](https://quinnmakesmaps.com)."""
+site = "CNY Employer Watch is built and maintained for free by Quinn McHugh, a Syracuse operations consultant for manufacturers and mission-driven organizations. [Book a time to chat](https://cal.com/quinnm) or visit [quinnmakesmaps.com](https://quinnmakesmaps.com)."
+
 [about]
 # A short note under the title for new and returning readers: what this
 # is, and what each status means. {new}, {updated} and {dropped} become the
