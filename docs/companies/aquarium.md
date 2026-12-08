@@ -6,18 +6,18 @@ title: "Aquarium"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
+## Last mentioned in the November 2026 report (latest report)
+
+Onondaga County Executive Ryan McMahon proposed building an $85 million **Aquarium** at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Work on the foundation began in May 2024 and the aquarium is slated to open in fall 2026. The 80,000-square-foot aquarium will create hundreds of construction jobs and permanent jobs. ZoOceanarium is the company that will run the aquarium for the county.
+
+[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-aquarium).
+
 ## What changed since the last report
 
 Compared with [the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-aquarium):
 
 - **Facts:** Expected date moved from ~~summer 2026~~ to **fall 2026**.
 - **Word by word** (removed words struck through, added words in bold): Onondaga County Executive Ryan McMahon ~~has~~ proposed building an $85 million Aquarium … was approved by the county legislature. ~~Preparation work on the land has started.~~ Work on the foundation began in May 2024 and the aquarium is slated to open in ~~summer~~ **fall** 2026. The 80,000-square-foot aquarium ~~would~~ **will** create hundreds of construction jobs and permanent jobs. **ZoOceanarium is the company that will run the aquarium for the county.**
-
-## Last mentioned in the November 2026 report (latest report)
-
-Onondaga County Executive Ryan McMahon proposed building an $85 million **Aquarium** at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Work on the foundation began in May 2024 and the aquarium is slated to open in fall 2026. The 80,000-square-foot aquarium will create hundreds of construction jobs and permanent jobs. ZoOceanarium is the company that will run the aquarium for the county.
-
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-aquarium).
 
 ## Key facts
 

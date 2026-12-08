@@ -6,17 +6,17 @@ title: "Hart-Lyman Cos."
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
-## What changed since the last report
-
-Compared with [the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-hart-lyman-cos):
-
-- **Word by word** (removed words struck through, added words in bold): Central New York developer Hart-Lyman Cos. … and hotels, high-end shops, and restaurants. ~~The developer is also partnering with real estate company Conifer Realty on the project.~~
-
 ## Last mentioned in the November 2026 report (latest report)
 
 Central New York developer **Hart-Lyman Cos.** signed a contract to purchase the troubled Great Northern Mall in Clay (Onondaga County) and the deal to purchase the mall was completed at the end of July 2023. The developer wants to transform the mall into a "town center" with luxury apartments and townhomes, offices, a movie theater and hotels, high-end shops, and restaurants.
 
 [See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-hart-lyman-cos).
+
+## What changed since the last report
+
+Compared with [the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-hart-lyman-cos):
+
+- **Word by word** (removed words struck through, added words in bold): Central New York developer Hart-Lyman Cos. … and hotels, high-end shops, and restaurants. ~~The developer is also partnering with real estate company Conifer Realty on the project.~~
 
 ## Key facts
 

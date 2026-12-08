@@ -306,7 +306,6 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
         ("WARN notice filed", "yes" if e.warn_notice else ""),
     ]
     lines = [f"# {title or display_name(e.company)}", "", _status(track, latest_edition), ""]
-    lines += latest_change(track, latest_edition, link)
     last = track.appearances[-1].edition
     newest = " (latest report)" if track.last_seen == latest_edition else ""
     lines += [
@@ -319,6 +318,7 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
     if url:
         heading = edition_heading(track.appearances[-1].edition)
         lines += [f"[See it in t{heading[1:]}]({url}).", ""]
+    lines += latest_change(track, latest_edition, link)
     lines += ["## Key facts", "", *[f"- **{name}:** {value}" for name, value in details if value], ""]
     facts = _fact_lines(e)
     if facts:

@@ -427,7 +427,7 @@ def test_pitch_at_top_and_end(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     top, end = text.split("\n---\n")
-    assert "[Book a time to chat](https://cal.com/quinnm)" in top[: top.index("## In 60 seconds")]
+    assert "[book a free 15-minute chat](https://cal.com/quinnm)" in top[: top.index("## In 60 seconds")]
     assert end.lstrip().startswith("**About this newsletter.**")
 
 
@@ -437,6 +437,6 @@ def test_site_footer_on_every_page(tmp_path):
     write_layout(tmp_path, "Made by Q & co. [Book a time](https://cal.com/quinnm).")
     assert "{% include pitch.html %}" in (tmp_path / "_layouts" / "default.html").read_text()
     footer = (tmp_path / "_includes" / "pitch.html").read_text()
-    assert "Made by Q &amp; co. <a href=\"https://cal.com/quinnm\">Book a time</a>." in footer
+    assert 'Made by Q &amp; co. <a href="https://cal.com/quinnm">Book a time</a>.' in footer
     write_layout(tmp_path, "")
     assert (tmp_path / "_includes" / "pitch.html").read_text() == "\n"

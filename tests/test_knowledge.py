@@ -97,11 +97,9 @@ def test_profile_shows_what_changed_in_the_latest_report():
     editions[1].entries[0].expected_when = "April 2027"
     (track,) = track_companies(editions)
     page = company_profile(track, "2026-12-17", lambda ed: f"../editions/{ed.edition_id}.html")
-    change = page[
-        page.index("## What changed since the last report") : page.index(
-            "## Last mentioned in the Test 2026 report (latest report)"
-        )
-    ]
+    text_at = page.index("## Last mentioned in the Test 2026 report (latest report)")
+    change = page[page.index("## What changed since the last report") : page.index("## Key facts")]
+    assert text_at < page.index("## What changed since the last report")  # current text first
     assert "Compared with [the Test 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-acme):" in change
     assert "- **Facts:** Expected date moved from ~~March 2027~~ to **April 2027**." in change
     assert "~~March~~ **April**" in change
