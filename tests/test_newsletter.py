@@ -350,3 +350,40 @@ def test_what_changed_names_the_change_and_skips_wording_only():
     assert "1 more had wording changes only." in text
     assert "**Never confirmed**\n\n- **Baghdad**: last listed as opening soon, due January 30, 2024." in text
     assert "- **Nexgen**: last listed as closed. Now mentioned under **Onsemi**." in text
+
+
+@pytest.mark.parametrize(
+    ("style", "expected"),
+    [
+        (
+            "labels",
+            [
+                "**🆕 New**", "", "- **A**, Clay: A opened.", "", "**🔄 Updated**", "",
+                "- **B**: Now open. B opened.", "", "**Still listed, no change:** C (Salina).",
+            ],
+        ),
+        (
+            "bullets",
+            [
+                "- **🆕 New**", "  - **A**, Clay: A opened.", "- **🔄 Updated**", "  - **B**: Now open. B opened.",
+                "- **Still listed, no change:** C (Salina).",
+            ],
+        ),
+    ],
+)  # fmt: skip
+def test_status_lines_put_changes_first_and_shorten_the_rest(style, expected):
+    from conftest import make_entry
+
+    from cew.newsletter.config import StatusMarks
+    from cew.newsletter.digest import Updates, status_lines
+    from cew.newsletter.select import Item
+
+    items = [
+        Item(make_entry("C", "C is open.", town="Salina"), "listed"),
+        Item(make_entry("A", "A opened.", town="Clay"), "new"),
+        Item(make_entry("B", "B opened."), "updated"),
+    ]
+    updates = Updates(text={"B": "Now open."})
+    marks = StatusMarks(style=style)
+    assert status_lines(items, (), "2026-11-23", updates, marks, compare=True) == expected
+    assert status_lines(items, (), "2026-11-23", updates, marks, compare=False)[0] == "- **C**, Salina: C is open."

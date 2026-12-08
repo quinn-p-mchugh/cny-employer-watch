@@ -106,7 +106,7 @@ In words:
 
 ## What the newsletter contains
 
-A scannable guide built around what changed since the last report, in this order by default; `[layout] order` in `newsletter.toml` changes it. Each business gets one line that starts with its name and town, then its status, "(🆕 New)" or "(🔄 Updated)", then what changed, then the figures a reader acts on (pay, jobs, workers affected, dollars), DOL's own first sentence, and a date or next step.
+A scannable guide built around what changed since the last report, in this order by default; `[layout] order` in `newsletter.toml` changes it. Each business gets one line that starts with its name and town, then what changed, then the figures a reader acts on (pay, jobs, workers affected, dollars), DOL's own first sentence, and a date or next step.
 
 1. **How this works:** a short note for new and returning readers on where the list comes from and what New, Updated and Off the list mean (`[about]`).
 2. **In 60 seconds:** how many businesses are new, updated and off the list since the last report, then the top hiring, layoff and project item and the biggest change, each with its figures and a sentence on what it is.
@@ -119,6 +119,8 @@ A scannable guide built around what changed since the last report, in this order
 9. A footer with links to the searchable table, the full report and DOL's PDF, and a reader survey link when `[survey] url` is set.
 
 **How an update is found.** The report often rewords a paragraph without changing any fact. An item counts as updated only when its stage, promised date, new jobs, workers affected, pay, largest dollar figure, WARN notice or report section changed (`cew/newsletter/changes.py`). The line then names the change, for example "Expected date moved from ~~November 2024~~ to **January 9, 2025**". The words "from" and "to" stay, so the line still reads right if the strikethrough is lost when pasted or read aloud. `redline = false` in `[changes]` turns the strikethrough off. Wording-only edits are counted and left to the full report, which marks every changed word.
+
+**Changes first.** In each subsection, new and updated businesses get a full line each, grouped under "🆕 New" and "🔄 Updated". Businesses with no change share one "Still listed, no change" line of names and towns. `style` in `[status_marks]` shows the statuses as bold labels (`"labels"`, the default) or as parent bullets with the businesses nested under them (`"bullets"`). A first report, with nothing to compare, lists every business in full.
 
 **Status marks.** Each status has an emoji (`[status_marks]`) and always its name too, so nobody has to know the emoji to read it. Set a mark to `""` to show only the name. Screen readers read both, for example "new button New".
 

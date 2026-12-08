@@ -20,8 +20,8 @@ from cew.newsletter.digest import (
     candidates,
     changes_section,
     find_updates,
-    line,
     more_line,
+    status_lines,
     survey_line,
 )
 from cew.newsletter.plain import how_to_read, section_lead, summary_sentences
@@ -195,10 +195,10 @@ def _block_lines(block, inp: NewsletterInput, audience: Audience, settings: Sett
     if audience.style == "list":
         lines += [item_line(i, audience, as_of, settings.max_figures) for i in block.items]
     else:
-        lines += [
-            line(i, audience.fields, as_of, updates.text.get(i.entry.key, ""), settings.marks) for i in block.items
-        ]
-    return [*lines, *more_line(block.hidden, inp.report_url), ""]
+        compare = not inp.comparison.baseline
+        lines += status_lines(block.items, audience.fields, as_of, updates, settings.marks, compare)
+    more = more_line(block.hidden, inp.report_url)
+    return [*lines, *([""] if more and lines and not lines[-1].lstrip().startswith("- ") else []), *more, ""]
 
 
 def summary(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:

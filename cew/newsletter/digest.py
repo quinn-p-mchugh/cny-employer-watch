@@ -226,7 +226,14 @@ def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str) -> lis
     return extra
 
 
-def line(item: Item, fields: tuple[str, ...], as_of: str, update: str = "", marks: StatusMarks | None = None) -> str:
+def line(
+    item: Item,
+    fields: tuple[str, ...],
+    as_of: str,
+    update: str = "",
+    marks: StatusMarks | None = None,
+    show_status: bool = True,
+) -> str:
     """One business as a Markdown list line.
 
     Args:
@@ -235,6 +242,7 @@ def line(item: Item, fields: tuple[str, ...], as_of: str, update: str = "", mark
         as_of: The report's date, ISO.
         update: What changed since the last report, if anything.
         marks: Emoji for the status; the word is always shown.
+        show_status: False when the line sits under a status label already.
 
     Returns:
         For example "- **Carvana**, Cicero (🆕 New): $17 to $35 an hour; 200
@@ -248,19 +256,87 @@ def line(item: Item, fields: tuple[str, ...], as_of: str, update: str = "", mark
         parts.append(text[:1].upper() + text[1:] + ".")
     parts.append(short_sentence(e))
     parts += _extras(e, fields, " ".join(parts), as_of)
-    return f"- {_head(item, marks)}: " + " ".join(parts)
+    return f"- {_head(item, marks, show_status)}: " + " ".join(parts)
 
 
-def _head(item: Item, marks: StatusMarks | None) -> str:
+def _head(item: Item, marks: StatusMarks | None, show_status: bool = True) -> str:
     """The business, its town and its status: "**Carvana**, Cicero (🆕 New)"."""
     e = item.entry
     head = f"**{display_name(e.company)}**"
     place = where(e)
     if place:
         head += f", {place}"
-    if item.status in ("new", "updated"):
+    if show_status and item.status in ("new", "updated"):
         head += f" ({(marks or StatusMarks()).tag(item.status)})"
     return head
+
+
+def status_lines(
+    items: list[Item],
+    fields: tuple[str, ...],
+    as_of: str,
+    updates: Updates,
+    marks: StatusMarks,
+    compare: bool,
+) -> list[str]:
+    """A subsection's items under status labels, changes first.
+
+    New and updated businesses get a full line each, under a bold "🆕 New"
+    or "🔄 Updated" label. Businesses with no change share one line of
+    names, since the reader has seen them before.
+
+    Args:
+        items: The subsection's items, in order.
+        fields: What each line shows.
+        as_of: The report's date, ISO.
+        updates: Field-level changes.
+        marks: Status marks; `marks.style` picks labels or parent bullets.
+        compare: False on a first report, when nothing can be new or
+            updated; every item then gets a full line and no label.
+
+    Returns:
+        Markdown lines.
+    """
+    if not compare:
+        return [line(i, fields, as_of, marks=marks) for i in items]
+    if marks.style == "bullets":
+        return _status_bullets(items, fields, as_of, updates, marks)
+    lines: list[str] = []
+    for status in ("new", "updated"):
+        group = [i for i in items if i.status == status]
+        if group:
+            if lines:
+                lines.append("")
+            lines += [f"**{marks.tag(status)}**", ""]
+            lines += [line(i, fields, as_of, updates.text.get(i.entry.key, ""), marks, False) for i in group]
+    same = [i for i in items if i.status == "listed"]
+    if same:
+        names = _names(same)
+        if lines:
+            lines.append("")
+        lines.append(f"**{marks.tag('listed')}:** {names}.")
+    return lines
+
+
+def _names(items: list[Item]) -> str:
+    """Names and towns, joined: "Micron Technology Inc. (Clay), Rite Aid (Liverpool)"."""
+    return ", ".join(display_name(i.entry.company) + (f" ({where(i.entry)})" if where(i.entry) else "") for i in items)
+
+
+def _status_bullets(
+    items: list[Item], fields: tuple[str, ...], as_of: str, updates: Updates, marks: StatusMarks
+) -> list[str]:
+    """Each status as a parent bullet, with its businesses nested under it."""
+    lines: list[str] = []
+    for status in ("new", "updated"):
+        group = [i for i in items if i.status == status]
+        if group:
+            lines.append(f"- **{marks.tag(status)}**")
+            lines += ["  " + line(i, fields, as_of, updates.text.get(i.entry.key, ""), marks, False) for i in group]
+    same = [i for i in items if i.status == "listed"]
+    if same:
+        lines.append(f"- **{marks.tag('listed')}:** {_names(same)}.")
+    return lines
 
 
 @dataclass(frozen=True)

@@ -20,6 +20,7 @@
 - Field-level change detection (`cew/newsletter/changes.py`). An item counts as updated only when its stage, promised date, jobs, workers affected, pay, dollar figure, WARN notice or section changed, and the line names the change with the old value struck through ("Expected date moved from ~~November 2024~~ to **January 9, 2025**"). Wording-only edits are counted, not listed. `[changes] redline` turns the strikethrough off.
 - "How this works" under the title (`[about]`): where the list comes from and what New, Updated and Off the list mean.
 - Status marks: "🆕 New", "🔄 Updated" and "➖ Off the list", always with the words (`[status_marks]`).
+- Each subsection lists new and updated businesses under "🆕 New" and "🔄 Updated", and folds unchanged ones into one "Still listed, no change" line of names. `[status_marks] style` picks bold labels or parent bullets.
 - "In 60 seconds" at the top, each bullet with its figures and a sentence on what it is, and "What changed since ..." near the end: other updates, and businesses that left the report, split into "never confirmed" and the rest, with a link when a new entry names a dropped business (a plant's new owner, for example). Gaps in the archive are called out.
 - "Hiring now" (hiring, recruiting or a job fair within 90 days) before "Jobs announced, hiring later". Construction-only jobs are marked as temporary.
 - Projects split into "Approved or under construction" and "Proposed or planned", with the next step (a planning board review, a hearing) when the report gives one.

@@ -98,11 +98,16 @@ class StatusMarks:
         new: Mark for businesses not in the last report.
         updated: Mark for businesses with a changed fact.
         dropped: Mark for businesses the report no longer lists.
+        listed: Mark for businesses listed before with no change.
+        style: "labels" (a bold label line over each status) or "bullets"
+            (each status a parent bullet, its businesses nested under it).
     """
 
     new: str = "🆕"
     updated: str = "🔄"
     dropped: str = "➖"
+    listed: str = ""
+    style: str = "labels"
 
     def tag(self, status: str) -> str:
         """The mark and word for a status: "🆕 New", "🔄 Updated", "➖ Off the list"."""
@@ -110,6 +115,7 @@ class StatusMarks:
             "new": (self.new, "New"),
             "updated": (self.updated, "Updated"),
             "dropped": (self.dropped, "Off the list"),
+            "listed": (self.listed, "Still listed, no change"),
         }[status]
         return f"{mark} {word}".strip()
 
@@ -427,6 +433,14 @@ def _audience(raw: dict) -> Audience:
     return audience
 
 
+def _marks(raw: dict) -> StatusMarks:
+    """Build and check `[status_marks]`."""
+    marks = StatusMarks(**raw)
+    if marks.style not in ("labels", "bullets"):
+        raise ConfigError('[status_marks] style must be "labels" or "bullets".')
+    return marks
+
+
 def load_settings(path: Path) -> Settings:
     """Read the newsletter settings.
 
@@ -469,7 +483,7 @@ def load_settings(path: Path) -> Settings:
         changes=ChangeSettings(**raw.get("changes", {})),
         survey=SurveySettings(**raw.get("survey", {})),
         brief_items=raw.get("brief", {}).get("max_items", 5),
-        marks=StatusMarks(**raw.get("status_marks", {})),
+        marks=_marks(raw.get("status_marks", {})),
         about=raw.get("about", {}).get("text", ""),
         themes_enabled=themes.get("enabled", True),
         themes_prompt=themes.get("prompt", "prompts/themes.md"),

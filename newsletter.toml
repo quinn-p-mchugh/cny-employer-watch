@@ -52,12 +52,19 @@ listing it, which usually means it's old news, not that plans fell through. Ever
 last list too and hasn't changed."""
 
 [status_marks]
-# Emoji shown before the words "New", "Updated" and "Off the list". The
-# words are always shown, so the status never rests on the emoji alone.
-# Leave one empty ("") to show only the word.
+# Emoji shown before the words "New", "Updated", "Off the list" and "Still
+# listed, no change". The words are always shown, so the status never rests
+# on the emoji alone. Leave one empty ("") to show only the word.
+#
+# In each section, new and updated businesses get a full line each, and
+# unchanged ones share one line of names. style picks how statuses show:
+#   "labels"   a bold "🆕 New" line, then its businesses as a list
+#   "bullets"  "🆕 New" as a bullet, its businesses nested under it
+style = "labels"
 new = "🆕"
 updated = "🔄"
 dropped = "➖"
+listed = ""
 
 [brief]
 # "In 60 seconds": what changed since the last report, then the top item
