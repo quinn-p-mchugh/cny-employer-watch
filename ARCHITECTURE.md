@@ -87,7 +87,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cew/dates.py` | Promised dates, event dates and overdue promises |
 | `cew/parse.py` | One PDF to an `Edition` |
 | `cew/checks.py` | Sanity checks that hold back a bad parse |
-| `cew/compare.py` | Added, removed, changed, renamed and moved entries |
+| `cew/compare.py` | Added, removed, changed, renamed and moved entries; `updated` (a fact changed) and `reworded` (wording only), the one source for every "updated" count |
 | `cew/stats.py` | Counts for tables and the feed |
 | `cew/prose.py` | Plain English from parsed data: readable names, dates, places and pay |
 | `cew/report.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
