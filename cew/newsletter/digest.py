@@ -5,7 +5,7 @@ mostly see its first words. Then comes what changed since the last report
 (for updated items), the figures a reader acts on (pay, jobs, workers,
 dollars), the report's own first sentence, and a date or next step.
 
-Lines sit under "🆕 New", "🔄 Updated" and "Still listed" labels, or show
+Lines sit under "🆕 New", "🔄 Updated", and "Still listed" labels, or show
 the status after the town ("**Carvana (Cicero)**, 🆕 New") where there is
 no label. An item counts as updated only when a fact changed (see
 `cew.changes`), not when the report merely reworded its paragraph.
@@ -19,10 +19,10 @@ from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from cew.changes import change_text, deltas, is_pending, word_diff
+from cew.changes import DONE_STAGES, change_text, deltas, is_pending, word_diff
 from cew.charts import is_recent
 from cew.compare import same_text
-from cew.dates import split_sentences
+from cew.dates import OVERDUE_GRACE_DAYS, is_overdue, split_sentences
 from cew.events import stage_label
 from cew.models import Edition, Entry
 from cew.newsletter.config import StatusMarks
@@ -66,7 +66,7 @@ NEXT_STEP_PHRASES = (
 """A later sentence with one of these phrases says what a project waits on."""
 
 
-DONE = frozenset({"closed", "laid_off", "opened", "completed"})
+DONE = frozenset(DONE_STAGES)
 """Stages that mean the event already happened, whatever date the item gives."""
 
 
@@ -257,14 +257,15 @@ def next_step(entry: Entry) -> str:
     return ""
 
 
-def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str) -> list[str]:
-    """Reason, date and next step, when asked for and not already said.
+def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str, grace_days: int) -> list[str]:
+    """Reason, date, and next step, when asked for and not already said.
 
     Args:
         entry: An entry.
-        fields: The audience's fields; only reason, expected and next_step are used.
+        fields: The audience's fields; only reason, expected, and next_step are used.
         said: Text already on the line, so nothing is repeated.
         as_of: The report's date, ISO.
+        grace_days: Days after a promised date before it counts as passed.
 
     Returns:
         Sentences such as "Reason given: a contract loss."
@@ -273,8 +274,10 @@ def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str) -> lis
     if "reason" in fields and entry.reason and entry.reason not in said:
         extra.append(f"Reason given: {reason_phrase(entry.reason)}.")
     if "expected" in fields and entry.expected_when and entry.expected_when not in said:
-        if entry.expected_date < as_of:
+        if is_overdue(entry.expected_date, as_of, grace_days):
             extra.append(f"Was due {entry.expected_when}; no update in the report yet.")
+        elif entry.expected_date < as_of:
+            extra.append(f"Due {entry.expected_when}.")
         else:
             extra.append(f"Expected {entry.expected_when}.")
     if "next_step" in fields:
@@ -295,12 +298,14 @@ class LineStyle:
         full: True for the full report: quote whole paragraphs (with the
             words that changed since the last report marked), give unchanged
             businesses full lines, and anchor each line for links.
+        grace_days: Days after a promised date before a line calls it passed.
     """
 
     as_of: str
     marks: StatusMarks = field(default_factory=StatusMarks)
     updates: Updates = field(default_factory=Updates)
     full: bool = False
+    grace_days: int = OVERDUE_GRACE_DAYS
 
     def quote(self, entry: Entry) -> str:
         """The report's words for an entry: its first sentence, or in the full report its whole paragraph.
@@ -326,7 +331,7 @@ class LineStyle:
         """One business as a Markdown list item.
 
         Args:
-            item: The item; its status is "new", "updated" or "listed".
+            item: The item; its status is "new", "updated", or "listed".
             fields: What to show, from the audience.
             show_status: False when the line sits under a status label already.
 
@@ -344,7 +349,7 @@ class LineStyle:
         if figs:
             text = "; ".join(figs)
             parts.append(text[:1].upper() + text[1:] + ".")
-        parts += _extras(e, fields, " ".join([*parts, quote]), self.as_of)
+        parts += _extras(e, fields, " ".join([*parts, quote]), self.as_of, self.grace_days)
         anchor = f'<span id="{entry_anchor(e)}"></span>' if self.full else ""
         return _with_quote(f"- {anchor}{_head(item, self.marks, show_status)}", parts, quote)
 
@@ -379,7 +384,7 @@ def _with_quote(head: str, parts: list[str], sentence: str) -> str:
 
 
 def _head(item: Item, marks: StatusMarks | None, show_status: bool = True) -> str:
-    """The business, its town and its status: "**Carvana (Cicero)**, 🆕 New".
+    """The business, its town, and its status: "**Carvana (Cicero)**, 🆕 New".
 
     Args:
         item: The item.
@@ -580,7 +585,7 @@ def _limited(ordered: list[Item], caps: dict[str, int], settings: Settings) -> t
 def blocks(
     items: list[Item], audience: Audience, settings: Settings, as_of: str, updates: Updates | None = None
 ) -> list[Block]:
-    """Sort items into the audience's groups, order them and apply the limits per status.
+    """Sort items into the audience's groups, order them, and apply the limits per status.
 
     Args:
         items: Candidate items.
@@ -623,7 +628,7 @@ BRIEF_SENTENCE_CHARS = 160
 def brief_bullet(
     label: str, item: Item, fields: tuple[str, ...], marks: StatusMarks, update: str = "", show_status: bool = False
 ) -> str:
-    """One "In 60 seconds" bullet: the label, the business, what changed, its figures and what it is.
+    """One "In 60 seconds" bullet: the label, the business, what changed, its figures, and what it is.
 
     The status is left off by default, since the bullet sits under a status label.
 
@@ -664,7 +669,7 @@ def report_gap(inp: NewsletterInput, gap_days: int) -> int:
 
 
 def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) -> str:
-    """Counts of new, updated and dropped businesses since the last report, with a gap warning.
+    """Counts of new, updated, and dropped businesses since the last report, with a gap warning.
 
     Args:
         inp: Newsletter input.
@@ -693,7 +698,7 @@ def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) 
 
     text = (
         f"Since the state's report of {since}, {count(len(c.added), 'new', noun=True)}, "
-        f"{count(len(updates.text), 'updated')} and {count(len(c.removed), 'dropped')}."
+        f"{count(len(updates.text), 'updated')}, and {count(len(c.removed), 'dropped')}."
     )
     if report_gap(inp, settings.changes.gap_days):
         text += (
@@ -886,7 +891,7 @@ def line_style(inp: NewsletterInput, settings: Settings, updates: Updates) -> Li
     Returns:
         The line style.
     """
-    return LineStyle(inp.edition.edition_date, settings.marks, updates, settings.full)
+    return LineStyle(inp.edition.edition_date, settings.marks, updates, settings.full, settings.promises.grace_days)
 
 
 def rest_section(inp: NewsletterInput, settings: Settings, updates: Updates, listed: set[str]) -> list[str]:
@@ -920,6 +925,19 @@ def rest_section(inp: NewsletterInput, settings: Settings, updates: Updates, lis
     return lines
 
 
+def _dropped_names(inp: NewsletterInput, gone: list[Entry]) -> str:
+    """Dropped businesses as one line of linked names and towns.
+
+    Args:
+        inp: Newsletter input, for links to company pages.
+        gone: Entries from the previous report.
+
+    Returns:
+        The names, comma-separated.
+    """
+    return _names([Item(e, "listed", url=inp.profile_url(e.key, previous=True)) for e in gone])
+
+
 def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) -> list[str]:
     """Businesses that left the report: never confirmed first, then the rest.
 
@@ -939,7 +957,10 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
         lines += [cfg.dropped_note, ""]
     for title, pending in (("Never confirmed", True), ("Happened, or old news", False)):
         group = [e for e in gone if is_pending(e) == pending]
-        if group:
+        if group and not pending and not settings.full:
+            # What happened is old news: the newsletter names these; the full report gives each a line.
+            lines += [f"**{title}:** {_dropped_names(inp, group)}.", ""]
+        elif group:
             lines += [f"**{title}**", ""]
             for e in group[: cfg.max_dropped]:
                 text = _dropped_line(inp, e, pending)

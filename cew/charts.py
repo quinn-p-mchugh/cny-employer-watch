@@ -19,7 +19,7 @@ Accessibility rules every chart follows:
   screen readers so values are not read twice.
 - Each chart has a takeaway title, alt text listing every value, and its
   numbers as plain sentences for the newsletter and the site.
-- No dual axes, pies, stacked bars or rainbow scales.
+- No dual axes, pies, stacked bars, or rainbow scales.
 
 Honest-scale rules for jobs figures:
 
@@ -49,7 +49,7 @@ from cew.compare import Comparison
 from cew.dates import latest_year
 from cew.events import pipeline_stages, stage_label
 from cew.models import Edition, Entry, Section
-from cew.prose import display_name, long_date
+from cew.prose import display_name, long_date, short_months
 
 OPENINGS_COLOR = "#257de0"
 """Blue, categorical slot 1. 3.9:1 on white."""
@@ -97,6 +97,9 @@ class ChartInfo:
         spec: The Vega-Lite spec, as written into the HTML page.
         notes: Markdown lines to print under the chart wherever it appears,
             such as calendar items later than the dates it shows.
+        fluid: On the website, size the chart to the window's width (less
+            `FLUID_MARGIN` on each side and room for its labels) instead of
+            its fixed width.
     """
 
     name: str
@@ -107,6 +110,7 @@ class ChartInfo:
     files: dict[str, Path] = field(default_factory=dict)
     spec: dict = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    fluid: bool = False
 
     @property
     def short_alt(self) -> str:
@@ -414,7 +418,7 @@ def _panels_chart(rows: list[dict], panels: list[Panel], title: str, subtitle: s
         charts.append((bars + labels).properties(width=panel_width, height=ROW_HEIGHT * len(order)))
     return (
         alt.hconcat(*charts)
-        .properties(title=alt.TitleParams(title, subtitle=[s for s in subtitle.split("\n") if s]))
+        .properties(title=alt.TitleParams(title, subtitle=[s for s in short_months(subtitle).split("\n") if s]))
         .configure(**_theme())
     )
 
@@ -445,7 +449,7 @@ def _single_bars(rows: list[dict], title: str, subtitle: str, color: str = OPENI
         .properties(
             width=WIDTH - LABEL_WIDTH,
             height=ROW_HEIGHT * len(rows),
-            title=alt.TitleParams(title, subtitle=[s for s in subtitle.split("\n") if s]),
+            title=alt.TitleParams(title, subtitle=[s for s in short_months(subtitle).split("\n") if s]),
         )
         .configure(**_theme())
     )
@@ -476,7 +480,7 @@ def _layoffs_or_closings(n: int) -> str:
 
 
 def _info(name: str, title: str, subtitle: str, lines: list[str], audience: str, form: str) -> ChartInfo:
-    """Build a chart's words: alt text from its form, subtitle and lines.
+    """Build a chart's words: alt text from its form, subtitle, and lines.
 
     Args:
         name: The chart's name.
@@ -499,7 +503,7 @@ def _info(name: str, title: str, subtitle: str, lines: list[str], audience: str,
 
 
 def _sector_tally(entries: list[Entry], counted: list[Entry]) -> tuple[dict[str, dict[str, int]], list[str]]:
-    """Openings, closings and jobs added and lost, by industry, with the smallest rolled into "Everything else".
+    """Openings, closings, and jobs added and lost, by industry, with the smallest rolled into "Everything else".
 
     Args:
         entries: Openings and closings.
@@ -558,7 +562,7 @@ def sectors_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
     subtitle = "Businesses and the jobs the report gives, by industry\n" + (note + "." if note else "")
     lines = [
         f"{c}: {plural(by_cat[c]['Openings'], 'opening')}, {plural(by_cat[c]['Closings'], 'closing')}, "
-        f"{by_cat[c]['Jobs added']:,} jobs added and {by_cat[c]['Jobs lost']:,} lost."
+        f"{by_cat[c]['Jobs added']:,} jobs added, and {by_cat[c]['Jobs lost']:,} lost."
         for c in shown
     ]
     if note:
@@ -569,7 +573,7 @@ def sectors_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
 
 
 def changes_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """What changed since the last edition: new, updated and dropped entries by industry.
+    """What changed since the last edition: new, updated, and dropped entries by industry.
 
     Args:
         ctx: Chart context.
@@ -602,7 +606,7 @@ def changes_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
 
         Args:
             category: The bar's industry.
-            panel: "New", "Updated" or "Dropped".
+            panel: "New", "Updated", or "Dropped".
 
         Returns:
             A relative URL; dropped entries link to the previous report's table.
@@ -656,7 +660,8 @@ def _timeline(
         text = f"{stage}, {e.expected_when}" + (" (date passed)" if past else "")
         rows.append({
             "label": _name(e), "date": e.expected_date, "kind": _kind(e.section), "text": text,
-            "when": f"{stage}, {e.expected_when}", "company": display_name(e.company), "href": ctx.profile_url(e),
+            "when": short_months(f"{stage}, {e.expected_when}"), "company": display_name(e.company),
+            "href": ctx.profile_url(e),
         })  # fmt: skip
     order = [r["label"] for r in rows]
     # "Date passed" and the hollow marker are worked out when the chart is
@@ -689,7 +694,7 @@ def _timeline(
     chart = (
         (today_line() + points + labels)
         .properties(width=WIDTH - LABEL_WIDTH - 60, height=ROW_HEIGHT * len(rows),
-                    title=alt.TitleParams(title, subtitle=subtitle))
+                    title=alt.TitleParams(title, subtitle=short_months(subtitle)))
         .configure(**_theme())
     )  # fmt: skip
     lines = [f"{r['label']}: {r['text']}." for r in rows]
@@ -798,7 +803,7 @@ def layoffs_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
             parts.append("WARN")
         rows.append({
             "label": _name(e), "href": ctx.profile_url(e),
-            "value": n, "text": " · ".join(parts),
+            "value": n, "text": short_months(" · ".join(parts)),
             "description": f"{display_name(e.company)}, {when(e)[1] or 'date not stated'}: "
                            f"{plural(n, 'worker') if n else 'number of workers not stated'}"
                            f"{', WARN notice filed' if e.warn_notice else ''}",
@@ -929,7 +934,7 @@ def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | 
     subtitle = "The largest jobs figure the report gives for each business" + (f"\n{note}." if note else "")
     chart = (
         alt.vconcat(*parts)
-        .properties(title=alt.TitleParams(title, subtitle=subtitle.split("\n")))
+        .properties(title=alt.TitleParams(title, subtitle=short_months(subtitle).split("\n")))
         .configure(**_theme())
     )
     lines = [f"Adding: {display_name(e.company)}, {jobs_added(e):,}." for e in adding]
@@ -1028,8 +1033,33 @@ def trend_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None
     return _panels_chart(rows, panels, title, subtitle), info
 
 
-LANE_COLORS = ("#6f42c1", OPENINGS_COLOR, CLOSINGS_COLOR, "#2e7d32", SECONDARY_INK, "#8a6d00")
+LANE_COLORS = ("#6f42c1", OPENINGS_COLOR, CLOSINGS_COLOR, "#2e7d32", SECONDARY_INK, "#8a6d00", "#0b7285", "#b5179e")
 """Colors for the calendar's rows of business, in order. Each row is also titled, so color is never the only cue."""
+
+PAST_FADE = 0.5
+"""How far toward white a past item's fill is mixed (0 none, 1 white), as calendars dim past events.
+
+Its outline keeps the full color, so the mark stays as easy to see as
+before; only the inside fades. Opaque, so overlapping marks do not darken.
+"""
+
+
+def fade(color: str, amount: float = PAST_FADE) -> str:
+    """A hex color mixed toward white.
+
+    Args:
+        color: A color as "#rrggbb".
+        amount: The share of white, from 0 (unchanged) to 1 (white).
+
+    Returns:
+        The mixed color as "#rrggbb".
+
+    Examples:
+        >>> fade("#000000"), fade("#6f42c1", 0)
+        ('#808080', '#6f42c1')
+    """
+    parts = (int(color[i : i + 2], 16) for i in (1, 3, 5))
+    return "#" + "".join(f"{round(c + (255 - c) * amount):02x}" for c in parts)
 
 
 def calendar_chart(
@@ -1040,13 +1070,16 @@ def calendar_chart(
     A vague date ("spring 2027", "March 2027", "by the end of 2026") is a
     bar from the first to the last day it could mean; an exact day is a
     dot. Each item is labeled with its date in words and its status, so
-    neither the bar nor the color carries meaning alone.
+    neither the bar nor the color carries meaning alone. Each group has
+    its own date axis, so dates can be read anywhere on a long calendar.
+    Bars, dots, and date labels link to the company's page, and on the
+    website so do the names.
 
     Args:
         rows: One dict per item: "lane", "label" (unique), "start" and
             "end" (ISO), "exact" (a single known day), "when" (the date in
             words), "status" ("" or a word such as "new"), "href" (a link,
-            or "") and "description" (a sentence). Rows are drawn in the
+            or ""), and "description" (a sentence). Rows are drawn in the
             order given.
         start: First day shown when the chart opens, ISO.
         end: Last day shown when the chart opens, ISO.
@@ -1060,23 +1093,9 @@ def calendar_chart(
         The chart and its words.
     """
     lanes = list(dict.fromkeys(r["lane"] for r in rows))
-    data = [{**r, "order": n, "text": r["when"] + (f" · {r['status']}" if r["status"] else "")}
+    data = [{**r, "order": n, "text": short_months(r["when"]) + (f" · {r['status']}" if r["status"] else "")}
             for n, r in enumerate(rows)]  # fmt: skip
-    scale = alt.Scale(domain=[start, end])
-    x = alt.X("start:T", title=None, scale=scale, axis=_calendar_axis())
-    y = alt.Y("label:N", sort=alt.EncodingSortField("order"), title=None)
-    color = alt.Color("lane:N", scale=alt.Scale(domain=lanes, range=list(LANE_COLORS[: len(lanes)])), legend=None)
-    base = alt.Chart().encode(y=y, color=color, href="href:N", description=alt.Description("description:N"))
-    clip = {"clip": True} if interactive else {}
-    span = base.transform_filter("!datum.exact").mark_bar(height=8, cornerRadius=4, **clip).encode(x=x, x2="end:T")
-    dot = base.transform_filter("datum.exact").mark_point(filled=True, size=90, opacity=1, **clip).encode(x=x)
-    label = base.mark_text(align="left", dx=8, fontSize=13, color=INK, aria=False, **clip).encode(
-        x=alt.X("end:T", scale=scale), text="text:N", color=alt.value(INK)
-    )
-    today = alt.Chart().transform_calculate(today="now()").mark_rule(
-        color=TODAY_COLOR, strokeDash=[5, 4], strokeWidth=1.5, aria=False, **clip
-    ).encode(x=alt.X("today:T", scale=scale))  # fmt: skip
-    layers = alt.layer(today, span, dot, label).properties(width=WIDTH - LABEL_WIDTH - 60, height=alt.Step(ROW_HEIGHT))
+    layers = _calendar_layers(lanes, start, end, interactive)
     if interactive:
         layers = layers.add_params(alt.selection_interval(bind="scales", encodings=["x"], name="move"))
     header = alt.Header(title=None, labelOrient="top", labelAnchor="start", labelAngle=0, labelFontSize=15,
@@ -1084,11 +1103,92 @@ def calendar_chart(
     chart = (
         layers.facet(row=alt.Row("lane:N", sort=lanes, header=header), data=alt.Data(values=data))
         .resolve_scale(y="independent")
-        .properties(title=alt.TitleParams(title, subtitle=[subtitle, _calendar_key(interactive)]))
+        .resolve_axis(x="independent")
+        .properties(title=alt.TitleParams(title, subtitle=[short_months(subtitle), _calendar_key(interactive)]))
         .configure(**_theme())
     )  # fmt: skip
     lines = [f"{r['lane']}: {r['description']}" for r in rows]
-    return chart, _info("calendar", title, subtitle, lines, "Everyone", "Calendar")
+    info = _info("calendar", title, subtitle, lines, "Everyone", "Calendar")
+    info.fluid = interactive
+    return chart, info
+
+
+def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) -> alt.LayerChart:
+    """The calendar's layers for one group: today line, bars, dots, and date labels; names are the axis labels.
+
+    Every mark but the today line links to its company and shows its
+    sentence on hover; the page links the names (see `chart_page`). The tooltip also keeps the marks clickable when
+    the chart can be dragged: Vega-Lite otherwise leaves only the layer
+    holding the drag setting interactive.
+
+    Args:
+        lanes: Group titles in order, for colors.
+        start: First day shown when the chart opens, ISO.
+        end: Last day shown when the chart opens, ISO.
+        interactive: Whether the chart can be dragged and zoomed; marks
+            outside the dates shown are then hidden.
+
+    Returns:
+        The layers, to facet by group.
+    """
+    scale = alt.Scale(domain=[start, end])
+    x = alt.X("start:T", title=None, scale=scale, axis=_calendar_axis())
+    y = alt.Y("label:N", sort=alt.EncodingSortField("order"), title=None,
+              axis=alt.Axis(ticks=False, domain=False, labelPadding=8, labelFontSize=14))  # fmt: skip
+    lane_scale = alt.Scale(domain=lanes, range=list(LANE_COLORS[: len(lanes)]))
+    stroke = alt.Stroke("lane:N", scale=lane_scale, legend=None)
+    # Past items (ended before today) are filled in a faded tint of their color, items still ahead in full.
+    colors = LANE_COLORS[: len(lanes)]
+    tones = alt.Scale(domain=[*lanes, *(f"{lane} (past)" for lane in lanes)], range=[*colors, *map(fade, colors)])
+    fill = alt.Fill("tone:N", scale=tones, legend=None)
+    base = (
+        alt.Chart()
+        .transform_calculate(tone="toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane")
+        .encode(
+            y=y,
+            stroke=stroke,
+            fill=fill,
+            href="href:N",
+            tooltip=alt.Tooltip("description:N"),
+            description=alt.Description("description:N"),
+        )
+    )
+    clip = {"clip": True} if interactive else {}
+    span = (
+        base.transform_filter("!datum.exact")
+        .mark_bar(height=10, cornerRadius=5, strokeWidth=2, cursor="pointer", **clip)
+        .encode(x=x, x2="end:T")
+    )
+    dot = base.transform_filter("datum.exact").mark_point(
+        filled=True, size=100, strokeWidth=2, opacity=1, cursor="pointer", **clip
+    )
+    ink = {"fill": alt.value(INK), "stroke": alt.value(None)}  # labels in plain dark text, whatever the date
+    dates = base.mark_text(align="left", dx=9, fontSize=13, cursor="pointer", aria=False, **clip).encode(
+        x=alt.X("end:T", scale=scale), text="text:N", **ink, **_in_view(interactive)
+    )
+    # One rule per group: the group's rows collapse to one before "today" is added.
+    today = alt.Chart().transform_aggregate(rows="count()").transform_calculate(today="now()").mark_rule(
+        color=TODAY_COLOR, strokeDash=[5, 4], strokeWidth=1.5, aria=False, **clip
+    ).encode(x=alt.X("today:T", scale=scale))  # fmt: skip
+    return alt.layer(today, span, dot.encode(x=x), dates).properties(
+        width=WIDTH - LABEL_WIDTH - 60, height=alt.Step(ROW_HEIGHT)
+    )
+
+
+def _in_view(interactive: bool) -> dict:
+    """On the draggable calendar, hide a date label whose start is left of the dates in view.
+
+    Such a label would show only its clipped tail (", 2026 · DeWitt").
+
+    Args:
+        interactive: Whether the chart can be dragged.
+
+    Returns:
+        Extra encodings for the date labels; none for the static image.
+    """
+    if not interactive:
+        return {}
+    return {"opacity": alt.condition("+toDate(datum.end) >= +domain('x')[0]", alt.value(1), alt.value(0))}
 
 
 def _calendar_key(interactive: bool) -> str:
@@ -1101,7 +1201,10 @@ def _calendar_key(interactive: bool) -> str:
         The line.
     """
     move = " Drag sideways or scroll to see other dates." if interactive else ""
-    return f"Dashed line: today. Bars are seasons, months or deadlines; dots are exact days.{move}"
+    return (
+        "Dashed line: today. Faded marks have passed. Bars are seasons, months, "
+        f"or deadlines; dots are exact days.{move}"
+    )
 
 
 def _calendar_axis() -> alt.Axis:
@@ -1144,7 +1247,7 @@ _SCRIPT = re.compile(r"<script[^>]*>(.*?)</script>", re.DOTALL)
 def vendor_script(charts_root: Path) -> str:
     """Write the chart library once and return its file name.
 
-    The library (Vega, Vega-Lite and vega-embed) comes bundled inside
+    The library (Vega, Vega-Lite, and vega-embed) comes bundled inside
     vl-convert, so the site never loads code from an outside server. The
     file name carries vl-convert's version; older copies are removed.
 
@@ -1167,6 +1270,37 @@ def vendor_script(charts_root: Path) -> str:
     return name
 
 
+def linked_rows(spec: dict) -> list[dict]:
+    """Every data row with a link in a chart's spec, depth first, in chart order.
+
+    Args:
+        spec: The Vega-Lite spec.
+
+    Returns:
+        The rows.
+    """
+    found: list[dict] = []
+
+    def walk(node: object) -> None:
+        """Collect linked rows from part of the spec.
+
+        Args:
+            node: A dict, list, or value from the spec.
+        """
+        if isinstance(node, dict):
+            values = node.get("values")
+            if isinstance(values, list):
+                found.extend(row for row in values if isinstance(row, dict) and row.get("href"))
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(spec)
+    return found
+
+
 def drill_links(spec: dict) -> list[tuple[str, str]]:
     """Every drill-down link in a chart, with words describing its bar or point.
 
@@ -1179,30 +1313,34 @@ def drill_links(spec: dict) -> list[tuple[str, str]]:
     Returns:
         (text, url) pairs in chart order, without repeats or empty count bars.
     """
-    found: list[tuple[str, str]] = []
-
-    def walk(node: object) -> None:
-        """Collect every linked data row in a part of the spec, depth first.
-
-        Args:
-            node: A dict, list or value from the spec.
-        """
-        if isinstance(node, dict):
-            for row in node.get("values", []) if isinstance(node.get("values"), list) else []:
-                # A zero in a count panel is an empty bar; an employer row with no stated figure still counts.
-                empty = row.get("panel") is not None and row.get("value") == 0
-                if isinstance(row, dict) and row.get("href") and not empty:
-                    name = row.get("company", row.get("label", ""))
-                    text = row.get("description") or f"{name}: {row.get('when', '')}"
-                    found.append((text.rstrip(": "), row["href"]))
-            for value in node.values():
-                walk(value)
-        elif isinstance(node, list):
-            for value in node:
-                walk(value)
-
-    walk(spec)
+    found = []
+    for row in linked_rows(spec):
+        # A zero in a count panel is an empty bar; an employer row with no stated figure still counts.
+        if row.get("panel") is not None and row.get("value") == 0:
+            continue
+        name = row.get("company", row.get("label", ""))
+        text = row.get("description") or f"{name}: {row.get('when', '')}"
+        found.append((text.rstrip(": "), row["href"]))
     return list(dict.fromkeys(found))
+
+
+def label_links(spec: dict) -> dict[str, str]:
+    """Links for axis labels that name exactly one linked row, so the page can link them.
+
+    A label that stands for several links (an industry in a chart with one
+    panel per kind of change) is left out, since no one link is right.
+
+    Args:
+        spec: The Vega-Lite spec.
+
+    Returns:
+        Label to link.
+    """
+    links: dict[str, set[str]] = {}
+    for row in linked_rows(spec):
+        if row.get("label"):
+            links.setdefault(str(row["label"]), set()).add(row["href"])
+    return {label: next(iter(hrefs)) for label, hrefs in links.items() if len(hrefs) == 1}
 
 
 def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str) -> str:
@@ -1229,6 +1367,8 @@ def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str) -> str
         else ""
     )
     spec_json = json.dumps(spec, ensure_ascii=False).replace("</", "<\\/")
+    labels_json = json.dumps(label_links(spec), ensure_ascii=False).replace("</", "<\\/")
+    embed = _fluid_embed(spec_json, info) if info.fluid else f"draw({spec_json});"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1236,7 +1376,7 @@ def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str) -> str
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(info.title)}</title>
 <style>
-body {{ margin: 0; background: #ffffff; color: #191919; font: 16px/1.5 {FONT}; }}
+body {{ margin: 0 {FLUID_MARGIN if info.fluid else 0}px; background: #ffffff; color: #191919; font: 16px/1.5 {FONT}; }}
 .hint {{ margin: 4px 12px 8px; color: #555555; font-size: 14px; }}
 details {{ margin: 0 12px 12px; font-size: 14px; }}
 summary {{ cursor: pointer; color: #1b64be; min-height: 24px; }}
@@ -1247,6 +1387,8 @@ details li {{ margin: 4px 0; }}
 a {{ color: #1b64be; }}
 svg a:focus-visible path, svg a:focus-visible rect {{ stroke: #191919; stroke-width: 3px; }}
 img {{ max-width: 100%; height: auto; }}
+.role-axis-label text {{ pointer-events: auto; cursor: pointer; }}
+#chart, #chart.vega-embed {{ display: block; overflow-x: auto; }}
 </style>
 </head>
 <body>
@@ -1258,13 +1400,60 @@ img {{ max-width: 100%; height: auto; }}
 <noscript><img src="{e(info.name)}.png" alt="{e(info.alt)}"></noscript>
 <script src="{e(library)}"></script>
 <script>
-vegaEmbed("#chart", {spec_json}, {{renderer: "svg", actions: false, loader: {{target: "_top"}}}})
-  .catch(err => {{ document.getElementById("chart").innerHTML =
-    '<img src="{e(info.name)}.png" alt="{e(info.alt).replace("'", "&#39;")}">'; console.error(err); }});
+// Axis labels that name a business open its page too, like its bar or point.
+const LABEL_LINKS = {labels_json};
+// A drag that starts on a linked mark moves the chart; it should not also open the link.
+let pressed = null;
+const box = document.getElementById("chart");
+box.addEventListener("pointerdown", e => {{ pressed = [e.clientX, e.clientY]; }}, true);
+box.addEventListener("click", e => {{
+  const from = pressed;
+  pressed = null;
+  // e.detail is 0 for a keyboard activation, which has no pointer position.
+  if (e.detail !== 0 && from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 5) {{
+    e.stopPropagation(); e.preventDefault(); return;
+  }}
+  const label = e.target.closest(".role-axis-label text");
+  const href = label && LABEL_LINKS[label.textContent];
+  if (href) window.top.location.href = href;
+}}, true);
+function draw(spec) {{
+  return vegaEmbed("#chart", spec, {{renderer: "svg", actions: false, loader: {{target: "_top"}}}})
+    .catch(err => {{ document.getElementById("chart").innerHTML =
+      '<img src="{e(info.name)}.png" alt="{e(info.alt).replace("'", "&#39;")}">'; console.error(err); }});
+}}
+{embed}
 </script>
 </body>
 </html>
 """
+
+
+def _fluid_embed(spec_json: str, info: ChartInfo) -> str:
+    """Script that draws a chart as wide as the window, and redraws it when the window is resized.
+
+    Faceted charts cannot use Vega-Lite's own "container" width, so the
+    plot's width is set from the window before drawing.
+
+    Args:
+        spec_json: The Vega-Lite spec as JSON.
+        info: The chart's words, for its name.
+
+    Returns:
+        JavaScript.
+    """
+    room = 2 * FLUID_MARGIN + FLUID_LABEL_ROOM
+    return f"""const spec = {spec_json};
+let shown = null;
+function fit() {{
+  const view = spec.spec || spec;
+  view.width = Math.max(240, document.documentElement.clientWidth - {room});
+  if (shown) shown.finalize();  // release the previous drawing's listeners and timers
+  return draw(spec).then(result => {{ shown = result || null; }});
+}}
+let resizing;
+window.addEventListener("resize", () => {{ clearTimeout(resizing); resizing = setTimeout(fit, 200); }});
+fit(); // {info.name} fills the window"""
 
 
 def fixed_today(spec: dict, edition_date: str) -> dict:
@@ -1368,8 +1557,14 @@ def write_charts(folder: Path, ctx: ChartContext, extra: list[tuple] | None = No
     return written
 
 
+FLUID_MARGIN = 32
+"""Pixels kept clear on each side of a chart sized to the window."""
+
+FLUID_LABEL_ROOM = 520
+"""Pixels a window-sized calendar leaves for names on the left and date labels on the right."""
+
 IFRAME_EXTRA_HEIGHT = 240
-"""Room for the title, subtitle, panel headers and padding above the rows."""
+"""Room for the title, subtitle, panel headers, and padding above the rows."""
 
 
 def site_markdown(charts: list[ChartInfo], edition_id: str) -> str:
@@ -1405,9 +1600,10 @@ def chart_embed(chart: ChartInfo, edition_id: str) -> list[str]:
     """
     height = max(len(chart.lines), 1) * ROW_HEIGHT + IFRAME_EXTRA_HEIGHT
     prefix = f"../charts/{edition_id}/{chart.name}"
+    width = "" if chart.fluid else "max-width:720px"
     return [
         f'<iframe src="{prefix}.html" title="{chart.title}" width="100%" height="{height}" '
-        'style="border:0;max-width:720px" loading="lazy"></iframe>',
+        f'style="border:0;{width}" loading="lazy"></iframe>',
         "",
         "In numbers:",
         "",

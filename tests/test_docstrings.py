@@ -1,4 +1,4 @@
-"""Every function, method and class has a docstring, including private and nested ones.
+"""Every function, method, and class has a docstring, including private and nested ones.
 
 Ruff's docstring rules (`D`) only cover public names, and `pydoclint`
 only checks docstrings that exist. This test closes the gap without

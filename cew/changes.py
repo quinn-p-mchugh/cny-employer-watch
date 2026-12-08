@@ -33,7 +33,7 @@ class Delta:
     """One field that changed.
 
     Attributes:
-        field: "stage", "date", "jobs", "workers", "pay", "money", "warn" or "section".
+        field: "stage", "date", "jobs", "workers", "pay", "money", "warn", or "section".
         was: The old value, in words ("" when there was none).
         now: The new value, in words.
     """
@@ -99,7 +99,7 @@ def deltas(old: Entry, new: Entry) -> list[Delta]:
 
 
 def _figure_deltas(old: Entry, new: Entry) -> list[Delta]:
-    """Changes in jobs, workers affected, pay, dollar amounts and WARN notice.
+    """Changes in jobs, workers affected, pay, dollar amounts, and WARN notice.
 
     Args:
         old: The entry in the previous report.

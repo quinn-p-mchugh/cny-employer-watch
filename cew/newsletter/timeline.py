@@ -16,9 +16,11 @@ from collections import Counter
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from cew.changes import DONE_STAGES
 from cew.charts import calendar_chart
 from cew.dates import earliest_date
 from cew.events import stage_label
+from cew.models import Entry
 from cew.newsletter.config import full_report_settings
 from cew.newsletter.digest import Updates, blocks, candidates
 from cew.newsletter.sections import find_events
@@ -38,7 +40,7 @@ NAME_CHARS = 26
 OTHER_LANE = "Other news with a date"
 """Row title for dated entries that no section shows and no `[charts] calendar_groups` group takes."""
 
-TITLE = "What happens when: job fairs, hiring, layoffs and projects"
+TITLE = "What happens when: job fairs, hiring, layoffs, and projects"
 """The calendar's title."""
 
 
@@ -88,7 +90,7 @@ def window(inp: NewsletterInput, settings: Settings) -> tuple[str, str]:
 
 
 def event_items(inp: NewsletterInput, settings: Settings) -> list[tuple[Item, tuple[str, str, str]]]:
-    """Dated job fairs, hearings and other events, as the events section finds them.
+    """Dated job fairs, hearings, and other events, as the events section finds them.
 
     Args:
         inp: Newsletter input.
@@ -241,8 +243,34 @@ def all_pairs(inp: NewsletterInput, settings: Settings, updates: Updates, comple
     if complete:
         shown = {item.entry.key for _, item, _, _ in pairs} | {item.entry.key for _, item in sections}
         sections += other_items(inp, shown, settings.charts.calendar_groups)
-    pairs += [(lane, item, item_span(item, as_of), stage_label(item.entry.stage)) for lane, item in sections]
+    pairs += [(lane, item, span, date_marks(item.entry, span, as_of)) for lane, item, span in
+              ((lane, item, item_span(item, as_of)) for lane, item in sections)]  # fmt: skip
     return pairs
+
+
+UPCOMING_WORDS = {"closed": "Closing", "laid_off": "Layoffs"}
+"""What a future date marks on an entry whose stage says it already closed or laid people off."""
+
+
+def date_marks(entry: Entry, span: tuple[str, str, str], as_of: str) -> str:
+    """What an item's date marks, in a word or two, such as "Opened" or "Proposed".
+
+    A date still ahead on an entry whose stage says it already happened
+    ("opened", but "spring 2027") is a promise about something else, such
+    as a second location, so it reads "Due" rather than "Opened". A future
+    date on a closing or layoff still says which ("Layoffs", "Closing").
+
+    Args:
+        entry: The entry.
+        span: (start, end, when), from `item_span`.
+        as_of: The report's date, ISO.
+
+    Returns:
+        The words, or "" when the entry has no stage.
+    """
+    if entry.stage in DONE_STAGES and span[1] > as_of:
+        return UPCOMING_WORDS.get(entry.stage, "Due")
+    return stage_label(entry.stage)
 
 
 def overlaps(row: dict, first: str, last: str) -> bool:
@@ -288,7 +316,11 @@ def image_rows(rows: list[dict], first: str, last: str) -> list[dict]:
 
 
 def site_rows(inp: NewsletterInput, settings: Settings, updates: Updates) -> list[dict]:
-    """The website's rows: every dated entry, placed as the full report places it.
+    """The website's rows: every entry dated this year or recently, placed as the full report places it.
+
+    Dates older than `[charts] recent_years` before the report's year (the
+    same threshold the sections use for old news) are left out, so a 2019
+    opening the report still carries does not crowd the calendar.
 
     Args:
         inp: Newsletter input.
@@ -298,7 +330,9 @@ def site_rows(inp: NewsletterInput, settings: Settings, updates: Updates) -> lis
     Returns:
         Rows, not clipped, so dragging the calendar reveals them.
     """
-    return dated_rows(all_pairs(inp, full_report_settings(settings), updates, True))
+    oldest = str(int(inp.edition.edition_date[:4]) - settings.charts.recent_years)
+    rows = dated_rows(all_pairs(inp, full_report_settings(settings), updates, True))
+    return label_rows([r for r in rows if r["end"][:4] >= oldest])
 
 
 def later_line(row: dict) -> str:

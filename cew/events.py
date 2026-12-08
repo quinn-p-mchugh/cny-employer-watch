@@ -23,7 +23,7 @@ _REASON_STOP = re.compile(
     r"\s+(?:at\s+\d|between\s|on\s+(?:[A-Z][a-z]+\s+\d|\d)|in\s+(?:[A-Z][\w.'-]*\s*)+\("
     r"|by\s+(?:mid-|the end of\s+)?\d{4}|which\s|and\s+will\s)"
 )
-"""Where a reason clause stops: before an address, a date, a place or a new clause."""
+"""Where a reason clause stops: before an address, a date, a place, or a new clause."""
 
 
 @dataclass(frozen=True)

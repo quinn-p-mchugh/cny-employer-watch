@@ -16,7 +16,7 @@ The Onondaga County Industrial Development Agency (OCIDA) is planning the develo
 
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-white-pine-science-technology-park), where White Pine Science & Technology Park had its previous entry.*
 
-- **In short:** Only the wording changed. No dates, figures or stages changed.
+- **In short:** Only the wording changed. No dates, figures, or stages changed.
 - **Exact wording** (crossed out: removed; bold: added): The Onondaga County Industrial Development Agency … 31 in Clay (Onondaga County). The **105-acre** industrial park will be for spinoff … services related to the industrial park.
 
 ## Key facts

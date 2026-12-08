@@ -14,7 +14,7 @@ from spacy.language import Language
 from spacy.tokens import Doc
 
 MODEL = "en_core_web_sm"
-"""spaCy's small English model: grammar parse, lemmas and place names."""
+"""spaCy's small English model: grammar parse, lemmas, and place names."""
 
 PARSE_CACHE_SIZE = 4096
 

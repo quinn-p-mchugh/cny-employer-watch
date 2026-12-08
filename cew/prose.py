@@ -116,6 +116,28 @@ def readable_text(text: str, entry: Entry) -> str:
     return text
 
 
+_FULL_MONTH = re.compile(r"\b(" + "|".join(m for m in calendar.month_name if m) + r")(?= \d)")
+
+
+def short_months(text: str) -> str:
+    """Abbreviate month names that start a date, for charts, where space is short.
+
+    Only a month followed by a day or year changes ("October 1, 2026",
+    "October 2026"); "May" as a word, seasons, and other text stay.
+
+    Args:
+        text: Chart text.
+
+    Returns:
+        The text with "Oct 1, 2026" for "October 1, 2026".
+
+    Examples:
+        >>> short_months("Layoffs: September 10, 2026 · may close in March 2027")
+        'Layoffs: Sep 10, 2026 · may close in Mar 2027'
+    """
+    return _FULL_MONTH.sub(lambda m: m.group(1)[:3], text)
+
+
 def long_date(iso: str) -> str:
     """Write an ISO date in words.
 
@@ -134,7 +156,7 @@ def long_date(iso: str) -> str:
 
 
 def join_words(items: list[str], last: str = "and") -> str:
-    """Join phrases as a reader would: "a", "a and b", "a, b and c".
+    """Join phrases as a reader would, with the Oxford comma: "a", "a and b", "a, b, and c".
 
     Args:
         items: The phrases.
@@ -145,12 +167,14 @@ def join_words(items: list[str], last: str = "and") -> str:
 
     Examples:
         >>> join_words(["jobs", "pay", "dates"])
-        'jobs, pay and dates'
+        'jobs, pay, and dates'
+        >>> join_words(["jobs", "pay"])
+        'jobs and pay'
     """
     items = [i for i in items if i]
-    if len(items) <= 1:
-        return "".join(items)
-    return ", ".join(items[:-1]) + f" {last} " + items[-1]
+    if len(items) <= 2:
+        return f" {last} ".join(items)
+    return ", ".join(items[:-1]) + f", {last} " + items[-1]
 
 
 ADDED_PAY = ("an additional", "additional", "another", "an extra", "extra")

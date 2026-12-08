@@ -16,7 +16,7 @@ Central New York developer **Hart-Lyman Cos.** signed a contract to purchase the
 
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-hart-lyman-cos), where Hart-Lyman Cos. had its previous entry.*
 
-- **In short:** Only the wording changed. No dates, figures or stages changed.
+- **In short:** Only the wording changed. No dates, figures, or stages changed.
 - **Exact wording** (crossed out: removed; bold: added): Central New York developer Hart-Lyman Cos. … and hotels, high-end shops, and restaurants. ~~The developer is also partnering with real estate company Conifer Realty on the project.~~
 
 ## Key facts

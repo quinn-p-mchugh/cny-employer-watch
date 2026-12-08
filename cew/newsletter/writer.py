@@ -180,7 +180,7 @@ class Writer:
                 self.notes.append(f"{label}: {e}")
                 return ""
             except ModelError as e:
-                # Rate-limited, retired or broken: do not spend requests on it again this run.
+                # Rate-limited, retired, or broken: do not spend requests on it again this run.
                 self.models.remove(model)
                 self.notes.append(f"{label}: {e}")
                 continue

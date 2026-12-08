@@ -70,7 +70,7 @@ def is_free(model: dict[str, Any]) -> bool:
 def _text_only(model: dict[str, Any]) -> bool:
     """True if the model takes and returns text only.
 
-    Music, image and speech models (such as "lyria") also list text, so a
+    Music, image, and speech models (such as "lyria") also list text, so a
     model that outputs anything besides text is skipped.
 
     Args:

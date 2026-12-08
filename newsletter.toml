@@ -3,7 +3,7 @@
 # This file controls what the newsletter says, in what order, and for whom.
 # Edit it on GitHub; the next draft follows it. No code changes are needed.
 #
-# How the newsletter is written: every fact, name and figure comes from the
+# How the newsletter is written: every fact, name, and figure comes from the
 # state's report. The pipeline turns each item into plain sentences on its
 # own. A free AI model (through OpenRouter) then writes the connecting
 # paragraphs: the short version at the top, a few short stories, and one
@@ -13,7 +13,7 @@
 
 [newsletter]
 name = "CNY Employer Watch"
-tagline = "A plain guide to who is opening, growing, closing and cutting jobs in Central New York."
+tagline = "A plain guide to who is opening, growing, closing, and cutting jobs in Central New York."
 # Counties to cover. Leave the list empty for all five.
 counties = []
 # The most businesses per subsection, by status. New and updated ones get a
@@ -30,7 +30,7 @@ repeat_companies = false
 # Closing line of every issue. {site_url} becomes the website address.
 footer = """\
 Every item comes from the New York State Department of Labor's report on Central New York \
-employers. Past issues, every chart and a searchable list of every business are at {site_url}."""
+employers. Past issues, every chart, and a searchable list of every business are at {site_url}."""
 # Optional: added at the very end, for example your Substack subscribe link.
 subscribe_line = ""
 
@@ -46,31 +46,31 @@ bottom = "What would make this more useful to you? [Tell us in one question]({ur
 # Who makes this, and how to work with them. top goes under the newsletter's
 # title, bottom at its end, site in the footer of every website page.
 # Markdown links work in all three. Leave one empty ("") to leave it out.
-top = "*CNY Employer Watch is free, built and maintained by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. [Learn more](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm).*"
+top = "*CNY Employer Watch is free, built, and maintained by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. [Learn more](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm).*"
 bottom = """\
 **About this newsletter.** CNY Employer Watch is built and maintained for free by Quinn McHugh, an \
 engineer in Syracuse. Quinn works hands-on with manufacturers and small businesses to find the \
 bottlenecks slowing them down, connect systems that don't talk to each other, automate routine work, \
 and build dashboards that show capacity and throughput as it happens, without hiring a VP of \
-Operations. If your team is hiring, growing or stretched thin, or you recruit for one that is, \
+Operations. If your team is hiring, growing, or stretched thin, or you recruit for one that is, \
 [learn more](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm)."""
 site = "CNY Employer Watch is built and maintained for free by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. [Learn more](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm)."
 
 [about]
 # A short note under the title for new and returning readers: what this
-# is, and what each status means. {new}, {updated} and {dropped} become the
+# is, and what each status means. {new}, {updated}, and {dropped} become the
 # status names with their marks; {site_url} the website address.
 text = """\
 **How this works.** The New York State Department of Labor keeps a running list of Central New York \
-employers that are opening, growing, closing or laying people off, and updates it every so often. \
+employers that are opening, growing, closing, or laying people off, and updates it every so often. \
 Each issue tells you what changed since the state's last update, so you don't have to compare the lists \
 yourself. {new} means the business wasn't on the last list. {updated} means a fact changed, such as a \
-date, a job count or a project's stage; the old value is crossed out. {dropped} means the state stopped \
+date, a job count, or a project's stage; the old value is crossed out. {dropped} means the state stopped \
 listing it, which usually means it's old news, not that plans fell through. Everything else was on the \
 last list too and hasn't changed."""
 
 [status_marks]
-# Emoji shown before the words "New", "Updated", "Off the list" and "Still
+# Emoji shown before the words "New", "Updated", "Off the list", and "Still
 # listed, no change". The words are always shown, so the status never rests
 # on the emoji alone. Leave one empty ("") to show only the word.
 #
@@ -110,7 +110,7 @@ dropped_note = "Businesses the report no longer lists. That usually means the st
 text = """\
 Every item here comes from the state Department of Labor's report on Central New York employers, \
 updated {edition_date}. The report describes each business in a short paragraph; this newsletter \
-keeps its facts and puts them in plain words. Job counts, pay and dollar amounts are the ones the \
+keeps its facts and puts them in plain words. Job counts, pay, and dollar amounts are the ones the \
 report gives. Many items give no figures, so totals undercount. A WARN notice is the advance \
 warning New York requires before larger layoffs and closings. To check anything, or to see every \
 item, visit {site_url}."""
@@ -139,7 +139,7 @@ system_prompt = "prompts/system.md"
 [style]
 # How the AI should sound. A paragraph using a banned phrase is thrown out
 # and the next model tries again.
-tone = "plain, warm and specific, like a well-informed neighbor explaining the news over coffee; no hype"
+tone = "plain, warm, and specific, like a well-informed neighbor explaining the news over coffee; no hype"
 banned_phrases = [
     "—", "game-changer", "game changer", "exciting", "thrilled", "delve", "landscape",
     "in today's", "buzzing", "boom", "skyrocket", "unprecedented", "stay tuned",
@@ -158,7 +158,7 @@ allowed_names = [
 # The parts of the newsletter, in order. Remove a name to leave a part out.
 #   about      how this works: what the newsletter is and what each status means
 #   brief      in 60 seconds: what changed, and the top item of each section
-#   events     job fairs, public hearings and other dated events (see [events])
+#   events     job fairs, public hearings, and other dated events (see [events])
 #   audience:<id>  one section below, such as "audience:hiring"
 #   audiences  every section below not placed by its id
 #   changes    also changed: other updates, and businesses that left the report
@@ -179,8 +179,8 @@ order = ["about", "brief", "charts", "audience:hiring", "events", "audience:cutt
 #   calendar   one timeline of every dated entry: job fairs, hiring, layoffs
 #              and projects
 #   lead       sectors on a first report, changes after that
-#   sectors    openings, closings and jobs added and lost, by industry
-#   changes    new, updated and dropped businesses by industry
+#   sectors    openings, closings, and jobs added and lost, by industry
+#   changes    new, updated, and dropped businesses by industry
 #   upcoming   openings and closings due in the next few months
 #   layoffs    layoffs and closings, newest first, with workers affected
 #   towns      openings and closings in the busiest towns
@@ -212,7 +212,7 @@ recent_years = 1
 "Openings and expansions" = ["opened", "opening_soon", "expanding", "hiring"]
 "Earlier layoffs and closings" = ["closed", "closing", "laid_off"]
 "Other projects" = ["proposed", "planned", "approved", "under_construction", "completed"]
-"Contracts, funding and sales" = ["funded", "acquired"]
+"Contracts, funding, and sales" = ["funded", "acquired"]
 
 [intro]
 # The short version at the top.
@@ -238,7 +238,7 @@ prompt = "prompts/themes.md"
 words = 90
 
 [events]
-# Job fairs, public hearings and other dated events the report mentions,
+# Job fairs, public hearings, and other dated events the report mentions,
 # date first. A sentence counts as an event when it contains one of the
 # keywords (case ignored). A job fair already held is a sign the employer
 # is hiring, so it lands under "Hiring now" instead (see its phrases).
@@ -262,6 +262,9 @@ enabled = true
 upcoming_days = 180
 max_upcoming = 5
 max_overdue = 0
+# A promised date counts as passed only this many days after it, so news
+# the report has not caught up with yet is not called a broken promise.
+grace_days = 14
 
 # The sections, one block each. Place them with "audience:<id>" in
 # [layout] order.
@@ -286,7 +289,7 @@ max_overdue = 0
 #   recent_only true to leave out old news the report still carries
 #   past_days   above 0 to leave out items dated more than this many days
 #               before the report (undated items stay only if new or updated)
-#   max_new, max_updated, max_listed  the most new, updated and unchanged
+#   max_new, max_updated, max_listed  the most new, updated, and unchanged
 #               businesses per subsection; 0 uses [newsletter]
 #   words       above 0 for an AI-written paragraph under the heading
 #   focus       what that paragraph should help readers see
@@ -311,7 +314,7 @@ id = "hiring"
 title = "Hiring now"
 brief_label = "Hiring"
 calendar_label = "Hiring and openings"
-useful_for = "job seekers, recruiters and career centers"
+useful_for = "job seekers, recruiters, and career centers"
 enabled = true
 words = 0
 focus = "which employers are adding jobs, in what kinds of work, how many, the pay when it's given, and when hiring starts"
@@ -342,7 +345,7 @@ title = "Layoffs"
 brief_label = "Layoff"
 calendar_label = "Layoffs and closings"
 useful_for = "people affected, recruiters looking for experienced workers, and career centers"
-note = "Laid off or about to be? The state's [Rapid Response team](https://dol.ny.gov/rapid-response-help-workers-facing-layoffs) helps with unemployment, retraining and finding work, and [Central New York's career centers](https://dol.ny.gov/nys-career-centers-central-new-york-p13cny-english), including CNY Works in Syracuse, are free. Larger layoffs show up first on the state's [WARN dashboard](https://dol.ny.gov/warn-dashboard)."
+note = "Laid off or about to be? The state's [Rapid Response team](https://dol.ny.gov/rapid-response-help-workers-facing-layoffs) helps with unemployment, retraining, and finding work, and [Central New York's career centers](https://dol.ny.gov/nys-career-centers-central-new-york-p13cny-english), including CNY Works in Syracuse, are free. Larger layoffs show up first on the state's [WARN dashboard](https://dol.ny.gov/warn-dashboard)."
 enabled = true
 words = 0
 focus = "which employers are closing or laying people off, how many workers are affected, why, and when"
@@ -366,10 +369,10 @@ id = "building"
 title = "Projects and construction"
 brief_label = "Project"
 calendar_label = "Projects"
-useful_for = "contractors, real estate professionals and businesses looking for new customers"
+useful_for = "contractors, real estate professionals, and businesses looking for new customers"
 enabled = true
 words = 0
-focus = "which projects are proposed, approved, under construction or about to open, where, how big, and when"
+focus = "which projects are proposed, approved, under construction, or about to open, where, how big, and when"
 sections = ["expansions"]
 fact_kinds = ["money", "area_sqft", "acres", "housing_units", "rooms", "floors", "locations"]
 fields = ["money", "jobs_new", "expected", "next_step"]

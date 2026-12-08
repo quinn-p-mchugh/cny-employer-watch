@@ -7,6 +7,8 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from cew.dates import OVERDUE_GRACE_DAYS
+
 if TYPE_CHECKING:
     from cew.models import Entry
 
@@ -108,7 +110,7 @@ class PitchSettings:
 
 @dataclass(frozen=True)
 class StatusMarks:
-    """Emoji shown before the words "New", "Updated" and "Off the list".
+    """Emoji shown before the words "New", "Updated", and "Off the list".
 
     The words are always shown too, so the status never rests on the emoji
     alone. Leave a mark empty to show only the word.
@@ -132,10 +134,10 @@ class StatusMarks:
         """The mark and word for a status: "🆕 New", "🔄 Updated", "➖ Off the list".
 
         Args:
-            status: "new", "updated", "dropped" or "listed".
+            status: "new", "updated", "dropped", or "listed".
 
         Returns:
-            The mark, a space and the word.
+            The mark, a space, and the word.
         """
         mark, word = {
             "new": (self.new, "New"),
@@ -289,12 +291,16 @@ class PromiseSettings:
         upcoming_days: How far ahead "coming up" looks.
         max_upcoming: Most upcoming items listed.
         max_overdue: Most overdue items listed.
+        grace_days: A promised date counts as passed only this many days
+            after it, so news the report has not caught up with yet is not
+            called a broken promise.
     """
 
     enabled: bool = True
     upcoming_days: int = 180
     max_upcoming: int = 8
     max_overdue: int = 6
+    grace_days: int = OVERDUE_GRACE_DAYS
 
 
 @dataclass(frozen=True)
@@ -545,7 +551,7 @@ def _audience(raw: dict) -> Audience:
     audience = Audience(**{**_tuples(raw), "groups": groups})
     for g in groups:
         if g.when not in WHEN_VALUES:
-            raise ConfigError(f'Audience {audience.id!r}: group when must be "upcoming", "past" or empty.')
+            raise ConfigError(f'Audience {audience.id!r}: group when must be "upcoming", "past", or empty.')
     unknown = set(audience.fields) - ITEM_FIELDS
     if unknown:
         raise ConfigError(f"Audience {audience.id!r}: unknown fields {sorted(unknown)}.")

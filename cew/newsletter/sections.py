@@ -1,4 +1,4 @@
-"""Newsletter parts beyond the audience lists: top stories, themes and promises."""
+"""Newsletter parts beyond the audience lists: top stories, themes, and promises."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 from cew.charts import is_recent
-from cew.dates import DATE_PATTERN, earliest_date, period_end, split_sentences
+from cew.dates import DATE_PATTERN, earliest_date, is_overdue, period_end, split_sentences
 from cew.events import stage_headline, stage_label
 from cew.models import Entry, Section
 from cew.newsletter.select import STATUS_ORDER, Item, entry_status, model_data
@@ -227,7 +227,10 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
         ),
         key=lambda e: e.expected_date,
     )
-    overdue = sorted((e for e in dated if e.expected_date < today.isoformat()), key=lambda e: e.expected_date)
+    overdue = sorted(
+        (e for e in dated if is_overdue(e.expected_date, today.isoformat(), p.grace_days)),
+        key=lambda e: e.expected_date,
+    )
     overdue = overdue if p.max_overdue else []
     if not upcoming and not overdue:
         return []
@@ -286,7 +289,7 @@ def _listed_for(inp: NewsletterInput, entry: Entry) -> str:
 
 @dataclass(frozen=True)
 class Event:
-    """A job fair, hearing or other dated event an entry mentions.
+    """A job fair, hearing, or other dated event an entry mentions.
 
     Attributes:
         entry: The entry it comes from.
@@ -351,7 +354,7 @@ def _event_line(event: Event, held: bool) -> str:
 
 
 def events_section(inp: NewsletterInput, settings: Settings) -> list[str]:
-    """Job fairs, hearings and other dated events: upcoming first, then recently held.
+    """Job fairs, hearings, and other dated events: upcoming first, then recently held.
 
     Events held more than `past_days` before the report are left out.
     Undated ones are kept only if the entry is new or updated since the

@@ -70,11 +70,11 @@ def _counts_sentence(inp: NewsletterInput, entries: list[Entry]) -> str:
     if c.baseline:
         return (
             f"The state Department of Labor's latest report on Central New York lists {opening} businesses "
-            f"opening, growing or planning projects, and {closing} closing or cutting jobs."
+            f"opening, growing, or planning projects, and {closing} closing or cutting jobs."
         )
     return (
         f"Since the last report, {len(c.added)} businesses were added to the list, {len(c.updated)} had "
-        f"updates and {len(c.removed)} dropped off. In all, it lists {opening} businesses opening or "
+        f"updates, and {len(c.removed)} dropped off. In all, it lists {opening} businesses opening or "
         f"growing and {closing} closing or cutting jobs."
     )
 

@@ -7,7 +7,7 @@ nursery *operates* with 10 staff members"). Both are looked up in
 code. Numbers that match no list get kind "other" and are listed in each
 report under "Unclassified numbers", where a person can spot a missing word.
 
-Street numbers, years, days of the month, times, route numbers and numbers
+Street numbers, years, days of the month, times, route numbers, and numbers
 inside the company's own name are skipped.
 """
 
@@ -107,7 +107,7 @@ def load_rules(path: Path = CONFIG_PATH) -> Rules:
 
 @dataclass
 class NumberSpan:
-    """A number as written, with its range, dollar sign and multiplier.
+    """A number as written, with its range, dollar sign, and multiplier.
 
     Attributes:
         start: Index of the first token ("$" or the number).
@@ -183,7 +183,7 @@ def number_value(doc: Doc, i: int) -> tuple[float | None, int] | None:
 
 
 def read_number(doc: Doc, i: int) -> NumberSpan | None:
-    """Read a number, a "$" before it and a range after it.
+    """Read a number, a "$" before it, and a range after it.
 
     Args:
         doc: Parsed text.
@@ -296,7 +296,7 @@ def _is_code(doc: Doc, span: NumberSpan) -> bool:
 
 
 def should_skip(doc: Doc, span: NumberSpan, rules: Rules, name_chars: set[int]) -> bool:
-    """Decide whether a number is an address, date, time, route or part of a name.
+    """Decide whether a number is an address, date, time, route, or part of a name.
 
     Args:
         doc: Parsed text.
@@ -479,7 +479,7 @@ def _classify_count(doc: Doc, span: NumberSpan, fact: Fact, section: Section, ru
     Args:
         doc: Parsed text.
         span: The number.
-        fact: The fact; its kind, unit and verb are set here.
+        fact: The fact; its kind, unit, and verb are set here.
         section: The entry's report section, for the kind of jobs.
         rules: Word lists.
 

@@ -7,7 +7,7 @@ How to write:
 - Tone: {tone}.
 
 Rules you must follow:
-- Use only the facts in the data you are given. Do not add companies, people, places, numbers, dates or reasons that are not there.
+- Use only the facts in the data you are given. Do not add companies, people, places, numbers, dates, or reasons that are not there.
 - Every number you write must appear in the data exactly as given.
-- No headings, bullet points, bold text, links, emojis or em dashes.
+- No headings, bullet points, bold text, links, emojis, or em dashes.
 - Stay under {words} words.

@@ -1,8 +1,8 @@
 # CNY Employer Watch
 
-A plain guide to who is opening, growing, closing and cutting jobs in Central New York, from every New York State Department of Labor report on the region's employers.
+A plain guide to who is opening, growing, closing, and cutting jobs in Central New York, from every New York State Department of Labor report on the region's employers.
 
-The New York State Department of Labor keeps a short report on employers in Cayuga, Cortland, Madison, Onondaga and Oswego counties: who is opening, expanding, closing or laying people off. It updates the report twice a month, on its [labor data press release days](https://dol.ny.gov/labor-data-press-release-schedule), and its website only keeps the latest version. This site keeps every report, shows what changed between them, and puts it all in plain words.
+The New York State Department of Labor keeps a short report on employers in Cayuga, Cortland, Madison, Onondaga, and Oswego counties: who is opening, expanding, closing, or laying people off. It updates the report twice a month, on its [labor data press release days](https://dol.ny.gov/labor-data-press-release-schedule), and its website only keeps the latest version. This site keeps every report, shows what changed between them, and puts it all in plain words.
 
 **Start here:** [the November 2026 report, updated November 23, 2026](editions/2026-11-23.html), or [search every business in it](tables/2026-11-23.html).
 

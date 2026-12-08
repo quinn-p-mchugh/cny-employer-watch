@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 
 from cew.compare import Comparison
-from cew.dates import DATE_PATTERN, period_end, split_sentences
+from cew.dates import DATE_PATTERN, is_overdue, period_end, split_sentences
 from cew.events import stage_label
 from cew.knowledge import Track
 from cew.models import Entry
@@ -29,7 +29,7 @@ class Item:
 
     Attributes:
         entry: The entry.
-        status: "new", "updated" or "listed".
+        status: "new", "updated", or "listed".
         track: The company's history, if known.
         url: Its company page on the site, or "".
     """
@@ -41,7 +41,7 @@ class Item:
 
 
 def entry_status(entry: Entry, comparison: Comparison) -> str:
-    """Say whether an entry is new, changed or unchanged since the last edition.
+    """Say whether an entry is new, changed, or unchanged since the last edition.
 
     Args:
         entry: An entry in the current edition.
@@ -64,7 +64,7 @@ def rank_value(entry: Entry, rank_by: str) -> float:
 
     Args:
         entry: An entry.
-        rank_by: "jobs" (any jobs figure), "new_jobs", "money" or "workers_affected".
+        rank_by: "jobs" (any jobs figure), "new_jobs", "money", or "workers_affected".
 
     Returns:
         The largest matching figure, or 0.
@@ -164,7 +164,7 @@ def _expected(entry: Entry, as_of: str) -> str:
     """
     if not entry.expected_when:
         return ""
-    passed = " (date has passed)" if entry.expected_date < as_of else ""
+    passed = " (date has passed)" if is_overdue(entry.expected_date, as_of) else ""
     return f"expected {entry.expected_when}{passed}"
 
 

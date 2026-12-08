@@ -36,7 +36,7 @@ class Comparison:
         updated: Current keys where a fact changed (stage, promised date,
             jobs, workers affected, pay, dollar figure, WARN notice or
             section; see `cew.changes.deltas`). Every count of "updated"
-            businesses, in the newsletter, report, charts, table and feed,
+            businesses, in the newsletter, report, charts, table, and feed,
             comes from this list.
         reworded: Current keys whose text changed but no fact did.
         moved: Current keys whose section changed.
@@ -127,6 +127,29 @@ def _greedy_pairs(candidates: list[tuple[float, str, str]], matches: dict[str, s
             used_old.add(old_key)
 
 
+def other_site(new: Entry, old: Entry) -> bool:
+    """Whether two entries name different towns, so they describe different sites.
+
+    A chain's second location, or a project that moved, is a new entry
+    and a dropped one, not an update: "Chick-fil-A, approved in DeWitt"
+    then "Chick-fil-A, proposed in Fairmount" is two restaurants.
+
+    Args:
+        new: An entry in the current edition.
+        old: An entry in the previous edition.
+
+    Returns:
+        True when both name a town and the towns differ.
+
+    Examples:
+        >>> from cew.models import Entry, Section
+        >>> a = Entry("A", "A", Section.EXPANSIONS, "", town="DeWitt")
+        >>> other_site(a, Entry("A", "A", Section.EXPANSIONS, "", town="Fairmount")), other_site(a, a)
+        (True, False)
+    """
+    return bool(new.town and old.town and new.town != old.town)
+
+
 def match_entries(old: list[Entry], new: list[Entry]) -> dict[str, str]:
     """Pair current entries with previous ones.
 
@@ -150,10 +173,12 @@ def match_entries(old: list[Entry], new: list[Entry]) -> dict[str, str]:
         return [e for e in new if e.key not in matches], [e for e in old if e.key not in used]
 
     rest_new, rest_old = unmatched()
-    same_company = [(n, o) for n in rest_new for o in rest_old if base_key(n.key) == base_key(o.key)]
+    same_company = [
+        (n, o) for n in rest_new for o in rest_old if base_key(n.key) == base_key(o.key) and not other_site(n, o)
+    ]
     _greedy_pairs([(similarity(n.text, o.text), n.key, o.key) for n, o in same_company], matches)
     rest_new, rest_old = unmatched()
-    scored = [(similarity(n.text, o.text), n.key, o.key) for n in rest_new for o in rest_old]
+    scored = [(similarity(n.text, o.text), n.key, o.key) for n in rest_new for o in rest_old if not other_site(n, o)]
     _greedy_pairs([c for c in scored if c[0] >= RENAME_MIN_SIMILARITY], matches)
     return matches
 

@@ -35,7 +35,7 @@ class SplitResult:
     """Output of `split_entries`.
 
     Attributes:
-        entries: Entries with key, company, section and raw text set.
+        entries: Entries with key, company, section, and raw text set.
         labor_disputes_note: Text under Labor Disputes that names no company.
         warnings: Problems worth showing to a reader.
     """
@@ -94,7 +94,7 @@ def continues_previous(previous: Entry | None, paragraph: str, section: Section)
 
 
 def unique_key(key: str, seen: dict[str, int]) -> str:
-    """Make a key unique within one edition by adding " #2", " #3" and so on.
+    """Make a key unique within one edition by adding " #2", " #3", and so on.
 
     Args:
         key: The company key.
@@ -146,7 +146,7 @@ def split_entries(paragraphs: list[str]) -> SplitResult:
         paragraphs: Paragraphs in reading order.
 
     Returns:
-        The entries, the labor disputes note and any warnings.
+        The entries, the labor disputes note, and any warnings.
     """
     result = SplitResult()
     section: Section | None = None

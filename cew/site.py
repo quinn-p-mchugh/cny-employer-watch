@@ -13,7 +13,7 @@ from cew.prose import long_date
 
 SITE_TITLE = "CNY Employer Watch"
 SITE_DESCRIPTION = (
-    "A plain guide to who is opening, growing, closing and cutting jobs in Central New York, "
+    "A plain guide to who is opening, growing, closing, and cutting jobs in Central New York, "
     "from every New York State Department of Labor report on the region's employers."
 )
 DOL_PAGE = "https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes"
@@ -111,7 +111,7 @@ def index_markdown(site: SiteInfo, editions: list[Edition]) -> str:
         SITE_DESCRIPTION,
         "",
         "The New York State Department of Labor keeps a short report on employers in Cayuga, "
-        "Cortland, Madison, Onondaga and Oswego counties: who is opening, expanding, closing or "
+        "Cortland, Madison, Onondaga, and Oswego counties: who is opening, expanding, closing, or "
         "laying people off. It updates the report twice a month, on its "
         "[labor data press release days](https://dol.ny.gov/labor-data-press-release-schedule), "
         "and its website only keeps the latest version. "

@@ -8,7 +8,7 @@ Every value is pulled from the wording of NYS DOL's *Central New York Expansions
 
 ## `data/editions/<edition>.json`
 
-One file per edition. The edition id is the "Latest update on" date, with `-2`, `-3` and so on for same-day reissues.
+One file per edition. The edition id is the "Latest update on" date, with `-2`, `-3`, and so on for same-day reissues.
 
 | Field | Meaning |
 |---|---|
@@ -27,10 +27,10 @@ One file per edition. The edition id is the "Latest update on" date, with `-2`, 
 | `key` | Matching key from the name as printed, such as `TRADER JOE`. Repeated names get ` #2`. Name corrections never change it, so matching and profile addresses stay stable. |
 | `company` | Company name to show: as printed, unless `config/names.toml` corrects it |
 | `name_as_printed` | Company name exactly as the report prints it |
-| `section` | `expansions`, `layoffs` or `labor_disputes` |
+| `section` | `expansions`, `layoffs`, or `labor_disputes` |
 | `text` | The whole entry, with quotes straightened |
 | `county` | First of the five counties named, or empty |
-| `town` | Town, village, city or hamlet named with that county, or empty |
+| `town` | Town, village, city, or hamlet named with that county, or empty |
 | `addresses` | Street addresses as printed |
 | `category` | Industry, from `config/categories.toml`; `Other` when nothing matches |
 | `expected_date` | Last day of the first promised period (ISO): "spring 2027" is `2027-06-20`, "by 2025" is `2025-12-31` |
@@ -39,10 +39,10 @@ One file per edition. The edition id is the "Latest update on" date, with `-2`, 
 | `event_when` | That date as printed |
 | `facts` | Every number in the entry (below) |
 | `stage` | What is happening, from `config/events.toml`: `proposed`, `planned`, `approved`, `under_construction`, `opening_soon`, `opened`, `completed`, `acquired`, `funded`, `expanding`, `hiring`, `closing`, `closed`, `laid_off`, or empty |
-| `reason` | The reason given, from "due to", "because of" and similar words, such as `due to recent tariffs` |
+| `reason` | The reason given, from "due to", "because of", and similar words, such as `due to recent tariffs` |
 | `reason_theme` | The reason's broad theme, such as `Tariffs and trade` |
 | `workers_affected` | Layoff entries only: the first jobs-lost figure, else the first count of current staff |
-| `job_mentions`, `money_mentions`, `wage_mentions` | Phrases of the jobs, money and pay facts |
+| `job_mentions`, `money_mentions`, `wage_mentions` | Phrases of the jobs, money, and pay facts |
 | `warn_notice` | `true` if the entry mentions a WARN notice (New York's advance notice of large layoffs and closings) |
 | `union` | Union named, such as `Teamsters Local 1149` |
 | `stale_flags` | Sentences that promise something by a date before the edition's date |

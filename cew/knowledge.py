@@ -8,7 +8,7 @@ Three outputs, rebuilt from scratch on every build:
   pages; on GitHub they read as plain Markdown.
 - `data/graph.json`: the same facts as nodes and edges (company, town,
   county, category, union, edition), in the plain node-link layout that
-  graph tools such as NetworkX, Gephi and Cytoscape read.
+  graph tools such as NetworkX, Gephi, and Cytoscape read.
 - `docs/llms.txt`: an index of the data files for AI tools, following the
   llms.txt convention (https://llmstxt.org).
 
@@ -84,7 +84,7 @@ def slugify(key: str) -> str:
         key: An entry key.
 
     Returns:
-        Lower-case letters, digits and hyphens.
+        Lower-case letters, digits, and hyphens.
 
     Examples:
         >>> slugify("CHARCOAL GRILL & MODERN BUFFET #2")
@@ -232,7 +232,7 @@ def latest_change(track: Track, latest_edition: str, link: Link) -> list[str]:
     report = linked(f"report of {long_date(before.edition.edition_date)}", _entry_link(link, before))
     name = display_name(now.entry.company)
     lines = ["## What changed", "", f"*Compared with the {report}, where {name} had its previous entry.*", ""]
-    facts = change_text(before.entry, now.entry) or "Only the wording changed. No dates, figures or stages changed."
+    facts = change_text(before.entry, now.entry) or "Only the wording changed. No dates, figures, or stages changed."
     old, new = readable_text(before.entry.text, before.entry), readable_text(now.entry.text, now.entry)
     lines += [
         f"- **In short:** {facts}",
@@ -419,7 +419,7 @@ def _node(nodes: dict[str, dict], kind: str, label: str, **attrs: object) -> str
 
 
 def _company_edges(track: Track, nodes: dict[str, dict], edges: list[dict]) -> None:
-    """Add a company's node and its edges to places, category, union and editions.
+    """Add a company's node and its edges to places, category, union, and editions.
 
     Args:
         track: The company's entries.
@@ -497,11 +497,11 @@ def llms_txt(site: SiteInfo, editions: list[Edition]) -> str:
         "## Data",
         "",
         f"- [Latest edition, parsed]({raw}/data/editions/{latest}.json): every entry with company, section, "
-        "town, county, addresses, category and classified figures (jobs, money, wages, area).",
+        "town, county, addresses, category, and classified figures (jobs, money, wages, area).",
         f"- [Latest report]({raw}/docs/editions/{latest}.md): what changed since the previous edition.",
         f"- [Company profiles]({raw}/docs/companies/index.md): one Markdown file per company with its history "
         "across editions.",
-        f"- [Knowledge graph]({raw}/data/graph.json): companies, towns, counties, categories, unions and "
+        f"- [Knowledge graph]({raw}/data/graph.json): companies, towns, counties, categories, unions, and "
         "editions as nodes and edges.",
         f"- [All entries]({raw}/docs/data/entries.csv): one row per company ever listed.",
         "",
@@ -577,7 +577,7 @@ def site_index(tracks: list[Track], latest_edition: str) -> str:
 
 
 def write_knowledge(root: Path, site: SiteInfo, editions: list[Edition]) -> list[Track]:
-    """Write company profile pages, the graph and llms.txt.
+    """Write company profile pages, the graph, and llms.txt.
 
     Args:
         root: Repository root.

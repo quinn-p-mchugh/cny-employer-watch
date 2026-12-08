@@ -8,7 +8,7 @@ reach dol.ny.gov and web.archive.org:
 It probes DOL's dated upload folders (documents/YYYY/MM/expcont[_N].pdf),
 asks the Wayback Machine for every archived copy of those files and of the
 report page, downloads each PDF, and copies new, readable editions to inbox/.
-Files already in archive/ (same bytes or same text), scans and other PDFs
+Files already in archive/ (same bytes or same text), scans, and other PDFs
 are skipped and listed in backfill-manifest.json. Commit the new files in
 inbox/ and the watch workflow archives and processes them.
 
@@ -212,7 +212,7 @@ def triage(hits: list[tuple[str, bytes | None]], root: Path) -> list[dict]:
 
 
 def main() -> None:
-    """Probe, download, classify and copy new editions to inbox/, then write backfill-manifest.json."""
+    """Probe, download, classify, and copy new editions to inbox/, then write backfill-manifest.json."""
     root = Path(__file__).resolve().parent.parent
     manifest = triage(download_all(), root)
     manifest.sort(key=lambda e: (e.get("update_date") or "9999", e["url"]))
