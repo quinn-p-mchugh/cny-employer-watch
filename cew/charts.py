@@ -1035,6 +1035,31 @@ def trend_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None
 LANE_COLORS = ("#6f42c1", OPENINGS_COLOR, CLOSINGS_COLOR, "#2e7d32", SECONDARY_INK, "#8a6d00", "#0b7285", "#b5179e")
 """Colors for the calendar's rows of business, in order. Each row is also titled, so color is never the only cue."""
 
+PAST_FADE = 0.5
+"""How far toward white a past item's fill is mixed (0 none, 1 white), as calendars dim past events.
+
+Its outline keeps the full color, so the mark stays as easy to see as
+before; only the inside fades. Opaque, so overlapping marks do not darken.
+"""
+
+
+def fade(color: str, amount: float = PAST_FADE) -> str:
+    """A hex color mixed toward white.
+
+    Args:
+        color: A color as "#rrggbb".
+        amount: The share of white, from 0 (unchanged) to 1 (white).
+
+    Returns:
+        The mixed color as "#rrggbb".
+
+    Examples:
+        >>> fade("#000000"), fade("#6f42c1", 0)
+        ('#808080', '#6f42c1')
+    """
+    parts = (int(color[i : i + 2], 16) for i in (1, 3, 5))
+    return "#" + "".join(f"{round(c + (255 - c) * amount):02x}" for c in parts)
+
 
 def calendar_chart(
     rows: list[dict], start: str, end: str, title: str, subtitle: str, interactive: bool = False
@@ -1111,11 +1136,13 @@ def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) 
               axis=alt.Axis(ticks=False, domain=False, labelPadding=8, labelFontSize=14))  # fmt: skip
     lane_scale = alt.Scale(domain=lanes, range=list(LANE_COLORS[: len(lanes)]))
     stroke = alt.Stroke("lane:N", scale=lane_scale, legend=None)
-    # Past items (ended before today) are hollow, items still ahead solid, as on the project timeline.
-    fill = alt.condition("datum.passed", alt.value(SURFACE), alt.Fill("lane:N", scale=lane_scale, legend=None))
+    # Past items (ended before today) are filled in a faded tint of their color, items still ahead in full.
+    colors = LANE_COLORS[: len(lanes)]
+    tones = alt.Scale(domain=[*lanes, *(f"{lane} (past)" for lane in lanes)], range=[*colors, *map(fade, colors)])
+    fill = alt.Fill("tone:N", scale=tones, legend=None)
     base = (
         alt.Chart()
-        .transform_calculate(passed="toDate(datum.end) < now()")
+        .transform_calculate(tone="toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane")
         .encode(
             y=y,
             stroke=stroke,
@@ -1174,7 +1201,7 @@ def _calendar_key(interactive: bool) -> str:
     """
     move = " Drag sideways or scroll to see other dates." if interactive else ""
     return (
-        "Dashed line: today. Solid marks are still ahead; hollow ones have passed. Bars are seasons, months, "
+        "Dashed line: today. Faded marks have passed. Bars are seasons, months, "
         f"or deadlines; dots are exact days.{move}"
     )
 
