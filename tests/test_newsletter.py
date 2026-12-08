@@ -445,3 +445,19 @@ def test_site_footer_on_every_page(tmp_path):
     assert 'Made by Q &amp; co. <a href="https://cal.com/quinnm">Book a time</a>.' in footer
     write_layout(tmp_path, "")
     assert (tmp_path / "_includes" / "pitch.html").read_text() == "\n"
+
+
+def test_brief_groups_its_bullets_by_status():
+    from cew.newsletter.config import StatusMarks
+    from cew.newsletter.digest import _by_status
+
+    picks = [("new", "- **Hiring:** A"), ("updated", "- **Biggest change:** B"), ("new", "- **Layoff:** C")]
+    assert _by_status(picks, StatusMarks()) == [
+        "", "**🆕 New**", "", "- **Hiring:** A", "- **Layoff:** C", "", "**🔄 Updated**", "",
+        "- **Biggest change:** B",
+    ]  # fmt: skip
+    assert _by_status(picks, StatusMarks(style="bullets"))[:3] == [
+        "- **🆕 New**",
+        "  - **Hiring:** A",
+        "  - **Layoff:** C",
+    ]

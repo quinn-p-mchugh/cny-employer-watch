@@ -109,7 +109,7 @@ In words:
 A scannable guide built around what changed since the last report, in this order by default; `[layout] order` in `newsletter.toml` changes it. Each business starts with its name and town in bold, "**Carvana (Cicero)**", then what changed, the figures a reader acts on (pay, jobs, workers affected, dollars), and a date or next step. DOL's own first sentence is quoted directly under it, inside the same bullet.
 
 1. **How this works:** a short note for new and returning readers on where the list comes from and what New, Updated and Off the list mean (`[about]`).
-2. **In 60 seconds:** how many businesses are new, updated and off the list since the last report, then the top hiring, layoff and project item and the biggest change, each with its figures and a sentence on what it is.
+2. **In 60 seconds:** how many businesses are new, updated and off the list since the last report, then the top hiring, layoff and project item and the biggest change, grouped under "🆕 New" and "🔄 Updated" like the sections, each with its figures and a sentence on what it is.
 3. **Hiring now:** employers the report says are hiring, recruiting or holding a job fair within the last 90 days, pay first. Then **Jobs announced, hiring later**, with construction-only jobs marked as temporary.
 4. **Job fairs and other events:** upcoming job fairs, public hearings and similar events, date first, with a link to the state's Central New York career fair directory.
 5. **Layoffs:** "Upcoming" and "Past" (90 days), with workers affected, WARN notice, reason and date, and where laid-off workers can get help.

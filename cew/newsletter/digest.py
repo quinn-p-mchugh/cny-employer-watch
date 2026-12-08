@@ -502,14 +502,20 @@ BRIEF_SENTENCE_CHARS = 160
 """The report's sentence in an "In 60 seconds" bullet is cut near this length."""
 
 
-def brief_bullet(label: str, item: Item, fields: tuple[str, ...], marks: StatusMarks, update: str = "") -> str:
-    """One "In 60 seconds" bullet: the label, the business, what changed, its figures and what it is."""
+def brief_bullet(
+    label: str, item: Item, fields: tuple[str, ...], marks: StatusMarks, update: str = "", show_status: bool = False
+) -> str:
+    """One "In 60 seconds" bullet: the label, the business, what changed, its figures and what it is.
+
+    The status is left off by default, since the bullet sits under a status label.
+    """
     figs = figures(item.entry, fields, 1)[:2]
     parts = [update] if update else []
     if figs:
         text = "; ".join(figs)
         parts.append(text[:1].upper() + text[1:] + ".")
-    return _with_quote(f"- **{label}:** {_head(item, marks)}", parts, short_sentence(item.entry, BRIEF_SENTENCE_CHARS))
+    sentence = short_sentence(item.entry, BRIEF_SENTENCE_CHARS)
+    return _with_quote(f"- **{label}:** {_head(item, marks, show_status)}", parts, sentence)
 
 
 def report_gap(inp: NewsletterInput, gap_days: int) -> int:
@@ -543,7 +549,12 @@ def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) 
 
 
 def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) -> list[str]:
-    """The "In 60 seconds" part: what changed, then the top item of each section.
+    """The "In 60 seconds" part: what changed, then the top item of each section, grouped by status.
+
+    Like the sections below it, the bullets sit under "🆕 New" and
+    "🔄 Updated" (as bold labels or parent bullets, per `[status_marks]
+    style`), so each bullet's label can name its topic: "Hiring",
+    "Layoff", "Project", "Biggest change".
 
     Args:
         inp: Newsletter input.
@@ -553,11 +564,10 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
     Returns:
         Markdown lines.
     """
-    bullets = []
-    if not inp.comparison.baseline:
-        bullets.append(f"- **What changed:** {counts_sentence(inp, updates, settings)}")
+    picks: list[tuple[str, str]] = []  # (status, bullet)
     as_of = inp.edition.edition_date
     used: set[str] = set()
+    compare = not inp.comparison.baseline
     for audience in settings.audiences:
         found = blocks(candidates(inp, audience, settings, updates), audience, settings, as_of, updates)
         choices = [i for i in found[0].items if i.entry.key not in used] if found else []
@@ -565,17 +575,36 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
             label = audience.brief_label or audience.title
             top = min(choices, key=lambda i: (STATUS_RANK[i.status], -rank_value(i.entry, audience.rank_by)))
             used.add(top.entry.key)
-            bullets.append(
-                brief_bullet(label, top, audience.fields, settings.marks, updates.text.get(top.entry.key, ""))
-            )
+            update = updates.text.get(top.entry.key, "")
+            picks.append((top.status, brief_bullet(label, top, audience.fields, settings.marks, update, not compare)))
     best = _biggest_update(inp, updates, used)
     if best:
         item = Item(best, "updated", url=inp.profile_url(best.key))
         fields = ("jobs_new", "wage", "jobs_lost", "money")
-        bullets.append(brief_bullet("Biggest change", item, fields, settings.marks, updates.text[best.key]))
-    if not bullets:
+        picks.append(("updated", brief_bullet("Biggest change", item, fields, settings.marks, updates.text[best.key])))
+    counts = [f"- **What changed:** {counts_sentence(inp, updates, settings)}"] if compare else []
+    picks = picks[: max(0, settings.brief_items - len(counts))]
+    if not picks and not counts:
         return []
-    return ["## In 60 seconds", "", *bullets[: settings.brief_items], ""]
+    lines = ["## In 60 seconds", "", *counts]
+    if not compare:
+        return [*lines, *[b for _, b in picks], ""]
+    return [*lines, *_by_status(picks, settings.marks), ""]
+
+
+def _by_status(picks: list[tuple[str, str]], marks: StatusMarks) -> list[str]:
+    """Bullets under status labels, or nested under status bullets, in the order new, updated, listed."""
+    lines: list[str] = []
+    for status in ("new", "updated", "listed"):
+        group = [b for st, b in picks if st == status]
+        if not group:
+            continue
+        if marks.style == "bullets":
+            lines.append(f"- **{marks.tag(status)}**")
+            lines += ["  " + x if x else x for b in group for x in b.split("\n")]
+        else:
+            lines += ["", f"**{marks.tag(status)}**", "", *group]
+    return lines
 
 
 def _biggest_update(inp: NewsletterInput, updates: Updates, used: set[str]) -> Entry | None:
