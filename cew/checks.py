@@ -3,7 +3,7 @@
 DOL edits the report by hand. If a layout change breaks the parser, the
 result is usually far fewer entries than normal, or many entries with no
 company name. Editions that fail these checks are still archived and saved
-as JSON, but they are left out of reports, the site and the newsletter,
+as JSON, but they are left out of reports, the site, and the newsletter,
 and the workflow opens an issue.
 """
 

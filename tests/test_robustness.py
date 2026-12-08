@@ -1,4 +1,4 @@
-"""Tests for failure handling: retries, rejected uploads, sanity checks and entry matching."""
+"""Tests for failure handling: retries, rejected uploads, sanity checks, and entry matching."""
 
 import urllib.error
 

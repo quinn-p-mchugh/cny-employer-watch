@@ -5,7 +5,7 @@ mostly see its first words. Then comes what changed since the last report
 (for updated items), the figures a reader acts on (pay, jobs, workers,
 dollars), the report's own first sentence, and a date or next step.
 
-Lines sit under "🆕 New", "🔄 Updated" and "Still listed" labels, or show
+Lines sit under "🆕 New", "🔄 Updated", and "Still listed" labels, or show
 the status after the town ("**Carvana (Cicero)**, 🆕 New") where there is
 no label. An item counts as updated only when a fact changed (see
 `cew.changes`), not when the report merely reworded its paragraph.
@@ -258,11 +258,11 @@ def next_step(entry: Entry) -> str:
 
 
 def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str) -> list[str]:
-    """Reason, date and next step, when asked for and not already said.
+    """Reason, date, and next step, when asked for and not already said.
 
     Args:
         entry: An entry.
-        fields: The audience's fields; only reason, expected and next_step are used.
+        fields: The audience's fields; only reason, expected, and next_step are used.
         said: Text already on the line, so nothing is repeated.
         as_of: The report's date, ISO.
 
@@ -326,7 +326,7 @@ class LineStyle:
         """One business as a Markdown list item.
 
         Args:
-            item: The item; its status is "new", "updated" or "listed".
+            item: The item; its status is "new", "updated", or "listed".
             fields: What to show, from the audience.
             show_status: False when the line sits under a status label already.
 
@@ -379,7 +379,7 @@ def _with_quote(head: str, parts: list[str], sentence: str) -> str:
 
 
 def _head(item: Item, marks: StatusMarks | None, show_status: bool = True) -> str:
-    """The business, its town and its status: "**Carvana (Cicero)**, 🆕 New".
+    """The business, its town, and its status: "**Carvana (Cicero)**, 🆕 New".
 
     Args:
         item: The item.
@@ -580,7 +580,7 @@ def _limited(ordered: list[Item], caps: dict[str, int], settings: Settings) -> t
 def blocks(
     items: list[Item], audience: Audience, settings: Settings, as_of: str, updates: Updates | None = None
 ) -> list[Block]:
-    """Sort items into the audience's groups, order them and apply the limits per status.
+    """Sort items into the audience's groups, order them, and apply the limits per status.
 
     Args:
         items: Candidate items.
@@ -623,7 +623,7 @@ BRIEF_SENTENCE_CHARS = 160
 def brief_bullet(
     label: str, item: Item, fields: tuple[str, ...], marks: StatusMarks, update: str = "", show_status: bool = False
 ) -> str:
-    """One "In 60 seconds" bullet: the label, the business, what changed, its figures and what it is.
+    """One "In 60 seconds" bullet: the label, the business, what changed, its figures, and what it is.
 
     The status is left off by default, since the bullet sits under a status label.
 
@@ -664,7 +664,7 @@ def report_gap(inp: NewsletterInput, gap_days: int) -> int:
 
 
 def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) -> str:
-    """Counts of new, updated and dropped businesses since the last report, with a gap warning.
+    """Counts of new, updated, and dropped businesses since the last report, with a gap warning.
 
     Args:
         inp: Newsletter input.
@@ -693,7 +693,7 @@ def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) 
 
     text = (
         f"Since the state's report of {since}, {count(len(c.added), 'new', noun=True)}, "
-        f"{count(len(updates.text), 'updated')} and {count(len(c.removed), 'dropped')}."
+        f"{count(len(updates.text), 'updated')}, and {count(len(c.removed), 'dropped')}."
     )
     if report_gap(inp, settings.changes.gap_days):
         text += (

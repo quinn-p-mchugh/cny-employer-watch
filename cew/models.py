@@ -16,7 +16,7 @@ class Section(str, Enum):
     """A section of the DOL report. Values are stable JSON identifiers.
 
     Attributes:
-        EXPANSIONS: Expansions, openings and recalls.
+        EXPANSIONS: Expansions, openings, and recalls.
         LAYOFFS: Layoffs and closings.
         LABOR_DISPUTES: Labor disputes and union activity.
     """
@@ -44,7 +44,7 @@ class Fact:
 
     Attributes:
         kind: What the number is. Jobs figures are "jobs_new",
-            "jobs_lost", "jobs_retained", "jobs_existing" or "jobs" (kind
+            "jobs_lost", "jobs_retained", "jobs_existing", or "jobs" (kind
             unclear). Others: "money", "wage", "area_sqft", "acres",
             "power_mw", "percent", the noun groups in `config/facts.toml`
             (such as "rooms" or "locations"), or "other" when nothing matched.
@@ -85,7 +85,7 @@ class Entry:
         section: Report section the entry appears in.
         text: Full paragraph text, normalized.
         county: County named in the entry, or "" when none is stated.
-        town: Town, village or city named with the county, or "".
+        town: Town, village, or city named with the county, or "".
         addresses: Street addresses in the entry, as printed.
         category: Industry, from `config/categories.toml`.
         expected_date: ISO end of the first promised date ("spring 2027"
@@ -96,7 +96,7 @@ class Entry:
         event_when: That date as printed.
         facts: Every number in the entry, classified.
         stage: What is happening, as a stage id from `config/events.toml`
-            ("proposed", "opened", "closing" and so on), or "".
+            ("proposed", "opened", "closing", and so on), or "".
         reason: The reason the entry gives ("due to recent tariffs"), or "".
         reason_theme: The reason's broad theme ("Tariffs and trade"), or "".
         workers_affected: Workers affected by a layoff or closing, when the

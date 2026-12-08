@@ -16,7 +16,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-hidden-level-inc), where Hidden Level Inc. had its previous entry.*
 
-- **In short:** Only the wording changed. No dates, figures or stages changed.
+- **In short:** Only the wording changed. No dates, figures, or stages changed.
 - **Exact wording** (crossed out: removed; bold: added): Hidden Level Inc. is planning a … should begin in March 2025 and ~~by~~ **be** completed by November 2026. The expansion … in tax breaks for the project.
 
 ## Key facts

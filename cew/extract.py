@@ -103,7 +103,7 @@ def landmarks(path: Path = PLACES_CONFIG) -> dict[str, str]:
 
 @cache
 def _known_place_pattern() -> re.Pattern[str]:
-    """Match a known place after "in", "of", "at" or "near", not followed by another name.
+    """Match a known place after "in", "of", "at", or "near", not followed by another name.
 
     Returns:
         The compiled pattern; group 1 is the place.
@@ -173,7 +173,7 @@ def words_to_number(words: list[str]) -> int | None:
     """Convert English number words to an int.
 
     Handles "eight", "forty-nine", "one hundred twenty-five", "two
-    thousand", "a dozen" and "three million". Hyphens may be split out as
+    thousand", "a dozen", and "three million". Hyphens may be split out as
     separate words or left in.
 
     Args:
@@ -208,7 +208,7 @@ def word_to_int(token: str) -> int | None:
     """Convert a numeral or a single number word to an int.
 
     Args:
-        token: For example "45", "1,300", "eight" or "forty-nine".
+        token: For example "45", "1,300", "eight", or "forty-nine".
 
     Returns:
         The number, or None if the token is not a number.
@@ -253,7 +253,7 @@ def _is_caps(token: str) -> bool:
 
 
 def _trim_run(run: list[str], at_sentence_start: bool) -> list[str]:
-    """Strip leading clause-ending numbers ("18," "2026,"), dangling "&" and a sentence-initial "A".
+    """Strip leading clause-ending numbers ("18," "2026,"), dangling "&", and a sentence-initial "A".
 
     Args:
         run: Upper-case words in a row.
@@ -398,7 +398,7 @@ def find_county(text: str) -> str:
 
 
 def find_town(text: str, county: str = "") -> str:
-    """Find the town, village or city an entry is in.
+    """Find the town, village, or city an entry is in.
 
     DOL usually writes "in Cicero (Onondaga County)". When it does not,
     a place from `config/places.toml` is used ("in Clay", "in the town of
@@ -448,8 +448,8 @@ def clean_place(name: str) -> str:
         name: Words that may name a town.
 
     Returns:
-        The name without "the", "downtown" or a possessive, or "" if it
-        names a building, office or region (see `config/places.toml`).
+        The name without "the", "downtown", or a possessive, or "" if it
+        names a building, office, or region (see `config/places.toml`).
 
     Examples:
         >>> clean_place("Syracuse's")

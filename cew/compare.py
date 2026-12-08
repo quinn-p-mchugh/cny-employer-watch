@@ -36,7 +36,7 @@ class Comparison:
         updated: Current keys where a fact changed (stage, promised date,
             jobs, workers affected, pay, dollar figure, WARN notice or
             section; see `cew.changes.deltas`). Every count of "updated"
-            businesses, in the newsletter, report, charts, table and feed,
+            businesses, in the newsletter, report, charts, table, and feed,
             comes from this list.
         reworded: Current keys whose text changed but no fact did.
         moved: Current keys whose section changed.

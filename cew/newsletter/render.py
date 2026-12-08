@@ -101,7 +101,7 @@ def glance(inp: NewsletterInput) -> list[str]:
     lines = [
         "## At a glance",
         "",
-        f"- {s.count(Section.EXPANSIONS)} openings, expansions and recalls; "
+        f"- {s.count(Section.EXPANSIONS)} openings, expansions, and recalls; "
         f"{s.count(Section.LAYOFFS)} layoffs and closings.",
         f"- {s.layoff_workers_stated} workers affected by layoffs, where the report gives a number "
         f"({s.layoff_entries_with_number} of {s.layoff_entries} entries).",
@@ -162,7 +162,7 @@ def audience_section(
     listed: set[str],
     updates: Updates | None = None,
 ) -> list[str]:
-    """One audience's heading, note, optional paragraph and lines.
+    """One audience's heading, note, optional paragraph, and lines.
 
     Args:
         inp: Newsletter input.
@@ -226,7 +226,7 @@ def _paragraph(inp: NewsletterInput, audience: Audience, settings: Settings, wri
 def _block_lines(
     block: Block, inp: NewsletterInput, audience: Audience, settings: Settings, updates: Updates
 ) -> list[str]:
-    """One subsection: its heading, lines and "And N more".
+    """One subsection: its heading, lines, and "And N more".
 
     Args:
         block: The subsection.
@@ -339,7 +339,7 @@ def _largest(inp: NewsletterInput) -> list[dict]:
 
 
 def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
-    """Sources, method note and the AI disclosure.
+    """Sources, method note, and the AI disclosure.
 
     Args:
         inp: Newsletter input.
@@ -357,7 +357,7 @@ def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str
     table = f"{inp.site.url}/tables/{inp.edition.edition_id}.html"
     if settings.full:
         lines.append(
-            f"You can [search, filter and sort every business in this report]({table}) "
+            f"You can [search, filter, and sort every business in this report]({table}) "
             f"or see [the state's original PDF]({inp.pdf_url})."
         )
     else:

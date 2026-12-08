@@ -16,7 +16,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-community-bank-n-a), where Community Bank, N.A. had its previous entry.*
 
-- **In short:** Only the wording changed. No dates, figures or stages changed.
+- **In short:** Only the wording changed. No dates, figures, or stages changed.
 - **Exact wording** (crossed out: removed; bold: added): Community Bank, ~~N.A.~~ **N.A.,** will open four new bank branches … (Onondaga County) on October 16, 2024. **A new branch opened at 7379 Oswego Road in the town of Clay (Onondaga County) on May 22, 2025.**
 
 ## Key facts

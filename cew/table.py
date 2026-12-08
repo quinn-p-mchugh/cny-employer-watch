@@ -69,7 +69,7 @@ def row_html(entry: Entry, status: str = "", profile: str = "") -> str:
 
     Args:
         entry: An entry.
-        status: "New", "Updated" or "Listed" since the last edition, or "".
+        status: "New", "Updated", or "Listed" since the last edition, or "".
         profile: Link to the employer's profile page, or "".
 
     Returns:
@@ -248,7 +248,7 @@ def _sort_header(label: str, key: str | None) -> str:
 
 
 def entry_statuses(edition: Edition, comparison: Comparison | None) -> dict[str, str]:
-    """Each entry's status since the last edition: "New", "Updated" or "Listed".
+    """Each entry's status since the last edition: "New", "Updated", or "Listed".
 
     Args:
         edition: The edition.
@@ -317,7 +317,7 @@ def table_page(
 <a href="../companies/">All company profiles</a></p>
 <h1>{html.escape(title)}</h1>
 <p>Every opening and closing in NYS DOL's report updated {html.escape(edition.edition_date)}.
-Search, filter and sort to find the employers that matter to you. Figures are as the report states them;
+Search, filter, and sort to find the employers that matter to you. Figures are as the report states them;
 many entries give none.</p>
 <form id="filters" role="search" aria-label="Filter entries">
 <label>Search<input type="search" name="q" placeholder="Name, town, words in the entry"></label>
@@ -358,7 +358,7 @@ def table_link(edition_id: str) -> str:
     Returns:
         A paragraph with the link.
     """
-    return f"**[Search, filter and sort every employer in this edition](../tables/{edition_id}.html)**\n\n"
+    return f"**[Search, filter, and sort every employer in this edition](../tables/{edition_id}.html)**\n\n"
 
 
 def write_table(

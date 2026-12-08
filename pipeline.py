@@ -90,7 +90,7 @@ class Paths:
 
     @property
     def charts(self) -> Path:
-        """Chart images, interactive pages and specs, one folder per edition."""
+        """Chart images, interactive pages, and specs, one folder per edition."""
         return self.root / "docs" / "charts"
 
     @property
@@ -339,7 +339,7 @@ def chart_context(editions: list[Edition], settings: Settings, profiles: dict[st
 def build_edition(
     paths: Paths, site: SiteInfo, settings: Settings, editions: list[Edition], index: int, slugs: dict
 ) -> tuple[str, str, str]:
-    """Write one edition's table, charts and maintainers' notes, and render its report page.
+    """Write one edition's table, charts, and maintainers' notes, and render its report page.
 
     Args:
         paths: Repository folders.

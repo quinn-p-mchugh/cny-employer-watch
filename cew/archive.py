@@ -130,7 +130,7 @@ def check_pdf_bytes(data: bytes, source: str) -> None:
 def next_edition_id(update_date: str, archive_dir: Path) -> str:
     """Choose a free archive name for an edition.
 
-    Same-day reissues with different bytes get "-2", "-3" and so on.
+    Same-day reissues with different bytes get "-2", "-3", and so on.
 
     Args:
         update_date: ISO update date, for example "2026-11-23".

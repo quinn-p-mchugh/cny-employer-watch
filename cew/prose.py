@@ -134,7 +134,7 @@ def long_date(iso: str) -> str:
 
 
 def join_words(items: list[str], last: str = "and") -> str:
-    """Join phrases as a reader would: "a", "a and b", "a, b and c".
+    """Join phrases as a reader would, with the Oxford comma: "a", "a and b", "a, b, and c".
 
     Args:
         items: The phrases.
@@ -145,12 +145,14 @@ def join_words(items: list[str], last: str = "and") -> str:
 
     Examples:
         >>> join_words(["jobs", "pay", "dates"])
-        'jobs, pay and dates'
+        'jobs, pay, and dates'
+        >>> join_words(["jobs", "pay"])
+        'jobs and pay'
     """
     items = [i for i in items if i]
-    if len(items) <= 1:
-        return "".join(items)
-    return ", ".join(items[:-1]) + f" {last} " + items[-1]
+    if len(items) <= 2:
+        return f" {last} ".join(items)
+    return ", ".join(items[:-1]) + f", {last} " + items[-1]
 
 
 ADDED_PAY = ("an additional", "additional", "another", "an extra", "extra")

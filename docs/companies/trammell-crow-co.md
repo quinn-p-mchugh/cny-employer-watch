@@ -16,7 +16,7 @@ In November 2019, a proposed five-story, nearly 3.8-million-square-foot distribu
 
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-trammell-crow-co), where Trammell Crow Co. had its previous entry.*
 
-- **In short:** Only the wording changed. No dates, figures or stages changed.
+- **In short:** Only the wording changed. No dates, figures, or stages changed.
 - **Exact wording** (crossed out: removed; bold: added): In November 2019, a proposed five-story, … began construction in the spring of ~~2020 and will complete the building in winter 2021.~~ **2020.** It was announced on May 18, … the largest warehouses in the world.
 
 ## Key facts

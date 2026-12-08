@@ -1,4 +1,4 @@
-"""Tests for the newsletter: settings, model choice, paragraph checks and the draft."""
+"""Tests for the newsletter: settings, model choice, paragraph checks, and the draft."""
 
 from pathlib import Path
 
@@ -228,7 +228,7 @@ def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkey
     charts = write_charts(folder, ChartContext([nov2026], compare_editions(None, nov2026)), [cal])
     inp = replace(inp, charts=charts)
     text, _ = render_newsletter(inp, SETTINGS)
-    assert "## What happens when: job fairs, hiring, layoffs and projects" in text
+    assert "## What happens when: job fairs, hiring, layoffs, and projects" in text
     assert "docs/charts/2026-11-23/calendar.png" in text and "layoffs.png" not in text
     assert "The same items are listed in the sections below.](" in text  # short alt text
     assert text.index("## In 60 seconds") < text.index("## What happens when") < text.index("## Hiring now")

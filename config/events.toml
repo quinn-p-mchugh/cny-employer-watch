@@ -119,7 +119,7 @@ phrases = ["is closing", "will close", "closing", "going out of business", "clos
 
 [reasons]
 # Words that start a stated reason. The reason runs to the end of the
-# clause, cut before an address, a date or a place in parentheses.
+# clause, cut before an address, a date, or a place in parentheses.
 starters = ["due to", "because of", "as a result of", "citing", "amid", "in response to", "attributed to", "blamed on", "owing to"]
 # Most words kept from a reason.
 max_words = 14

@@ -64,7 +64,7 @@ jobs:
         if: steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
         run: python -m pytest -q
 
-      - name: Build data, reports and site
+      - name: Build data, reports, and site
         id: build
         if: steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
         run: python pipeline.py build

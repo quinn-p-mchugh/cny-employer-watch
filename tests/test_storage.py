@@ -1,4 +1,4 @@
-"""Tests for archiving, history, fetch parsing and the site."""
+"""Tests for archiving, history, fetch parsing, and the site."""
 
 import csv
 from datetime import UTC, datetime

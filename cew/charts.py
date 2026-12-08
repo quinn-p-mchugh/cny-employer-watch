@@ -19,7 +19,7 @@ Accessibility rules every chart follows:
   screen readers so values are not read twice.
 - Each chart has a takeaway title, alt text listing every value, and its
   numbers as plain sentences for the newsletter and the site.
-- No dual axes, pies, stacked bars or rainbow scales.
+- No dual axes, pies, stacked bars, or rainbow scales.
 
 Honest-scale rules for jobs figures:
 
@@ -476,7 +476,7 @@ def _layoffs_or_closings(n: int) -> str:
 
 
 def _info(name: str, title: str, subtitle: str, lines: list[str], audience: str, form: str) -> ChartInfo:
-    """Build a chart's words: alt text from its form, subtitle and lines.
+    """Build a chart's words: alt text from its form, subtitle, and lines.
 
     Args:
         name: The chart's name.
@@ -499,7 +499,7 @@ def _info(name: str, title: str, subtitle: str, lines: list[str], audience: str,
 
 
 def _sector_tally(entries: list[Entry], counted: list[Entry]) -> tuple[dict[str, dict[str, int]], list[str]]:
-    """Openings, closings and jobs added and lost, by industry, with the smallest rolled into "Everything else".
+    """Openings, closings, and jobs added and lost, by industry, with the smallest rolled into "Everything else".
 
     Args:
         entries: Openings and closings.
@@ -558,7 +558,7 @@ def sectors_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
     subtitle = "Businesses and the jobs the report gives, by industry\n" + (note + "." if note else "")
     lines = [
         f"{c}: {plural(by_cat[c]['Openings'], 'opening')}, {plural(by_cat[c]['Closings'], 'closing')}, "
-        f"{by_cat[c]['Jobs added']:,} jobs added and {by_cat[c]['Jobs lost']:,} lost."
+        f"{by_cat[c]['Jobs added']:,} jobs added, and {by_cat[c]['Jobs lost']:,} lost."
         for c in shown
     ]
     if note:
@@ -569,7 +569,7 @@ def sectors_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
 
 
 def changes_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """What changed since the last edition: new, updated and dropped entries by industry.
+    """What changed since the last edition: new, updated, and dropped entries by industry.
 
     Args:
         ctx: Chart context.
@@ -602,7 +602,7 @@ def changes_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
 
         Args:
             category: The bar's industry.
-            panel: "New", "Updated" or "Dropped".
+            panel: "New", "Updated", or "Dropped".
 
         Returns:
             A relative URL; dropped entries link to the previous report's table.
@@ -1101,7 +1101,7 @@ def _calendar_key(interactive: bool) -> str:
         The line.
     """
     move = " Drag sideways or scroll to see other dates." if interactive else ""
-    return f"Dashed line: today. Bars are seasons, months or deadlines; dots are exact days.{move}"
+    return f"Dashed line: today. Bars are seasons, months, or deadlines; dots are exact days.{move}"
 
 
 def _calendar_axis() -> alt.Axis:
@@ -1144,7 +1144,7 @@ _SCRIPT = re.compile(r"<script[^>]*>(.*?)</script>", re.DOTALL)
 def vendor_script(charts_root: Path) -> str:
     """Write the chart library once and return its file name.
 
-    The library (Vega, Vega-Lite and vega-embed) comes bundled inside
+    The library (Vega, Vega-Lite, and vega-embed) comes bundled inside
     vl-convert, so the site never loads code from an outside server. The
     file name carries vl-convert's version; older copies are removed.
 
@@ -1185,7 +1185,7 @@ def drill_links(spec: dict) -> list[tuple[str, str]]:
         """Collect every linked data row in a part of the spec, depth first.
 
         Args:
-            node: A dict, list or value from the spec.
+            node: A dict, list, or value from the spec.
         """
         if isinstance(node, dict):
             for row in node.get("values", []) if isinstance(node.get("values"), list) else []:
@@ -1369,7 +1369,7 @@ def write_charts(folder: Path, ctx: ChartContext, extra: list[tuple] | None = No
 
 
 IFRAME_EXTRA_HEIGHT = 240
-"""Room for the title, subtitle, panel headers and padding above the rows."""
+"""Room for the title, subtitle, panel headers, and padding above the rows."""
 
 
 def site_markdown(charts: list[ChartInfo], edition_id: str) -> str:

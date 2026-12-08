@@ -16,7 +16,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-daldrop-sbb), where Daldrop SBB had its previous entry.*
 
-- **In short:** Only the wording changed. No dates, figures or stages changed.
+- **In short:** Only the wording changed. No dates, figures, or stages changed.
 - **Exact wording** (crossed out: removed; bold: added): Daldrop SBB, a cleanroom manufacturer for … consolidate those operations into the new ~~site when it is complete later in 2023.~~ **site.** Empire State Development is offering the … firm is committed to adding at ~~last~~ **least** 20 new jobs.
 
 ## Key facts

@@ -1,6 +1,6 @@
 # Contributing and repairs
 
-New here? Read [How it works](README.md#how-it-works) in the README, then [ARCHITECTURE.md](ARCHITECTURE.md) for the modules, data types and a run step by step.
+New here? Read [How it works](README.md#how-it-works) in the README, then [ARCHITECTURE.md](ARCHITECTURE.md) for the modules, data types, and a run step by step.
 
 ## When the parser breaks
 
@@ -70,8 +70,8 @@ CI runs the same checks. Output that may be published must not contain em dashes
 
 ## Code style
 
-- **Every function, method and class has a Google-style docstring**, private and nested ones included: a one-line summary, then `Args:`, `Returns:` and, where it raises, `Raises:`. `ruff` checks public names, `pydoclint` checks that the sections match the signature, and `tests/test_docstrings.py` fails on any function or class without one.
-- **Each function does one thing.** `ruff` fails a function with more than 25 statements, 6 arguments or a complexity above 8. When one grows past that, split it at a natural seam (one step, one sentence, one panel) rather than raising the limit.
+- **Every function, method, and class has a Google-style docstring**, private and nested ones included: a one-line summary, then `Args:`, `Returns:` and, where it raises, `Raises:`. `ruff` checks public names, `pydoclint` checks that the sections match the signature, and `tests/test_docstrings.py` fails on any function or class without one.
+- **Each function does one thing.** `ruff` fails a function with more than 25 statements, 6 arguments, or a complexity above 8. When one grows past that, split it at a natural seam (one step, one sentence, one panel) rather than raising the limit.
 - **Module-level constants** get a docstring string on the line after them, saying what the value is for. No tool checks this; reviewers do.
 - **No duplicated logic.** If the newsletter and the site need the same number or wording, both call one function (see `Comparison.updated` and `newsletter_input`).
 

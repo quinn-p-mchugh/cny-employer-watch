@@ -1,4 +1,4 @@
-# Rules for recognizing a town, village or city in entry text.
+# Rules for recognizing a town, village, or city in entry text.
 #
 # DOL usually writes "in Cicero (Onondaga County)". The words before the
 # county are taken as the place, unless they contain one of the words
@@ -19,9 +19,9 @@ not_places = [
     "United States", "America", "Mexico", "Canada",
 ]
 
-# Cities, towns, villages and hamlets in the five counties. When DOL does not
+# Cities, towns, villages, and hamlets in the five counties. When DOL does not
 # write "(County)" after a place, as in "at 7526 Morgan Road in Clay", a name
-# from this list after "in", "of", "at" or "near" is taken as the town, and
+# from this list after "in", "of", "at", or "near" is taken as the town, and
 # its county fills in a missing county. Names that are also common words or
 # other places ("Mexico", "Lincoln", "Onondaga") are left out on purpose.
 [known_places]

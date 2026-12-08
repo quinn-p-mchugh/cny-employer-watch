@@ -38,7 +38,7 @@ NAME_CHARS = 26
 OTHER_LANE = "Other news with a date"
 """Row title for dated entries that no section shows and no `[charts] calendar_groups` group takes."""
 
-TITLE = "What happens when: job fairs, hiring, layoffs and projects"
+TITLE = "What happens when: job fairs, hiring, layoffs, and projects"
 """The calendar's title."""
 
 
@@ -88,7 +88,7 @@ def window(inp: NewsletterInput, settings: Settings) -> tuple[str, str]:
 
 
 def event_items(inp: NewsletterInput, settings: Settings) -> list[tuple[Item, tuple[str, str, str]]]:
-    """Dated job fairs, hearings and other events, as the events section finds them.
+    """Dated job fairs, hearings, and other events, as the events section finds them.
 
     Args:
         inp: Newsletter input.

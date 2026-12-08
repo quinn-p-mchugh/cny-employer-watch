@@ -1,4 +1,4 @@
-"""Newsletter parts beyond the audience lists: top stories, themes and promises."""
+"""Newsletter parts beyond the audience lists: top stories, themes, and promises."""
 
 from __future__ import annotations
 
@@ -286,7 +286,7 @@ def _listed_for(inp: NewsletterInput, entry: Entry) -> str:
 
 @dataclass(frozen=True)
 class Event:
-    """A job fair, hearing or other dated event an entry mentions.
+    """A job fair, hearing, or other dated event an entry mentions.
 
     Attributes:
         entry: The entry it comes from.
@@ -351,7 +351,7 @@ def _event_line(event: Event, held: bool) -> str:
 
 
 def events_section(inp: NewsletterInput, settings: Settings) -> list[str]:
-    """Job fairs, hearings and other dated events: upcoming first, then recently held.
+    """Job fairs, hearings, and other dated events: upcoming first, then recently held.
 
     Events held more than `past_days` before the report are left out.
     Undated ones are kept only if the entry is new or updated since the
