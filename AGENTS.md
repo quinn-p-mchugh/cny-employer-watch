@@ -12,7 +12,13 @@ python pipeline.py build                 # rebuild data and site from archive/
 python pipeline.py newsletter            # write newsletter/<latest>.md
 ```
 
-Run every check CI runs before saying a change is done:
+While iterating, run only the tests for what you changed, as [temporalio/sdk-python](https://github.com/temporalio/sdk-python/blob/main/AGENTS.md) and [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai/blob/main/AGENTS.md) advise. For example:
+
+```bash
+python -m pytest -q tests/test_newsletter.py -k grace
+```
+
+Then run every check CI runs before saying a change is done:
 
 ```bash
 ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && python -m pytest -q
@@ -117,3 +123,44 @@ This covers the newsletter, the report, company pages, and chart text.
 - **Prefer small, focused functions** ([Google Python Style Guide, 3.18](https://google.github.io/styleguide/pyguide.html#318-function-length)). Here `ruff` fails a function with more than 25 statements, 6 arguments, or a complexity above 8 (`pyproject.toml`). Split at a natural seam instead of raising the limit.
 - **No duplicated logic** ([Beck's design rules](https://martinfowler.com/bliki/BeckDesignRules.html)). Before writing a helper, search `cew/` for one that already does the job.
 - **Pin a fix with a test.** For a parser or data fix, add a regression test with counts checked by hand against the PDF (CONTRIBUTING.md, "When the parser breaks").
+
+## Sources
+
+For people and agents checking where a rule comes from.
+
+**Writing AGENTS.md**
+- [AGENTS.md format](https://agents.md/)
+- [GitHub: how to write a great AGENTS.md, lessons from over 2,500 repositories](https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/)
+- [Claude Code docs: CLAUDE.md and AGENTS.md](https://code.claude.com/docs/en/memory)
+- [Anthropic: using CLAUDE.md files](https://www.claude.com/blog/using-claude-md-files)
+- [Claude Code best practices](https://code.claude.com/docs/en/best-practices)
+
+**Example AGENTS.md files from Python projects**
+- [apache/airflow](https://github.com/apache/airflow/blob/main/AGENTS.md)
+- [openai/openai-agents-python](https://github.com/openai/openai-agents-python/blob/main/AGENTS.md)
+- [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai/blob/main/AGENTS.md)
+- [temporalio/sdk-python](https://github.com/temporalio/sdk-python/blob/main/AGENTS.md)
+
+**Content and UX**
+- [NN/g: inverted pyramid](https://www.nngroup.com/articles/inverted-pyramid/)
+- [NN/g: progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/)
+- [NN/g: consistency and standards](https://www.nngroup.com/articles/consistency-and-standards/)
+- [digital.gov: plain language guide](https://digital.gov/guides/plain-language)
+- [digital.gov: clear, short writing](https://digital.gov/guides/plain-language/writing/clear-short)
+- [APA Style: serial comma](https://apastyle.apa.org/style-grammar-guidelines/punctuation/serial-comma)
+- [GOV.UK A to Z style guide (dates)](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/)
+
+**Accessibility and charts**
+- [WCAG 2.1, 1.4.1 Use of color](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html)
+- [WCAG 2.1, 1.4.11 Non-text contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)
+- [WCAG 2.1, 2.4.4 Link purpose](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context.html)
+- [WCAG 2.1, 2.4.6 Headings and labels](https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels.html)
+- [W3C: complex images](https://www.w3.org/WAI/tutorials/images/complex/)
+- [Datawrapper: emphasize with color](https://www.datawrapper.de/blog/emphasize-with-color-in-data-visualizations)
+
+**Code and maintenance**
+- [Google Python Style Guide, 3.8 Comments and docstrings](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings)
+- [Google Python Style Guide, 3.18 Function length](https://google.github.io/styleguide/pyguide.html#318-function-length)
+- [Martin Fowler: Beck design rules](https://martinfowler.com/bliki/BeckDesignRules.html)
+- [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
+- [OpenSSF Scorecard checks ("Maintained")](https://github.com/ossf/scorecard/blob/main/docs/checks.md)
