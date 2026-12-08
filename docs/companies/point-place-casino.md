@@ -14,10 +14,10 @@ The Oneida Indian Nation-owned **Point Place Casino** at 450 State Route 31 in B
 
 ## What changed
 
-*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-point-place-casino), the one that listed it before.*
+*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-point-place-casino), where Point Place Casino had its previous entry.*
 
-- **Facts:** Now complete.
-- **Word by word** (removed words struck through, added words in bold): The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) ~~is undergoing~~ **has undergone** a $50 million expansion. The expansion … gaming floor and a new restaurant.
+- **In short:** Went from expanding to complete.
+- **Exact wording** (crossed out: removed; bold: added): The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) ~~is undergoing~~ **has undergone** a $50 million expansion. The expansion … gaming floor and a new restaurant.
 
 ## Key facts
 

@@ -246,7 +246,7 @@ def line(
         show_status: False when the line sits under a status label already.
 
     Returns:
-        For example "- **Carvana**, Cicero (🆕 New): $17 to $35 an hour; 200
+        For example "- **Carvana** (Cicero), 🆕 New: $17 to $35 an hour; 200
         full-time jobs. Online used-car retailer Carvana plans ...".
     """
     e = item.entry
@@ -261,14 +261,14 @@ def line(
 
 
 def _head(item: Item, marks: StatusMarks | None, show_status: bool = True) -> str:
-    """The business, its town and its status: "**Carvana**, Cicero (🆕 New)"."""
+    """The business, its town and its status: "**Carvana** (Cicero), 🆕 New"."""
     e = item.entry
     head = f"**{_linked(display_name(e.company), item.url)}**"
     place = where(e)
     if place:
-        head += f", {place}"
+        head += f" ({place})"
     if show_status and item.status in ("new", "updated"):
-        head += f" ({(marks or StatusMarks()).tag(item.status)})"
+        head += f", {(marks or StatusMarks()).tag(item.status)}"
     return head
 
 
@@ -594,7 +594,7 @@ def _successor(inp: NewsletterInput, gone: Entry) -> str:
 
 def _dropped_line(inp: NewsletterInput, e: Entry, pending: bool) -> str:
     """One business that left the report."""
-    place = f", {where(e)}" if where(e) else ""
+    place = f" ({where(e)})" if where(e) else ""
     stage = stage_label(e.stage).lower()
     due = f", due {e.expected_when}" if pending and e.expected_when else ""
     text = f"last listed as {stage}{due}." if stage else "no stage given."

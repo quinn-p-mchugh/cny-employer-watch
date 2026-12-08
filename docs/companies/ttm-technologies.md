@@ -14,10 +14,10 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## What changed
 
-*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-ttm-technologies), the one that listed it before.*
+*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-ttm-technologies), where TTM Technologies had its previous entry.*
 
-- **Facts:** Now open.
-- **Word by word** (removed words struck through, added words in bold): TTM Technologies ~~is planning~~ **opened** a $130 million expansion ~~to build~~ **on June 22, 2026, of** a new **electronics** plant next to its existing manufacturing … add 400 new jobs. The expansion ~~will allow~~ **allows** the company to produce cutting-edge printed … to $112,000 a year. The company ~~broke ground on the expansion in 2024 and want to begin production by 2025. The company~~ currently employs ~~600~~ **over 500** local workers. New York State ~~will provide~~ **is providing** the company with up to $17 … for some equipment costs. The company ~~will~~ **is** also ~~receive~~ **receiving** a $30 million grant from the U.S. Department of Defense for the expansion.
+- **In short:** Went from planned to open on June 22, 2026.
+- **Exact wording** (crossed out: removed; bold: added): TTM Technologies ~~is planning~~ **opened** a $130 million expansion ~~to build~~ **on June 22, 2026, of** a new **electronics** plant next to its existing manufacturing … add 400 new jobs. The expansion ~~will allow~~ **allows** the company to produce cutting-edge printed … to $112,000 a year. The company ~~broke ground on the expansion in 2024 and want to begin production by 2025. The company~~ currently employs ~~600~~ **over 500** local workers. New York State ~~will provide~~ **is providing** the company with up to $17 … for some equipment costs. The company ~~will~~ **is** also ~~receive~~ **receiving** a $30 million grant from the U.S. Department of Defense for the expansion.
 
 ## Key facts
 

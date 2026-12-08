@@ -10,14 +10,18 @@ amounts, WARN notice, report section), so an update names what changed:
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from cew.events import stage_label
 from cew.models import Entry, Section
 from cew.prose import pay_phrase
 
-DONE_STAGES = {"opened": "Now open", "closed": "Now closed", "completed": "Now complete", "laid_off": "Layoffs done"}
-"""Stages that mean a promise was kept, with how to say so."""
+DONE_STAGES = {"opened": "open", "closed": "closed", "completed": "complete", "laid_off": "laid off"}
+"""Stages that mean a promise was kept, with the word for the state they reach."""
+
+DAY_IN_DATE = re.compile(r"\d{1,2},\s*\d{4}")
+"""A date that names a day ("June 22, 2026"), which takes "on" rather than "in"."""
 
 PENDING_STAGES = frozenset({"proposed", "planned", "approved", "under_construction", "opening_soon", "closing"})
 """Stages that mean something has not happened yet."""
@@ -112,7 +116,17 @@ def _from_to(was: str, now: str, redline: bool) -> str:
     return f"from {was} to {now}"
 
 
-def delta_text(delta: Delta, old: Entry, redline: bool = True) -> str:
+def _done_text(old: Entry, new: Entry | None, done: str) -> str:
+    """How a business reached a done stage: "Went from planned to open on June 22, 2026"."""
+    was = stage_label(old.stage).lower() or "listed"
+    due = f" (due {old.expected_when})" if old.expected_when else ""
+    when = ""
+    if new is not None and new.event_when and new.event_date > (old.event_date or ""):
+        when = f" {'on' if DAY_IN_DATE.search(new.event_when) else 'in'} {new.event_when}"
+    return f"Went from {was}{due} to {done}{when}"
+
+
+def delta_text(delta: Delta, old: Entry, redline: bool = True, new: Entry | None = None) -> str:
     """One change in plain words.
 
     The words carry the meaning ("from ... to ..."), so the sentence still
@@ -123,6 +137,7 @@ def delta_text(delta: Delta, old: Entry, redline: bool = True) -> str:
         delta: The change.
         old: The entry in the previous report, for what it promised.
         redline: Strike through old values and bold new ones.
+        new: The entry in this report, for the date a promise was kept.
 
     Returns:
         A phrase starting with a capital letter, without a final period.
@@ -132,14 +147,16 @@ def delta_text(delta: Delta, old: Entry, redline: bool = True) -> str:
         >>> old = Entry("A", "A", Section.EXPANSIONS, "", expected_when="May 2026")
         >>> delta_text(Delta("date", "May 2026", "June 2026"), old)
         'Expected date moved from ~~May 2026~~ to **June 2026**'
-        >>> delta_text(Delta("stage", "Opening soon", "Opened"), old, redline=False)
-        'Now open (was due May 2026)'
+        >>> old = Entry("A", "A", Section.EXPANSIONS, "", stage="opening_soon", expected_when="May 2026")
+        >>> new = Entry("A", "A", Section.EXPANSIONS, "", event_when="June 2, 2026", event_date="2026-06-02")
+        >>> delta_text(Delta("stage", "Opening soon", "Opened"), old, new=new)
+        'Went from opening soon (due May 2026) to open on June 2, 2026'
     """
     if delta.field == "warn":
         return "WARN notice now filed"
     if delta.field == "stage" and delta.now in {stage_label(s) for s in DONE_STAGES}:
         stage_id = next(s for s in DONE_STAGES if stage_label(s) == delta.now)
-        return DONE_STAGES[stage_id] + (f" (was due {old.expected_when})" if old.expected_when else "")
+        return _done_text(old, new, DONE_STAGES[stage_id])
     label = LABELS[delta.field]
     if not delta.was:
         return f"{label[:1].upper() + label[1:]} now given: {delta.now}"
@@ -161,7 +178,7 @@ def change_text(old: Entry, new: Entry, redline: bool = True, limit: int = 2) ->
     Returns:
         For example "Date moved from ~~November 2024~~ to **January 9, 2025**."
     """
-    texts = [delta_text(d, old, redline) for d in deltas(old, new)[:limit]]
+    texts = [delta_text(d, old, redline, new) for d in deltas(old, new)[:limit]]
     texts = texts[:1] + [t[:1].lower() + t[1:] for t in texts[1:]]
     return "; ".join(texts) + "." if texts else ""
 

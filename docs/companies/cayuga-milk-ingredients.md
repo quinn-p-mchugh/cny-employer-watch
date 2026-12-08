@@ -14,10 +14,10 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## What changed
 
-*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-cayuga-milk-ingredients), the one that listed it before.*
+*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-cayuga-milk-ingredients), where Cayuga Milk Ingredients had its previous entry.*
 
-- **Facts:** Now complete (was due spring 2023); jobs changed from ~~more than 400 construction jobs~~ to **74 new jobs**.
-- **Word by word** (removed words struck through, added words in bold): Cayuga Milk Ingredients milk plant in Aurelius (Cayuga County) ~~is planning~~ **completed** a $150 million expansion project that … currently employing 91 people. The company ~~plans to add~~ **added** aseptic beverages to its product line that use sterilization equipment to provide increased shelf life. ~~It plans to break ground on the project in spring 2023. The project would also support more than 400 construction jobs.~~
+- **In short:** Went from planned (due spring 2023) to complete; jobs changed from ~~more than 400 construction jobs~~ to **74 new jobs**.
+- **Exact wording** (crossed out: removed; bold: added): Cayuga Milk Ingredients milk plant in Aurelius (Cayuga County) ~~is planning~~ **completed** a $150 million expansion project that … currently employing 91 people. The company ~~plans to add~~ **added** aseptic beverages to its product line that use sterilization equipment to provide increased shelf life. ~~It plans to break ground on the project in spring 2023. The project would also support more than 400 construction jobs.~~
 
 ## Key facts
 

@@ -14,9 +14,10 @@ At least 350 new jobs will be coming to the City of Cortland (Cortland County) o
 
 ## What changed
 
-*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-ispice), the one that listed it before.*
+*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-ispice), where Ispice had its previous entry.*
 
-- **Word by word** (removed words struck through, added words in bold): At least 350 new jobs will … in processing, supplying, and importing spices, ~~will move~~ **moves** into the former Voyant manufacturing facility.
+- **In short:** Only the wording changed. No dates, figures or stages changed.
+- **Exact wording** (crossed out: removed; bold: added): At least 350 new jobs will … in processing, supplying, and importing spices, ~~will move~~ **moves** into the former Voyant manufacturing facility.
 
 ## Key facts
 

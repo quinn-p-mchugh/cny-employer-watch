@@ -201,12 +201,15 @@ def latest_change(track: Track, latest_edition: str, link: Link) -> list[str]:
     if same_text(before.entry.text, now.entry.text):
         return []
     report = _linked(f"report of {long_date(before.edition.edition_date)}", _entry_link(link, before))
-    lines = ["## What changed", "", f"*Compared with the {report}, the one that listed it before.*", ""]
-    facts = change_text(before.entry, now.entry)
-    if facts:
-        lines += [f"- **Facts:** {facts}"]
+    name = display_name(now.entry.company)
+    lines = ["## What changed", "", f"*Compared with the {report}, where {name} had its previous entry.*", ""]
+    facts = change_text(before.entry, now.entry) or "Only the wording changed. No dates, figures or stages changed."
     old, new = readable_text(before.entry.text, before.entry), readable_text(now.entry.text, now.entry)
-    lines += [f"- **Word by word** (removed words struck through, added words in bold): {word_diff(old, new)}", ""]
+    lines += [
+        f"- **In short:** {facts}",
+        f"- **Exact wording** (crossed out: removed; bold: added): {word_diff(old, new)}",
+        "",
+    ]
     return lines
 
 

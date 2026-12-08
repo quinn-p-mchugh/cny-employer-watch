@@ -14,9 +14,10 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## What changed
 
-*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-new-york-bus-sales), the one that listed it before.*
+*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-new-york-bus-sales), where New York Bus Sales had its previous entry.*
 
-- **Word by word** (removed words struck through, added words in bold): New York Bus Sales will move … in tax breaks. Renovation and construction ~~on~~ **of** the building in Syracuse will begin … employees and create 22 new jobs.
+- **In short:** Only the wording changed. No dates, figures or stages changed.
+- **Exact wording** (crossed out: removed; bold: added): New York Bus Sales will move … in tax breaks. Renovation and construction ~~on~~ **of** the building in Syracuse will begin … employees and create 22 new jobs.
 
 ## Key facts
 

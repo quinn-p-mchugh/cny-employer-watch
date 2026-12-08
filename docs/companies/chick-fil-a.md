@@ -14,10 +14,10 @@ A **Chick-fil-A** restaurant location is being proposed on West Genesee Street i
 
 ## What changed
 
-*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-chick-fil-a), the one that listed it before.*
+*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-chick-fil-a), where Chick-fil-A had its previous entry.*
 
-- **Facts:** Stage changed from ~~approved~~ to **proposed**.
-- **Word by word** (removed words struck through, added words in bold): A Chick-fil-A ~~drive-thru~~ restaurant ~~has been approved by the town of DeWitt planning board. It will be located at the corner of Erie Boulevard East and Bridge~~ **location is being proposed on West Genesee** Street in ~~DeWitt~~ **Fairmount in the Camillus Commons Plaza** (Onondaga County). ~~It is now under construction.~~
+- **In short:** Stage changed from ~~approved~~ to **proposed**.
+- **Exact wording** (crossed out: removed; bold: added): A Chick-fil-A ~~drive-thru~~ restaurant ~~has been approved by the town of DeWitt planning board. It will be located at the corner of Erie Boulevard East and Bridge~~ **location is being proposed on West Genesee** Street in ~~DeWitt~~ **Fairmount in the Camillus Commons Plaza** (Onondaga County). ~~It is now under construction.~~
 
 ## Key facts
 

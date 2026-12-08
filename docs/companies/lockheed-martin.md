@@ -14,10 +14,10 @@ It was reported on February 7, 2025, that the U.S. Navy has awarded **Lockheed M
 
 ## What changed
 
-*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-lockheed-martin), the one that listed it before.*
+*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-lockheed-martin), where Lockheed Martin had its previous entry.*
 
-- **Facts:** Jobs changed from ~~about 100 jobs~~ to **at least 70 jobs**; dollar figure changed from ~~$276 million~~ to **up to $1.36 billion**.
-- **Word by word** (removed words struck through, added words in bold): It was reported on ~~March 27, 2024,~~ **February 7, 2025,** that the U.S. ~~Air Force~~ **Navy** has awarded Lockheed Martin's plant in Salina (Onondaga County) **a contract worth up to $1.36 billion to produce** an ~~initial contract~~ **electronic warfare system for most** of ~~$276 million to manufacture next generation radars for its Advanced Range Threat System (ARTS-V3).~~ **the nation's fleet of submarines.** The new defense contract ~~is not expected~~ **helps** to ~~lead to any immediate new hiring, but the~~ **preserve 200 jobs. The** company is ~~still~~ seeking to fill ~~about 100~~ **at least 70** jobs this ~~year.~~ **year, including open positions for hardware, systems and software engineers, assembly technicians and other manufacturing jobs.** The local plant currently employs ~~about 2,600 employees and contractors.~~ **2,670 people.**
+- **In short:** Jobs changed from ~~about 100 jobs~~ to **at least 70 jobs**; dollar figure changed from ~~$276 million~~ to **up to $1.36 billion**.
+- **Exact wording** (crossed out: removed; bold: added): It was reported on ~~March 27, 2024,~~ **February 7, 2025,** that the U.S. ~~Air Force~~ **Navy** has awarded Lockheed Martin's plant in Salina (Onondaga County) **a contract worth up to $1.36 billion to produce** an ~~initial contract~~ **electronic warfare system for most** of ~~$276 million to manufacture next generation radars for its Advanced Range Threat System (ARTS-V3).~~ **the nation's fleet of submarines.** The new defense contract ~~is not expected~~ **helps** to ~~lead to any immediate new hiring, but the~~ **preserve 200 jobs. The** company is ~~still~~ seeking to fill ~~about 100~~ **at least 70** jobs this ~~year.~~ **year, including open positions for hardware, systems and software engineers, assembly technicians and other manufacturing jobs.** The local plant currently employs ~~about 2,600 employees and contractors.~~ **2,670 people.**
 
 ## Key facts
 

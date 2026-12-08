@@ -14,9 +14,10 @@ The **Port of Oswego** (Oswego County) will use a $4 million federal grant for i
 
 ## What changed
 
-*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-port-of-oswego), the one that listed it before.*
+*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-port-of-oswego), where Port of Oswego had its previous entry.*
 
-- **Word by word** (removed words struck through, added words in bold): The Port of Oswego (Oswego County) … store temperature-sensitive materials like chemicals and ~~gasses~~ **gases** used in the chipmaking process. The … cannot be put on an airplane.
+- **In short:** Only the wording changed. No dates, figures or stages changed.
+- **Exact wording** (crossed out: removed; bold: added): The Port of Oswego (Oswego County) … store temperature-sensitive materials like chemicals and ~~gasses~~ **gases** used in the chipmaking process. The … cannot be put on an airplane.
 
 ## Key facts
 

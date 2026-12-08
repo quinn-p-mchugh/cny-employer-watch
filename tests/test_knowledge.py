@@ -103,8 +103,12 @@ def test_profile_shows_latest_entry_then_what_changed():
         "(../editions/2026-12-17.html#entry-acme-inc), the latest.*"
     ) in latest
     change = page[page.index("## What changed") : page.index("## Key facts")]
-    assert "*Compared with the [report of November 23, 2026](../editions/2026-11-23.html#entry-acme)" in change
-    assert "- **Facts:** Expected date moved from ~~March 2027~~ to **April 2027**." in change
+    assert (
+        "*Compared with the [report of November 23, 2026](../editions/2026-11-23.html#entry-acme), "
+        "where Acme Inc had its previous entry.*"
+    ) in change
+    assert "- **In short:** Expected date moved from ~~March 2027~~ to **April 2027**." in change
+    assert "- **Exact wording** (crossed out: removed; bold: added): " in change
     assert "~~March~~ **April**" in change
     gone = company_profile(track, "2027-01-20")  # no longer listed: its last update still shows
     assert "December 17, 2026. Later reports no longer list it.*" in gone

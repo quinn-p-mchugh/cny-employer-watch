@@ -14,9 +14,10 @@ The first two contracts have been awarded on the $2.25 billion **Interstate 81**
 
 ## What changed
 
-*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-interstate-81), the one that listed it before.*
+*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-interstate-81), where Interstate 81 had its previous entry.*
 
-- **Word by word** (removed words struck through, added words in bold): The first two contracts have been … to CNY Alliance in July 2024. **A fifth contract was awarded to Salt City Constructors, LLC in April 2025. Contract 6A was awarded to Lancaster Development and Tully Construction in September 2026.** Two outreach centers are available to … its staff from local disadvantaged areas.
+- **In short:** Only the wording changed. No dates, figures or stages changed.
+- **Exact wording** (crossed out: removed; bold: added): The first two contracts have been … to CNY Alliance in July 2024. **A fifth contract was awarded to Salt City Constructors, LLC in April 2025. Contract 6A was awarded to Lancaster Development and Tully Construction in September 2026.** Two outreach centers are available to … its staff from local disadvantaged areas.
 
 ## Key facts
 
