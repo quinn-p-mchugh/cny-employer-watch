@@ -39,7 +39,9 @@ class Group:
         when: "upcoming" for items dated on or after the report's date,
             "past" for the rest (latest first), or "" for any. Dated groups
             are sorted by date.
-        max_items: Most items listed; 0 uses the audience's limit.
+        max_new: Most new businesses with a full line; 0 uses the audience's limit.
+        max_updated: Most updated businesses with a full line; 0 uses the audience's limit.
+        max_listed: Most unchanged businesses named; 0 uses the audience's limit.
         max_age_days: Above 0 to leave out items dated more than this many
             days before the report, such as a job fair from two years ago.
     """
@@ -49,7 +51,9 @@ class Group:
     phrases: tuple[str, ...] = ()
     fact_kinds: tuple[str, ...] = ()
     when: str = ""
-    max_items: int = 0
+    max_new: int = 0
+    max_updated: int = 0
+    max_listed: int = 0
     max_age_days: int = 0
 
     def fits(self, entry: Entry, dated_upcoming: bool) -> bool:
@@ -122,7 +126,7 @@ class StatusMarks:
 
 @dataclass(frozen=True)
 class ChangeSettings:
-    """The "What changed" part: updates not shown above, and items that left the report.
+    """The "Also changed" part: updates not shown above, and items that left the report.
 
     Attributes:
         enabled: Whether to include the part.
@@ -137,7 +141,7 @@ class ChangeSettings:
     """
 
     enabled: bool = True
-    title: str = "What changed since {since}"
+    title: str = "Also changed since {since}"
     redline: bool = True
     gap_days: int = 45
     max_dropped: int = 10
@@ -160,7 +164,11 @@ class Audience:
         fields: What each list line shows, in order.
         rank_by: How entries are ordered, largest first.
         prompt: Prompt template file, relative to the repository root.
-        max_items: Most entries for this audience; 0 uses the newsletter's `max_items`.
+        max_new: Most new businesses per subsection; 0 uses the newsletter's `max_new`.
+        max_updated: Most updated businesses per subsection; 0 uses the newsletter's `max_updated`.
+        max_listed: Most unchanged businesses per subsection (named in one
+            line, or given full lines on a first report); 0 uses the
+            newsletter's `max_listed`.
         recent_only: Leave out entries whose latest mentioned year is older
             than `[charts] recent_years` allows (old news DOL still carries).
         useful_for: Who the section helps most, shown in italics under its heading.
@@ -188,7 +196,9 @@ class Audience:
     fields: tuple[str, ...] = ("place", "status")
     rank_by: str = "jobs"
     prompt: str = "prompts/audience.md"
-    max_items: int = 0
+    max_new: int = 0
+    max_updated: int = 0
+    max_listed: int = 0
     recent_only: bool = False
     useful_for: str = ""
     stages: tuple[str, ...] = ()
@@ -333,7 +343,9 @@ class Settings:
         name: Newsletter name.
         tagline: One-line description.
         counties: Counties to include; empty for all.
-        max_items: Most entries listed per audience.
+        max_new: Most new businesses per subsection.
+        max_updated: Most updated businesses per subsection.
+        max_listed: Most unchanged businesses per subsection.
         max_figures: Most figures shown per field of a list line.
         repeat_companies: Whether a company may be listed under several audiences.
         footer: Closing text; "{site_url}" is filled in.
@@ -370,7 +382,9 @@ class Settings:
     name: str
     tagline: str
     counties: tuple[str, ...]
-    max_items: int
+    max_new: int
+    max_updated: int
+    max_listed: int
     max_figures: int
     repeat_companies: bool
     footer: str
@@ -469,7 +483,9 @@ def load_settings(path: Path) -> Settings:
         name=news["name"],
         tagline=news.get("tagline", ""),
         counties=tuple(news.get("counties", [])),
-        max_items=news.get("max_items", 10),
+        max_new=news.get("max_new", 10),
+        max_updated=news.get("max_updated", 5),
+        max_listed=news.get("max_listed", 8),
         max_figures=news.get("max_figures", 3),
         repeat_companies=news.get("repeat_companies", False),
         footer=news.get("footer", ""),

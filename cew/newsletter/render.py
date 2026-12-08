@@ -157,7 +157,7 @@ def audience_section(
     if not settings.repeat_companies:
         items = [i for i in items if i.entry.key not in listed]
     as_of = inp.edition.edition_date
-    found = blocks(items, audience, settings, as_of)
+    found = blocks(items, audience, settings, as_of, updates)
     if not found:
         return []
     lines = [f"## {audience.title}", ""]

@@ -12,7 +12,8 @@ the report merely reworded its paragraph.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from collections import Counter
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
@@ -371,11 +372,32 @@ def candidates(inp: NewsletterInput, audience: Audience, settings: Settings, upd
     items = [
         Item(e, _status(inp, updates, e.key), inp.tracks.get(e.key))
         for e in edition.entries
-        if matches(e, audience, settings)
+        if matches(as_placed(e, updates), audience, settings)
         and (not audience.recent_only or is_recent(e, year, settings.charts.recent_years))
     ]
     # in_window keeps undated items only when new or changed, by the old status names
     return [i for i in items if in_window(_as_changed(i), audience, edition.edition_date)]
+
+
+def as_placed(entry: Entry, updates: Updates) -> Entry:
+    """The entry as sections should see it when placing it.
+
+    A business that just opened or finished is shown where it was last time,
+    as an update ("Now open"), so TTM's new plant stays under hiring and a
+    finished casino expansion under projects, instead of falling out of
+    every section because "opened" and "completed" are not stages they list.
+
+    Args:
+        entry: An entry in this report.
+        updates: Field-level changes.
+
+    Returns:
+        The entry, with its previous stage when it is updated and just reached a done stage.
+    """
+    old = updates.previous.get(entry.key)
+    if entry.key in updates.text and old and entry.stage in DONE and old.stage and old.stage not in DONE:
+        return replace(entry, stage=old.stage)
+    return entry
 
 
 def _status(inp: NewsletterInput, updates: Updates, key: str) -> str:
@@ -398,31 +420,51 @@ def _ordered(items: list[Item], group: Group | None, audience: Audience, as_of: 
     return sorted(items, key=lambda i: (STATUS_RANK[i.status], -rank_value(i.entry, audience.rank_by)))
 
 
-def blocks(items: list[Item], audience: Audience, settings: Settings, as_of: str) -> list[Block]:
-    """Sort items into the audience's groups, order them and apply limits.
+def _caps(group: Group | None, audience: Audience, settings: Settings) -> dict[str, int]:
+    """Limits per status: the group's, else the audience's, else the newsletter's."""
+
+    def pick(name: str) -> int:
+        return (getattr(group, name, 0) if group else 0) or getattr(audience, name) or getattr(settings, name)
+
+    return {"new": pick("max_new"), "updated": pick("max_updated"), "listed": pick("max_listed")}
+
+
+def _limited(ordered: list[Item], caps: dict[str, int]) -> tuple[list[Item], int]:
+    """Keep each status up to its limit, in order; return the kept items and how many were cut."""
+    kept, seen = [], Counter()
+    for item in ordered:
+        seen[item.status] += 1
+        if seen[item.status] <= caps[item.status]:
+            kept.append(item)
+    return kept, len(ordered) - len(kept)
+
+
+def blocks(
+    items: list[Item], audience: Audience, settings: Settings, as_of: str, updates: Updates | None = None
+) -> list[Block]:
+    """Sort items into the audience's groups, order them and apply the limits per status.
 
     Args:
         items: Candidate items.
         audience: The audience.
         settings: Newsletter settings.
         as_of: The report's date, ISO.
+        updates: Field-level changes, so a business that just opened is
+            placed by its previous stage.
 
     Returns:
         One block per group with items (one untitled block when the audience has no groups).
     """
-    limit = audience.max_items or settings.max_items
+    updates = updates or Updates()
     if not audience.groups:
-        ordered = _ordered(items, None, audience, as_of)
-        return [Block("", ordered[:limit], max(0, len(ordered) - limit))] if ordered else []
+        kept, hidden = _limited(_ordered(items, None, audience, as_of), _caps(None, audience, settings))
+        return [Block("", kept, hidden)] if kept else []
     placed: dict[int, list[Item]] = {}
     for item in items:
+        entry = as_placed(item.entry, updates)
         upcoming = is_upcoming(item.entry, as_of)
         index = next(
-            (
-                n
-                for n, g in enumerate(audience.groups)
-                if g.fits(item.entry, upcoming) and not _too_old(item.entry, g, as_of)
-            ),
+            (n for n, g in enumerate(audience.groups) if g.fits(entry, upcoming) and not _too_old(entry, g, as_of)),
             None,
         )
         if index is not None:
@@ -430,9 +472,8 @@ def blocks(items: list[Item], audience: Audience, settings: Settings, as_of: str
     out = []
     for n, group in enumerate(audience.groups):
         if n in placed:
-            ordered = _ordered(placed[n], group, audience, as_of)
-            cap = group.max_items or limit
-            out.append(Block(fill(group.title, days=audience.past_days), ordered[:cap], max(0, len(ordered) - cap)))
+            kept, hidden = _limited(_ordered(placed[n], group, audience, as_of), _caps(group, audience, settings))
+            out.append(Block(fill(group.title, days=audience.past_days), kept, hidden))
     return out
 
 
@@ -503,7 +544,7 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
     as_of = inp.edition.edition_date
     used: set[str] = set()
     for audience in settings.audiences:
-        found = blocks(candidates(inp, audience, settings, updates), audience, settings, as_of)
+        found = blocks(candidates(inp, audience, settings, updates), audience, settings, as_of, updates)
         choices = [i for i in found[0].items if i.entry.key not in used] if found else []
         if choices:
             label = audience.brief_label or audience.title
@@ -556,7 +597,13 @@ def _dropped_line(inp: NewsletterInput, e: Entry, pending: bool) -> str:
 
 
 def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, listed: set[str]) -> list[str]:
-    """The "What changed" part: updates not already shown above, and businesses that left the report.
+    """The "Also changed" part: updates no section above showed, and businesses that left the report.
+
+    The sections above carry most changes, each where it matters to its
+    readers. This part catches the rest, so no change is lost: updates that
+    fit no section or were cut by its limits, businesses the report no
+    longer lists (which no section can show), and a count of wording-only
+    edits.
 
     Args:
         inp: Newsletter input.
@@ -565,39 +612,49 @@ def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, 
         listed: Keys already shown in earlier parts.
 
     Returns:
-        Markdown lines, or none on a first report.
+        Markdown lines, or none on a first report or when nothing is left to show.
     """
     cfg = settings.changes
     if not cfg.enabled or inp.previous is None or inp.comparison.baseline:
         return []
     as_of = inp.edition.edition_date
-    lines = [f"## {fill(cfg.title, since=long_date(inp.previous.edition_date))}", ""]
-    lines += [counts_sentence(inp, updates, settings), ""]
-    by_key = inp.edition.by_key()
+    by_key, before = inp.edition.by_key(), inp.previous.by_key()
     rest = [k for k in updates.text if k not in listed]
-    if rest or updates.wording_only:
-        lines += [f"### {(settings.marks.updated + ' Other updates').strip()}", ""]
-        fields = ("jobs_new", "wage", "jobs_lost", "money", "expected")
-        lines += [line(Item(by_key[k], "updated"), fields, as_of, updates.text[k], settings.marks) for k in rest]
-        if updates.wording_only:
-            lines.append(
-                f"- {len(updates.wording_only)} more had wording changes only. "
-                f"[The full report]({inp.report_url}) shows every word that changed."
-            )
-        lines.append("")
-    before = inp.previous.by_key()
     gone = [before[k] for k in inp.comparison.removed if k in before]
-    if gone:
-        lines += [f"### {settings.marks.tag('dropped')}", ""]
-        if cfg.dropped_note:
-            lines += [cfg.dropped_note, ""]
-        for title, pending in (("Never confirmed", True), ("Happened, or old news", False)):
-            group = [e for e in gone if is_pending(e) == pending]
-            if group:
-                lines += [f"**{title}**", ""]
-                lines += [_dropped_line(inp, e, pending) for e in group[: cfg.max_dropped]]
-                lines += more_line(len(group) - cfg.max_dropped, inp.report_url)
-                lines.append("")
+    if not rest and not gone and not updates.wording_only:
+        return []
+    lines = [f"## {fill(cfg.title, since=long_date(inp.previous.edition_date))}", ""]
+    if rest:
+        lines += [f"### {settings.marks.tag('updated')}", ""]
+        fields = ("jobs_new", "wage", "jobs_lost", "money", "expected")
+        lines += [line(Item(by_key[k], "updated"), fields, as_of, updates.text[k], settings.marks, False) for k in rest]
+        lines.append("")
+    lines += _dropped_lines(inp, settings, gone)
+    if updates.wording_only:
+        n = len(updates.wording_only)
+        lines += [
+            f"*{n} more {'business' if n == 1 else 'businesses'} had wording changes only. "
+            f"[The full report]({inp.report_url}) marks every word that changed.*",
+            "",
+        ]
+    return lines
+
+
+def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) -> list[str]:
+    """Businesses that left the report: never confirmed first, then the rest."""
+    if not gone:
+        return []
+    cfg = settings.changes
+    lines = [f"### {settings.marks.tag('dropped')}", ""]
+    if cfg.dropped_note:
+        lines += [cfg.dropped_note, ""]
+    for title, pending in (("Never confirmed", True), ("Happened, or old news", False)):
+        group = [e for e in gone if is_pending(e) == pending]
+        if group:
+            lines += [f"**{title}**", ""]
+            lines += [_dropped_line(inp, e, pending) for e in group[: cfg.max_dropped]]
+            lines += more_line(len(group) - cfg.max_dropped, inp.report_url)
+            lines.append("")
     return lines
 
 

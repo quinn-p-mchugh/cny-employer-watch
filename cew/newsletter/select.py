@@ -5,12 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-from cew.charts import is_recent
 from cew.compare import Comparison
 from cew.dates import DATE_PATTERN, period_end, split_sentences
 from cew.events import stage_label
 from cew.knowledge import Track
-from cew.models import Edition, Entry
+from cew.models import Entry
 from cew.newsletter.config import Audience, Settings
 
 STATUS_ORDER = {"new": 0, "changed": 1, "listed": 2}
@@ -134,65 +133,6 @@ def in_window(item: Item, audience: Audience, as_of: str) -> bool:
     if not when:
         return item.status in ("new", "changed")
     return when >= (date.fromisoformat(as_of) - timedelta(days=audience.past_days)).isoformat()
-
-
-def split_by_date(items: list[Item], as_of: str) -> tuple[list[Item], list[Item]]:
-    """Split items into upcoming (soonest first) and past (latest first, undated last).
-
-    Args:
-        items: Chosen items.
-        as_of: The report's date, ISO.
-
-    Returns:
-        (upcoming, past).
-    """
-    upcoming = sorted((i for i in items if item_date(i.entry) >= as_of), key=lambda i: item_date(i.entry))
-    dated = sorted(
-        (i for i in items if "" < item_date(i.entry) < as_of), key=lambda i: item_date(i.entry), reverse=True
-    )
-    return upcoming, dated + [i for i in items if not item_date(i.entry)]
-
-
-def choose_items(
-    edition: Edition,
-    comparison: Comparison,
-    audience: Audience,
-    settings: Settings,
-    tracks: dict[str, Track],
-    already_listed: set[str] | None = None,
-) -> list[Item]:
-    """Pick and order an audience's entries.
-
-    New entries come first, then changed ones, then the rest, each group
-    largest first.
-
-    Args:
-        edition: The current edition.
-        comparison: Its comparison with the previous edition.
-        audience: The audience.
-        settings: Newsletter settings.
-        tracks: Company history by current entry key.
-        already_listed: Keys listed under earlier audiences; skipped unless
-            `settings.repeat_companies`. Chosen keys are added to it.
-
-    Returns:
-        At most `settings.max_items` items.
-    """
-    skip = set() if settings.repeat_companies or already_listed is None else already_listed
-    year = int(edition.edition_date[:4])
-    items = [
-        Item(e, entry_status(e, comparison), tracks.get(e.key))
-        for e in edition.entries
-        if e.key not in skip
-        and matches(e, audience, settings)
-        and (not audience.recent_only or is_recent(e, year, settings.charts.recent_years))
-    ]
-    items = [i for i in items if in_window(i, audience, edition.edition_date)]
-    items.sort(key=lambda i: (STATUS_ORDER[i.status], -rank_value(i.entry, audience.rank_by)))
-    chosen = items[: audience.max_items or settings.max_items]
-    if already_listed is not None:
-        already_listed.update(i.entry.key for i in chosen)
-    return chosen
 
 
 def _phrases(entry: Entry, kinds: tuple[str, ...], limit: int) -> str:

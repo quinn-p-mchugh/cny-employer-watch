@@ -344,10 +344,11 @@ def test_what_changed_names_the_change_and_skips_wording_only():
     assert updates.text == {"PICKLE": "Expected date moved from ~~November 2024~~ to **January 9, 2025**."}
     assert updates.wording_only == ["CAFE"]
     text = "\n".join(changes_section(inp, SETTINGS, updates, set()))
-    assert "## What changed since December 19, 2024" in text
-    assert "1 business is **🆕 New**, 1 is **🔄 Updated** and 2 are **➖ Off the list**." in text
+    assert "## Also changed since December 19, 2024\n\n### 🔄 Updated\n\n- **Pickle**: Expected date moved" in text
     assert "### ➖ Off the list" in text
-    assert "1 more had wording changes only." in text
+    assert "*1 more business had wording changes only." in text
+    hidden = "\n".join(changes_section(inp, SETTINGS, updates, {"PICKLE"}))
+    assert "### 🔄 Updated" not in hidden  # already shown in a section
     assert "**Never confirmed**\n\n- **Baghdad**: last listed as opening soon, due January 30, 2024." in text
     assert "- **Nexgen**: last listed as closed. Now mentioned under **Onsemi**." in text
 
@@ -387,3 +388,29 @@ def test_status_lines_put_changes_first_and_shorten_the_rest(style, expected):
     marks = StatusMarks(style=style)
     assert status_lines(items, (), "2026-11-23", updates, marks, compare=True) == expected
     assert status_lines(items, (), "2026-11-23", updates, marks, compare=False)[0] == "- **C**, Salina: C is open."
+
+
+def test_limits_apply_per_status_and_finished_projects_stay_in_their_section():
+    from dataclasses import replace
+
+    from conftest import make_entry
+
+    from cew.newsletter.digest import Updates, blocks
+    from cew.newsletter.select import Item
+
+    audience = replace(SETTINGS.audiences[2], max_new=1, max_updated=1, max_listed=1)
+    items = [
+        Item(make_entry(k, f"{k} is proposed.", stage="proposed"), status)
+        for k, status in (("N1", "new"), ("N2", "new"), ("U1", "updated"), ("L1", "listed"), ("L2", "listed"))
+    ]
+    done = make_entry("DONE", "DONE completed its project.", stage="completed")
+    items.append(Item(done, "updated"))
+    updates = Updates(
+        text={"U1": "x", "DONE": "Now complete."},
+        previous={"DONE": make_entry("DONE", "DONE is building.", stage="under_construction")},
+    )
+    found = blocks(items, audience, SETTINGS, "2026-11-23", updates)
+    assert [(b.title, [i.entry.key for i in b.items], b.hidden) for b in found] == [
+        ("Approved or under construction", ["DONE"], 0),
+        ("Proposed or planned (watch for hearings)", ["N1", "U1", "L1"], 2),
+    ]

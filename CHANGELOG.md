@@ -21,11 +21,13 @@
 - "How this works" under the title (`[about]`): where the list comes from and what New, Updated and Off the list mean.
 - Status marks: "🆕 New", "🔄 Updated" and "➖ Off the list", always with the words (`[status_marks]`).
 - Each subsection lists new and updated businesses under "🆕 New" and "🔄 Updated", and folds unchanged ones into one "Still listed, no change" line of names. `[status_marks] style` picks bold labels or parent bullets.
-- "In 60 seconds" at the top, each bullet with its figures and a sentence on what it is, and "What changed since ..." near the end: other updates, and businesses that left the report, split into "never confirmed" and the rest, with a link when a new entry names a dropped business (a plant's new owner, for example). Gaps in the archive are called out.
+- "In 60 seconds" at the top, each bullet with its figures and a sentence on what it is, and "Also changed since ..." near the end: updates no section showed, and businesses that left the report, split into "never confirmed" and the rest, with a link when a new entry names a dropped business (a plant's new owner, for example). Gaps in the archive are called out.
 - "Hiring now" (hiring, recruiting or a job fair within 90 days) before "Jobs announced, hiring later". Construction-only jobs are marked as temporary.
 - Projects split into "Approved or under construction" and "Proposed or planned", with the next step (a planning board review, a hearing) when the report gives one.
 - Where laid-off workers can get help, under the Layoffs heading: Rapid Response, Central New York career centers and the WARN dashboard.
 - `[survey]`: a reader survey link under the title and at the end.
+- Limits per status: `max_new`, `max_updated` and `max_listed`, for the newsletter, a section or a subsection, replacing `max_items`. Updates are no longer cut to make room for new items.
+- A business that just opened or finished stays in its section as an update, placed by its previous stage.
 - `[[audience.group]]` subsections (by phrases, stages, figures or date, with an age limit), `note`, `brief_label`, and `audience:<id>` in `[layout] order` to place one section.
 - A "Job fairs and other events" block near the top of the newsletter: job fairs, public hearings and similar events, date first, upcoming before recently held. Keywords, the look-back window (60 days) and the note are set in `[events]` in `newsletter.toml`.
 - `past_days` for newsletter sections. The Layoffs section is split into "Upcoming" and "Past", and leaves out layoffs dated more than 90 days before the report.

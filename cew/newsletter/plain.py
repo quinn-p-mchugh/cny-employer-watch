@@ -12,8 +12,7 @@ from typing import TYPE_CHECKING
 
 from cew.charts import filter_jobs, jobs_added, jobs_lost
 from cew.models import Entry, Section
-from cew.newsletter.select import Item, named_roles
-from cew.prose import bold_name, display_name, first_sentence, join_words, long_date, pay_phrase, place_phrase
+from cew.prose import display_name, join_words, long_date, place_phrase
 
 if TYPE_CHECKING:
     from cew.charts import ChartContext
@@ -88,69 +87,6 @@ def summary_sentences(inp: NewsletterInput, ctx: ChartContext) -> list[str]:
         names = [t.lower() for t, _ in themes.most_common(2)]
         sentences.append(f"Businesses that are closing most often point to {join_words(names)}.")
     return sentences
-
-
-def _jobs_lost_phrase(entry: Entry) -> list[str]:
-    """Phrase such as "180 workers affected", for a layoff entry that states a number."""
-    n = jobs_lost(entry) if entry.section is Section.LAYOFFS else 0
-    return [f"{n:,} workers affected"] if n else []
-
-
-FIGURES = {
-    "jobs_new": lambda e: [f.phrase for f in e.facts_of("jobs_new")][:2],
-    "jobs_lost": _jobs_lost_phrase,
-    "wage": lambda e: [pay_phrase(e)] if e.facts_of("wage") else [],
-    "money": lambda e: [max(e.facts_of("money"), key=lambda f: f.value_max or f.value or 0).phrase]
-    if e.facts_of("money")
-    else [],
-    "role": lambda e: named_roles(e)[:1],
-}
-"""How each list field becomes a phrase for the "The report mentions ..." sentence."""
-
-
-def _figures_sentence(entry: Entry, sentence: str, fields: tuple[str, ...]) -> str:
-    """A short sentence with figures the first sentence leaves out, or ""."""
-    parts = [
-        phrase
-        for name in fields
-        if name in FIGURES
-        for phrase in FIGURES[name](entry)
-        if phrase.removeprefix("pay of ") not in sentence and phrase.split(" workers")[0] not in sentence
-    ]
-    return f"The report mentions {join_words(list(dict.fromkeys(parts)))}." if parts else ""
-
-
-def _date_sentence(entry: Entry, sentence: str, as_of: str) -> str:
-    """When something is due, or that a promised date has passed, or ""."""
-    if not entry.expected_when or entry.expected_when in sentence:
-        return ""
-    if entry.expected_date < as_of:
-        return f"It was due {entry.expected_when}; the report has not said whether that happened."
-    return f"Expected {entry.expected_when}."
-
-
-def item_sentence(item: Item, audience: Audience, as_of: str) -> str:
-    """One list item as readable sentences: DOL's own first sentence, then anything it leaves out.
-
-    Args:
-        item: The item.
-        audience: Its section, for which details to add.
-        as_of: The edition date.
-
-    Returns:
-        A Markdown list line. The company's name is bolded inside DOL's
-        sentence, in normal capitalization, and a reason, figure or date the
-        sentence leaves out is added in plain words.
-    """
-    e = item.entry
-    sentence = first_sentence(e)
-    extra = [_figures_sentence(e, sentence, audience.fields)]
-    if "reason" in audience.fields and e.reason and e.reason not in sentence:
-        extra.append(f"The reason given: {_strip_starter(e.reason)}.")
-    if "expected" in audience.fields:
-        extra.append(_date_sentence(e, sentence, as_of))
-    new = "New this time: " if item.status == "new" else ""
-    return "- " + new + bold_name(sentence, e) + "".join(f" {x}" for x in extra if x)
 
 
 def section_lead(audience: Audience) -> str:
