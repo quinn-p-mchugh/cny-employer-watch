@@ -49,7 +49,7 @@ from cew.compare import Comparison
 from cew.dates import latest_year
 from cew.events import pipeline_stages, stage_label
 from cew.models import Edition, Entry, Section
-from cew.prose import display_name, long_date
+from cew.prose import display_name, long_date, short_months
 
 OPENINGS_COLOR = "#257de0"
 """Blue, categorical slot 1. 3.9:1 on white."""
@@ -418,7 +418,7 @@ def _panels_chart(rows: list[dict], panels: list[Panel], title: str, subtitle: s
         charts.append((bars + labels).properties(width=panel_width, height=ROW_HEIGHT * len(order)))
     return (
         alt.hconcat(*charts)
-        .properties(title=alt.TitleParams(title, subtitle=[s for s in subtitle.split("\n") if s]))
+        .properties(title=alt.TitleParams(title, subtitle=[s for s in short_months(subtitle).split("\n") if s]))
         .configure(**_theme())
     )
 
@@ -449,7 +449,7 @@ def _single_bars(rows: list[dict], title: str, subtitle: str, color: str = OPENI
         .properties(
             width=WIDTH - LABEL_WIDTH,
             height=ROW_HEIGHT * len(rows),
-            title=alt.TitleParams(title, subtitle=[s for s in subtitle.split("\n") if s]),
+            title=alt.TitleParams(title, subtitle=[s for s in short_months(subtitle).split("\n") if s]),
         )
         .configure(**_theme())
     )
@@ -660,7 +660,8 @@ def _timeline(
         text = f"{stage}, {e.expected_when}" + (" (date passed)" if past else "")
         rows.append({
             "label": _name(e), "date": e.expected_date, "kind": _kind(e.section), "text": text,
-            "when": f"{stage}, {e.expected_when}", "company": display_name(e.company), "href": ctx.profile_url(e),
+            "when": short_months(f"{stage}, {e.expected_when}"), "company": display_name(e.company),
+            "href": ctx.profile_url(e),
         })  # fmt: skip
     order = [r["label"] for r in rows]
     # "Date passed" and the hollow marker are worked out when the chart is
@@ -693,7 +694,7 @@ def _timeline(
     chart = (
         (today_line() + points + labels)
         .properties(width=WIDTH - LABEL_WIDTH - 60, height=ROW_HEIGHT * len(rows),
-                    title=alt.TitleParams(title, subtitle=subtitle))
+                    title=alt.TitleParams(title, subtitle=short_months(subtitle)))
         .configure(**_theme())
     )  # fmt: skip
     lines = [f"{r['label']}: {r['text']}." for r in rows]
@@ -802,7 +803,7 @@ def layoffs_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
             parts.append("WARN")
         rows.append({
             "label": _name(e), "href": ctx.profile_url(e),
-            "value": n, "text": " · ".join(parts),
+            "value": n, "text": short_months(" · ".join(parts)),
             "description": f"{display_name(e.company)}, {when(e)[1] or 'date not stated'}: "
                            f"{plural(n, 'worker') if n else 'number of workers not stated'}"
                            f"{', WARN notice filed' if e.warn_notice else ''}",
@@ -933,7 +934,7 @@ def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | 
     subtitle = "The largest jobs figure the report gives for each business" + (f"\n{note}." if note else "")
     chart = (
         alt.vconcat(*parts)
-        .properties(title=alt.TitleParams(title, subtitle=subtitle.split("\n")))
+        .properties(title=alt.TitleParams(title, subtitle=short_months(subtitle).split("\n")))
         .configure(**_theme())
     )
     lines = [f"Adding: {display_name(e.company)}, {jobs_added(e):,}." for e in adding]
@@ -1092,7 +1093,7 @@ def calendar_chart(
         The chart and its words.
     """
     lanes = list(dict.fromkeys(r["lane"] for r in rows))
-    data = [{**r, "order": n, "text": r["when"] + (f" · {r['status']}" if r["status"] else "")}
+    data = [{**r, "order": n, "text": short_months(r["when"]) + (f" · {r['status']}" if r["status"] else "")}
             for n, r in enumerate(rows)]  # fmt: skip
     layers = _calendar_layers(lanes, start, end, interactive)
     if interactive:
@@ -1103,7 +1104,7 @@ def calendar_chart(
         layers.facet(row=alt.Row("lane:N", sort=lanes, header=header), data=alt.Data(values=data))
         .resolve_scale(y="independent")
         .resolve_axis(x="independent")
-        .properties(title=alt.TitleParams(title, subtitle=[subtitle, _calendar_key(interactive)]))
+        .properties(title=alt.TitleParams(title, subtitle=[short_months(subtitle), _calendar_key(interactive)]))
         .configure(**_theme())
     )  # fmt: skip
     lines = [f"{r['lane']}: {r['description']}" for r in rows]
