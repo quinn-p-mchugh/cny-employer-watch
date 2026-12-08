@@ -29,6 +29,8 @@ jobs:
       - name: Docstrings
         run: pydoclint cew pipeline.py scripts
       - name: Test
-        run: python -m pytest -q
+        run: coverage run -m pytest -q
+      - name: Coverage
+        run: coverage report
       - name: Known vulnerabilities
         run: pip-audit -r requirements.txt --require-hashes --disable-pip

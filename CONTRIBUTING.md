@@ -66,7 +66,13 @@ python -c "from cew.nlp import parse; print([(t.text, t.lemma_, t.dep_, t.head.t
 ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
 ```
 
-CI runs the same checks. Output that may be published must not contain em dashes; the tests check the report and the newsletter.
+CI runs the same checks, and runs the tests under [coverage.py](https://coverage.readthedocs.io/) to list the lines and branches no test runs. To see that list locally:
+
+```bash
+coverage run -m pytest -q && coverage report
+```
+
+There is no minimum: use the list to find untested code worth a test, not to chase a number. Output that may be published must not contain em dashes; the tests check the report and the newsletter.
 
 ## Code style
 

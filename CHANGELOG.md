@@ -47,6 +47,7 @@
 ### Changed
 
 - Python 3.12 or later is required (`requires-python`, ruff's target), matching what CI tests. It was 3.11, which nothing tested.
+- CI measures test coverage, including branches, and lists what no test runs (86% at the start). There is no minimum.
 - CI checks the locked packages for known vulnerabilities with `pip-audit`, on every push and each Monday. The first run found one in pytest 8.3.4 (PYSEC-2026-1845, a shared temporary folder on Unix); pytest is now 9.0.3.
 - GitHub Actions are pinned to commit SHAs, with the version in a comment, as GitHub's security guide advises. Dependabot opens a pull request each month when one has a new release.
 - Dependencies are listed once, in `pyproject.toml` (dev tools in `[dependency-groups] dev`, which now includes `pydoclint`). `requirements.txt` is a generated lock file that pins every package with hashes. See CONTRIBUTING.md, "Upgrading dependencies".

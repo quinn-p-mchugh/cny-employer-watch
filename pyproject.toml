@@ -18,7 +18,7 @@ version = { attr = "cew.__version__" }
 
 [dependency-groups]
 # Tools for checks and tests, not needed to run the pipeline.
-dev = ["pytest==9.0.3", "ruff==0.8.4", "pydoclint==0.6.0", "pip-audit==2.10.1"]
+dev = ["pytest==9.0.3", "ruff==0.8.4", "pydoclint==0.6.0", "pip-audit==2.10.1", "coverage==7.18.0"]
 
 [tool.ruff]
 # Match CI (the dev group, locked in requirements.txt); a newer ruff checks different rules.
@@ -63,6 +63,16 @@ max-statements = 25
 testpaths = ["tests", "cew"]
 pythonpath = ["."]
 addopts = "--doctest-modules"
+
+[tool.coverage.run]
+# Which lines and branches the tests run: `coverage run -m pytest`, then `coverage report`.
+branch = true
+source = ["."]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
 
 [tool.pydoclint]
 # Docstrings must describe every argument and the return value (Google
