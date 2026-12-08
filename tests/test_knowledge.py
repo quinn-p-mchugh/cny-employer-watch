@@ -89,7 +89,7 @@ def test_shared_names_get_their_town():
     assert titles == ["Saab", "Starbucks, Camillus", "Starbucks, Manlius"]
 
 
-def test_profile_shows_what_changed_in_the_latest_report():
+def test_profile_shows_latest_entry_then_what_changed():
     from cew.knowledge import company_profile
 
     editions = three_editions()[:2]
@@ -97,13 +97,15 @@ def test_profile_shows_what_changed_in_the_latest_report():
     editions[1].entries[0].expected_when = "April 2027"
     (track,) = track_companies(editions)
     page = company_profile(track, "2026-12-17", lambda ed: f"../editions/{ed.edition_id}.html")
-    text_at = page.index("## Last mentioned in the Test 2026 report (latest report)")
-    change = page[page.index("## What changed since the last report") : page.index("## Key facts")]
-    assert text_at < page.index("## What changed since the last report")  # current text first
-    assert "Compared with [the Test 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-acme):" in change
+    latest = page[page.index("## Latest entry") : page.index("## What changed")]
+    assert (
+        "*From the state Department of Labor's [report of December 17, 2026]"
+        "(../editions/2026-12-17.html#entry-acme-inc), the latest.*"
+    ) in latest
+    change = page[page.index("## What changed") : page.index("## Key facts")]
+    assert "*Compared with the [report of November 23, 2026](../editions/2026-11-23.html#entry-acme)" in change
     assert "- **Facts:** Expected date moved from ~~March 2027~~ to **April 2027**." in change
     assert "~~March~~ **April**" in change
-    assert "[See it in the Test 2026 report (December 17, 2026)](../editions/2026-12-17.html#entry-acme-inc)." in page
     gone = company_profile(track, "2027-01-20")  # no longer listed: its last update still shows
-    assert "## What changed since the last report" in gone
-    assert "## Last mentioned in the Test 2026 report\n" in gone
+    assert "December 17, 2026. Later reports no longer list it.*" in gone
+    assert "## What changed" in gone

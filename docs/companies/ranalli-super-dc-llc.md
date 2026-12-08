@@ -6,11 +6,11 @@ title: "Ranalli Super DC, LLC"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## Last mentioned in the November 2026 report (latest report)
+## Latest entry
+
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-ranalli-super-dc-llc), the latest.*
 
 **Ranalli Super DC, LLC** has requested a connection to the electric transmission network that would allow it to draw up to 300 megawatts for a data center. The data center would be built on 120 acres of vacant land at the corner of Hencle Boulevard and Oswego Road in Lysander (Onondaga County). The company is projected to connect to the grid in 2028.
-
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-ranalli-super-dc-llc).
 
 ## Key facts
 
@@ -19,7 +19,7 @@ First listed on November 23, 2026. It is in the latest report.
 - **Part of the report:** Openings and expansions
 - **Stage:** Proposed
 
-## Figures in the November 2026 report
+## Figures in the latest entry
 
 - **Power:** up to 300 megawatts
 - **Land:** 120 acres

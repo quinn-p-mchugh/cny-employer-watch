@@ -6,11 +6,11 @@ title: "Brickhouse Kitchen"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## Last mentioned in the January 2025 report
+## Latest entry
+
+*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-brickhouse-kitchen). Later reports no longer list it.*
 
 **Brickhouse Kitchen** restaurant will open on July 20, 2024, in the Yellow Brick Road Casino & Sports Book in the Chittenango Plaza at 800 W. Genesee Street (Route 5), just east of the Onondaga-Madison County line. The restaurant is billed as an upscale comfort food venue.
-
-[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-brickhouse-kitchen).
 
 ## Key facts
 

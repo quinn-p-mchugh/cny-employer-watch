@@ -6,11 +6,11 @@ title: "Marquardt Switches"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
-## Last mentioned in the November 2026 report (latest report)
+## Latest entry
+
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-marquardt-switches), the latest.*
 
 Manufacturer **Marquardt Switches** in Cazenovia (Madison County) will transfer 180 of its local jobs to its plant in Irapuato, Mexico by mid-2025. It will retain 60 jobs at its Cazenovia plant. Low order levels and rising costs for materials, energy and personnel are some of the reasons for the transfer of jobs. The company produces electromechanical and electronic switches and switching systems for the automotive industry, household appliances, industrial applications, and power tools.
-
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-marquardt-switches).
 
 ## Key facts
 
@@ -21,7 +21,7 @@ Manufacturer **Marquardt Switches** in Cazenovia (Madison County) will transfer 
 - **Workers affected:** 180
 - **Expected:** by mid-2025
 
-## Figures in the November 2026 report
+## Figures in the latest entry
 
 - **Jobs lost or affected:** 180 of its local jobs
 - **Jobs kept:** 60 jobs

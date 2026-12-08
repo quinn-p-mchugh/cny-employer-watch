@@ -6,11 +6,11 @@ title: "Wells College"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## Last mentioned in the January 2025 report
+## Latest entry
+
+*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-wells-college). Later reports no longer list it.*
 
 **Wells College** in Aurora (Cayuga County) closed at the end of the spring 2024 semester due to financial issues and declining enrollment.
-
-[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-wells-college).
 
 ## Key facts
 

@@ -6,11 +6,11 @@ title: "Fairfield Inn & Suites"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## Last mentioned in the November 2026 report (latest report)
+## Latest entry
+
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-fairfield-inn-suites), the latest.*
 
 Liverpool Lodging Ventures LLC is planning to build a 162-room, dual-branded Marriott hotel in Clay (Onondaga County). The hotel would be two hotels in one, including a **Fairfield Inn & Suites** and a RESIDENCE INN. The company has applied to the Onondaga County Industrial Development Agency for $2.5 million in tax breaks for the $24.1 million project.
-
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-fairfield-inn-suites).
 
 ## Key facts
 
@@ -19,7 +19,7 @@ Liverpool Lodging Ventures LLC is planning to build a 162-room, dual-branded Mar
 - **Part of the report:** Openings and expansions
 - **Stage:** Planned
 
-## Figures in the November 2026 report
+## Figures in the latest entry
 
 - **Rooms:** 162-room
 - **Locations:** two hotels

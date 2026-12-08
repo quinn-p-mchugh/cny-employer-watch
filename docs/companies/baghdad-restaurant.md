@@ -6,11 +6,11 @@ title: "Baghdad Restaurant"
 
 First listed on December 19, 2024. It is not in the latest report; it was last listed on December 19, 2024.
 
-## Last mentioned in the December 2024 report
+## Latest entry
+
+*From the state Department of Labor's [report of December 19, 2024](../editions/2024-12-19.html#entry-baghdad-restaurant). Later reports no longer list it.*
 
 A Syracuse Middle Eastern restaurant called **Baghdad Restaurant** will open its second location at 2204 West Genesee Street in the Westvale Plaza (Onondaga County) on January 30, 2024.
-
-[See it in the December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-baghdad-restaurant).
 
 ## Key facts
 

@@ -6,11 +6,11 @@ title: "Carvana"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## Last mentioned in the November 2026 report (latest report)
+## Latest entry
+
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-carvana), the latest.*
 
 Online used-car retailer **Carvana** plans on opening a vehicle inspection and reconditioning center in Cicero (Onondaga County) at its existing ADESA Syracuse wholesale auction site. The new center will create 200 full-time jobs. New jobs are skilled and entry-level positions in inspection, reconditioning and vehicle fulfillment. Pay starts at $17 to $35 an hour.
-
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-carvana).
 
 ## Key facts
 
@@ -19,7 +19,7 @@ Online used-car retailer **Carvana** plans on opening a vehicle inspection and r
 - **Part of the report:** Openings and expansions
 - **Stage:** Opening soon
 
-## Figures in the November 2026 report
+## Figures in the latest entry
 
 - **New jobs:** 200 full-time jobs
 - **Pay:** $17 to $35 an hour

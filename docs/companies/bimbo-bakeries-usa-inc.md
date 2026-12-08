@@ -6,11 +6,11 @@ title: "Bimbo Bakeries USA, Inc."
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## Last mentioned in the January 2025 report
+## Latest entry
+
+*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-bimbo-bakeries-usa-inc). Later reports no longer list it.*
 
 **Bimbo Bakeries USA, Inc.** has filed a WARN notice with the state. The company is laying off 49 workers at its commercial bakery at 11 Corcoran Drive in Auburn (Cayuga County) on September 6, 2024. Workers at the site are represented by the Bakery, Confectionary, Tobacco Workers, and Grain Millers International Union (BCTGM) Local 116. The closure of this site is due to reduced capacity in their manufacturing network.
-
-[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-bimbo-bakeries-usa-inc).
 
 ## Key facts
 
@@ -23,7 +23,7 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 - **Workers affected:** 49
 - **WARN notice filed:** yes
 
-## Figures in the January 2025 report
+## Figures in the latest entry
 
 - **Jobs lost or affected:** 49 workers
 

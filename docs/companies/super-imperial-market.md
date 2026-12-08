@@ -6,11 +6,11 @@ title: "Super Imperial Market"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## Last mentioned in the November 2026 report (latest report)
+## Latest entry
+
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-super-imperial-market), the latest.*
 
 **Super Imperial Market** grocery store will open in spring 2027 in the Valley Plaza on South Salina Street in Syracuse (Onondaga County) with around 35 employees.
-
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-super-imperial-market).
 
 ## Key facts
 
@@ -20,7 +20,7 @@ First listed on November 23, 2026. It is in the latest report.
 - **Stage:** Opening soon
 - **Expected:** spring 2027
 
-## Figures in the November 2026 report
+## Figures in the latest entry
 
 - **New jobs:** around 35 employees
 

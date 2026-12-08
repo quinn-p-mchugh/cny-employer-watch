@@ -6,11 +6,11 @@ title: "Shake Shack"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## Last mentioned in the November 2026 report (latest report)
+## Latest entry
+
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-shake-shack), the latest.*
 
 **Shake Shack** fast food restaurant is proposing a new location at 7939 Brewerton Road in Cicero (Onondaga County).
-
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-shake-shack).
 
 ## Key facts
 

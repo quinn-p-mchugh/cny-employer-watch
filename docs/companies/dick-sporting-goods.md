@@ -6,11 +6,11 @@ title: "Dick’s Sporting Goods"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## Last mentioned in the November 2026 report (latest report)
+## Latest entry
+
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-dick-sporting-goods), the latest.*
 
 **Dick’s Sporting Goods** closed its store at the Fingerlakes Crossing Shopping Center in Aurelius (Cayuga County) in early January 2026.
-
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-dick-sporting-goods).
 
 ## Key facts
 

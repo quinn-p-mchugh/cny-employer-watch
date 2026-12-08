@@ -26,7 +26,7 @@
 - Projects split into "Approved or under construction" and "Proposed or planned", with the next step (a planning board review, a hearing) when the report gives one.
 - Where laid-off workers can get help, under the Layoffs heading: Rapid Response, Central New York career centers and the WARN dashboard.
 - Every business name in the newsletter links to its company page.
-- Company pages show "What changed since the last report", after the current text (the facts that changed, then the paragraph word by word) when the entry changed, including for businesses no longer listed, and link to the business's own line in each report. "What the latest report says" is now "Last mentioned in the <month> report", marked "(latest report)" when it is.
+- Company pages show "What changed" after "Latest entry" (the facts that changed, then the paragraph word by word) when the entry changed, including for businesses no longer listed, and link to the business's own line in each report. Each heading has an italic line saying which report it comes from. "What the latest report says" is now "Latest entry".
 - A short note on who makes the newsletter and how to work with them (`[pitch]`): a line under the title, a paragraph at the end, and a footer on every website page.
 - Report pages end with "Every item in this report", each entry with an `#entry-<key>` anchor.
 - `[survey]`: a reader survey link under the title and at the end.

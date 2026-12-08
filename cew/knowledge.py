@@ -200,17 +200,39 @@ def latest_change(track: Track, latest_edition: str, link: Link) -> list[str]:
     before, now = track.appearances[-2], track.appearances[-1]
     if same_text(before.entry.text, now.entry.text):
         return []
-    url = _entry_link(link, before)
-    since = edition_heading(before.edition)
-    since = "t" + since[1:]
-    lines = ["## What changed since the last report", ""]
-    lines += [f"Compared with [{since}]({url}):" if url else f"Compared with {since}:", ""]
+    report = _linked(f"report of {long_date(before.edition.edition_date)}", _entry_link(link, before))
+    lines = ["## What changed", "", f"*Compared with the {report}, the one that listed it before.*", ""]
     facts = change_text(before.entry, now.entry)
     if facts:
         lines += [f"- **Facts:** {facts}"]
     old, new = readable_text(before.entry.text, before.entry), readable_text(now.entry.text, now.entry)
     lines += [f"- **Word by word** (removed words struck through, added words in bold): {word_diff(old, new)}", ""]
     return lines
+
+
+def _linked(text: str, url: str) -> str:
+    """Text as a Markdown link when there is an address."""
+    return f"[{text}]({url})" if url else text
+
+
+def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
+    """The company's latest entry, under a fixed heading, with a line saying which report it is from.
+
+    Args:
+        track: The company's entries.
+        latest_edition: Id of the newest edition.
+        link: Address of each edition's page.
+
+    Returns:
+        Markdown lines.
+    """
+    last = track.appearances[-1]
+    report = _linked(f"report of {long_date(last.edition.edition_date)}", _entry_link(link, last))
+    if track.last_seen == latest_edition:
+        source = f"*From the state Department of Labor's {report}, the latest.*"
+    else:
+        source = f"*From the state Department of Labor's {report}. Later reports no longer list it.*"
+    return ["## Latest entry", "", source, "", bold_name(readable_text(last.entry.text, last.entry), last.entry), ""]
 
 
 def _timeline(track: Track, link: Link) -> list[str]:
@@ -306,23 +328,12 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
         ("WARN notice filed", "yes" if e.warn_notice else ""),
     ]
     lines = [f"# {title or display_name(e.company)}", "", _status(track, latest_edition), ""]
-    last = track.appearances[-1].edition
-    newest = " (latest report)" if track.last_seen == latest_edition else ""
-    lines += [
-        f"## Last mentioned in the {last.edition_month} report{newest}",
-        "",
-        bold_name(readable_text(e.text, e), e),
-        "",
-    ]
-    url = _entry_link(link, track.appearances[-1])
-    if url:
-        heading = edition_heading(track.appearances[-1].edition)
-        lines += [f"[See it in t{heading[1:]}]({url}).", ""]
+    lines += latest_entry(track, latest_edition, link)
     lines += latest_change(track, latest_edition, link)
     lines += ["## Key facts", "", *[f"- **{name}:** {value}" for name, value in details if value], ""]
     facts = _fact_lines(e)
     if facts:
-        lines += [f"## Figures in the {last.edition_month} report", "", *facts, ""]
+        lines += ["## Figures in the latest entry", "", *facts, ""]
     if len(track.appearances) > 1:
         lines += ["## History", "", *_timeline(track, link)]
     else:

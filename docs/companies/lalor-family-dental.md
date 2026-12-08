@@ -6,11 +6,11 @@ title: "Lalor Family Dental"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## Last mentioned in the January 2025 report
+## Latest entry
+
+*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-lalor-family-dental). Later reports no longer list it.*
 
 **Lalor Family Dental** will open a dentist office at 3112 Erie Blvd. E. in DeWitt (Onondaga County).
-
-[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-lalor-family-dental).
 
 ## Key facts
 

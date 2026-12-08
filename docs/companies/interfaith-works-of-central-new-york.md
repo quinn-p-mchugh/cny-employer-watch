@@ -6,11 +6,11 @@ title: "Interfaith Works of Central New York"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## Last mentioned in the November 2026 report (latest report)
+## Latest entry
+
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-interfaith-works-of-central-new-york), the latest.*
 
 **Interfaith Works of Central New York** has laid off 19 employees due to cuts in federal government aid for refugee resettlement programs across the nation. The nonprofit agency helps refugees start a new life in Syracuse.
-
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-interfaith-works-of-central-new-york).
 
 ## Key facts
 
@@ -21,7 +21,7 @@ First listed on November 23, 2026. It is in the latest report.
 - **Reason given:** due to cuts in federal government aid for refugee resettlement programs across the nation
 - **Workers affected:** 19
 
-## Figures in the November 2026 report
+## Figures in the latest entry
 
 - **Jobs lost or affected:** 19 employees
 

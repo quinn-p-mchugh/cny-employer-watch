@@ -6,11 +6,11 @@ title: "Warby Parker"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## Last mentioned in the January 2025 report
+## Latest entry
+
+*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-warby-parker). Later reports no longer list it.*
 
 **Warby Parker** will open a store in the Towne Center at Fayetteville (Onondaga County) in early 2025. The company manufactures and sells prescription eyewear and contact lenses.
-
-[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-warby-parker).
 
 ## Key facts
 

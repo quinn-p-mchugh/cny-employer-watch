@@ -6,11 +6,11 @@ title: "Dave’s Hot Chicken"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## Last mentioned in the January 2025 report
+## Latest entry
+
+*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-dave-hot-chicken). Later reports no longer list it.*
 
 **Dave’s Hot Chicken** will open a restaurant at 7915 Brewerton Road (Route 11) in Cicero (Onondaga County) on March 1, 2024. The franchise specializes in Nashville hot chicken tenders and sliders.
-
-[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-dave-hot-chicken).
 
 ## Key facts
 

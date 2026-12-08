@@ -6,11 +6,11 @@ title: "St. Joseph’s Hospital Health Center"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
-## Last mentioned in the January 2025 report
+## Latest entry
+
+*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-st-joseph-hospital-health-center). Later reports no longer list it.*
 
 **St. Joseph’s Hospital Health Center** in Syracuse (Onondaga County) is opening a comprehensive cancer center in its physicians' building and partnering with Roswell Park cancer institute. St. Joseph's is expanding its limited infusion program into a larger space with a new full-time medical director and seven additional new hires, including nurses and medical assistants. The center opened temporarily in December 2023 inside the hospital but in a year, it will move to a new space in the hospital's physicians' building.
-
-[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-st-joseph-hospital-health-center).
 
 ## Key facts
 
@@ -19,7 +19,7 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 - **Part of the report:** Openings and expansions
 - **Stage:** Opening soon
 
-## Figures in the January 2025 report
+## Figures in the latest entry
 
 - **New jobs:** seven additional new hires
 

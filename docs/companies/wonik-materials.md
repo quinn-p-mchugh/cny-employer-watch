@@ -6,11 +6,11 @@ title: "Wonik Materials"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## Last mentioned in the November 2026 report (latest report)
+## Latest entry
+
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-wonik-materials), the latest.*
 
 Onondaga County announced that **Wonik Materials** has signed a memorandum of understanding to build a facility that would supply Micron Technology's semiconductor plant in Clay (Onondaga County). The South Korean company makes highly purified specialty gases used in the production of semiconductor computer chips. Wonik's local facility would employ 100 workers.
-
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-wonik-materials).
 
 ## Key facts
 
@@ -19,7 +19,7 @@ Onondaga County announced that **Wonik Materials** has signed a memorandum of un
 - **Part of the report:** Openings and expansions
 - **Stage:** Planned
 
-## Figures in the November 2026 report
+## Figures in the latest entry
 
 - **New jobs:** 100 workers
 

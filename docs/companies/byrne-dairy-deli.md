@@ -6,11 +6,11 @@ title: "Byrne Dairy & Deli"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## Last mentioned in the November 2026 report (latest report)
+## Latest entry
+
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-byrne-dairy-deli), the latest.*
 
 A new **Byrne Dairy & Deli** convenience store and gas station will open at 5600 Newport Road in Camillus (Onondaga County) on November 18, 2026.
-
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-byrne-dairy-deli).
 
 ## Key facts
 

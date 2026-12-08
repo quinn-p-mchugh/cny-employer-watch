@@ -6,15 +6,15 @@ title: "Lockheed Martin"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
-## Last mentioned in the November 2026 report (latest report)
+## Latest entry
+
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-lockheed-martin), the latest.*
 
 It was reported on February 7, 2025, that the U.S. Navy has awarded **Lockheed Martin**'s plant in Salina (Onondaga County) a contract worth up to $1.36 billion to produce an electronic warfare system for most of the nation's fleet of submarines. The new defense contract helps to preserve 200 jobs. The company is seeking to fill at least 70 jobs this year, including open positions for hardware, systems and software engineers, assembly technicians and other manufacturing jobs. The local plant currently employs 2,670 people.
 
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-lockheed-martin).
+## What changed
 
-## What changed since the last report
-
-Compared with [the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-lockheed-martin):
+*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-lockheed-martin), the one that listed it before.*
 
 - **Facts:** Jobs changed from ~~about 100 jobs~~ to **at least 70 jobs**; dollar figure changed from ~~$276 million~~ to **up to $1.36 billion**.
 - **Word by word** (removed words struck through, added words in bold): It was reported on ~~March 27, 2024,~~ **February 7, 2025,** that the U.S. ~~Air Force~~ **Navy** has awarded Lockheed Martin's plant in Salina (Onondaga County) **a contract worth up to $1.36 billion to produce** an ~~initial contract~~ **electronic warfare system for most** of ~~$276 million to manufacture next generation radars for its Advanced Range Threat System (ARTS-V3).~~ **the nation's fleet of submarines.** The new defense contract ~~is not expected~~ **helps** to ~~lead to any immediate new hiring, but the~~ **preserve 200 jobs. The** company is ~~still~~ seeking to fill ~~about 100~~ **at least 70** jobs this ~~year.~~ **year, including open positions for hardware, systems and software engineers, assembly technicians and other manufacturing jobs.** The local plant currently employs ~~about 2,600 employees and contractors.~~ **2,670 people.**
@@ -26,7 +26,7 @@ Compared with [the January 2025 report (January 22, 2025)](../editions/2025-01-2
 - **Part of the report:** Openings and expansions
 - **Stage:** Funding or contract
 
-## Figures in the November 2026 report
+## Figures in the latest entry
 
 - **Money:** up to $1.36 billion
 - **Jobs kept:** 200 jobs

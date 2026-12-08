@@ -6,11 +6,11 @@ title: "Spaghetti Warehouse"
 
 First listed on November 23, 2026. It is in the latest report.
 
-## Last mentioned in the November 2026 report (latest report)
+## Latest entry
+
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-spaghetti-warehouse), the latest.*
 
 **Spaghetti Warehouse** restaurant at 689 N. Clinton Street in Syracuse (Onondaga County) closed on December 31, 2025, due to rising costs and economic challenges.
-
-[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-spaghetti-warehouse).
 
 ## Key facts
 
