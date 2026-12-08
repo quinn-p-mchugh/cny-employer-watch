@@ -330,14 +330,16 @@ class ChartSettings:
             and named in the subtitle.
         recent_years: Jobs figures count only from entries that mention a
             year this recent (1: this year or last).
-        calendar_rows: Most items on the calendar; changes and the nearest
-            dates are kept first.
+        calendar_days_back: The calendar opens this many days before the report.
+        calendar_days_ahead: ... and runs this many days after it. On the
+            website, readers can drag or zoom to any date.
     """
 
     include: tuple[str, ...] = (LEAD_CHART,)
     megaproject_jobs: int = 5000
     recent_years: int = 1
-    calendar_rows: int = 15
+    calendar_days_back: int = 90
+    calendar_days_ahead: int = 365
 
 
 def _charts(raw: dict) -> ChartSettings:

@@ -223,6 +223,7 @@ def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkey
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     inp = newsletter_input(nov2026)
     cal = calendar(inp, SETTINGS, find_updates(inp, True))
+    assert cal[2] is not None  # the image has its own, windowed chart
     folder = tmp_path / "docs" / "charts" / "2026-11-23"
     charts = write_charts(folder, ChartContext([nov2026], compare_editions(None, nov2026)), [cal])
     inp = replace(inp, charts=charts)
@@ -236,28 +237,28 @@ def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkey
     assert gallery.count("Alt text: ") == len(charts) - 1
 
 
-def test_calendar_rows_come_from_the_sections(nov2026):
-    from dataclasses import replace
-
+def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     from cew.newsletter.digest import find_updates
-    from cew.newsletter.timeline import calendar_rows, window
+    from cew.newsletter.timeline import OTHER_LANE, image_rows, later_notes, site_rows, window
 
     inp = newsletter_input(nov2026)
-    rows = calendar_rows(inp, SETTINGS, find_updates(inp, True))
+    rows = site_rows(inp, SETTINGS, find_updates(inp, True))
     first, last = window(inp, SETTINGS)
-    assert (first, last) == ("2026-08-25", "2027-05-22")  # Layoffs' 90 days back to "Coming up"'s 180 ahead
-    assert all(first <= r["end"] <= last for r in rows)
-    lanes = list(dict.fromkeys(r["lane"] for r in rows))
-    assert lanes == ["Job fairs and other events", "Hiring and openings", "Layoffs and closings", "Projects"]
-    aquarium = next(r for r in rows if r["label"] == "Aquarium")
+    assert (first, last) == ("2026-08-25", "2027-11-23")  # calendar_days_back 90, calendar_days_ahead 365
+    keys = {r["description"] for r in rows}
+    assert len(keys) == len(rows) and len({r["label"] for r in rows}) == len(rows)  # each business once
+    assert OTHER_LANE in {r["lane"] for r in rows}  # entries no section shows are on it too
+    assert min(r["start"] for r in rows) < first  # the website keeps dates outside the window
+    shown = image_rows(rows, first, last)
+    assert shown and all(first <= r["start"] <= r["end"] <= last for r in shown)
+    aquarium = next(r for r in shown if r["label"] == "Aquarium")
     assert (aquarium["start"], aquarium["end"], aquarium["exact"]) == ("2026-09-22", "2026-12-20", False)
-    assert aquarium["when"] == "Fall 2026 · Syracuse"
-    assert next(r for r in rows if r["label"] == "FedEx")["exact"]
-    joes = next(r for r in rows if r["label"] == "Trader Joe’s")  # "by the end of 2026": a deadline, not a day
+    joes = next(r for r in shown if r["label"] == "Trader Joe’s")  # "by the end of 2026": a deadline, not a day
     assert (joes["start"], joes["end"], joes["exact"]) == ("2026-11-23", "2026-12-31", False)
-    assert len({r["label"] for r in rows}) == len(rows)  # each business once
-    few = replace(SETTINGS, charts=replace(SETTINGS.charts, calendar_rows=3))
-    assert len(calendar_rows(inp, few, find_updates(inp, True))) == 3
+    assert next(r for r in shown if r["label"] == "FedEx")["exact"]
+    later = {**rows[0], "start": "2028-03-20", "end": "2028-06-20", "when": "Spring 2028 · Clay", "place": "Clay"}
+    assert later_notes([*rows, later], last)[-2].startswith("- **Spring 2028:** ")
+    assert later_notes(rows, "2099-01-01") == []
 
 
 def test_hiring_now_comes_before_jobs_announced_and_skips_old_news(nov2026, monkeypatch):

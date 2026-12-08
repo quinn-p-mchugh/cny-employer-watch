@@ -176,8 +176,8 @@ order = ["about", "brief", "charts", "audience:hiring", "events", "audience:cutt
 # and shown on the website; the ones not listed here are offered in the
 # draft issue, ready to paste in.
 #
-#   calendar   one timeline of job fairs, hiring, layoffs and projects, from
-#              the items the sections show (at most calendar_rows)
+#   calendar   one timeline of every dated entry: job fairs, hiring, layoffs
+#              and projects
 #   lead       sectors on a first report, changes after that
 #   sectors    openings, closings and jobs added and lost, by industry
 #   changes    new, updated and dropped businesses by industry
@@ -191,8 +191,11 @@ order = ["about", "brief", "charts", "audience:hiring", "events", "audience:cutt
 #   counties   openings and closings by county
 #   trend      openings and closings over recent reports
 include = ["calendar"]
-# The most items on the calendar; changes and the nearest dates come first.
-calendar_rows = 15
+# The calendar holds every dated entry. It opens on this window: days
+# before and after the report. On the website readers can drag or zoom to
+# any date; the newsletter's image shows the entries in this window.
+calendar_days_back = 90
+calendar_days_ahead = 365
 # Projects promising more jobs than this (such as Micron's 9,000) are left
 # out of jobs charts and named instead, so one project doesn't dwarf the rest.
 megaproject_jobs = 5000

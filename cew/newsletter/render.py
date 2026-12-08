@@ -529,6 +529,7 @@ def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
         else:
             alt = f"{c.title}. {c.alt.split('. ')[0]}. The same items are listed in the sections below."
             lines += chart_block(c, inp.site, alt)[2:]  # the heading replaces the bold title
+        lines += c.notes
     return lines
 
 

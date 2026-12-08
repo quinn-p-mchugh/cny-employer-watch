@@ -95,6 +95,8 @@ class ChartInfo:
         audience: Who the chart is mainly for, shown in the draft's gallery.
         files: Paths of the written files by extension ("png", "html").
         spec: The Vega-Lite spec, as written into the HTML page.
+        notes: Markdown lines to print under the chart wherever it appears,
+            such as calendar items later than the dates it shows.
     """
 
     name: str
@@ -104,6 +106,7 @@ class ChartInfo:
     audience: str = ""
     files: dict[str, Path] = field(default_factory=dict)
     spec: dict = field(default_factory=dict)
+    notes: list[str] = field(default_factory=list)
 
     @property
     def short_alt(self) -> str:
@@ -925,82 +928,81 @@ def trend_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None
     return _panels_chart(rows, panels, title, subtitle), info
 
 
-LANE_COLORS = ("#6f42c1", OPENINGS_COLOR, CLOSINGS_COLOR, "#2e7d32", SECONDARY_INK)
+LANE_COLORS = ("#6f42c1", OPENINGS_COLOR, CLOSINGS_COLOR, "#2e7d32", SECONDARY_INK, "#8a6d00")
 """Colors for the calendar's rows of business, in order. Each row is also titled, so color is never the only cue."""
 
 
 def calendar_chart(
-    rows: list[dict], start: str, end: str, title: str, subtitle: str
-) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
+    rows: list[dict], start: str, end: str, title: str, subtitle: str, interactive: bool = False
+) -> tuple[alt.TopLevelMixin, ChartInfo]:
     """One calendar of dated items, in titled groups (job fairs, hiring, layoffs, projects), with a today line.
 
-    A vague date ("spring 2027", "March 2027") is a bar from the first to
-    the last day it could mean; an exact date is a dot. Each item is
-    labeled with its date in words and its status, so neither the bar nor
-    the color carries meaning alone.
+    A vague date ("spring 2027", "March 2027", "by the end of 2026") is a
+    bar from the first to the last day it could mean; an exact day is a
+    dot. Each item is labeled with its date in words and its status, so
+    neither the bar nor the color carries meaning alone.
 
     Args:
-        rows: One dict per item: "lane", "label", "start" and "end" (ISO,
-            within the window), "exact" (a single known day: drawn as a dot;
-            otherwise a bar), "when" (the date in words), "status" ("" or a word such as
-            "new"), "href" (a link, or "") and "description" (a sentence).
-            Rows keep the order given within each lane.
-        start: First day shown, ISO.
-        end: Last day shown, ISO.
+        rows: One dict per item: "lane", "label" (unique), "start" and
+            "end" (ISO), "exact" (a single known day), "when" (the date in
+            words), "status" ("" or a word such as "new"), "href" (a link,
+            or "") and "description" (a sentence). Rows are drawn in the
+            order given.
+        start: First day shown when the chart opens, ISO.
+        end: Last day shown when the chart opens, ISO.
         title: Takeaway title.
         subtitle: What is shown.
+        interactive: Let readers drag the dates sideways and zoom with the
+            scroll wheel or a pinch (the website's version). Marks outside
+            the dates shown are hidden.
 
     Returns:
-        The chart and its words, or None if there are no rows.
+        The chart and its words.
     """
-    if not rows:
-        return None
     lanes = list(dict.fromkeys(r["lane"] for r in rows))
-    panels = []
-    for n, lane in enumerate(lanes):
-        # Dates once, under the last panel; "Today" once, on the first, clear of the panel titles.
-        last = n == len(lanes) - 1
-        axis = alt.Axis(format="%b %Y", labelAngle=0, tickCount=4, grid=True, gridColor="#e7e7e7",
-                        labels=last, ticks=last, domain=last)  # fmt: skip
-        x = alt.X("start:T", title=None, scale=alt.Scale(domain=[start, end]), axis=axis)
-        lane_rows = [r for r in rows if r["lane"] == lane]
-        for r in lane_rows:
-            r["text"] = r["when"] + (f" · {r['status']}" if r["status"] else "")
-        color = LANE_COLORS[n % len(LANE_COLORS)]
-        base = alt.Chart(alt.Data(values=lane_rows))
-        y = alt.Y("label:N", sort=[r["label"] for r in lane_rows], title=None)
-        span = (
-            base.transform_filter("!datum.exact")
-            .mark_bar(height=8, color=color, cornerRadius=4)
-            .encode(x=x, x2="end:T", y=y, href="href:N", description=alt.Description("description:N"))
-        )
-        dot = (
-            base.transform_filter("datum.exact")
-            .mark_point(filled=True, size=90, color=color, opacity=1)
-            .encode(
-                x=alt.X("end:T", scale=alt.Scale(domain=[start, end])),
-                y=y,
-                href="href:N",
-                description=alt.Description("description:N"),
-            )
-        )
-        label = base.mark_text(align="left", dx=8, fontSize=13, color=INK, aria=False).encode(
-            x=alt.X("end:T", scale=alt.Scale(domain=[start, end])), y=y, text="text:N"
-        )
-        panels.append(
-            (today_line(label=n == 0) + span + dot + label).properties(
-                width=WIDTH - LABEL_WIDTH - 60,
-                height=ROW_HEIGHT * len(lane_rows),
-                title=alt.TitleParams(lane, fontSize=15, color=color, anchor="start", offset=20 if n == 0 else 6),
-            )
-        )
+    data = [{**r, "order": n, "text": r["when"] + (f" · {r['status']}" if r["status"] else "")}
+            for n, r in enumerate(rows)]  # fmt: skip
+    scale = alt.Scale(domain=[start, end])
+    x = alt.X("start:T", title=None, scale=scale, axis=_calendar_axis())
+    y = alt.Y("label:N", sort=alt.EncodingSortField("order"), title=None)
+    color = alt.Color("lane:N", scale=alt.Scale(domain=lanes, range=list(LANE_COLORS[: len(lanes)])), legend=None)
+    base = alt.Chart().encode(y=y, color=color, href="href:N", description=alt.Description("description:N"))
+    clip = {"clip": True} if interactive else {}
+    span = base.transform_filter("!datum.exact").mark_bar(height=8, cornerRadius=4, **clip).encode(x=x, x2="end:T")
+    dot = base.transform_filter("datum.exact").mark_point(filled=True, size=90, opacity=1, **clip).encode(x=x)
+    label = base.mark_text(align="left", dx=8, fontSize=13, color=INK, aria=False, **clip).encode(
+        x=alt.X("end:T", scale=scale), text="text:N", color=alt.value(INK)
+    )
+    today = alt.Chart().transform_calculate(today="now()").mark_rule(
+        color=TODAY_COLOR, strokeDash=[5, 4], strokeWidth=1.5, aria=False, **clip
+    ).encode(x=alt.X("today:T", scale=scale))  # fmt: skip
+    layers = alt.layer(today, span, dot, label).properties(width=WIDTH - LABEL_WIDTH - 60, height=alt.Step(ROW_HEIGHT))
+    if interactive:
+        layers = layers.add_params(alt.selection_interval(bind="scales", encodings=["x"], name="move"))
+    header = alt.Header(title=None, labelOrient="top", labelAnchor="start", labelAngle=0, labelFontSize=15,
+                        labelFontWeight=600, labelPadding=6)  # fmt: skip
     chart = (
-        alt.vconcat(*panels).resolve_scale(x="shared")
-        .properties(title=alt.TitleParams(title, subtitle=subtitle))
+        layers.facet(row=alt.Row("lane:N", sort=lanes, header=header), data=alt.Data(values=data))
+        .resolve_scale(y="independent")
+        .properties(title=alt.TitleParams(title, subtitle=[subtitle, _calendar_key(interactive)]))
         .configure(**_theme())
     )  # fmt: skip
     lines = [f"{r['lane']}: {r['description']}" for r in rows]
     return chart, _info("calendar", title, subtitle, lines, "Everyone", "Calendar")
+
+
+def _calendar_key(interactive: bool) -> str:
+    """The calendar's second subtitle line: what the dashed line means, and on the website how to move."""
+    move = " Drag sideways or scroll to see other dates." if interactive else ""
+    return f"Dashed line: today. Bars are seasons, months or deadlines; dots are exact days.{move}"
+
+
+def _calendar_axis() -> alt.Axis:
+    """The calendar's date axis: month over year, so labels fit the narrow plot, with light grid lines."""
+    return alt.Axis(
+        labelExpr="[timeFormat(datum.value, '%b'), timeFormat(datum.value, '%Y')]",
+        labelAngle=0, tickCount=5, grid=True, gridColor="#e7e7e7", labelOverlap=True,
+    )  # fmt: skip
 
 
 CHARTS: dict[str, Callable[[ChartContext], tuple[alt.TopLevelMixin, ChartInfo] | None]] = {
@@ -1173,7 +1175,14 @@ def fixed_today(spec: dict, edition_date: str) -> dict:
     return json.loads(json.dumps(spec).replace("now()", pinned))
 
 
-def save(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, edition_date: str, table_url: str = "") -> ChartInfo:
+def save(
+    chart: alt.TopLevelMixin,
+    info: ChartInfo,
+    folder: Path,
+    edition_date: str,
+    table_url: str = "",
+    image: alt.TopLevelMixin | None = None,
+) -> ChartInfo:
     """Write a chart as a PNG and an interactive HTML page.
 
     The spec is not written separately: it is inside the HTML page, and
@@ -1185,6 +1194,8 @@ def save(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, edition_date: 
         folder: Output folder (`docs/charts/<edition>/`); created if missing.
         edition_date: The edition's ISO date, for the image's "today".
         table_url: Link to the employer table, for the page's hint.
+        image: A different chart for the PNG, such as a calendar limited to
+            what the newsletter shows; `chart` when None.
 
     Returns:
         `info`, with `files` and `spec` set.
@@ -1193,7 +1204,8 @@ def save(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, edition_date: 
     spec = chart.properties(description=info.alt).to_dict()
     library = f"../{VENDOR_DIR}/{vendor_script(folder.parent)}"
     paths = {ext: folder / f"{info.name}.{ext}" for ext in ("png", "html")}
-    png = vlc.vegalite_to_png(fixed_today(spec, edition_date), scale=PNG_SCALE)
+    png_spec = spec if image is None else image.properties(description=info.alt).to_dict()
+    png = vlc.vegalite_to_png(fixed_today(png_spec, edition_date), scale=PNG_SCALE)
     write_if_changed(paths["png"], png)
     write_if_changed(paths["html"], chart_page(spec, info, library, table_url).encode("utf-8"))
     info.files.update(paths)
@@ -1212,9 +1224,7 @@ def write_if_changed(path: Path, data: bytes) -> None:
         path.write_bytes(data)
 
 
-def write_charts(
-    folder: Path, ctx: ChartContext, extra: list[tuple[alt.TopLevelMixin, ChartInfo]] | None = None
-) -> list[ChartInfo]:
+def write_charts(folder: Path, ctx: ChartContext, extra: list[tuple] | None = None) -> list[ChartInfo]:
     """Write every chart that has data for the charted edition.
 
     Files of charts that no longer apply (such as "changes" when a
@@ -1224,7 +1234,8 @@ def write_charts(
         folder: Output folder for this edition's charts.
         ctx: Chart context.
         extra: Charts built elsewhere, such as the newsletter's calendar,
-            written first and kept like the rest.
+            as (chart, words) or (chart, words, image chart); written
+            first and kept like the rest.
 
     Returns:
         The charts written: `extra`, then `CHARTS` order.
@@ -1232,7 +1243,8 @@ def write_charts(
     written = []
     for built in [*(extra or []), *(build(ctx) for build in CHARTS.values())]:
         if built:
-            written.append(save(*built, folder, ctx.edition.edition_date, ctx.table_url()))
+            chart, info, *image = built
+            written.append(save(chart, info, folder, ctx.edition.edition_date, ctx.table_url(), *image))
     keep = {p for info in written for p in info.files.values()}
     for stale in folder.glob("*.*") if folder.exists() else []:
         if stale not in keep:
