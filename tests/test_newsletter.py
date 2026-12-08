@@ -339,18 +339,25 @@ def test_what_changed_names_the_change_and_skips_wording_only():
         make_entry("CAFE", "CAFE opened two more stores.", stage="opened"),
         make_entry("ONSEMI", "ONSEMI bought the former NEXGEN plant.", stage="acquired"),
     ])  # fmt: skip
-    inp = NewsletterInput(new, old, compare_editions(old, new), {}, SiteInfo("o/r"), "report", "pdf")
+    inp = NewsletterInput(
+        new, old, compare_editions(old, new), {}, SiteInfo("o/r"), "report", "pdf",
+        profiles={"PICKLE": "pickle"}, previous_profiles={"NEXGEN": "nexgen"},
+    )  # fmt: skip
     updates = find_updates(inp, redline=True)
     assert updates.text == {"PICKLE": "Expected date moved from ~~November 2024~~ to **January 9, 2025**."}
     assert updates.wording_only == ["CAFE"]
     text = "\n".join(changes_section(inp, SETTINGS, updates, set()))
-    assert "## Also changed since December 19, 2024\n\n### 🔄 Updated\n\n- **Pickle**: Expected date moved" in text
+    page = "https://o.github.io/r/companies"
+    assert (
+        f"## Also changed since December 19, 2024\n\n### 🔄 Updated\n\n- **[Pickle]({page}/pickle.html)**: Expected"
+        in text
+    )
     assert "### ➖ Off the list" in text
     assert "*1 more business had wording changes only." in text
     hidden = "\n".join(changes_section(inp, SETTINGS, updates, {"PICKLE"}))
     assert "### 🔄 Updated" not in hidden  # already shown in a section
     assert "**Never confirmed**\n\n- **Baghdad**: last listed as opening soon, due January 30, 2024." in text
-    assert "- **Nexgen**: last listed as closed. Now mentioned under **Onsemi**." in text
+    assert f"- **[Nexgen]({page}/nexgen.html)**: last listed as closed. Now mentioned under **Onsemi**." in text
 
 
 @pytest.mark.parametrize(

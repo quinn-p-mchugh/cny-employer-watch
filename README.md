@@ -122,6 +122,8 @@ A scannable guide built around what changed since the last report, in this order
 
 **Changes first.** In each subsection, new and updated businesses get a full line each, grouped under "🆕 New" and "🔄 Updated". Businesses with no change share one "Still listed, no change" line of names and towns. Limits are set per status, not per section: `max_new` (10), `max_updated` (5) and `max_listed` (8) in `[newsletter]`, which a section or subsection can override. A business that just opened or finished stays in the section it was in last time, as an update ("Now open"), rather than dropping out because "opened" is not a stage the section lists. `style` in `[status_marks]` shows the statuses as bold labels (`"labels"`, the default) or as parent bullets with the businesses nested under them (`"bullets"`). A first report, with nothing to compare, lists every business in full.
 
+**Links.** Every business name in the newsletter links to its company page on the site, including businesses that left the report. Links to a web page work in any email client, unlike jump links within an email.
+
 **Status marks.** Each status has an emoji (`[status_marks]`) and always its name too, so nobody has to know the emoji to read it. Set a mark to `""` to show only the name. Screen readers read both, for example "new button New".
 
 **Gaps in the archive.** When the previous archived report is more than 45 days older (`gap_days`), the counts say reports in between are missing, since the changes then add up several reports.
@@ -208,7 +210,9 @@ Substack may not carry images over when you paste. If a chart is missing, drag i
 
 **Searchable table.** Each edition gets `docs/tables/<edition>.html`: every entry, searchable and filterable by type, industry, county, town, stage, reason given, "since last edition" and "pay stated", and sortable by employer, type, stage, industry, jobs or date. Filters and sort order are kept in the link (for example `?category=Manufacturing&kind=Opening&sort=jobs-desc`), so a filtered view can be shared or bookmarked. Employer names link to their profiles. It works with a keyboard and screen reader and needs no outside scripts. The newsletter footer links to it.
 
-**Company profiles.** `docs/companies/<company>.html` shows each employer's details, figures and history across editions, with word-level changes; `docs/companies/` lists them all.
+**Company profiles.** `docs/companies/<company>.html` shows each employer's details, figures and history across editions; `docs/companies/` lists them all. When the latest report changed a business's entry, the page opens with "What changed in the latest report": the facts that changed in plain words, then the paragraph word by word. Each history heading and "See it in the ... report" links to the business's own line in that report.
+
+**Report pages.** Each edition's page ends with "Every item in this report", every entry as it reads now, each with an anchor (`#entry-<key>`) that profiles link to.
 
 ## Customizing
 

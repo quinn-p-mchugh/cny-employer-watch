@@ -6,9 +6,17 @@ title: "Hidden Level Inc."
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
+## What changed in the latest report
+
+Compared with [the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-hidden-level-inc):
+
+- **Word by word** (removed words struck through, added words in bold): Hidden Level Inc. is planning a … should begin in March 2025 and ~~by~~ **be** completed by November 2026. The expansion … in tax breaks for the project.
+
 ## What the latest report says
 
 **Hidden Level Inc.** is planning a $45 million expansion with a new headquarters building in Syracuse's (Onondaga County) Inner Harbor area. The new building would include space for offices, manufacturing, engineering and labs, warehousing, and testing chambers. Construction on the new headquarters should begin in March 2025 and be completed by November 2026. The expansion will lead to 100 more jobs over the next five years. The company develops and makes sensors for detecting drones. The company is asking the Syracuse Industrial Development Agency for more than $2 million in tax breaks for the project.
+
+[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-hidden-level-inc).
 
 ## Key facts
 
@@ -26,15 +34,15 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-hidden-level-inc)
 
 Listed under openings and expansions. Hidden Level Inc. is planning a $45 million expansion with a new headquarters building in Syracuse's (Onondaga County) Inner Harbor area. The new building would include space for offices, manufacturing, engineering and labs, warehousing, and testing chambers. Construction on the new headquarters should begin in March 2025 and by completed by November 2026. The expansion will lead to 100 more jobs over the next five years. The company develops and makes sensors for detecting drones. The company is asking the Syracuse Industrial Development Agency for more than $2 million in tax breaks for the project.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-hidden-level-inc)
 
 No change from the report before.
 
-### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html)
+### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-hidden-level-inc)
 
 What changed (removed words struck through, added words in bold): Hidden Level Inc. is planning a … should begin in March 2025 and ~~by~~ **be** completed by November 2026. The expansion … in tax breaks for the project.
 

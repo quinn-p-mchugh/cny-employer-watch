@@ -10,6 +10,8 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 A **Rally House** sports apparel store will open at Destiny USA mall in Syracuse (Onondaga County) in late summer 2024. The store is currently hiring.
 
+[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-rally-house).
+
 ## Key facts
 
 - **Industry:** Retail
@@ -20,11 +22,11 @@ A **Rally House** sports apparel store will open at Destiny USA mall in Syracuse
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-rally-house)
 
 Listed under openings and expansions. A Rally House sports apparel store will open at Destiny USA mall in Syracuse (Onondaga County) in late summer 2024. The store is currently hiring.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-rally-house)
 
 No change from the report before.
 

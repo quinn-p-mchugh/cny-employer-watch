@@ -10,6 +10,8 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 The **Shirt World** store at 125 Marshall Street near Syracuse University (Onondaga County) closed in October 2024. The store sold Syracuse University-themed sportswear merchandise.
 
+[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-shirt-world).
+
 ## Key facts
 
 - **Industry:** Retail
@@ -20,11 +22,11 @@ The **Shirt World** store at 125 Marshall Street near Syracuse University (Onond
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-shirt-world)
 
 Listed under layoffs and closings. The Shirt World store at 125 Marshall Street near Syracuse University (Onondaga County) closed in October 2024. The store sold Syracuse University-themed sportswear merchandise.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-shirt-world)
 
 No change from the report before.
 

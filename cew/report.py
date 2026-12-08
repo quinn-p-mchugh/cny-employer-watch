@@ -364,8 +364,27 @@ def section_stale(ctx: ReportContext) -> list[str]:
     return [*lines, ""]
 
 
+def entry_anchor(entry: Entry) -> str:
+    """The id of an item's line in its report page, so other pages can link to it.
+
+    Keys are unique within a report, so the id is too.
+
+    Args:
+        entry: An item.
+
+    Returns:
+        For example "entry-ttm-technologies".
+
+    Examples:
+        >>> from cew.models import Entry, Section
+        >>> entry_anchor(Entry("TRADER JOE", "TRADER JOE'S", Section.EXPANSIONS, ""))
+        'entry-trader-joe'
+    """
+    return "entry-" + re.sub(r"[^a-z0-9]+", "-", entry.key.lower()).strip("-")
+
+
 def section_all_entries(ctx: ReportContext) -> list[str]:
-    """Every item, by part of the report, for a first report with nothing to compare.
+    """Every item, by part of the report, each with an anchor other pages link to.
 
     Args:
         ctx: Report context.
@@ -373,12 +392,15 @@ def section_all_entries(ctx: ReportContext) -> list[str]:
     Returns:
         Markdown lines.
     """
-    lines = ["## Every item", ""]
+    title = "## Every item" if ctx.comparison.baseline else "## Every item in this report"
+    lines = [title, ""]
+    if not ctx.comparison.baseline:
+        lines += ["Each item as it reads now, whether or not it changed.", ""]
     for section in Section:
         group = ctx.current.in_section(section)
         if group:
             lines += [f"### {section.title} ({len(group)})", ""]
-            lines += [f"- {entry_summary(e)}" for e in group]
+            lines += [f'- <span id="{entry_anchor(e)}"></span>{entry_summary(e)}' for e in group]
             lines.append("")
     return lines
 
@@ -442,7 +464,6 @@ def render_report(ctx: ReportContext) -> str:
         lines += section_entry_group("Dropped since the last report", ctx.comparison.removed, ctx.previous)
         lines += section_changed(ctx) + section_moved(ctx)
     lines += section_layoffs(ctx) + section_counties(ctx) + section_stale(ctx)
-    if ctx.comparison.baseline:
-        lines += section_all_entries(ctx)
+    lines += section_all_entries(ctx)
     lines += section_unclassified(ctx) + section_warnings(ctx)
     return "\n".join(lines)

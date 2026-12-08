@@ -10,6 +10,8 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 In September 2024, **Hematology-Oncology Associates of CNY** has moved into a larger facility at 5490 Cobbler Way in Camillus (Onondaga County). The cancer treatment facility is planning to add 20 new employees.
 
+[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-hematology-oncology-associates-of-cny).
+
 ## Key facts
 
 - **Industry:** Manufacturing
@@ -24,11 +26,11 @@ In September 2024, **Hematology-Oncology Associates of CNY** has moved into a la
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-hematology-oncology-associates-of-cny)
 
 Listed under openings and expansions. In September 2024, Hematology-Oncology Associates of CNY has moved into a larger facility at 5490 Cobbler Way in Camillus (Onondaga County). The cancer treatment facility is planning to add 20 new employees.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-hematology-oncology-associates-of-cny)
 
 No change from the report before.
 

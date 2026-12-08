@@ -10,6 +10,8 @@ First listed on November 23, 2026. It is in the latest report.
 
 **Golden Sun Bus Service** is looking to hire at least six new bus drivers or trainees by mid-July 2026. The company primarily transports students in the Fulton City School District (Oswego County).
 
+[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-golden-sun-bus-service).
+
 ## Key facts
 
 - **Industry:** Education and childcare
@@ -22,7 +24,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 - **New jobs:** at least six new bus drivers
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-golden-sun-bus-service).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

@@ -10,6 +10,8 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 In May 2024, Upstate University Hospital opened its **Physical Medicine and Rehabilitation** facility at 8687 Carling Road in Clay (Onondaga County). The new physical rehabilitation center is hiring 40 physicians and other staff.
 
+[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-physical-medicine-and-rehabilitation).
+
 ## Key facts
 
 - **Industry:** Health care
@@ -24,11 +26,11 @@ In May 2024, Upstate University Hospital opened its **Physical Medicine and Reha
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-physical-medicine-and-rehabilitation)
 
 Listed under openings and expansions. In May 2024, Upstate University Hospital opened its Physical Medicine and Rehabilitation facility at 8687 Carling Road in Clay (Onondaga County). The new physical rehabilitation center is hiring 40 physicians and other staff.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-physical-medicine-and-rehabilitation)
 
 No change from the report before.
 

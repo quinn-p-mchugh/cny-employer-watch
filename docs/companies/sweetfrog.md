@@ -10,6 +10,8 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 **Sweetfrog** frozen yogurt shop in the Towne Center in Fayetteville (Onondaga County) closed in February 2024 due to lack of product.
 
+[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-sweetfrog).
+
 ## Key facts
 
 - **Industry:** Retail
@@ -20,11 +22,11 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-sweetfrog)
 
 Listed under layoffs and closings. Sweetfrog frozen yogurt shop in the Towne Center in Fayetteville (Onondaga County) closed in February 2024 due to lack of product.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-sweetfrog)
 
 No change from the report before.
 

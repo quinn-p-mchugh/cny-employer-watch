@@ -10,6 +10,8 @@ First listed on December 19, 2024. It is not in the latest report; it was last l
 
 **Crumbl Cookies** opened a location at 8395 Oswego Road in Clay (Onondaga County) on January 12, 2024. The location is hiring more than 35 workers including managers, bakers, shift leaders, quality trainers and crew members. The national chain sells homemade gourmet cookies and premium ice cream.
 
+[See it in the December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-crumbl-cookies).
+
 ## Key facts
 
 - **Industry:** Food and drink
@@ -22,7 +24,7 @@ First listed on December 19, 2024. It is not in the latest report; it was last l
 
 - **New jobs:** more than 35 workers
 
-Listed only in [the December 2024 report (December 19, 2024)](../editions/2024-12-19.html).
+Listed only in [the December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-crumbl-cookies).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

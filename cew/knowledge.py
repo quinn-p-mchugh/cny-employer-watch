@@ -28,8 +28,9 @@ from pathlib import Path
 from cew.compare import compare_editions, same_text
 from cew.events import stage_label
 from cew.models import Edition, Entry, Section
+from cew.newsletter.changes import change_text
 from cew.prose import bold_name, display_name, long_date, readable_text
-from cew.report import word_diff
+from cew.report import entry_anchor, word_diff
 from cew.site import SITE_DESCRIPTION, SITE_TITLE, SiteInfo
 
 GRAPH_FORMAT = "node-link"
@@ -171,6 +172,46 @@ def edition_heading(edition: Edition) -> str:
     return f"The {edition.edition_month} report ({long_date(edition.edition_date)})"
 
 
+def _entry_link(link: Link, appearance: Appearance) -> str:
+    """The address of a company's own line in a report page, or ""."""
+    url = link(appearance.edition)
+    return f"{url}#{entry_anchor(appearance.entry)}" if url else ""
+
+
+def latest_change(track: Track, latest_edition: str, link: Link) -> list[str]:
+    """What changed in the latest report, for a company listed before with different wording.
+
+    The facts that changed come first, in plain words ("Stage changed from
+    planned to opened"); then the paragraph word by word, removed words
+    struck through and added words in bold.
+
+    Args:
+        track: The company's entries.
+        latest_edition: Id of the newest edition.
+        link: Address of each edition's page.
+
+    Returns:
+        Markdown lines, or none when the company is not in the latest report,
+        is new in it, or its text is unchanged.
+    """
+    if len(track.appearances) < 2 or track.last_seen != latest_edition:
+        return []
+    before, now = track.appearances[-2], track.appearances[-1]
+    if same_text(before.entry.text, now.entry.text):
+        return []
+    url = _entry_link(link, before)
+    since = edition_heading(before.edition)
+    since = "t" + since[1:]
+    lines = ["## What changed in the latest report", ""]
+    lines += [f"Compared with [{since}]({url}):" if url else f"Compared with {since}:", ""]
+    facts = change_text(before.entry, now.entry)
+    if facts:
+        lines += [f"- **Facts:** {facts}"]
+    old, new = readable_text(before.entry.text, before.entry), readable_text(now.entry.text, now.entry)
+    lines += [f"- **Word by word** (removed words struck through, added words in bold): {word_diff(old, new)}", ""]
+    return lines
+
+
 def _timeline(track: Track, link: Link) -> list[str]:
     """Each report that lists the company, with its text or what changed."""
     lines: list[str] = []
@@ -178,7 +219,7 @@ def _timeline(track: Track, link: Link) -> list[str]:
     for a in track.appearances:
         e = a.entry
         heading = edition_heading(a.edition)
-        url = link(a.edition)
+        url = _entry_link(link, a)
         lines += [f"### [{heading}]({url})" if url else f"### {heading}", ""]
         text = readable_text(e.text, e)
         if previous is None:
@@ -264,7 +305,12 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
         ("WARN notice filed", "yes" if e.warn_notice else ""),
     ]
     lines = [f"# {title or display_name(e.company)}", "", _status(track, latest_edition), ""]
+    lines += latest_change(track, latest_edition, link)
     lines += ["## What the latest report says", "", bold_name(readable_text(e.text, e), e), ""]
+    url = _entry_link(link, track.appearances[-1])
+    if url:
+        heading = edition_heading(track.appearances[-1].edition)
+        lines += [f"[See it in t{heading[1:]}]({url}).", ""]
     lines += ["## Key facts", "", *[f"- **{name}:** {value}" for name, value in details if value], ""]
     facts = _fact_lines(e)
     if facts:
@@ -272,7 +318,7 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
     if len(track.appearances) > 1:
         lines += ["## History", "", *_timeline(track, link)]
     else:
-        url = link(track.appearances[0].edition)
+        url = _entry_link(link, track.appearances[0])
         heading = edition_heading(track.appearances[0].edition)
         name = "t" + heading[1:]  # "the November 2026 report (...)", keeping the month's capital
         lines += [f"Listed only in [{name}]({url})." if url else f"Listed only in {name}.", ""]

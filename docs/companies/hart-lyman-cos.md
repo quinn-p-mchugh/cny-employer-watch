@@ -6,9 +6,17 @@ title: "Hart-Lyman Cos."
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
+## What changed in the latest report
+
+Compared with [the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-hart-lyman-cos):
+
+- **Word by word** (removed words struck through, added words in bold): Central New York developer Hart-Lyman Cos. … and hotels, high-end shops, and restaurants. ~~The developer is also partnering with real estate company Conifer Realty on the project.~~
+
 ## What the latest report says
 
 Central New York developer **Hart-Lyman Cos.** signed a contract to purchase the troubled Great Northern Mall in Clay (Onondaga County) and the deal to purchase the mall was completed at the end of July 2023. The developer wants to transform the mall into a "town center" with luxury apartments and townhomes, offices, a movie theater and hotels, high-end shops, and restaurants.
+
+[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-hart-lyman-cos).
 
 ## Key facts
 
@@ -19,15 +27,15 @@ Central New York developer **Hart-Lyman Cos.** signed a contract to purchase the
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-hart-lyman-cos)
 
 Listed under openings and expansions. Central New York developer Hart-Lyman Cos. signed a contract to purchase the troubled Great Northern Mall in Clay (Onondaga County) and the deal to purchase the mall was completed at the end of July 2023. The developer wants to transform the mall into a "town center" with luxury apartments and townhomes, offices, a movie theater and hotels, high-end shops, and restaurants. The developer is also partnering with real estate company Conifer Realty on the project.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-hart-lyman-cos)
 
 No change from the report before.
 
-### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html)
+### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-hart-lyman-cos)
 
 What changed (removed words struck through, added words in bold): Central New York developer Hart-Lyman Cos. … and hotels, high-end shops, and restaurants. ~~The developer is also partnering with real estate company Conifer Realty on the project.~~
 

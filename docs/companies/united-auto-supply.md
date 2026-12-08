@@ -10,6 +10,8 @@ First listed on November 23, 2026. It is in the latest report.
 
 **United Auto Supply** completed a $20 million expansion at its distribution operations in Ranalli Industrial Park at 1200 State Fair Blvd. in Geddes (Onondaga County) that created 100 new jobs. The auto parts distributor/retailer received $1.5 million in tax exemptions from the Onondaga County Industrial Development Agency for the project. The company currently employs 600 people at the site.
 
+[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-united-auto-supply).
+
 ## Key facts
 
 - **Industry:** Manufacturing
@@ -25,7 +27,7 @@ First listed on November 23, 2026. It is in the latest report.
 - **Money:** $1.5 million
 - **Current jobs:** 600 people
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-united-auto-supply).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

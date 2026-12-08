@@ -10,6 +10,8 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 A **Party City** costume and party supply store in the Northern Lights Plaza in Salina (Onondaga County) will close on January 16, 2025.
 
+[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-party-city).
+
 ## Key facts
 
 - **Industry:** Retail
@@ -20,11 +22,11 @@ A **Party City** costume and party supply store in the Northern Lights Plaza in 
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-party-city)
 
 Listed under layoffs and closings. A Party City costume and party supply store in the Northern Lights Plaza in Salina (Onondaga County) will close on January 16, 2025.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-party-city)
 
 No change from the report before.
 

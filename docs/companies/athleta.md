@@ -10,6 +10,8 @@ First listed on December 19, 2024. It is not in the latest report; it was last l
 
 **Athleta**, a national fitness clothing chain, opened a new store in the Towne Center at Fayetteville (Onondaga County).
 
+[See it in the December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-athleta).
+
 ## Key facts
 
 - **Industry:** Retail
@@ -17,7 +19,7 @@ First listed on December 19, 2024. It is not in the latest report; it was last l
 - **Part of the report:** Openings and expansions
 - **Stage:** Opened
 
-Listed only in [the December 2024 report (December 19, 2024)](../editions/2024-12-19.html).
+Listed only in [the December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-athleta).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

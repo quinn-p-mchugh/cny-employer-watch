@@ -263,7 +263,7 @@ def line(
 def _head(item: Item, marks: StatusMarks | None, show_status: bool = True) -> str:
     """The business, its town and its status: "**Carvana**, Cicero (🆕 New)"."""
     e = item.entry
-    head = f"**{display_name(e.company)}**"
+    head = f"**{_linked(display_name(e.company), item.url)}**"
     place = where(e)
     if place:
         head += f", {place}"
@@ -319,9 +319,17 @@ def status_lines(
     return lines
 
 
+def _linked(text: str, url: str) -> str:
+    """Text as a Markdown link when there is an address."""
+    return f"[{text}]({url})" if url else text
+
+
 def _names(items: list[Item]) -> str:
-    """Names and towns, joined: "Micron Technology Inc. (Clay), Rite Aid (Liverpool)"."""
-    return ", ".join(display_name(i.entry.company) + (f" ({where(i.entry)})" if where(i.entry) else "") for i in items)
+    """Names (linked to their pages) and towns, joined: "Micron Technology Inc. (Clay), Rite Aid (Liverpool)"."""
+    return ", ".join(
+        _linked(display_name(i.entry.company), i.url) + (f" ({where(i.entry)})" if where(i.entry) else "")
+        for i in items
+    )
 
 
 def _status_bullets(
@@ -370,7 +378,7 @@ def candidates(inp: NewsletterInput, audience: Audience, settings: Settings, upd
     edition: Edition = inp.edition
     year = int(edition.edition_date[:4])
     items = [
-        Item(e, _status(inp, updates, e.key), inp.tracks.get(e.key))
+        Item(e, _status(inp, updates, e.key), inp.tracks.get(e.key), inp.profile_url(e.key))
         for e in edition.entries
         if matches(as_placed(e, updates), audience, settings)
         and (not audience.recent_only or is_recent(e, year, settings.charts.recent_years))
@@ -407,7 +415,7 @@ def _status(inp: NewsletterInput, updates: Updates, key: str) -> str:
 
 def _as_changed(item: Item) -> Item:
     """The item with "updated" spelled the way `in_window` expects."""
-    return Item(item.entry, "changed", item.track) if item.status == "updated" else item
+    return replace(item, status="changed") if item.status == "updated" else item
 
 
 def _ordered(items: list[Item], group: Group | None, audience: Audience, as_of: str) -> list[Item]:
@@ -555,7 +563,7 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
             )
     best = _biggest_update(inp, updates, used)
     if best:
-        item = Item(best, "updated")
+        item = Item(best, "updated", url=inp.profile_url(best.key))
         fields = ("jobs_new", "wage", "jobs_lost", "money")
         bullets.append(brief_bullet("Biggest change", item, fields, settings.marks, updates.text[best.key]))
     if not bullets:
@@ -593,7 +601,7 @@ def _dropped_line(inp: NewsletterInput, e: Entry, pending: bool) -> str:
     successor = _successor(inp, e)
     if successor:
         text += f" Now mentioned under **{successor}**."
-    return f"- **{display_name(e.company)}**{place}: {text}"
+    return f"- **{_linked(display_name(e.company), inp.profile_url(e.key, previous=True))}**{place}: {text}"
 
 
 def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, listed: set[str]) -> list[str]:
@@ -627,7 +635,17 @@ def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, 
     if rest:
         lines += [f"### {settings.marks.tag('updated')}", ""]
         fields = ("jobs_new", "wage", "jobs_lost", "money", "expected")
-        lines += [line(Item(by_key[k], "updated"), fields, as_of, updates.text[k], settings.marks, False) for k in rest]
+        lines += [
+            line(
+                Item(by_key[k], "updated", url=inp.profile_url(k)),
+                fields,
+                as_of,
+                updates.text[k],
+                settings.marks,
+                False,
+            )
+            for k in rest
+        ]
         lines.append("")
     lines += _dropped_lines(inp, settings, gone)
     if updates.wording_only:

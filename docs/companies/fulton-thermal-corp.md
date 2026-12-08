@@ -10,6 +10,8 @@ First listed on November 23, 2026. It is in the latest report.
 
 **Fulton Thermal Corp.** laid off 32 local support personnel on May 8, 2025, due to recent tariffs. The boiler manufacturing company is located on Centerville Road in Pulaski (Oswego County).
 
+[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-fulton-thermal-corp).
+
 ## Key facts
 
 - **Industry:** Manufacturing
@@ -23,7 +25,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 - **Jobs lost or affected:** 32 local support personnel
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-fulton-thermal-corp).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

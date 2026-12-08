@@ -10,6 +10,8 @@ First listed on November 23, 2026. It is in the latest report.
 
 On August 18, 2026, defense and aerospace contractor **Saab** opened its new Aspen Park facility in DeWitt (Onondaga County). The facility serves as an engineering and testing facility for the company's radar and surveillance systems. Increased demand from the military and the air traffic control market led to the expansion. In October 2026, Saab was awarded a $51 million U.S. Navy radar contract. The contract will not create new jobs, but it will support the company's existing workforce in DeWitt. Work on the radars is expected to be completed by the end of 2028. Saab employs 650 people at its U.S. headquarters in DeWitt.
 
+[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-saab).
+
 ## Key facts
 
 - **Industry:** Semiconductors and technology
@@ -23,7 +25,7 @@ On August 18, 2026, defense and aerospace contractor **Saab** opened its new Asp
 - **Money:** $51 million
 - **Current jobs:** 650 people
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-saab).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

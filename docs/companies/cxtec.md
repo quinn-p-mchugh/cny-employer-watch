@@ -10,6 +10,8 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 **Cxtec** Inc. moved its headquarters and 100 jobs from Salina to the City Center building in Downtown Syracuse (Onondaga County) in July 2023. The company's headquarters house it's corporate, accounting, financing, sales, marketing, and information technology operations. The technology hardware company plans to add 25 new jobs with the move to the new headquarters. The company refurbishes used computers and networking equipment and sells them. It also provides maintenance services for the hardware and sells cabling for data centers. Empire State Development has agreed to give the company a grant of up to $1 million and up to $1 million in tax credits under the state's Excelsior Jobs Tax Credit Program.
 
+[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-cxtec).
+
 ## Key facts
 
 - **Industry:** Semiconductors and technology
@@ -26,11 +28,11 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-cxtec)
 
 Listed under openings and expansions. Cxtec Inc. moved its headquarters and 100 jobs from Salina to the City Center building in Downtown Syracuse (Onondaga County) in July 2023. The company's headquarters house it's corporate, accounting, financing, sales, marketing, and information technology operations. The technology hardware company plans to add 25 new jobs with the move to the new headquarters. The company refurbishes used computers and networking equipment and sells them. It also provides maintenance services for the hardware and sells cabling for data centers. Empire State Development has agreed to give the company a grant of up to $1 million and up to $1 million in tax credits under the state's Excelsior Jobs Tax Credit Program.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-cxtec)
 
 No change from the report before.
 

@@ -10,6 +10,8 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 **Inka’s**, a Peruvian-fusion restaurant, opened at 201 South Salina Street in Syracuse (Onondaga County) in November 2024.
 
+[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-inka).
+
 ## Key facts
 
 - **Industry:** Food and drink
@@ -20,11 +22,11 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-inka)
 
 Listed under openings and expansions. Inka’s, a Peruvian-fusion restaurant, will open at 201 South Salina Street in Syracuse (Onondaga County) during the week of October 14, 2024.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-inka)
 
 What changed (removed words struck through, added words in bold): Inka’s, a Peruvian-fusion restaurant, ~~will open~~ **opened** at 201 South Salina Street in Syracuse (Onondaga County) ~~during the week of October 14,~~ **in November** 2024.
 

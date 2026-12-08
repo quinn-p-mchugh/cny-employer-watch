@@ -65,7 +65,7 @@ def test_profiles_are_published_on_the_site(tmp_path):
     tracks = write_knowledge(tmp_path, SiteInfo("owner/repo"), three_editions())
     page = (tmp_path / "docs" / "companies" / "acme.md").read_text()
     assert page.startswith('---\ntitle: "Acme Inc"\n---')
-    assert "### [The Test 2026 report (November 23, 2026)](../editions/2026-11-23.html)" in page
+    assert "### [The Test 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-acme)" in page
     assert "https://github.com/owner/repo/blob/main/docs/companies/acme.md" in page
     index = (tmp_path / "docs" / "companies" / "index.md").read_text()
     assert "- [Acme Inc](acme.html) (last listed December 17, 2026)" in index
@@ -87,3 +87,19 @@ def test_shared_names_get_their_town():
     ]
     titles = sorted(profile_titles(track_companies(editions)).values())
     assert titles == ["Saab", "Starbucks, Camillus", "Starbucks, Manlius"]
+
+
+def test_profile_shows_what_changed_in_the_latest_report():
+    from cew.knowledge import company_profile
+
+    editions = three_editions()[:2]
+    editions[0].entries[0].expected_when = "March 2027"
+    editions[1].entries[0].expected_when = "April 2027"
+    (track,) = track_companies(editions)
+    page = company_profile(track, "2026-12-17", lambda ed: f"../editions/{ed.edition_id}.html")
+    change = page[page.index("## What changed in the latest report") : page.index("## What the latest report says")]
+    assert "Compared with [the Test 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-acme):" in change
+    assert "- **Facts:** Expected date moved from ~~March 2027~~ to **April 2027**." in change
+    assert "~~March~~ **April**" in change
+    assert "[See it in the Test 2026 report (December 17, 2026)](../editions/2026-12-17.html#entry-acme-inc)." in page
+    assert "## What changed" not in company_profile(track, "2027-01-20")  # no longer listed

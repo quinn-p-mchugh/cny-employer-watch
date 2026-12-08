@@ -10,6 +10,8 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 Home décor superstore **At Home** located at Destiny USA mall in Syracuse (Onondaga County) closed on August 1, 2024.
 
+[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-at-home).
+
 ## Key facts
 
 - **Industry:** Retail
@@ -19,11 +21,11 @@ Home décor superstore **At Home** located at Destiny USA mall in Syracuse (Onon
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-at-home)
 
 Listed under layoffs and closings. Home décor superstore At Home located at Destiny USA mall in Syracuse (Onondaga County) closed on August 1, 2024.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-at-home)
 
 No change from the report before.
 

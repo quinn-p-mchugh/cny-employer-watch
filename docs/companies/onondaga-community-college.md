@@ -10,6 +10,8 @@ First listed on November 23, 2026. It is in the latest report.
 
 **Onondaga Community College** (OCC) held a job fair on October 3, 2026, from noon to 3:00 pm at the Whitney Applied Technology Center on its campus in Syracuse. The college is recruiting adjunct professors for the upcoming spring semester in 26 of its departments.
 
+[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-onondaga-community-college).
+
 ## Key facts
 
 - **Industry:** Education and childcare
@@ -17,7 +19,7 @@ First listed on November 23, 2026. It is in the latest report.
 - **Part of the report:** Openings and expansions
 - **Stage:** Hiring
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-onondaga-community-college).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

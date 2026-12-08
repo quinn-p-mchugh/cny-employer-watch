@@ -31,11 +31,13 @@ class Item:
         entry: The entry.
         status: "new", "changed" or "listed".
         track: The company's history, if known.
+        url: Its company page on the site, or "".
     """
 
     entry: Entry
     status: str
     track: Track | None = None
+    url: str = ""
 
 
 def entry_status(entry: Entry, comparison: Comparison) -> str:

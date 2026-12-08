@@ -52,6 +52,9 @@ class NewsletterInput:
         report_url: Link to the full report for this edition.
         pdf_url: Link to the original PDF.
         charts: Charts written for this edition.
+        profiles: Company page slug by entry key, for this edition.
+        previous_profiles: The same for the previous edition, for
+            businesses that left the report.
     """
 
     edition: Edition
@@ -62,6 +65,21 @@ class NewsletterInput:
     report_url: str
     pdf_url: str
     charts: list[ChartInfo] = field(default_factory=list)
+    profiles: dict[str, str] = field(default_factory=dict)
+    previous_profiles: dict[str, str] = field(default_factory=dict)
+
+    def profile_url(self, key: str, previous: bool = False) -> str:
+        """The company page for an entry key, or "" when it has none.
+
+        Args:
+            key: An entry key.
+            previous: Look the key up in the previous edition.
+
+        Returns:
+            An absolute address on the site.
+        """
+        slug = (self.previous_profiles if previous else self.profiles).get(key)
+        return f"{self.site.url}/companies/{slug}.html" if slug else ""
 
 
 def glance(inp: NewsletterInput) -> list[str]:

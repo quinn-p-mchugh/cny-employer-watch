@@ -10,6 +10,8 @@ First listed on November 23, 2026. It is in the latest report.
 
 **Charcoal Grill & Modern Buffet** opened at Destiny USA mall in Syracuse (Onondaga County) on October 20, 2026. It is an all-you-can-eat buffet restaurant. The restaurant offers steak, seafood and other dining options.
 
+[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-charcoal-grill-modern-buffet).
+
 ## Key facts
 
 - **Industry:** Food and drink
@@ -17,7 +19,7 @@ First listed on November 23, 2026. It is in the latest report.
 - **Part of the report:** Openings and expansions
 - **Stage:** Opened
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-charcoal-grill-modern-buffet).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

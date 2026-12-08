@@ -10,6 +10,8 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 Small craft brewery **Stout Beard Brewing Co.** at 715 Old Liverpool Road in Liverpool (Onondaga County) will close on November 24, 2024.
 
+[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-stout-beard-brewing-co).
+
 ## Key facts
 
 - **Industry:** Food and drink
@@ -21,11 +23,11 @@ Small craft brewery **Stout Beard Brewing Co.** at 715 Old Liverpool Road in Liv
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-stout-beard-brewing-co)
 
 Listed under layoffs and closings. Small craft brewery Stout Beard Brewing Co. at 715 Old Liverpool Road in Liverpool (Onondaga County) will close on November 24, 2024.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-stout-beard-brewing-co)
 
 No change from the report before.
 

@@ -10,6 +10,8 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 **J. Crew Factory** discount outlet clothing store opened at the beginning of August 2024 in the Marshall's Plaza in DeWitt (Onondaga County).
 
+[See it in the January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-j-crew-factory).
+
 ## Key facts
 
 - **Industry:** Retail
@@ -19,11 +21,11 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html)
+### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-j-crew-factory)
 
 Listed under openings and expansions. J. Crew Factory discount outlet clothing store opened at the beginning of August 2024 in the Marshall's Plaza in DeWitt (Onondaga County).
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html)
+### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-j-crew-factory)
 
 No change from the report before.
 

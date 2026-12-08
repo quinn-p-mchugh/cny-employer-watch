@@ -10,6 +10,8 @@ First listed on November 23, 2026. It is in the latest report.
 
 Discount retailer **Burlington Stores Inc.** plans to open a new location in the TL shopping plaza at 5671 Circle Drive East in Cicero (Onondaga County) on September 18, 2026.
 
+[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-burlington-stores-inc).
+
 ## Key facts
 
 - **Industry:** Retail
@@ -19,7 +21,7 @@ Discount retailer **Burlington Stores Inc.** plans to open a new location in the
 - **Stage:** Opening soon
 - **Expected:** September 18, 2026
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-burlington-stores-inc).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

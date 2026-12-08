@@ -348,7 +348,8 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
     edition, previous = editions[index], editions[index - 1] if index else None
     tracks = {t.latest.key: t for t in track_companies(editions[: index + 1]) if t.last_seen == target}
     settings = load_settings(paths.root / "newsletter.toml")
-    slugs = profile_slugs(track_companies(editions[: index + 1])).get(target, {})
+    all_slugs = profile_slugs(track_companies(editions[: index + 1]))
+    slugs = all_slugs.get(target, {})
     charts = write_charts(paths.charts / target, chart_context(editions[: index + 1], settings, slugs))
     inp = NewsletterInput(
         edition=edition,
@@ -359,6 +360,8 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
         report_url=f"{site.url}/editions/{target}.html",
         pdf_url=site.pdf_url(target),
         charts=charts,
+        profiles=slugs,
+        previous_profiles=all_slugs.get(previous.edition_id, {}) if previous else {},
     )
     text, notes = render_newsletter(inp, settings)
     out = paths.newsletter / f"{target}.md"

@@ -10,6 +10,8 @@ First listed on November 23, 2026. It is in the latest report.
 
 **St. Joseph’s Health Orthopedic and Spine Care** practice will open on December 1, 2025, at the Northeast Medical Center, suite 115, 4000 Medical Center Drive in Fayetteville (Onondaga County).
 
+[See it in the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-st-joseph-health-orthopedic-and-spine-care).
+
 ## Key facts
 
 - **Industry:** Health care
@@ -19,7 +21,7 @@ First listed on November 23, 2026. It is in the latest report.
 - **Stage:** Opening soon
 - **Expected:** December 1, 2025
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html).
+Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-st-joseph-health-orthopedic-and-spine-care).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
