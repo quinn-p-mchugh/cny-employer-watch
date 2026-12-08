@@ -96,10 +96,11 @@ def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     assert "From the state's report updated November 23, 2026." in text
     assert "**How this works.**" in text and "**🔄 Updated** means a fact changed" in text
     assert "## In 60 seconds\n\n- **Hiring:** **Micron Technology Inc. (Clay)**: 9,000 direct jobs" in text
-    assert "- **Project:** **Anheuser-Busch (Baldwinsville)**: $13 million.\n  > Anheuser-Busch has" in text
+    assert "- **Project:** **Anheuser-Busch (Baldwinsville)**: $13 million.\n\n  > Anheuser-Busch has" in text
     assert "(🆕 New)" not in text  # a first report has nothing to compare
     assert (
-        "- **Carvana (Cicero)**: $17 to $35 an hour; 200 full-time jobs.\n  > Online used-car retailer Carvana" in text
+        "- **Carvana (Cicero)**: $17 to $35 an hour; 200 full-time jobs.\n\n  > Online used-car retailer Carvana"
+        in text
     )
     body = text.split("\n---\n")[0]
     assert "MICRON TECHNOLOGY" not in body and "updated 2026-11-23" not in body  # no shouting names or ISO dates
@@ -280,7 +281,7 @@ def test_line_keeps_possessive_in_the_reports_sentence():
         name_as_printed="LOCKHEED MARTIN'S",
     )  # fmt: skip
     assert line(Item(entry, "new"), (), "2026-11-23") == (
-        "- **Lockheed Martin (Salina)**, 🆕 New\n  > The Navy awarded Lockheed Martin's plant in Salina a contract."
+        "- **Lockheed Martin (Salina)**, 🆕 New\n\n  > The Navy awarded Lockheed Martin's plant in Salina a contract."
     )
 
 
@@ -368,15 +369,15 @@ def test_what_changed_names_the_change_and_skips_wording_only():
         (
             "labels",
             [
-                "**🆕 New**", "", "- **A (Clay)**\n  > A opened.", "", "**🔄 Updated**", "",
-                "- **B**: Now open.\n  > B opened.", "", "**Still listed, no change:** C (Salina).",
+                "**🆕 New**", "", "- **A (Clay)**\n\n  > A opened.", "", "**🔄 Updated**", "",
+                "- **B**: Now open.\n\n  > B opened.", "", "**Still listed, no change:** C (Salina).",
             ],
         ),
         (
             "bullets",
             [
-                "- **🆕 New**", "  - **A (Clay)**", "    > A opened.", "- **🔄 Updated**", "  - **B**: Now open.",
-                "    > B opened.", "- **Still listed, no change:** C (Salina).",
+                "- **🆕 New**", "  - **A (Clay)**", "  ", "    > A opened.", "- **🔄 Updated**",
+                "  - **B**: Now open.", "  ", "    > B opened.", "- **Still listed, no change:** C (Salina).",
             ],
         ),
     ],
@@ -396,7 +397,9 @@ def test_status_lines_put_changes_first_and_shorten_the_rest(style, expected):
     updates = Updates(text={"B": "Now open."})
     marks = StatusMarks(style=style)
     assert status_lines(items, (), "2026-11-23", updates, marks, compare=True) == expected
-    assert status_lines(items, (), "2026-11-23", updates, marks, compare=False)[0] == "- **C (Salina)**\n  > C is open."
+    assert (
+        status_lines(items, (), "2026-11-23", updates, marks, compare=False)[0] == "- **C (Salina)**\n\n  > C is open."
+    )
 
 
 def test_limits_apply_per_status_and_finished_projects_stay_in_their_section():

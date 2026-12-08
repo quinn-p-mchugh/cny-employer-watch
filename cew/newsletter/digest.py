@@ -265,7 +265,7 @@ def line(
 def _with_quote(head: str, parts: list[str], sentence: str) -> str:
     """A list line, then the report's sentence as a quote inside the same list item."""
     first = head + (": " + " ".join(parts) if parts else "")
-    return f"{first}\n  > {sentence}"
+    return f"{first}\n\n  > {sentence}"
 
 
 def _head(item: Item, marks: StatusMarks | None, show_status: bool = True) -> str:
