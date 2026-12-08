@@ -16,6 +16,7 @@
 
 ### Added
 
+- A calendar chart near the top of the newsletter ("What happens when"): job fairs, hiring, layoffs and projects on one timeline, built from the same items the sections show. Vague dates and deadlines are bars, exact days dots; at most `[charts] calendar_rows` items. The full report embeds it interactively in the same place; the site's other charts follow at the end.
 - The newsletter is built around what changed since the last report. Each business is one line: name and town first, "(new)" or "(updated)", what changed, then pay, jobs, workers or dollars, DOL's first sentence, and a date or next step.
 - Field-level change detection (`cew/newsletter/changes.py`). An item counts as updated only when its stage, promised date, jobs, workers affected, pay, dollar figure, WARN notice or section changed, and the line names the change with the old value struck through ("Expected date moved from ~~November 2024~~ to **January 9, 2025**"). Wording-only edits are counted, not listed. `[changes] redline` turns the strikethrough off.
 - "How this works" under the title (`[about]`): where the list comes from and what New, Updated and Off the list mean.

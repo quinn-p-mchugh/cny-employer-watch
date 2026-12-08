@@ -617,12 +617,15 @@ TODAY_COLOR = "#767676"
 """Mid gray: 4.5:1 on white for the label, light enough that the line does not hide text it crosses."""
 
 
-def today_line() -> alt.LayerChart:
+def today_line(label: bool = True) -> alt.LayerChart:
     """A dashed vertical line at today's date, labeled with the date.
 
     "Today" is when the chart is drawn: the reader's date on the site, the
     build date in a newsletter image. The label spells the date out so an
     image read later is not misleading.
+
+    Args:
+        label: Write the date next to the line; stacked panels label only one.
 
     Returns:
         The line and its label, to layer under a timeline.
@@ -633,9 +636,11 @@ def today_line() -> alt.LayerChart:
     rule = base.mark_rule(color=TODAY_COLOR, strokeDash=[5, 4], strokeWidth=1.5).encode(
         x="today:T", description=alt.Description("label:N")
     )
-    label = base.mark_text(align="left", baseline="bottom", dx=4, dy=-4, fontSize=13, color=TODAY_COLOR,
-                           fontWeight=600, aria=False).encode(x="today:T", y=alt.value(0), text="label:N")  # fmt: skip
-    return rule + label
+    if not label:
+        return alt.layer(rule)
+    text = base.mark_text(align="left", baseline="bottom", dx=4, dy=-4, fontSize=13, color=TODAY_COLOR,
+                          fontWeight=600, aria=False).encode(x="today:T", y=alt.value(0), text="label:N")  # fmt: skip
+    return rule + text
 
 
 def upcoming_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
@@ -920,6 +925,84 @@ def trend_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None
     return _panels_chart(rows, panels, title, subtitle), info
 
 
+LANE_COLORS = ("#6f42c1", OPENINGS_COLOR, CLOSINGS_COLOR, "#2e7d32", SECONDARY_INK)
+"""Colors for the calendar's rows of business, in order. Each row is also titled, so color is never the only cue."""
+
+
+def calendar_chart(
+    rows: list[dict], start: str, end: str, title: str, subtitle: str
+) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
+    """One calendar of dated items, in titled groups (job fairs, hiring, layoffs, projects), with a today line.
+
+    A vague date ("spring 2027", "March 2027") is a bar from the first to
+    the last day it could mean; an exact date is a dot. Each item is
+    labeled with its date in words and its status, so neither the bar nor
+    the color carries meaning alone.
+
+    Args:
+        rows: One dict per item: "lane", "label", "start" and "end" (ISO,
+            within the window), "exact" (a single known day: drawn as a dot;
+            otherwise a bar), "when" (the date in words), "status" ("" or a word such as
+            "new"), "href" (a link, or "") and "description" (a sentence).
+            Rows keep the order given within each lane.
+        start: First day shown, ISO.
+        end: Last day shown, ISO.
+        title: Takeaway title.
+        subtitle: What is shown.
+
+    Returns:
+        The chart and its words, or None if there are no rows.
+    """
+    if not rows:
+        return None
+    lanes = list(dict.fromkeys(r["lane"] for r in rows))
+    panels = []
+    for n, lane in enumerate(lanes):
+        # Dates once, under the last panel; "Today" once, on the first, clear of the panel titles.
+        last = n == len(lanes) - 1
+        axis = alt.Axis(format="%b %Y", labelAngle=0, tickCount=4, grid=True, gridColor="#e7e7e7",
+                        labels=last, ticks=last, domain=last)  # fmt: skip
+        x = alt.X("start:T", title=None, scale=alt.Scale(domain=[start, end]), axis=axis)
+        lane_rows = [r for r in rows if r["lane"] == lane]
+        for r in lane_rows:
+            r["text"] = r["when"] + (f" · {r['status']}" if r["status"] else "")
+        color = LANE_COLORS[n % len(LANE_COLORS)]
+        base = alt.Chart(alt.Data(values=lane_rows))
+        y = alt.Y("label:N", sort=[r["label"] for r in lane_rows], title=None)
+        span = (
+            base.transform_filter("!datum.exact")
+            .mark_bar(height=8, color=color, cornerRadius=4)
+            .encode(x=x, x2="end:T", y=y, href="href:N", description=alt.Description("description:N"))
+        )
+        dot = (
+            base.transform_filter("datum.exact")
+            .mark_point(filled=True, size=90, color=color, opacity=1)
+            .encode(
+                x=alt.X("end:T", scale=alt.Scale(domain=[start, end])),
+                y=y,
+                href="href:N",
+                description=alt.Description("description:N"),
+            )
+        )
+        label = base.mark_text(align="left", dx=8, fontSize=13, color=INK, aria=False).encode(
+            x=alt.X("end:T", scale=alt.Scale(domain=[start, end])), y=y, text="text:N"
+        )
+        panels.append(
+            (today_line(label=n == 0) + span + dot + label).properties(
+                width=WIDTH - LABEL_WIDTH - 60,
+                height=ROW_HEIGHT * len(lane_rows),
+                title=alt.TitleParams(lane, fontSize=15, color=color, anchor="start", offset=20 if n == 0 else 6),
+            )
+        )
+    chart = (
+        alt.vconcat(*panels).resolve_scale(x="shared")
+        .properties(title=alt.TitleParams(title, subtitle=subtitle))
+        .configure(**_theme())
+    )  # fmt: skip
+    lines = [f"{r['lane']}: {r['description']}" for r in rows]
+    return chart, _info("calendar", title, subtitle, lines, "Everyone", "Calendar")
+
+
 CHARTS: dict[str, Callable[[ChartContext], tuple[alt.TopLevelMixin, ChartInfo] | None]] = {
     "sectors": sectors_chart,
     "changes": changes_chart,
@@ -1129,7 +1212,9 @@ def write_if_changed(path: Path, data: bytes) -> None:
         path.write_bytes(data)
 
 
-def write_charts(folder: Path, ctx: ChartContext) -> list[ChartInfo]:
+def write_charts(
+    folder: Path, ctx: ChartContext, extra: list[tuple[alt.TopLevelMixin, ChartInfo]] | None = None
+) -> list[ChartInfo]:
     """Write every chart that has data for the charted edition.
 
     Files of charts that no longer apply (such as "changes" when a
@@ -1138,13 +1223,14 @@ def write_charts(folder: Path, ctx: ChartContext) -> list[ChartInfo]:
     Args:
         folder: Output folder for this edition's charts.
         ctx: Chart context.
+        extra: Charts built elsewhere, such as the newsletter's calendar,
+            written first and kept like the rest.
 
     Returns:
-        The charts written, in `CHARTS` order.
+        The charts written: `extra`, then `CHARTS` order.
     """
     written = []
-    for build in CHARTS.values():
-        built = build(ctx)
+    for built in [*(extra or []), *(build(ctx) for build in CHARTS.values())]:
         if built:
             written.append(save(*built, folder, ctx.edition.edition_date, ctx.table_url()))
     keep = {p for info in written for p in info.files.values()}
@@ -1175,19 +1261,30 @@ def site_markdown(charts: list[ChartInfo], edition_id: str) -> str:
         return ""
     lines = ["## Charts", ""]
     for c in charts:
-        height = max(len(c.lines), 1) * ROW_HEIGHT + IFRAME_EXTRA_HEIGHT
-        prefix = f"../charts/{edition_id}/{c.name}"
-        lines += [
-            f"### {c.title}",
-            "",
-            f'<iframe src="{prefix}.html" title="{c.title}" width="100%" height="{height}" '
-            'style="border:0;max-width:720px" loading="lazy"></iframe>',
-            "",
-            "In numbers:",
-            "",
-            *[f"- {line}" for line in c.lines],
-            "",
-            f"[Chart image]({prefix}.png)",
-            "",
-        ]
+        lines += [f"### {c.title}", "", *chart_embed(c, edition_id)]
     return "\n".join(lines)
+
+
+def chart_embed(chart: ChartInfo, edition_id: str) -> list[str]:
+    """One chart on a site page: interactive, then its numbers as a list and a link to the image.
+
+    Args:
+        chart: The chart.
+        edition_id: The edition, for file paths.
+
+    Returns:
+        Markdown lines with embedded HTML.
+    """
+    height = max(len(chart.lines), 1) * ROW_HEIGHT + IFRAME_EXTRA_HEIGHT
+    prefix = f"../charts/{edition_id}/{chart.name}"
+    return [
+        f'<iframe src="{prefix}.html" title="{chart.title}" width="100%" height="{height}" '
+        'style="border:0;max-width:720px" loading="lazy"></iframe>',
+        "",
+        "In numbers:",
+        "",
+        *[f"- {line}" for line in chart.lines],
+        "",
+        f"[Chart image]({prefix}.png)",
+        "",
+    ]

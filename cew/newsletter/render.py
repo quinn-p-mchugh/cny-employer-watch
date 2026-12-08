@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from cew.charts import ChartContext, ChartInfo
+from cew.charts import ChartContext, ChartInfo, chart_embed
 from cew.compare import Comparison
 from cew.knowledge import Track
 from cew.models import Edition, Section
@@ -482,12 +482,13 @@ def chosen_charts(inp: NewsletterInput, settings: Settings) -> list[ChartInfo]:
     return [by_name[n] for n in names]
 
 
-def chart_block(chart: ChartInfo, site: SiteInfo) -> list[str]:
-    """One chart as Markdown: image with short alt text, its numbers, and links.
+def chart_block(chart: ChartInfo, site: SiteInfo, alt: str = "") -> list[str]:
+    """One chart as Markdown: bold title, image with alt text, and a link to the interactive chart.
 
     Args:
         chart: The chart.
         site: Site locations, for image and page URLs.
+        alt: Alt text; the chart's full description when empty.
 
     Returns:
         Markdown lines.
@@ -498,7 +499,7 @@ def chart_block(chart: ChartInfo, site: SiteInfo) -> list[str]:
     return [
         f"**{chart.title}.**",
         "",
-        f"![{chart.alt}]({site.raw_url(rel)})",
+        f"![{alt or chart.alt}]({site.raw_url(rel)})",
         "",
         f"*[Open the interactive chart]({page}) to see the employers behind each bar.*",
         "",
@@ -506,7 +507,12 @@ def chart_block(chart: ChartInfo, site: SiteInfo) -> list[str]:
 
 
 def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
-    """The charts chosen for the draft.
+    """The charts chosen for the draft, each under its own heading.
+
+    The newsletter shows each as an image with short alt text: the items
+    are listed in the sections below, so the alt text points there instead
+    of repeating them. The full report embeds the interactive chart, with
+    its items as text.
 
     Args:
         inp: Newsletter input.
@@ -515,7 +521,15 @@ def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     Returns:
         Markdown lines.
     """
-    return [line for chart in chosen_charts(inp, settings) for line in chart_block(chart, inp.site)]
+    lines: list[str] = []
+    for c in chosen_charts(inp, settings):
+        lines += [f"## {c.title}", ""]
+        if settings.full:
+            lines += chart_embed(c, inp.edition.edition_id)
+        else:
+            alt = f"{c.title}. {c.alt.split('. ')[0]}. The same items are listed in the sections below."
+            lines += chart_block(c, inp.site, alt)[2:]  # the heading replaces the bold title
+    return lines
 
 
 def chart_gallery(inp: NewsletterInput, settings: Settings) -> str:

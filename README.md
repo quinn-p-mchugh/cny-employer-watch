@@ -110,13 +110,14 @@ A scannable guide built around what changed since the last report, in this order
 
 1. **How this works:** a short note for new and returning readers on where the list comes from and what New, Updated and Off the list mean (`[about]`).
 2. **In 60 seconds:** how many businesses are new, updated and off the list since the last report, then the top hiring, layoff and project item and the biggest change, grouped under "🆕 New" and "🔄 Updated" like the sections, each with its figures and a sentence on what it is.
-3. **Hiring now:** employers the report says are hiring, recruiting or holding a job fair within the last 90 days, pay first. Then **Jobs announced, hiring later**, with construction-only jobs marked as temporary.
-4. **Job fairs and other events:** upcoming job fairs, public hearings and similar events, date first, with a link to the state's Central New York career fair directory.
-5. **Layoffs:** "Upcoming" and "Past" (90 days), with workers affected, WARN notice, reason and date, and where laid-off workers can get help.
-6. **Projects and construction:** "Approved or under construction" and "Proposed or planned", with the project's cost and its next step, such as a planning board review.
-7. **Also changed since the last report:** what the sections above don't show. That covers updates that fit no section or were cut by its limits, the businesses that left the report (split into "never confirmed", last listed as not yet done, and the rest), and a count of wording-only edits.
-8. **Coming up:** at most five dates in the next six months.
-9. A footer with links to the searchable table, the full report and DOL's PDF, and a reader survey link when `[survey] url` is set.
+3. **What happens when:** one calendar of the job fairs, hiring, layoffs and projects the sections below show, from 90 days back to six months ahead, with a today line. Vague dates (a season, a month, "by the end of 2026") are bars; exact days are dots. At most 15 items (`[charts] calendar_rows`), changes and the nearest dates first. The full report shows the interactive version, with each item linked.
+4. **Hiring now:** employers the report says are hiring, recruiting or holding a job fair within the last 90 days, pay first. Then **Jobs announced, hiring later**, with construction-only jobs marked as temporary.
+5. **Job fairs and other events:** upcoming job fairs, public hearings and similar events, date first, with a link to the state's Central New York career fair directory.
+6. **Layoffs:** "Upcoming" and "Past" (90 days), with workers affected, WARN notice, reason and date, and where laid-off workers can get help.
+7. **Projects and construction:** "Approved or under construction" and "Proposed or planned", with the project's cost and its next step, such as a planning board review.
+8. **Also changed since the last report:** what the sections above don't show. That covers updates that fit no section or were cut by its limits, the businesses that left the report (split into "never confirmed", last listed as not yet done, and the rest), and a count of wording-only edits.
+9. **Coming up:** at most five dates in the next six months.
+10. A footer with links to the searchable table, the full report and DOL's PDF, and a reader survey link when `[survey] url` is set.
 
 **How an update is found.** The report often rewords a paragraph without changing any fact. An item counts as updated only when its stage, promised date, new jobs, workers affected, pay, largest dollar figure, WARN notice or report section changed (`cew/changes.py`, stored as `Comparison.updated` and `reworded` in `cew/compare.py`). Every count of updated businesses, in the newsletter, the full report, the charts, the table and the RSS feed, comes from that one list, so they never disagree. The line then names the change, for example "Expected date moved from ~~November 2024~~ to **January 9, 2025**". The words "from" and "to" stay, so the line still reads right if the strikethrough is lost when pasted or read aloud. `redline = false` in `[changes]` turns the strikethrough off. Wording-only edits are counted and left to the full report, which quotes every paragraph with the changed words marked.
 

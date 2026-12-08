@@ -212,23 +212,52 @@ def test_empty_reply_says_why(monkeypatch):
         Client(api_key="k", site_url="u", app_name="n").chat("m", "s", "u")
 
 
-def test_lead_chart_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkeypatch):
+def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkeypatch):
     from dataclasses import replace
 
     from cew.charts import ChartContext, write_charts
+    from cew.newsletter.digest import find_updates
     from cew.newsletter.render import chart_gallery
+    from cew.newsletter.timeline import calendar
 
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    charts = write_charts(
-        tmp_path / "docs" / "charts" / "2026-11-23", ChartContext([nov2026], compare_editions(None, nov2026))
-    )
-    inp = replace(newsletter_input(nov2026), charts=charts)
-    text, _ = render_newsletter(inp, replace(SETTINGS, order=(*SETTINGS.order, "charts")))
-    assert "docs/charts/2026-11-23/sectors.png" in text
-    assert "layoffs.png" not in text
+    inp = newsletter_input(nov2026)
+    cal = calendar(inp, SETTINGS, find_updates(inp, True))
+    folder = tmp_path / "docs" / "charts" / "2026-11-23"
+    charts = write_charts(folder, ChartContext([nov2026], compare_editions(None, nov2026)), [cal])
+    inp = replace(inp, charts=charts)
+    text, _ = render_newsletter(inp, SETTINGS)
+    assert "## What happens when: job fairs, hiring, layoffs and projects" in text
+    assert "docs/charts/2026-11-23/calendar.png" in text and "layoffs.png" not in text
+    assert "The same items are listed in the sections below.](" in text  # short alt text
+    assert text.index("## In 60 seconds") < text.index("## What happens when") < text.index("## Hiring now")
     gallery = chart_gallery(inp, SETTINGS)
-    assert "## More charts you can add" in gallery and "Name: `layoffs`" in gallery and "`sectors`" not in gallery
+    assert "Name: `layoffs`" in gallery and "`calendar`" not in gallery
     assert gallery.count("Alt text: ") == len(charts) - 1
+
+
+def test_calendar_rows_come_from_the_sections(nov2026):
+    from dataclasses import replace
+
+    from cew.newsletter.digest import find_updates
+    from cew.newsletter.timeline import calendar_rows, window
+
+    inp = newsletter_input(nov2026)
+    rows = calendar_rows(inp, SETTINGS, find_updates(inp, True))
+    first, last = window(inp, SETTINGS)
+    assert (first, last) == ("2026-08-25", "2027-05-22")  # Layoffs' 90 days back to "Coming up"'s 180 ahead
+    assert all(first <= r["end"] <= last for r in rows)
+    lanes = list(dict.fromkeys(r["lane"] for r in rows))
+    assert lanes == ["Job fairs and other events", "Hiring and openings", "Layoffs and closings", "Projects"]
+    aquarium = next(r for r in rows if r["label"] == "Aquarium")
+    assert (aquarium["start"], aquarium["end"], aquarium["exact"]) == ("2026-09-22", "2026-12-20", False)
+    assert aquarium["when"] == "Fall 2026 · Syracuse"
+    assert next(r for r in rows if r["label"] == "FedEx")["exact"]
+    joes = next(r for r in rows if r["label"] == "Trader Joe’s")  # "by the end of 2026": a deadline, not a day
+    assert (joes["start"], joes["end"], joes["exact"]) == ("2026-11-23", "2026-12-31", False)
+    assert len({r["label"] for r in rows}) == len(rows)  # each business once
+    few = replace(SETTINGS, charts=replace(SETTINGS.charts, calendar_rows=3))
+    assert len(calendar_rows(inp, few, find_updates(inp, True))) == 3
 
 
 def test_hiring_now_comes_before_jobs_announced_and_skips_old_news(nov2026, monkeypatch):

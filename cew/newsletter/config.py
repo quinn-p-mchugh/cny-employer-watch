@@ -198,6 +198,8 @@ class Audience:
         note: A line under the heading, such as where to get help.
         brief_label: Label of this section's bullet in "In 60 seconds";
             empty uses the title.
+        calendar_label: This section's row title on the calendar; empty
+            uses the title.
     """
 
     id: str
@@ -222,6 +224,7 @@ class Audience:
     groups: tuple[Group, ...] = ()
     note: str = ""
     brief_label: str = ""
+    calendar_label: str = ""
 
 
 @dataclass(frozen=True)
@@ -309,6 +312,9 @@ class EventSettings:
     note: str = ""
 
 
+CALENDAR_CHART = "calendar"
+"""The newsletter's calendar of dated items (see `cew.newsletter.timeline`)."""
+
 LEAD_CHART = "lead"
 """Chart name meaning "sectors" on a first edition and "changes" after that."""
 
@@ -324,11 +330,14 @@ class ChartSettings:
             and named in the subtitle.
         recent_years: Jobs figures count only from entries that mention a
             year this recent (1: this year or last).
+        calendar_rows: Most items on the calendar; changes and the nearest
+            dates are kept first.
     """
 
     include: tuple[str, ...] = (LEAD_CHART,)
     megaproject_jobs: int = 5000
     recent_years: int = 1
+    calendar_rows: int = 15
 
 
 def _charts(raw: dict) -> ChartSettings:
@@ -336,9 +345,10 @@ def _charts(raw: dict) -> ChartSettings:
     from cew.charts import CHARTS  # charts import Altair, which is slow to load
 
     settings = ChartSettings(**{k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()})
-    unknown = set(settings.include) - set(CHARTS) - {LEAD_CHART}
+    unknown = set(settings.include) - set(CHARTS) - {LEAD_CHART, CALENDAR_CHART}
     if unknown:
-        raise ConfigError(f"[charts] include: unknown charts {sorted(unknown)}; choose from {[LEAD_CHART, *CHARTS]}.")
+        choices = [LEAD_CHART, CALENDAR_CHART, *CHARTS]
+        raise ConfigError(f"[charts] include: unknown charts {sorted(unknown)}; choose from {choices}.")
     return settings
 
 

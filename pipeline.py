@@ -26,7 +26,7 @@ import json
 import os
 import shutil
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from cew.archive import archive_pdf, archived_pdfs
@@ -38,7 +38,16 @@ from cew.history import build_history, write_history_csv
 from cew.knowledge import profile_slugs, track_companies, write_knowledge
 from cew.models import Edition
 from cew.newsletter.config import Settings, load_settings
-from cew.newsletter.render import NewsletterInput, chart_gallery, render_newsletter, render_report, write_newsletter
+from cew.newsletter.digest import find_updates
+from cew.newsletter.render import (
+    NewsletterInput,
+    chart_gallery,
+    chosen_charts,
+    render_newsletter,
+    render_report,
+    write_newsletter,
+)
+from cew.newsletter.timeline import calendar
 from cew.parse import NotTheReportError, parse_pdf
 from cew.report import maintainer_notes
 from cew.site import SiteInfo, footer_html, write_layout, write_site
@@ -219,6 +228,33 @@ def parse_archive(paths: Paths) -> tuple[list[Edition], list[str]]:
     return editions, problems
 
 
+def edition_input(
+    paths: Paths, site: SiteInfo, settings: Settings, editions: list[Edition], index: int, slugs: dict
+) -> NewsletterInput:
+    """Write an edition's charts, including the newsletter's calendar, and return its newsletter input.
+
+    The newsletter and the full report both start here, so they show the
+    same charts from the same data.
+
+    Args:
+        paths: Repository folders.
+        site: Site locations.
+        settings: Newsletter settings.
+        editions: Publishable editions, oldest first.
+        index: Which edition.
+        slugs: Company page slugs by edition id, then entry key.
+
+    Returns:
+        The newsletter input, with its charts.
+    """
+    edition_id = editions[index].edition_id
+    inp = newsletter_input(site, editions, index, [], slugs)
+    cal = calendar(inp, settings, find_updates(inp, settings.changes.redline))
+    ctx = chart_context(editions[: index + 1], settings, slugs.get(edition_id, {}))
+    charts = write_charts(paths.charts / edition_id, ctx, [cal] if cal else [])
+    return replace(inp, charts=charts)
+
+
 def newsletter_input(site: SiteInfo, editions: list[Edition], index: int, charts: list, slugs: dict) -> NewsletterInput:
     """Everything the newsletter and the full report are built from, for one edition.
 
@@ -320,17 +356,19 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
     maintainers.mkdir(parents=True, exist_ok=True)
     reports, summaries, extras = {}, {}, {}
     for i, ed in enumerate(editions):
-        ctx = chart_context(editions[: i + 1], settings, slugs.get(ed.edition_id))
-        write_table(paths.root / "docs", ed, ctx.comparison, ctx.profiles, footer_html(settings.pitch.site))
-        charts = write_charts(paths.charts / ed.edition_id, ctx)
-        inp = newsletter_input(site, editions, i, charts, slugs)
+        inp = edition_input(paths, site, settings, editions, i, slugs)
+        write_table(
+            paths.root / "docs", ed, inp.comparison, slugs.get(ed.edition_id, {}), footer_html(settings.pitch.site)
+        )
         reports[ed.edition_id] = render_report(inp, settings)
         c = inp.comparison
         counts = (None, None, None) if c.baseline else (len(c.added), len(c.removed), len(c.updated))
         summaries[ed.edition_id] = one_line_summary(ed, *counts)
         (maintainers / f"{ed.edition_id}.md").write_text(maintainer_notes(ed), encoding="utf-8")
         notes = f"\n[Notes for maintainers](../maintainers/{ed.edition_id}.html)\n"
-        extras[ed.edition_id] = table_link(ed.edition_id) + site_markdown(charts, ed.edition_id) + notes
+        shown = {c.name for c in chosen_charts(inp, settings)}  # already in the report, where the newsletter has them
+        more_charts = [c for c in inp.charts if c.name not in shown]
+        extras[ed.edition_id] = table_link(ed.edition_id) + site_markdown(more_charts, ed.edition_id) + notes
     write_site(paths.root, site, editions, reports, summaries, extras)
     write_layout(paths.root / "docs", settings.pitch.site)
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
@@ -357,8 +395,7 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
     index = ids.index(target)
     settings = load_settings(paths.root / "newsletter.toml")
     slugs = profile_slugs(track_companies(editions))
-    charts = write_charts(paths.charts / target, chart_context(editions[: index + 1], settings, slugs.get(target, {})))
-    inp = newsletter_input(site, editions, index, charts, slugs)
+    inp = edition_input(paths, site, settings, editions, index, slugs)
     text, notes = render_newsletter(inp, settings)
     out = paths.newsletter / f"{target}.md"
     write_newsletter(out, text)

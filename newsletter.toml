@@ -169,15 +169,15 @@ allowed_names = [
 #   themes     (optional) the bigger picture: patterns, and why businesses are closing
 #   howto      (optional) how to read this: where the facts come from
 #   glance     (optional) a few counts as bullet points
-# Charts are linked from the footer; add "charts" to put the ones chosen
-# below in the draft.
-order = ["about", "brief", "audience:hiring", "events", "audience:cutting", "audience:building", "changes", "promises"]
+order = ["about", "brief", "charts", "audience:hiring", "events", "audience:cutting", "audience:building", "changes", "promises"]
 
 [charts]
 # Charts in the newsletter, in order. Every chart is made for every report
 # and shown on the website; the ones not listed here are offered in the
 # draft issue, ready to paste in.
 #
+#   calendar   one timeline of job fairs, hiring, layoffs and projects, from
+#              the items the sections show (at most calendar_rows)
 #   lead       sectors on a first report, changes after that
 #   sectors    openings, closings and jobs added and lost, by industry
 #   changes    new, updated and dropped businesses by industry
@@ -190,7 +190,9 @@ order = ["about", "brief", "audience:hiring", "events", "audience:cutting", "aud
 #   pipeline   projects by stage, from proposed to open
 #   counties   openings and closings by county
 #   trend      openings and closings over recent reports
-include = ["lead"]
+include = ["calendar"]
+# The most items on the calendar; changes and the nearest dates come first.
+calendar_rows = 15
 # Projects promising more jobs than this (such as Micron's 9,000) are left
 # out of jobs charts and named instead, so one project doesn't dwarf the rest.
 megaproject_jobs = 5000
@@ -255,6 +257,7 @@ max_overdue = 0
 #   useful_for  who it helps most, shown in italics under the heading
 #   note        a line under the heading, such as where to get help
 #   brief_label the label of this section's bullet in "In 60 seconds"
+#   calendar_label  this section's row title on the calendar chart
 #   sections    which part of the report to draw from: "expansions", "layoffs"
 #   fact_kinds  only items with one of these kinds of figures (see docs/DATA.md);
 #               leave empty for no filter
@@ -294,6 +297,7 @@ max_overdue = 0
 id = "hiring"
 title = "Hiring now"
 brief_label = "Hiring"
+calendar_label = "Hiring and openings"
 useful_for = "job seekers, recruiters and career centers"
 enabled = true
 words = 0
@@ -323,6 +327,7 @@ stages = ["proposed", "planned", "approved", "under_construction", "opening_soon
 id = "cutting"
 title = "Layoffs"
 brief_label = "Layoff"
+calendar_label = "Layoffs and closings"
 useful_for = "people affected, recruiters looking for experienced workers, and career centers"
 note = "Laid off or about to be? The state's [Rapid Response team](https://dol.ny.gov/rapid-response-help-workers-facing-layoffs) helps with unemployment, retraining and finding work, and [Central New York's career centers](https://dol.ny.gov/nys-career-centers-central-new-york-p13cny-english), including CNY Works in Syracuse, are free. Larger layoffs show up first on the state's [WARN dashboard](https://dol.ny.gov/warn-dashboard)."
 enabled = true
@@ -347,6 +352,7 @@ when = "past"
 id = "building"
 title = "Projects and construction"
 brief_label = "Project"
+calendar_label = "Projects"
 useful_for = "contractors, real estate professionals and businesses looking for new customers"
 enabled = true
 words = 0
