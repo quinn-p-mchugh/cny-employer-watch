@@ -24,9 +24,29 @@ from cew.dates import split_sentences
 from cew.events import stage_label
 from cew.models import Edition, Entry
 from cew.newsletter.config import StatusMarks
-from cew.newsletter.select import Item, in_window, item_date, matches, named_roles, rank_value
+from cew.newsletter.sections import find_events, more_line
+from cew.newsletter.select import (
+    STATUS_ORDER,
+    Item,
+    entry_status,
+    in_window,
+    item_date,
+    matches,
+    named_roles,
+    rank_value,
+)
 from cew.newsletter.writer import fill
-from cew.prose import display_name, entry_anchor, long_date, pay_phrase, readable_text
+from cew.prose import (
+    display_name,
+    entry_anchor,
+    linked,
+    long_date,
+    name_and_place,
+    pay_phrase,
+    readable_text,
+    reason_phrase,
+    where,
+)
 
 if TYPE_CHECKING:
     from cew.newsletter.config import Audience, Group, Settings
@@ -43,7 +63,6 @@ NEXT_STEP_PHRASES = (
 )  # fmt: skip
 """A later sentence with one of these phrases says what a project waits on."""
 
-STATUS_RANK = {"new": 0, "updated": 1, "listed": 2}
 
 DONE = frozenset({"closed", "laid_off", "opened", "completed"})
 """Stages that mean the event already happened, whatever date the item gives."""
@@ -70,8 +89,6 @@ def _too_old(entry: Entry, group: Group, as_of: str) -> bool:
     """
     if not group.max_age_days:
         return False
-    from cew.newsletter.sections import find_events  # sections imports this module's neighbors
-
     dated = [e.iso for e in find_events([entry], group.phrases) if e.iso] if group.phrases else []
     when = max(dated, default="") or item_date(entry)
     return bool(when) and when < (date.fromisoformat(as_of) - timedelta(days=group.max_age_days)).isoformat()
@@ -90,12 +107,6 @@ class Updates:
     text: dict[str, str] = field(default_factory=dict)
     wording_only: list[str] = field(default_factory=list)
     previous: dict[str, Entry] = field(default_factory=dict)
-
-    def status(self, key: str, added: list[str]) -> str:
-        """The item's status: "new", "updated" or "listed"."""
-        if key in added:
-            return "new"
-        return "updated" if key in self.text else "listed"
 
 
 def find_updates(inp: NewsletterInput, redline: bool) -> Updates:
@@ -122,13 +133,6 @@ def find_updates(inp: NewsletterInput, redline: bool) -> Updates:
             updates.text[entry.key] = change_text(old, entry, redline)
     updates.wording_only = list(inp.comparison.reworded)
     return updates
-
-
-def where(entry: Entry) -> str:
-    """The town, or "X County", or ""."""
-    if entry.town:
-        return entry.town
-    return f"{entry.county} County" if entry.county else ""
 
 
 def _jobs_new(entry: Entry, limit: int) -> list[str]:
@@ -211,10 +215,7 @@ def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str) -> lis
     """Reason, date and next step, when asked for and not already said."""
     extra = []
     if "reason" in fields and entry.reason and entry.reason not in said:
-        reason = entry.reason
-        for starter in ("due to ", "because of ", "as a result of ", "citing ", "amid ", "in response to "):
-            reason = reason.removeprefix(starter)
-        extra.append(f"Reason given: {reason}.")
+        extra.append(f"Reason given: {reason_phrase(entry.reason)}.")
     if "expected" in fields and entry.expected_when and entry.expected_when not in said:
         if entry.expected_date < as_of:
             extra.append(f"Was due {entry.expected_when}; no update in the report yet.")
@@ -299,9 +300,7 @@ def _with_quote(head: str, parts: list[str], sentence: str) -> str:
 
 def _head(item: Item, marks: StatusMarks | None, show_status: bool = True) -> str:
     """The business, its town and its status: "**Carvana (Cicero)**, 🆕 New"."""
-    e = item.entry
-    place = f" ({where(e)})" if where(e) else ""
-    head = f"**{_linked(display_name(e.company), item.url)}{place}**"
+    head = name_and_place(item.entry, item.url)
     if show_status and item.status in ("new", "updated"):
         head += f", {(marks or StatusMarks()).tag(item.status)}"
     return head
@@ -346,16 +345,10 @@ def status_lines(items: list[Item], fields: tuple[str, ...], style: LineStyle, c
     return lines
 
 
-def _linked(text: str, url: str) -> str:
-    """Text as a Markdown link when there is an address."""
-    return f"[{text}]({url})" if url else text
-
-
 def _names(items: list[Item]) -> str:
     """Names (linked to their pages) and towns, joined: "Micron Technology Inc. (Clay), Rite Aid (Liverpool)"."""
     return ", ".join(
-        _linked(display_name(i.entry.company), i.url) + (f" ({where(i.entry)})" if where(i.entry) else "")
-        for i in items
+        linked(display_name(i.entry.company), i.url) + (f" ({where(i.entry)})" if where(i.entry) else "") for i in items
     )
 
 
@@ -389,13 +382,12 @@ def candidates(inp: NewsletterInput, audience: Audience, settings: Settings, upd
     edition: Edition = inp.edition
     year = int(edition.edition_date[:4])
     items = [
-        Item(e, _status(inp, updates, e.key), inp.tracks.get(e.key), inp.profile_url(e.key))
+        Item(e, entry_status(e, inp.comparison), inp.tracks.get(e.key), inp.profile_url(e.key))
         for e in edition.entries
         if matches(as_placed(e, updates), audience, settings)
         and (not audience.recent_only or is_recent(e, year, settings.charts.recent_years))
     ]
-    # in_window keeps undated items only when new or changed, by the old status names
-    return [i for i in items if in_window(_as_changed(i), audience, edition.edition_date)]
+    return [i for i in items if in_window(i, audience, edition.edition_date)]
 
 
 def as_placed(entry: Entry, updates: Updates) -> Entry:
@@ -419,16 +411,6 @@ def as_placed(entry: Entry, updates: Updates) -> Entry:
     return entry
 
 
-def _status(inp: NewsletterInput, updates: Updates, key: str) -> str:
-    """An item's status; everything is "listed" on a first report."""
-    return "listed" if inp.comparison.baseline else updates.status(key, inp.comparison.added)
-
-
-def _as_changed(item: Item) -> Item:
-    """The item with "updated" spelled the way `in_window` expects."""
-    return replace(item, status="changed") if item.status == "updated" else item
-
-
 def _ordered(items: list[Item], group: Group | None, audience: Audience, as_of: str) -> list[Item]:
     """Dated groups soonest (or latest) first; others new, updated, then the rest, largest first."""
     if group and group.when == "upcoming":
@@ -436,7 +418,7 @@ def _ordered(items: list[Item], group: Group | None, audience: Audience, as_of: 
     if group and group.when == "past":
         dated = sorted((i for i in items if item_date(i.entry)), key=lambda i: item_date(i.entry), reverse=True)
         return dated + [i for i in items if not item_date(i.entry)]
-    return sorted(items, key=lambda i: (STATUS_RANK[i.status], -rank_value(i.entry, audience.rank_by)))
+    return sorted(items, key=lambda i: (STATUS_ORDER[i.status], -rank_value(i.entry, audience.rank_by)))
 
 
 def _caps(group: Group | None, audience: Audience, settings: Settings) -> dict[str, int]:
@@ -494,11 +476,6 @@ def blocks(
             kept, hidden = _limited(_ordered(placed[n], group, audience, as_of), _caps(group, audience, settings))
             out.append(Block(fill(group.title, days=audience.past_days), kept, hidden))
     return out
-
-
-def more_line(hidden: int, report_url: str) -> list[str]:
-    """A line saying how many more items the full report has, when a list was cut."""
-    return [f"- And {hidden} more in [the full report]({report_url})."] if hidden > 0 else []
 
 
 BRIEF_SENTENCE_CHARS = 160
@@ -576,7 +553,7 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
         choices = [i for i in found[0].items if i.entry.key not in used] if found else []
         if choices:
             label = audience.brief_label or audience.title
-            top = min(choices, key=lambda i: (STATUS_RANK[i.status], -rank_value(i.entry, audience.rank_by)))
+            top = min(choices, key=lambda i: (STATUS_ORDER[i.status], -rank_value(i.entry, audience.rank_by)))
             used.add(top.entry.key)
             update = updates.text.get(top.entry.key, "")
             picks.append((top.status, brief_bullet(label, top, audience.fields, settings.marks, update, not compare)))
@@ -633,14 +610,13 @@ def _successor(inp: NewsletterInput, gone: Entry) -> str:
 
 def _dropped_line(inp: NewsletterInput, e: Entry, pending: bool) -> str:
     """One business that left the report."""
-    place = f" ({where(e)})" if where(e) else ""
     stage = stage_label(e.stage).lower()
     due = f", due {e.expected_when}" if pending and e.expected_when else ""
     text = f"last listed as {stage}{due}." if stage else "no stage given."
     successor = _successor(inp, e)
     if successor:
         text += f" Now mentioned under **{successor}**."
-    return f"- **{_linked(display_name(e.company), inp.profile_url(e.key, previous=True))}{place}**: {text}"
+    return f"- {name_and_place(e, inp.profile_url(e.key, previous=True))}: {text}"
 
 
 def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, listed: set[str]) -> list[str]:
@@ -711,7 +687,7 @@ def rest_section(inp: NewsletterInput, settings: Settings, updates: Updates, lis
     rest = [e for e in inp.edition.entries if e.key not in listed]
     if not rest:
         return []
-    items = [Item(e, _status(inp, updates, e.key), inp.tracks.get(e.key), inp.profile_url(e.key)) for e in rest]
+    items = [Item(e, entry_status(e, inp.comparison), inp.tracks.get(e.key), inp.profile_url(e.key)) for e in rest]
     fields = ("wage", "jobs_new", "jobs_existing", "jobs_lost", "warn", "money", "reason", "expected")
     lines = [
         "## Everything else in this report",

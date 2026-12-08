@@ -266,8 +266,8 @@ def test_figures_read_right(nov2026, monkeypatch):
     building = text[text.index("## Projects and construction") : text.index("## Coming up")]
     assert "**Fairfield Inn & Suites (Clay)**: $24.1 million." in building  # the project, not its tax break
     coming = text[text.index("## Coming up") : text.index("\n---\n")]
-    assert "Spring 2027: **Gradiant Corp.**" in coming  # due within six months of its start
-    assert "- And " in coming and "more, listed in [the full report](report)." in coming
+    assert "Spring 2027: **Gradiant Corp. (Syracuse)**, opened." in coming  # due within six months of its start
+    assert "- And " in coming and "more in [the full report](report)." in coming
 
 
 def test_line_keeps_possessive_in_the_reports_sentence():

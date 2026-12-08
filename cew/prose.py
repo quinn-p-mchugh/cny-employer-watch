@@ -15,7 +15,6 @@ from datetime import date
 from functools import cache
 from pathlib import Path
 
-from cew.dates import split_sentences
 from cew.extract import NAMES_CONFIG
 from cew.models import Entry
 
@@ -107,19 +106,6 @@ def readable_text(text: str, entry: Entry) -> str:
         for variant in {printed, printed.replace("’", "'"), printed.replace("'", "’")}:
             text = text.replace(variant, replacement)
     return text
-
-
-def first_sentence(entry: Entry) -> str:
-    """The entry's first sentence, with its company name made readable.
-
-    Args:
-        entry: An entry.
-
-    Returns:
-        The sentence.
-    """
-    sentences = split_sentences(entry.text)
-    return readable_text(sentences[0] if sentences else entry.text, entry)
 
 
 def long_date(iso: str) -> str:
@@ -234,3 +220,51 @@ def entry_anchor(entry: Entry) -> str:
         'entry-trader-joe'
     """
     return "entry-" + re.sub(r"[^a-z0-9]+", "-", entry.key.lower()).strip("-")
+
+
+REASON_STARTERS = ("due to ", "because of ", "as a result of ", "citing ", "amid ", "in response to ")
+"""Words that introduce a reason and read badly after "Reason given:"."""
+
+
+def reason_phrase(reason: str) -> str:
+    """A reason without its starter words, for "Reason given: ...".
+
+    Examples:
+        >>> reason_phrase("due to recent tariffs")
+        'recent tariffs'
+    """
+    for starter in REASON_STARTERS:
+        if reason.lower().startswith(starter):
+            return reason[len(starter) :]
+    return reason
+
+
+def linked(text: str, url: str) -> str:
+    """Text as a Markdown link when there is an address.
+
+    Examples:
+        >>> linked("Acme", "acme.html"), linked("Acme", "")
+        ('[Acme](acme.html)', 'Acme')
+    """
+    return f"[{text}]({url})" if url else text
+
+
+def where(entry: Entry) -> str:
+    """The entry's town, or "X County", or ""."""
+    if entry.town:
+        return entry.town
+    return f"{entry.county} County" if entry.county else ""
+
+
+def name_and_place(entry: Entry, url: str = "") -> str:
+    """The business and its town, bold, the name linked to its page: "**[Carvana](...) (Cicero)**".
+
+    Args:
+        entry: An entry.
+        url: Its company page, or "" for no link.
+
+    Returns:
+        Markdown.
+    """
+    place = f" ({where(entry)})" if where(entry) else ""
+    return f"**{linked(display_name(entry.company), url)}{place}**"

@@ -12,8 +12,8 @@ from cew.knowledge import Track
 from cew.models import Entry
 from cew.newsletter.config import Audience, Settings
 
-STATUS_ORDER = {"new": 0, "changed": 1, "listed": 2}
-STATUS_LABELS = {"new": "New", "changed": "Updated"}
+STATUS_ORDER = {"new": 0, "updated": 1, "listed": 2}
+STATUS_LABELS = {"new": "New", "updated": "Updated"}
 CONTEXT_CHARS = 240
 """The context sentence under a list line is cut to about this length."""
 
@@ -29,7 +29,7 @@ class Item:
 
     Attributes:
         entry: The entry.
-        status: "new", "changed" or "listed".
+        status: "new", "updated" or "listed".
         track: The company's history, if known.
         url: Its company page on the site, or "".
     """
@@ -48,14 +48,15 @@ def entry_status(entry: Entry, comparison: Comparison) -> str:
         comparison: The current edition's comparison.
 
     Returns:
-        "new", "changed" or "listed". Every entry of a first (baseline)
+        "new", "updated" (a fact changed; see `Comparison.updated`) or
+        "listed". Every entry of a first (baseline)
         edition is "listed", since nothing is known about what came before.
     """
     if comparison.baseline:
         return "listed"
     if entry.key in comparison.added:
         return "new"
-    return "changed" if entry.key in comparison.updated else "listed"
+    return "updated" if entry.key in comparison.updated else "listed"
 
 
 def rank_value(entry: Entry, rank_by: str) -> float:
@@ -133,7 +134,7 @@ def in_window(item: Item, audience: Audience, as_of: str) -> bool:
         return True
     when = item_date(item.entry)
     if not when:
-        return item.status in ("new", "changed")
+        return item.status in ("new", "updated")
     return when >= (date.fromisoformat(as_of) - timedelta(days=audience.past_days)).isoformat()
 
 

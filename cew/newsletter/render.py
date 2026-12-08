@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 import re
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from cew.charts import ChartContext, ChartInfo
@@ -56,7 +56,6 @@ class NewsletterInput:
         pdf_url: Link to the original PDF.
         charts: Charts written for this edition.
         next_edition: The edition after this one, for the full report's links.
-        full_report: True when rendering the full report for the website.
         profiles: Company page slug by entry key, for this edition.
         previous_profiles: The same for the previous edition, for
             businesses that left the report.
@@ -71,7 +70,6 @@ class NewsletterInput:
     pdf_url: str
     charts: list[ChartInfo] = field(default_factory=list)
     next_edition: Edition | None = None
-    full_report: bool = False
     profiles: dict[str, str] = field(default_factory=dict)
     previous_profiles: dict[str, str] = field(default_factory=dict)
 
@@ -361,8 +359,8 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         *([] if settings.full else [PASTE_NOTE, ""]),
         title,
         "",
-        *report_nav(inp),
-        *browse_links(inp),
+        *report_nav(inp, settings),
+        *browse_links(inp, settings),
         f"*{settings.tagline} From the state's report updated {long_date(inp.edition.edition_date)}.*",
         "",
         *survey_line(settings.survey.top, settings.survey.url),
@@ -391,9 +389,9 @@ def report_order(settings: Settings) -> tuple[str, ...]:
     return tuple(order)
 
 
-def report_nav(inp: NewsletterInput) -> list[str]:
+def report_nav(inp: NewsletterInput, settings: Settings) -> list[str]:
     """Links to the previous and next reports, for the full report on the website; none in the newsletter."""
-    if not inp.full_report:
+    if not settings.full:
         return []
     links = []
     if inp.previous:
@@ -404,9 +402,9 @@ def report_nav(inp: NewsletterInput) -> list[str]:
     return [" | ".join(links), ""]
 
 
-def browse_links(inp: NewsletterInput) -> list[str]:
+def browse_links(inp: NewsletterInput, settings: Settings) -> list[str]:
     """Shortcuts into the searchable table, filtered, for the full report; none in the newsletter."""
-    if not inp.full_report:
+    if not settings.full:
         return []
     table = f"../tables/{inp.edition.edition_id}.html"
     views = [
@@ -454,13 +452,13 @@ def render_report(inp: NewsletterInput, settings: Settings) -> str:
     the newsletter can never disagree. The site adds the charts after it.
 
     Args:
-        inp: Newsletter input, with `full_report` set.
+        inp: Newsletter input.
         settings: The newsletter's settings.
 
     Returns:
         Markdown.
     """
-    text, _ = render_newsletter(replace(inp, full_report=True), full_report_settings(settings))
+    text, _ = render_newsletter(inp, full_report_settings(settings))
     return text
 
 

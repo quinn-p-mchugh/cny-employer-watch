@@ -29,7 +29,7 @@ from cew.changes import change_text, word_diff
 from cew.compare import compare_editions, same_text
 from cew.events import stage_label
 from cew.models import Edition, Entry, Section
-from cew.prose import bold_name, display_name, entry_anchor, long_date, readable_text
+from cew.prose import bold_name, display_name, entry_anchor, linked, long_date, readable_text
 from cew.site import SITE_DESCRIPTION, SITE_TITLE, SiteInfo
 
 GRAPH_FORMAT = "node-link"
@@ -199,7 +199,7 @@ def latest_change(track: Track, latest_edition: str, link: Link) -> list[str]:
     before, now = track.appearances[-2], track.appearances[-1]
     if same_text(before.entry.text, now.entry.text):
         return []
-    report = _linked(f"report of {long_date(before.edition.edition_date)}", _entry_link(link, before))
+    report = linked(f"report of {long_date(before.edition.edition_date)}", _entry_link(link, before))
     name = display_name(now.entry.company)
     lines = ["## What changed", "", f"*Compared with the {report}, where {name} had its previous entry.*", ""]
     facts = change_text(before.entry, now.entry) or "Only the wording changed. No dates, figures or stages changed."
@@ -210,11 +210,6 @@ def latest_change(track: Track, latest_edition: str, link: Link) -> list[str]:
         "",
     ]
     return lines
-
-
-def _linked(text: str, url: str) -> str:
-    """Text as a Markdown link when there is an address."""
-    return f"[{text}]({url})" if url else text
 
 
 def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
@@ -229,7 +224,7 @@ def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
         Markdown lines.
     """
     last = track.appearances[-1]
-    report = _linked(f"report of {long_date(last.edition.edition_date)}", _entry_link(link, last))
+    report = linked(f"report of {long_date(last.edition.edition_date)}", _entry_link(link, last))
     if track.last_seen == latest_edition:
         source = f"*From the state Department of Labor's {report}, the latest.*"
     else:

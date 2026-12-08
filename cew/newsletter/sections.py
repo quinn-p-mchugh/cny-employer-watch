@@ -13,7 +13,7 @@ from cew.events import stage_headline, stage_label
 from cew.models import Entry, Section
 from cew.newsletter.select import STATUS_ORDER, Item, entry_status, model_data
 from cew.newsletter.writer import fill
-from cew.prose import bold_name, display_name, join_words, long_date, place_phrase, readable_text
+from cew.prose import bold_name, display_name, join_words, long_date, name_and_place, place_phrase, readable_text
 
 if TYPE_CHECKING:
     from cew.newsletter.config import Settings
@@ -227,11 +227,11 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     if upcoming:
         lines += [f"Due in the next {p.upcoming_days // 30} months:", ""]
         lines += [
-            f"- {e.expected_when[:1].upper() + e.expected_when[1:]}: **{display_name(e.company)}**"
-            f"{place_phrase(e)} ({(stage_label(e.stage) or 'expected').lower()})."
+            f"- {e.expected_when[:1].upper() + e.expected_when[1:]}: {name_and_place(e, inp.profile_url(e.key))}, "
+            f"{(stage_label(e.stage) or 'expected').lower()}."
             for e in upcoming[: p.max_upcoming]
         ]
-        lines += _more_line(len(upcoming) - p.max_upcoming, inp)
+        lines += more_line(len(upcoming) - p.max_upcoming, inp.report_url)
         lines.append("")
     if overdue:
         lines += [
@@ -239,19 +239,17 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
             "",
         ]
         lines += [
-            f"- **{display_name(e.company)}**{place_phrase(e)} was due {e.expected_when}{_listed_for(inp, e)}."
+            f"- {name_and_place(e, inp.profile_url(e.key))}: was due {e.expected_when}{_listed_for(inp, e)}."
             for e in overdue[: p.max_overdue]
         ]
-        lines += _more_line(len(overdue) - p.max_overdue, inp)
+        lines += more_line(len(overdue) - p.max_overdue, inp.report_url)
         lines.append("")
     return lines
 
 
-def _more_line(hidden: int, inp: NewsletterInput) -> list[str]:
-    """A closing list line saying how many items were left out, and where they are."""
-    if hidden <= 0:
-        return []
-    return [f"- And {hidden} more, listed in [the full report]({inp.report_url})."]
+def more_line(hidden: int, report_url: str) -> list[str]:
+    """A line saying how many more items the full report has, when a list was cut."""
+    return [f"- And {hidden} more in [the full report]({report_url})."] if hidden > 0 else []
 
 
 def _listed_for(inp: NewsletterInput, entry: Entry) -> str:
@@ -343,7 +341,7 @@ def events_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     events = find_events(entries, cfg.keywords)
     upcoming = sorted((e for e in events if e.iso >= as_of), key=lambda e: e.iso)
     held = sorted((e for e in events if cutoff <= e.iso < as_of), key=lambda e: e.iso, reverse=True)
-    undated = [e for e in events if not e.iso and entry_status(e.entry, inp.comparison) in ("new", "changed")]
+    undated = [e for e in events if not e.iso and entry_status(e.entry, inp.comparison) in ("new", "updated")]
     chosen = (upcoming + undated + held)[: cfg.max_items]
     if not chosen:
         return []

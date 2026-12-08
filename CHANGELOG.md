@@ -25,11 +25,11 @@
 - "Hiring now" (hiring, recruiting or a job fair within 90 days) before "Jobs announced, hiring later". Construction-only jobs are marked as temporary.
 - Projects split into "Approved or under construction" and "Proposed or planned", with the next step (a planning board review, a hearing) when the report gives one.
 - Where laid-off workers can get help, under the Layoffs heading: Rapid Response, Central New York career centers and the WARN dashboard.
-- Every business name in the newsletter links to its company page. Towns follow names in parentheses, bold with the name, and DOL's sentence is quoted under each line.
+- Every business name in the newsletter and full report links to its company page, including in "Coming up" and the dropped list. Towns follow names in parentheses, bold with the name, and DOL's sentence is quoted under each line.
 - A business that opened, closed or finished says how it got there: "Went from planned to open on June 22, 2026", with the date when the report gives one. Company pages label changes "In short" and "Exact wording", and name the report where the business had its previous entry.
 - Company pages show "What changed" after "Latest entry" (the facts that changed, then the paragraph word by word) when the entry changed, including for businesses no longer listed, and link to the business's own line in each report. Each heading has an italic line saying which report it comes from. "What the latest report says" is now "Latest entry".
 - A short note on who makes the newsletter and how to work with them (`[pitch]`): a line under the title, a paragraph at the end, and a footer on every website page.
-- Report pages end with "Every item in this report", each entry with an `#entry-<key>` anchor.
+- Every entry's line in the full report has an `#entry-<key>` anchor that company pages link to.
 - `[survey]`: a reader survey link under the title and at the end.
 - Limits per status: `max_new`, `max_updated` and `max_listed`, for the newsletter, a section or a subsection, replacing `max_items`. Updates are no longer cut to make room for new items.
 - A business that just opened or finished stays in its section as an update, placed by its previous stage.

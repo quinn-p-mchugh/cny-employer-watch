@@ -25,14 +25,6 @@ def _business(entries: list[Entry]) -> list[Entry]:
     return [e for e in entries if e.section is not Section.LABOR_DISPUTES]
 
 
-def _strip_starter(reason: str) -> str:
-    """Drop the starter words from a reason: "due to recent tariffs" becomes "recent tariffs"."""
-    for starter in ("due to ", "because of ", "as a result of ", "citing ", "amid ", "in response to "):
-        if reason.lower().startswith(starter):
-            return reason[len(starter) :]
-    return reason
-
-
 def summary_sentences(inp: NewsletterInput, ctx: ChartContext) -> list[str]:
     """Four or five sentences on what this edition says, from the data alone.
 
