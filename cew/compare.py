@@ -167,13 +167,14 @@ def compare_editions(previous: Edition | None, current: Edition) -> Comparison:
     pairs = [(e, old[matches[e.key]]) for e in current.entries if e.key in matches]
     changed = [n.key for n, o in pairs if not same_text(n.text, o.text)]
     updated = [n.key for n, o in pairs if deltas(o, n)]
+    updated_keys = set(updated)
     return Comparison(
         baseline=False,
         added=[e.key for e in current.entries if e.key not in matches],
         removed=[e.key for e in previous.entries if e.key not in matched_old],
         changed=changed,
         updated=updated,
-        reworded=[k for k in changed if k not in set(updated)],
+        reworded=[k for k in changed if k not in updated_keys],
         moved=[n.key for n, o in pairs if n.section is not o.section],
         renamed=[n.key for n, o in pairs if n.key != o.key],
         matches=matches,

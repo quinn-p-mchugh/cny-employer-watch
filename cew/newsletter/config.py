@@ -471,6 +471,7 @@ def full_report_settings(settings: Settings) -> Settings:
     return replace(
         settings,
         full=True,
+        repeat_companies=False,  # each entry once, so each line's anchor id is unique
         max_new=NO_LIMIT,
         max_updated=NO_LIMIT,
         max_listed=NO_LIMIT,

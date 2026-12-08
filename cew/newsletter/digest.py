@@ -5,13 +5,15 @@ mostly see its first words. Then comes what changed since the last report
 (for updated items), the figures a reader acts on (pay, jobs, workers,
 dollars), the report's own first sentence, and a date or next step.
 
-Items are marked "(new)" or "(updated)" after the town. An item counts as
-updated only when a fact changed (see `cew.changes`), not when
-the report merely reworded its paragraph.
+Lines sit under "🆕 New", "🔄 Updated" and "Still listed" labels, or show
+the status after the town ("**Carvana (Cicero)**, 🆕 New") where there is
+no label. An item counts as updated only when a fact changed (see
+`cew.changes`), not when the report merely reworded its paragraph.
 """
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
@@ -394,7 +396,7 @@ def as_placed(entry: Entry, updates: Updates) -> Entry:
     """The entry as sections should see it when placing it.
 
     A business that just opened or finished is shown where it was last time,
-    as an update ("Now open"), so TTM's new plant stays under hiring and a
+    as an update ("Went from planned to open ..."), so TTM's new plant stays under hiring and a
     finished casino expansion under projects, instead of falling out of
     every section because "opened" and "completed" are not stages they list.
 
@@ -430,14 +432,20 @@ def _caps(group: Group | None, audience: Audience, settings: Settings) -> dict[s
     return {"new": pick("max_new"), "updated": pick("max_updated"), "listed": pick("max_listed")}
 
 
-def _limited(ordered: list[Item], caps: dict[str, int]) -> tuple[list[Item], int]:
-    """Keep each status up to its limit, in order; return the kept items and how many were cut."""
+def _limited(ordered: list[Item], caps: dict[str, int], settings: Settings) -> tuple[list[Item], int]:
+    """Keep each status up to its limit, in order; return the kept items and how many were cut.
+
+    Cut updates are not counted when the "changes" part is in the layout,
+    since it lists them in full ("Also changed").
+    """
     kept, seen = [], Counter()
     for item in ordered:
         seen[item.status] += 1
         if seen[item.status] <= caps[item.status]:
             kept.append(item)
-    return kept, len(ordered) - len(kept)
+    shown_later = "changes" in settings.order and settings.changes.enabled
+    cut = [i for i in ordered if i not in kept and not (shown_later and i.status == "updated")]
+    return kept, len(cut)
 
 
 def blocks(
@@ -458,7 +466,7 @@ def blocks(
     """
     updates = updates or Updates()
     if not audience.groups:
-        kept, hidden = _limited(_ordered(items, None, audience, as_of), _caps(None, audience, settings))
+        kept, hidden = _limited(_ordered(items, None, audience, as_of), _caps(None, audience, settings), settings)
         return [Block("", kept, hidden)] if kept else []
     placed: dict[int, list[Item]] = {}
     for item in items:
@@ -473,7 +481,8 @@ def blocks(
     out = []
     for n, group in enumerate(audience.groups):
         if n in placed:
-            kept, hidden = _limited(_ordered(placed[n], group, audience, as_of), _caps(group, audience, settings))
+            caps = _caps(group, audience, settings)
+            kept, hidden = _limited(_ordered(placed[n], group, audience, as_of), caps, settings)
             out.append(Block(fill(group.title, days=audience.past_days), kept, hidden))
     return out
 
@@ -519,11 +528,10 @@ def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) 
         f"Since the state's report of {since}, {count(len(c.added), 'new', noun=True)}, "
         f"{count(len(updates.text), 'updated')} and {count(len(c.removed), 'dropped')}."
     )
-    gap = report_gap(inp, settings.changes.gap_days)
-    if gap:
+    if report_gap(inp, settings.changes.gap_days):
         text += (
-            f" That report is {round(gap / 30.4)} months older than this one, and the reports in between are "
-            "not in our archive, so these numbers add up several reports' worth of changes."
+            f" Any reports published between {since} and {long_date(inp.edition.edition_date)} are not in our "
+            "archive, so these numbers may add up several reports' worth of changes."
         )
     return text
 
@@ -601,9 +609,10 @@ def _biggest_update(inp: NewsletterInput, updates: Updates, used: set[str]) -> E
 
 def _successor(inp: NewsletterInput, gone: Entry) -> str:
     """A current entry that mentions a dropped business by name, such as a buyer of its plant."""
-    names = {gone.company.lower(), display_name(gone.company).lower(), (gone.name_as_printed or "").lower()} - {""}
+    names = {gone.company, display_name(gone.company), gone.name_as_printed or ""} - {""}
+    patterns = [re.compile(rf"\b{re.escape(n)}\b", re.IGNORECASE) for n in names]
     for e in inp.edition.entries:
-        if e.key != gone.key and any(n in e.text.lower() for n in names):
+        if e.key != gone.key and any(p.search(e.text) for p in patterns):
             return display_name(e.company)
     return ""
 

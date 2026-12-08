@@ -12,6 +12,7 @@ from cew.newsletter.config import ConfigError, load_settings
 from cew.newsletter.openrouter import Client, ModelError, choose_free_models
 from cew.newsletter.render import NewsletterInput, render_newsletter
 from cew.newsletter.writer import numbers_in, problems_with
+from cew.prose import entry_anchor
 from cew.site import SiteInfo
 
 SETTINGS = load_settings(ROOT / "newsletter.toml")
@@ -461,3 +462,67 @@ def test_brief_groups_its_bullets_by_status():
         "  - **Hiring:** A",
         "  - **Layoff:** C",
     ]
+
+
+def test_successor_matches_whole_names_only():
+    from conftest import make_edition, make_entry
+
+    from cew.newsletter.digest import _successor
+
+    new = make_edition("2026-12-17", [make_entry("CAFE", "CAFE serves drinkable yogurt."),
+                                      make_entry("ONSEMI", "ONSEMI bought the former INKA plant.")])  # fmt: skip
+    inp = NewsletterInput(new, None, compare_editions(None, new), {}, SiteInfo("o/r"), "report", "pdf")
+    assert _successor(inp, make_entry("INKA", "INKA closed.")) == "Onsemi"
+    lone = make_edition("2026-12-17", [make_entry("CAFE", "CAFE serves drinkable yogurt.")])
+    inp = NewsletterInput(lone, None, compare_editions(None, lone), {}, SiteInfo("o/r"), "report", "pdf")
+    assert _successor(inp, make_entry("INKA", "INKA closed.")) == ""  # "drinkable" is not Inka
+
+
+def test_cut_updates_are_not_counted_when_also_changed_lists_them():
+    from dataclasses import replace
+
+    from conftest import make_entry
+
+    from cew.newsletter.digest import _limited
+    from cew.newsletter.select import Item
+
+    items = [Item(make_entry(f"U{n}", "x"), "updated") for n in range(3)] + [Item(make_entry("N", "x"), "new")]
+    caps = {"new": 0, "updated": 1, "listed": 1}
+    assert _limited(items, caps, SETTINGS) == (items[:1], 1)  # only the cut new item is "more"
+    no_changes = replace(SETTINGS, order=tuple(p for p in SETTINGS.order if p != "changes"))
+    assert _limited(items, caps, no_changes)[1] == 3
+
+
+def test_report_order_contents_and_browse_links(nov2026, monkeypatch):
+    from dataclasses import replace
+
+    from cew.newsletter.config import full_report_settings
+    from cew.newsletter.render import browse_links, render_report, report_order, with_contents
+
+    full = full_report_settings(SETTINGS)
+    order = report_order(full)
+    assert order[order.index("changes") + 1] == "rest" and "rest" not in report_order(SETTINGS)
+    assert report_order(replace(full, order=("brief", "promises")))[-1] == "rest"
+    lines = ["intro", "## One", "## Two, too", "## Three"]
+    assert with_contents(lines)[1] == "**On this page:** [One](#one) | [Two, too](#two-too) | [Three](#three)"
+    inp = newsletter_input(nov2026)
+    assert browse_links(inp, SETTINGS) == []
+    assert "../tables/2026-11-23.html?kind=Opening&pay=yes" in browse_links(inp, full)[0]
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    report = render_report(inp, SETTINGS)
+    for entry in nov2026.entries:  # every entry, exactly once
+        assert report.count(f'<span id="{entry_anchor(entry)}"></span>') == 1
+    assert "## Everything else in this report" in report
+
+
+def test_gap_warning_names_the_dates():
+    from conftest import make_edition, make_entry
+
+    from cew.newsletter.digest import Updates, counts_sentence
+
+    old = make_edition("2025-01-22", [make_entry("A", "A opened.")])
+    new = make_edition("2026-11-23", [make_entry("A", "A opened.")])
+    inp = NewsletterInput(new, old, compare_editions(old, new), {}, SiteInfo("o/r"), "report", "pdf")
+    assert "between January 22, 2025 and November 23, 2026 are not in our archive" in counts_sentence(
+        inp, Updates(), SETTINGS
+    )
