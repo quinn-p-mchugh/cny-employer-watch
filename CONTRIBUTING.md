@@ -63,7 +63,7 @@ python -c "from cew.nlp import parse; print([(t.text, t.lemma_, t.dep_, t.head.t
 ## Before a pull request
 
 ```bash
-ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && python -m pytest -q
+ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
 ```
 
 CI runs the same checks. Output that may be published must not contain em dashes; the tests check the report and the newsletter.
