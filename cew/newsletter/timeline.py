@@ -316,7 +316,11 @@ def image_rows(rows: list[dict], first: str, last: str) -> list[dict]:
 
 
 def site_rows(inp: NewsletterInput, settings: Settings, updates: Updates) -> list[dict]:
-    """The website's rows: every dated entry, placed as the full report places it.
+    """The website's rows: every entry dated this year or recently, placed as the full report places it.
+
+    Dates older than `[charts] recent_years` before the report's year (the
+    same threshold the sections use for old news) are left out, so a 2019
+    opening the report still carries does not crowd the calendar.
 
     Args:
         inp: Newsletter input.
@@ -326,7 +330,9 @@ def site_rows(inp: NewsletterInput, settings: Settings, updates: Updates) -> lis
     Returns:
         Rows, not clipped, so dragging the calendar reveals them.
     """
-    return dated_rows(all_pairs(inp, full_report_settings(settings), updates, True))
+    oldest = str(int(inp.edition.edition_date[:4]) - settings.charts.recent_years)
+    rows = dated_rows(all_pairs(inp, full_report_settings(settings), updates, True))
+    return label_rows([r for r in rows if r["end"][:4] >= oldest])
 
 
 def later_line(row: dict) -> str:

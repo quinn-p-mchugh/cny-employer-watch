@@ -262,6 +262,9 @@ enabled = true
 upcoming_days = 180
 max_upcoming = 5
 max_overdue = 0
+# A promised date counts as passed only this many days after it, so news
+# the report has not caught up with yet is not called a broken promise.
+grace_days = 14
 
 # The sections, one block each. Place them with "audience:<id>" in
 # [layout] order.

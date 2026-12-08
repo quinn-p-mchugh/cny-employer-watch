@@ -252,6 +252,7 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     seven = next(r for r in rows if r["label"] == "7 Brew")
     assert (seven["lane"], seven["when"]) == ("Openings and expansions", "Opened: September 14, 2026 · Oswego")
     assert min(r["start"] for r in rows) < first  # the website keeps dates outside the window
+    assert min(r["end"] for r in rows) >= "2025"  # but not old news: recent_years = 1
     shown = image_rows(rows, first, last)
     assert shown and all(first <= r["start"] <= r["end"] <= last for r in shown)
     aquarium = next(r for r in shown if r["label"] == "Aquarium")
@@ -360,6 +361,7 @@ def test_what_changed_names_the_change_and_skips_wording_only():
     from conftest import make_entry
 
     from cew.models import Edition
+    from cew.newsletter.config import full_report_settings
     from cew.newsletter.digest import changes_section, find_updates
 
     def edition(day, entries):
@@ -396,7 +398,9 @@ def test_what_changed_names_the_change_and_skips_wording_only():
     hidden = "\n".join(changes_section(inp, SETTINGS, updates, {"PICKLE"}))
     assert "### 🔄 Updated" not in hidden  # already shown in a section
     assert "**Never confirmed**\n\n- **Baghdad**: last listed as opening soon, due January 30, 2024." in text
-    assert f"- **[Nexgen]({page}/nexgen.html)**: last listed as closed. Now mentioned under **Onsemi**." in text
+    assert f"**Happened, or old news:** [Nexgen]({page}/nexgen.html)." in text  # names only in the newsletter
+    full = "\n".join(changes_section(inp, full_report_settings(SETTINGS), updates, set()))
+    assert f"- **[Nexgen]({page}/nexgen.html)**: last listed as closed. Now mentioned under **Onsemi**." in full
 
 
 @pytest.mark.parametrize(
@@ -583,3 +587,16 @@ def test_calendar_page_links_names_and_fills_the_window(nov2026):
     assert date_marks(saab, ("2026-11-23", "2028-12-31", "By the end of 2028"), "2026-11-23") == "Due"
     novanta = next(e for e in nov2026.entries if e.key == "NOVANTA CORPORATION")
     assert date_marks(novanta, ("2027-03-31", "2027-03-31", "March 31, 2027"), "2026-11-23") == "Layoffs"
+
+
+def test_promised_date_counts_as_passed_only_after_the_grace_period():
+    """A date a few days old is not yet called a broken promise; one past the grace period is."""
+    from cew.dates import is_overdue
+    from cew.newsletter.config import PromiseSettings
+
+    assert not is_overdue("2026-11-18", "2026-11-23")
+    assert not is_overdue("2026-11-09", "2026-11-23")
+    assert is_overdue("2026-11-08", "2026-11-23")
+    assert is_overdue("2026-11-18", "2026-11-23", grace_days=0)
+    assert not is_overdue("", "2026-11-23")
+    assert PromiseSettings().grace_days == 14

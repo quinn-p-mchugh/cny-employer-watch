@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import calendar
 import re
-from datetime import date
+from datetime import date, timedelta
 
 MONTHS = {name.lower(): number for number, name in enumerate(calendar.month_name) if name}
 """Month name (lower case) to month number."""
@@ -227,3 +227,28 @@ def stale_sentences(text: str, as_of: date) -> list[str]:
         Overdue sentences in order.
     """
     return [s for s in split_sentences(text) if is_stale(s, as_of)]
+
+
+OVERDUE_GRACE_DAYS = 14
+"""Days after a promised date before it counts as passed with no news (`[promises] grace_days`)."""
+
+
+def is_overdue(due: str, as_of: str, grace_days: int = OVERDUE_GRACE_DAYS) -> bool:
+    """Whether a promised date passed more than `grace_days` before the report.
+
+    A date a few days before the report is usually just news the report
+    has not caught up with yet, not a broken promise.
+
+    Args:
+        due: The promised date, ISO, or "".
+        as_of: The report's date, ISO.
+        grace_days: Days of grace after the promised date.
+
+    Returns:
+        True when the date is that far past.
+
+    Examples:
+        >>> is_overdue("2026-11-18", "2026-11-23"), is_overdue("2026-10-01", "2026-11-23")
+        (False, True)
+    """
+    return bool(due) and due < (date.fromisoformat(as_of) - timedelta(days=grace_days)).isoformat()

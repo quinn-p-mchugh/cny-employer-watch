@@ -175,12 +175,12 @@
    "label": "Chick-fil-A",
    "profile": "docs/companies/chick-fil-a.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2025-01-22"
   },
   {
-   "id": "town:fairmount",
-   "type": "town",
-   "label": "Fairmount"
+   "id": "category:construction-and-development",
+   "type": "category",
+   "label": "Construction and development"
   },
   {
    "id": "company:cliff-local-market",
@@ -264,11 +264,6 @@
    "profile": "docs/companies/currier-plastics-inc.md",
    "first_seen": "2024-12-19",
    "last_seen": "2025-01-22"
-  },
-  {
-   "id": "category:construction-and-development",
-   "type": "category",
-   "label": "Construction and development"
   },
   {
    "id": "company:cxtec",
@@ -1239,6 +1234,19 @@
    "last_seen": "2026-11-23"
   },
   {
+   "id": "company:chick-fil-a-2",
+   "type": "company",
+   "label": "Chick-fil-A",
+   "profile": "docs/companies/chick-fil-a-2.md",
+   "first_seen": "2026-11-23",
+   "last_seen": "2026-11-23"
+  },
+  {
+   "id": "town:fairmount",
+   "type": "town",
+   "label": "Fairmount"
+  },
+  {
    "id": "company:continuum-partners",
    "type": "company",
    "label": "CONTINUUM PARTNERS",
@@ -2017,17 +2025,12 @@
   },
   {
    "source": "company:chick-fil-a",
-   "target": "town:fairmount",
+   "target": "town:dewitt",
    "type": "located_in"
   },
   {
-   "source": "town:fairmount",
-   "target": "county:onondaga",
-   "type": "in_county"
-  },
-  {
    "source": "company:chick-fil-a",
-   "target": "category:food-and-drink",
+   "target": "category:construction-and-development",
    "type": "in_category"
   },
   {
@@ -2039,12 +2042,6 @@
   {
    "source": "company:chick-fil-a",
    "target": "edition:2025-01-22",
-   "type": "listed_in",
-   "section": "expansions"
-  },
-  {
-   "source": "company:chick-fil-a",
-   "target": "edition:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4801,6 +4798,27 @@
   },
   {
    "source": "company:charcoal-grill-modern-buffet",
+   "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:chick-fil-a-2",
+   "target": "town:fairmount",
+   "type": "located_in"
+  },
+  {
+   "source": "town:fairmount",
+   "target": "county:onondaga",
+   "type": "in_county"
+  },
+  {
+   "source": "company:chick-fil-a-2",
+   "target": "category:food-and-drink",
+   "type": "in_category"
+  },
+  {
+   "source": "company:chick-fil-a-2",
    "target": "edition:2026-11-23",
    "type": "listed_in",
    "section": "expansions"

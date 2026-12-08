@@ -4,7 +4,7 @@ title: "Company profiles"
 
 # Company profiles
 
-Every business the reports have listed, 181 in all. Each page tells what the reports say about it and how that changed from one report to the next. Businesses no longer in the latest report (November 23, 2026) show when they were last listed.
+Every business the reports have listed, 182 in all. Each page tells what the reports say about it and how that changed from one report to the next. Businesses no longer in the latest report (November 23, 2026) show when they were last listed.
 
 - [7 Brew](7-brew.html)
 - [Amazon](amazon.html)
@@ -31,7 +31,8 @@ Every business the reports have listed, 181 in all. Each page tells what the rep
 - [Cayuga Milk Ingredients](cayuga-milk-ingredients.html)
 - [Central New York Business Journal](central-new-york-business-journal.html)
 - [Charcoal Grill & Modern Buffet](charcoal-grill-modern-buffet.html)
-- [Chick-fil-A](chick-fil-a.html)
+- [Chick-fil-A, DeWitt](chick-fil-a.html) (last listed January 22, 2025)
+- [Chick-fil-A, Fairmount](chick-fil-a-2.html)
 - [Cliff’s Local Market](cliff-local-market.html) (last listed January 22, 2025)
 - [Clinton's Ditch Co-op](clinton-ditch-co-operative-co.html)
 - [Community Bank, N.A.](community-bank-n-a.html)

@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING
 from cew.changes import DONE_STAGES, change_text, deltas, is_pending, word_diff
 from cew.charts import is_recent
 from cew.compare import same_text
-from cew.dates import split_sentences
+from cew.dates import OVERDUE_GRACE_DAYS, is_overdue, split_sentences
 from cew.events import stage_label
 from cew.models import Edition, Entry
 from cew.newsletter.config import StatusMarks
@@ -257,7 +257,7 @@ def next_step(entry: Entry) -> str:
     return ""
 
 
-def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str) -> list[str]:
+def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str, grace_days: int) -> list[str]:
     """Reason, date, and next step, when asked for and not already said.
 
     Args:
@@ -265,6 +265,7 @@ def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str) -> lis
         fields: The audience's fields; only reason, expected, and next_step are used.
         said: Text already on the line, so nothing is repeated.
         as_of: The report's date, ISO.
+        grace_days: Days after a promised date before it counts as passed.
 
     Returns:
         Sentences such as "Reason given: a contract loss."
@@ -273,8 +274,10 @@ def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str) -> lis
     if "reason" in fields and entry.reason and entry.reason not in said:
         extra.append(f"Reason given: {reason_phrase(entry.reason)}.")
     if "expected" in fields and entry.expected_when and entry.expected_when not in said:
-        if entry.expected_date < as_of:
+        if is_overdue(entry.expected_date, as_of, grace_days):
             extra.append(f"Was due {entry.expected_when}; no update in the report yet.")
+        elif entry.expected_date < as_of:
+            extra.append(f"Due {entry.expected_when}.")
         else:
             extra.append(f"Expected {entry.expected_when}.")
     if "next_step" in fields:
@@ -295,12 +298,14 @@ class LineStyle:
         full: True for the full report: quote whole paragraphs (with the
             words that changed since the last report marked), give unchanged
             businesses full lines, and anchor each line for links.
+        grace_days: Days after a promised date before a line calls it passed.
     """
 
     as_of: str
     marks: StatusMarks = field(default_factory=StatusMarks)
     updates: Updates = field(default_factory=Updates)
     full: bool = False
+    grace_days: int = OVERDUE_GRACE_DAYS
 
     def quote(self, entry: Entry) -> str:
         """The report's words for an entry: its first sentence, or in the full report its whole paragraph.
@@ -344,7 +349,7 @@ class LineStyle:
         if figs:
             text = "; ".join(figs)
             parts.append(text[:1].upper() + text[1:] + ".")
-        parts += _extras(e, fields, " ".join([*parts, quote]), self.as_of)
+        parts += _extras(e, fields, " ".join([*parts, quote]), self.as_of, self.grace_days)
         anchor = f'<span id="{entry_anchor(e)}"></span>' if self.full else ""
         return _with_quote(f"- {anchor}{_head(item, self.marks, show_status)}", parts, quote)
 
@@ -886,7 +891,7 @@ def line_style(inp: NewsletterInput, settings: Settings, updates: Updates) -> Li
     Returns:
         The line style.
     """
-    return LineStyle(inp.edition.edition_date, settings.marks, updates, settings.full)
+    return LineStyle(inp.edition.edition_date, settings.marks, updates, settings.full, settings.promises.grace_days)
 
 
 def rest_section(inp: NewsletterInput, settings: Settings, updates: Updates, listed: set[str]) -> list[str]:
@@ -920,6 +925,19 @@ def rest_section(inp: NewsletterInput, settings: Settings, updates: Updates, lis
     return lines
 
 
+def _dropped_names(inp: NewsletterInput, gone: list[Entry]) -> str:
+    """Dropped businesses as one line of linked names and towns.
+
+    Args:
+        inp: Newsletter input, for links to company pages.
+        gone: Entries from the previous report.
+
+    Returns:
+        The names, comma-separated.
+    """
+    return _names([Item(e, "listed", url=inp.profile_url(e.key, previous=True)) for e in gone])
+
+
 def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) -> list[str]:
     """Businesses that left the report: never confirmed first, then the rest.
 
@@ -939,7 +957,10 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
         lines += [cfg.dropped_note, ""]
     for title, pending in (("Never confirmed", True), ("Happened, or old news", False)):
         group = [e for e in gone if is_pending(e) == pending]
-        if group:
+        if group and not pending and not settings.full:
+            # What happened is old news: the newsletter names these; the full report gives each a line.
+            lines += [f"**{title}:** {_dropped_names(inp, group)}.", ""]
+        elif group:
             lines += [f"**{title}**", ""]
             for e in group[: cfg.max_dropped]:
                 text = _dropped_line(inp, e, pending)

@@ -8,7 +8,7 @@ from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 from cew.charts import is_recent
-from cew.dates import DATE_PATTERN, earliest_date, period_end, split_sentences
+from cew.dates import DATE_PATTERN, earliest_date, is_overdue, period_end, split_sentences
 from cew.events import stage_headline, stage_label
 from cew.models import Entry, Section
 from cew.newsletter.select import STATUS_ORDER, Item, entry_status, model_data
@@ -227,7 +227,10 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
         ),
         key=lambda e: e.expected_date,
     )
-    overdue = sorted((e for e in dated if e.expected_date < today.isoformat()), key=lambda e: e.expected_date)
+    overdue = sorted(
+        (e for e in dated if is_overdue(e.expected_date, today.isoformat(), p.grace_days)),
+        key=lambda e: e.expected_date,
+    )
     overdue = overdue if p.max_overdue else []
     if not upcoming and not overdue:
         return []

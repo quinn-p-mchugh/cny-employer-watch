@@ -7,6 +7,8 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from cew.dates import OVERDUE_GRACE_DAYS
+
 if TYPE_CHECKING:
     from cew.models import Entry
 
@@ -289,12 +291,16 @@ class PromiseSettings:
         upcoming_days: How far ahead "coming up" looks.
         max_upcoming: Most upcoming items listed.
         max_overdue: Most overdue items listed.
+        grace_days: A promised date counts as passed only this many days
+            after it, so news the report has not caught up with yet is not
+            called a broken promise.
     """
 
     enabled: bool = True
     upcoming_days: int = 180
     max_upcoming: int = 8
     max_overdue: int = 6
+    grace_days: int = OVERDUE_GRACE_DAYS
 
 
 @dataclass(frozen=True)

@@ -87,3 +87,12 @@ def test_baseline_report_matches_golden_file(nov2026, monkeypatch):
         GOLDEN.write_text(report, encoding="utf-8")
     assert report == GOLDEN.read_text(encoding="utf-8")
     assert "—" not in report
+
+
+def test_entries_in_different_towns_are_different_sites():
+    old = make_edition("2026-11-23", [make_entry("CHICK-FIL-A", "CHICK-FIL-A approved in DeWitt.", town="DeWitt")])
+    new = make_edition(
+        "2026-12-17", [make_entry("CHICK-FIL-A", "CHICK-FIL-A proposed in Fairmount.", town="Fairmount")]
+    )
+    cmp = compare_editions(old, new)
+    assert (cmp.added, cmp.removed, cmp.updated) == (["CHICK-FIL-A"], ["CHICK-FIL-A"], [])

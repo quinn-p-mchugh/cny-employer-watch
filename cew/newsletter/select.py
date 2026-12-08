@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 
 from cew.compare import Comparison
-from cew.dates import DATE_PATTERN, period_end, split_sentences
+from cew.dates import DATE_PATTERN, is_overdue, period_end, split_sentences
 from cew.events import stage_label
 from cew.knowledge import Track
 from cew.models import Entry
@@ -164,7 +164,7 @@ def _expected(entry: Entry, as_of: str) -> str:
     """
     if not entry.expected_when:
         return ""
-    passed = " (date has passed)" if entry.expected_date < as_of else ""
+    passed = " (date has passed)" if is_overdue(entry.expected_date, as_of) else ""
     return f"expected {entry.expected_when}{passed}"
 
 
