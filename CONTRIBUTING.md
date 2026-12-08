@@ -63,10 +63,17 @@ python -c "from cew.nlp import parse; print([(t.text, t.lemma_, t.dep_, t.head.t
 ## Before a pull request
 
 ```bash
-ruff check . && ruff format --check . && python -m pytest -q
+ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && python -m pytest -q
 ```
 
-CI runs the same checks. Write plain, short docstrings in the Google style; `ruff` checks them. Output that may be published must not contain em dashes; the tests check the report and the newsletter.
+CI runs the same checks. Output that may be published must not contain em dashes; the tests check the report and the newsletter.
+
+## Code style
+
+- **Every function, method and class has a Google-style docstring**, private and nested ones included: a one-line summary, then `Args:`, `Returns:` and, where it raises, `Raises:`. `ruff` checks public names, `pydoclint` checks that the sections match the signature, and `tests/test_docstrings.py` fails on any function or class without one.
+- **Each function does one thing.** `ruff` fails a function with more than 25 statements, 6 arguments or a complexity above 8. When one grows past that, split it at a natural seam (one step, one sentence, one panel) rather than raising the limit.
+- **Module-level constants** get a docstring string on the line after them, saying what the value is for. No tool checks this; reviewers do.
+- **No duplicated logic.** If the newsletter and the site need the same number or wording, both call one function (see `Comparison.updated` and `newsletter_input`).
 
 ## Upgrading dependencies
 

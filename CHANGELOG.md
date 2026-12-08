@@ -40,6 +40,7 @@
 
 ### Changed
 
+- Code style is enforced in CI: every function and class has a Google-style docstring with its arguments and return value (`pydoclint`, and `tests/test_docstrings.py` for private and nested ones), and functions stay under 25 statements (`ruff`). Six long functions were split; nine nested helpers and about a hundred docstrings were completed.
 - The full report on the website is now the newsletter in full, built by the same code: every entry, whole paragraphs with changed words marked, no limits. It adds previous and next report links, an "On this page" list, shortcuts into the filtered table and every chart. The old report's parts (added, dropped and updated lists, county table, glance counts) are replaced by the newsletter's. Maintainers' notes move to `docs/maintainers/<edition>.md`.
 - "Updated" means a fact changed, everywhere: newsletter, full report, charts, table filter and RSS feed all count from `Comparison.updated`. Wording-only changes are `Comparison.reworded`. The November 2026 report now shows 7 updated, not 17.
 - Section titles: "Who's hiring" is now "Hiring now", "Who's cutting jobs or closing" is "Layoffs", and "What's being built or proposed" is "Projects and construction".

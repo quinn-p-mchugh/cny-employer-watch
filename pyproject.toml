@@ -51,7 +51,9 @@ convention = "google"
 max-complexity = 8
 
 [tool.ruff.lint.pylint]
+# Small functions that do one thing: split anything past these.
 max-args = 6
+max-statements = 25
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D", "PLR0913"]
@@ -60,3 +62,14 @@ max-args = 6
 testpaths = ["tests", "cew"]
 pythonpath = ["."]
 addopts = "--doctest-modules"
+
+[tool.pydoclint]
+# Docstrings must describe every argument and the return value (Google
+# style). Run: pydoclint cew pipeline.py scripts
+style = "google"
+arg-type-hints-in-docstring = false
+check-return-types = false
+skip-checking-short-docstrings = false
+# Raises sections list exceptions from called functions too, which
+# pydoclint cannot see, so it does not check them.
+skip-checking-raises = true
