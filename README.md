@@ -248,6 +248,8 @@ To make a section for a new audience, copy an `[[audience]]` block in `newslette
 
 ## Running locally
 
+Needs Python 3.12 or later. CI and the workflows run 3.12.
+
 ```bash
 pip install -r requirements.txt
 ```
