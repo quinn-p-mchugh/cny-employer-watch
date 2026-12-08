@@ -25,7 +25,7 @@
 - "Hiring now" (hiring, recruiting or a job fair within 90 days) before "Jobs announced, hiring later". Construction-only jobs are marked as temporary.
 - Projects split into "Approved or under construction" and "Proposed or planned", with the next step (a planning board review, a hearing) when the report gives one.
 - Where laid-off workers can get help, under the Layoffs heading: Rapid Response, Central New York career centers and the WARN dashboard.
-- Every business name in the newsletter links to its company page. Towns follow names in parentheses.
+- Every business name in the newsletter links to its company page. Towns follow names in parentheses, bold with the name, and DOL's sentence is quoted under each line.
 - A business that opened, closed or finished says how it got there: "Went from planned to open on June 22, 2026", with the date when the report gives one. Company pages label changes "In short" and "Exact wording", and name the report where the business had its previous entry.
 - Company pages show "What changed" after "Latest entry" (the facts that changed, then the paragraph word by word) when the entry changed, including for businesses no longer listed, and link to the business's own line in each report. Each heading has an italic line saying which report it comes from. "What the latest report says" is now "Latest entry".
 - A short note on who makes the newsletter and how to work with them (`[pitch]`): a line under the title, a paragraph at the end, and a footer on every website page.

@@ -246,27 +246,33 @@ def line(
         show_status: False when the line sits under a status label already.
 
     Returns:
-        For example "- **Carvana** (Cicero), 🆕 New: $17 to $35 an hour; 200
-        full-time jobs. Online used-car retailer Carvana plans ...".
+        Two lines: the business and what a reader acts on, then the report's
+        own sentence quoted under it, for example
+        "- **Carvana (Cicero)**, 🆕 New: $17 to $35 an hour; 200 full-time jobs."
+        and, indented under it, "> Online used-car retailer Carvana plans ...".
     """
     e = item.entry
+    sentence = short_sentence(e)
     parts = [update] if update else []
     figs = figures(e, fields)
     if figs:
         text = "; ".join(figs)
         parts.append(text[:1].upper() + text[1:] + ".")
-    parts.append(short_sentence(e))
-    parts += _extras(e, fields, " ".join(parts), as_of)
-    return f"- {_head(item, marks, show_status)}: " + " ".join(parts)
+    parts += _extras(e, fields, " ".join([*parts, sentence]), as_of)
+    return _with_quote(f"- {_head(item, marks, show_status)}", parts, sentence)
+
+
+def _with_quote(head: str, parts: list[str], sentence: str) -> str:
+    """A list line, then the report's sentence as a quote inside the same list item."""
+    first = head + (": " + " ".join(parts) if parts else "")
+    return f"{first}\n  > {sentence}"
 
 
 def _head(item: Item, marks: StatusMarks | None, show_status: bool = True) -> str:
-    """The business, its town and its status: "**Carvana** (Cicero), 🆕 New"."""
+    """The business, its town and its status: "**Carvana (Cicero)**, 🆕 New"."""
     e = item.entry
-    head = f"**{_linked(display_name(e.company), item.url)}**"
-    place = where(e)
-    if place:
-        head += f" ({place})"
+    place = f" ({where(e)})" if where(e) else ""
+    head = f"**{_linked(display_name(e.company), item.url)}{place}**"
     if show_status and item.status in ("new", "updated"):
         head += f", {(marks or StatusMarks()).tag(item.status)}"
     return head
@@ -341,7 +347,9 @@ def _status_bullets(
         group = [i for i in items if i.status == status]
         if group:
             lines.append(f"- **{marks.tag(status)}**")
-            lines += ["  " + line(i, fields, as_of, updates.text.get(i.entry.key, ""), marks, False) for i in group]
+            for i in group:
+                text = line(i, fields, as_of, updates.text.get(i.entry.key, ""), marks, False)
+                lines += ["  " + x for x in text.split("\n")]
     same = [i for i in items if i.status == "listed"]
     if same:
         lines.append(f"- **{marks.tag('listed')}:** {_names(same)}.")
@@ -501,8 +509,7 @@ def brief_bullet(label: str, item: Item, fields: tuple[str, ...], marks: StatusM
     if figs:
         text = "; ".join(figs)
         parts.append(text[:1].upper() + text[1:] + ".")
-    parts.append(short_sentence(item.entry, BRIEF_SENTENCE_CHARS))
-    return f"- **{label}:** {_head(item, marks)}: " + " ".join(parts)
+    return _with_quote(f"- **{label}:** {_head(item, marks)}", parts, short_sentence(item.entry, BRIEF_SENTENCE_CHARS))
 
 
 def report_gap(inp: NewsletterInput, gap_days: int) -> int:
@@ -601,7 +608,7 @@ def _dropped_line(inp: NewsletterInput, e: Entry, pending: bool) -> str:
     successor = _successor(inp, e)
     if successor:
         text += f" Now mentioned under **{successor}**."
-    return f"- **{_linked(display_name(e.company), inp.profile_url(e.key, previous=True))}**{place}: {text}"
+    return f"- **{_linked(display_name(e.company), inp.profile_url(e.key, previous=True))}{place}**: {text}"
 
 
 def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, listed: set[str]) -> list[str]:

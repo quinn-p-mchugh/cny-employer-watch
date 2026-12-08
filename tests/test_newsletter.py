@@ -95,10 +95,12 @@ def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     text, notes = render_newsletter(newsletter_input(nov2026), SETTINGS)
     assert "From the state's report updated November 23, 2026." in text
     assert "**How this works.**" in text and "**🔄 Updated** means a fact changed" in text
-    assert "## In 60 seconds\n\n- **Hiring:** **Micron Technology Inc.** (Clay): 9,000 direct jobs" in text
-    assert "- **Project:** **Anheuser-Busch** (Baldwinsville): $13 million. Anheuser-Busch has" in text
+    assert "## In 60 seconds\n\n- **Hiring:** **Micron Technology Inc. (Clay)**: 9,000 direct jobs" in text
+    assert "- **Project:** **Anheuser-Busch (Baldwinsville)**: $13 million.\n  > Anheuser-Busch has" in text
     assert "(🆕 New)" not in text  # a first report has nothing to compare
-    assert "- **Carvana** (Cicero): $17 to $35 an hour; 200 full-time jobs. Online used-car retailer Carvana" in text
+    assert (
+        "- **Carvana (Cicero)**: $17 to $35 an hour; 200 full-time jobs.\n  > Online used-car retailer Carvana" in text
+    )
     body = text.split("\n---\n")[0]
     assert "MICRON TECHNOLOGY" not in body and "updated 2026-11-23" not in body  # no shouting names or ISO dates
     assert "—" not in text and " · " not in text.split("---")[0]
@@ -111,7 +113,7 @@ def test_draft_lists_each_company_once(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     lists = text[text.index("## Hiring now") : text.index("## Coming up")]
-    assert lists.count("**Micron Technology Inc.**") == 1  # fits hiring and projects; listed once
+    assert lists.count("**Micron Technology Inc. (Clay)**") == 1  # fits hiring and projects; listed once
 
 
 def test_draft_sections_follow_layout_order(nov2026, monkeypatch):
@@ -232,8 +234,8 @@ def test_hiring_now_comes_before_jobs_announced_and_skips_old_news(nov2026, monk
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     seekers = text[text.index("## Hiring now") : text.index("## Layoffs")]
     now = seekers[: seekers.index("### Jobs announced, hiring later")]
-    assert "**Trader Joe’s** (Camillus): $18 to $21 an hour, plus an additional $10 an hour." in now
-    assert "**Micron Technology Inc.**" in now  # its October 2026 job fair is recent
+    assert "**Trader Joe’s (Camillus)**: $18 to $21 an hour, plus an additional $10 an hour." in now
+    assert "**Micron Technology Inc. (Clay)**" in now  # its October 2026 job fair is recent
     assert "**Carvana**" not in now and "Interstate 81" not in now  # no hiring yet; a 2024 job fair
     assert "330 temporary construction jobs" in seekers
     assert "Trammell Crow" not in seekers
@@ -261,7 +263,7 @@ def test_figures_read_right(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     building = text[text.index("## Projects and construction") : text.index("## Coming up")]
-    assert "**Fairfield Inn & Suites** (Clay): $24.1 million." in building  # the project, not its tax break
+    assert "**Fairfield Inn & Suites (Clay)**: $24.1 million." in building  # the project, not its tax break
     coming = text[text.index("## Coming up") : text.index("\n---\n")]
     assert "Spring 2027: **Gradiant Corp.**" in coming  # due within six months of its start
     assert "- And " in coming and "more, listed in [the full report](report)." in coming
@@ -278,7 +280,7 @@ def test_line_keeps_possessive_in_the_reports_sentence():
         name_as_printed="LOCKHEED MARTIN'S",
     )  # fmt: skip
     assert line(Item(entry, "new"), (), "2026-11-23") == (
-        "- **Lockheed Martin** (Salina), 🆕 New: The Navy awarded Lockheed Martin's plant in Salina a contract."
+        "- **Lockheed Martin (Salina)**, 🆕 New\n  > The Navy awarded Lockheed Martin's plant in Salina a contract."
     )
 
 
@@ -299,10 +301,10 @@ def test_layoffs_split_into_upcoming_and_recent_past(nov2026, monkeypatch):
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     layoffs = text[text.index("## Layoffs") : text.index("## Projects and construction")]
     upcoming = layoffs[layoffs.index("### Upcoming") : layoffs.index("### Past")]
-    assert "**Novanta Corporation**" in upcoming
+    assert "**Novanta Corporation (North Syracuse)**" in upcoming
     past = layoffs[layoffs.index("### Past (last 90 days; earlier layoffs not included)") :]
-    assert "**Piedmont Airlines**" in past
-    assert "**FedEx**" in past  # its layoffs ran to August 28, within 90 days
+    assert "**Piedmont Airlines (Syracuse)**" in past
+    assert "**FedEx (North Syracuse)**" in past  # its layoffs ran to August 28, within 90 days
     assert "Fulton Thermal" not in layoffs  # May 2025
     assert "Maurer Funeral Home" not in layoffs  # August 24, 91 days before the report
 
@@ -366,15 +368,15 @@ def test_what_changed_names_the_change_and_skips_wording_only():
         (
             "labels",
             [
-                "**🆕 New**", "", "- **A** (Clay): A opened.", "", "**🔄 Updated**", "",
-                "- **B**: Now open. B opened.", "", "**Still listed, no change:** C (Salina).",
+                "**🆕 New**", "", "- **A (Clay)**\n  > A opened.", "", "**🔄 Updated**", "",
+                "- **B**: Now open.\n  > B opened.", "", "**Still listed, no change:** C (Salina).",
             ],
         ),
         (
             "bullets",
             [
-                "- **🆕 New**", "  - **A** (Clay): A opened.", "- **🔄 Updated**", "  - **B**: Now open. B opened.",
-                "- **Still listed, no change:** C (Salina).",
+                "- **🆕 New**", "  - **A (Clay)**", "    > A opened.", "- **🔄 Updated**", "  - **B**: Now open.",
+                "    > B opened.", "- **Still listed, no change:** C (Salina).",
             ],
         ),
     ],
@@ -394,7 +396,7 @@ def test_status_lines_put_changes_first_and_shorten_the_rest(style, expected):
     updates = Updates(text={"B": "Now open."})
     marks = StatusMarks(style=style)
     assert status_lines(items, (), "2026-11-23", updates, marks, compare=True) == expected
-    assert status_lines(items, (), "2026-11-23", updates, marks, compare=False)[0] == "- **C** (Salina): C is open."
+    assert status_lines(items, (), "2026-11-23", updates, marks, compare=False)[0] == "- **C (Salina)**\n  > C is open."
 
 
 def test_limits_apply_per_status_and_finished_projects_stay_in_their_section():
