@@ -39,6 +39,8 @@
 
 ### Changed
 
+- The full report on the website is now the newsletter in full, built by the same code: every entry, whole paragraphs with changed words marked, no limits. It adds previous and next report links, an "On this page" list, shortcuts into the filtered table and every chart. The old report's parts (added, dropped and updated lists, county table, glance counts) are replaced by the newsletter's. Maintainers' notes move to `docs/maintainers/<edition>.md`.
+- "Updated" means a fact changed, everywhere: newsletter, full report, charts, table filter and RSS feed all count from `Comparison.updated`. Wording-only changes are `Comparison.reworded`. The November 2026 report now shows 7 updated, not 17.
 - Section titles: "Who's hiring" is now "Hiring now", "Who's cutting jobs or closing" is "Layoffs", and "What's being built or proposed" is "Projects and construction".
 - Default layout: In 60 seconds, Hiring now, events, Layoffs, Projects, What changed, Coming up. Stories, themes, charts and "How to read this" are off by default but still available. AI paragraphs are off by default (`words = 0`).
 - Events list only upcoming ones by default (`past_days = 0`); a recent job fair puts the employer under "Hiring now". "Coming up" lists at most five dates and leaves passed dates to the website (`max_overdue = 0`).

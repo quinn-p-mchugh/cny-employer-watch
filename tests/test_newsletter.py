@@ -376,8 +376,8 @@ def test_what_changed_names_the_change_and_skips_wording_only():
         (
             "bullets",
             [
-                "- **🆕 New**", "  - **A (Clay)**", "  ", "    > A opened.", "- **🔄 Updated**",
-                "  - **B**: Now open.", "  ", "    > B opened.", "- **Still listed, no change:** C (Salina).",
+                "- **🆕 New**", "  - **A (Clay)**", "", "    > A opened.", "- **🔄 Updated**",
+                "  - **B**: Now open.", "", "    > B opened.", "- **Still listed, no change:** C (Salina).",
             ],
         ),
     ],
@@ -386,7 +386,7 @@ def test_status_lines_put_changes_first_and_shorten_the_rest(style, expected):
     from conftest import make_entry
 
     from cew.newsletter.config import StatusMarks
-    from cew.newsletter.digest import Updates, status_lines
+    from cew.newsletter.digest import LineStyle, Updates, status_lines
     from cew.newsletter.select import Item
 
     items = [
@@ -395,11 +395,11 @@ def test_status_lines_put_changes_first_and_shorten_the_rest(style, expected):
         Item(make_entry("B", "B opened."), "updated"),
     ]
     updates = Updates(text={"B": "Now open."})
-    marks = StatusMarks(style=style)
-    assert status_lines(items, (), "2026-11-23", updates, marks, compare=True) == expected
-    assert (
-        status_lines(items, (), "2026-11-23", updates, marks, compare=False)[0] == "- **C (Salina)**\n\n  > C is open."
-    )
+    style_ = LineStyle("2026-11-23", StatusMarks(style=style), updates)
+    assert status_lines(items, (), style_, compare=True) == expected
+    assert status_lines(items, (), style_, compare=False)[0] == "- **C (Salina)**\n\n  > C is open."
+    full = status_lines(items, (), LineStyle("2026-11-23", StatusMarks(), updates, full=True), compare=True)
+    assert '- <span id="entry-c"></span>**C (Salina)**\n\n  > C is open.' in full  # the report lists it in full
 
 
 def test_limits_apply_per_status_and_finished_projects_stay_in_their_section():

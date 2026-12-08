@@ -223,7 +223,7 @@ def entry_statuses(edition: Edition, comparison: Comparison | None) -> dict[str,
     """
     if comparison is None or comparison.baseline:
         return {}
-    added, changed = set(comparison.added), set(comparison.changed)
+    added, changed = set(comparison.added), set(comparison.updated)
     return {e.key: "New" if e.key in added else "Updated" if e.key in changed else "Listed" for e in edition.entries}
 
 

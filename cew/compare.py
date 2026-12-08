@@ -15,6 +15,7 @@ import difflib
 import re
 from dataclasses import dataclass, field
 
+from cew.changes import deltas
 from cew.models import Edition, Entry
 
 RENAME_MIN_SIMILARITY = 0.6
@@ -31,7 +32,13 @@ class Comparison:
         baseline: True when there is no previous edition.
         added: Current keys with no match in the previous edition.
         removed: Previous keys with no match in the current edition.
-        changed: Current keys whose text changed.
+        changed: Current keys whose text changed, for any reason.
+        updated: Current keys where a fact changed (stage, promised date,
+            jobs, workers affected, pay, dollar figure, WARN notice or
+            section; see `cew.changes.deltas`). Every count of "updated"
+            businesses, in the newsletter, report, charts, table and feed,
+            comes from this list.
+        reworded: Current keys whose text changed but no fact did.
         moved: Current keys whose section changed.
         renamed: Current keys matched to a previous entry with another key.
         matches: Current key to the matching previous key, for every match.
@@ -41,6 +48,8 @@ class Comparison:
     added: list[str] = field(default_factory=list)
     removed: list[str] = field(default_factory=list)
     changed: list[str] = field(default_factory=list)
+    updated: list[str] = field(default_factory=list)
+    reworded: list[str] = field(default_factory=list)
     moved: list[str] = field(default_factory=list)
     renamed: list[str] = field(default_factory=list)
     matches: dict[str, str] = field(default_factory=dict)
@@ -156,11 +165,14 @@ def compare_editions(previous: Edition | None, current: Edition) -> Comparison:
     matches = match_entries(previous.entries, current.entries)
     matched_old = set(matches.values())
     pairs = [(e, old[matches[e.key]]) for e in current.entries if e.key in matches]
+    changed = [(n, o) for n, o in pairs if not same_text(n.text, o.text)]
     return Comparison(
         baseline=False,
         added=[e.key for e in current.entries if e.key not in matches],
         removed=[e.key for e in previous.entries if e.key not in matched_old],
-        changed=[n.key for n, o in pairs if not same_text(n.text, o.text)],
+        changed=[n.key for n, _ in changed],
+        updated=[n.key for n, o in pairs if deltas(o, n)],
+        reworded=[n.key for n, o in changed if not deltas(o, n)],
         moved=[n.key for n, o in pairs if n.section is not o.section],
         renamed=[n.key for n, o in pairs if n.key != o.key],
         matches=matches,

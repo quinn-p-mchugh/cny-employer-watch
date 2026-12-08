@@ -69,7 +69,7 @@ def edition_stats(edition: Edition) -> EditionStats:
 
 
 def one_line_summary(
-    edition: Edition, added: int | None = None, removed: int | None = None, changed: int | None = None
+    edition: Edition, added: int | None = None, removed: int | None = None, updated: int | None = None
 ) -> str:
     """Describe an edition in one sentence, for the RSS feed.
 
@@ -77,7 +77,7 @@ def one_line_summary(
         edition: A parsed edition.
         added: New entries since the previous edition, if compared.
         removed: Removed entries, if compared.
-        changed: Changed entries, if compared.
+        updated: Entries with a changed fact (`Comparison.updated`), if compared.
 
     Returns:
         A short summary sentence.
@@ -88,5 +88,5 @@ def one_line_summary(
         f"{s.layoff_workers_stated} workers affected as stated."
     )
     if added is not None:
-        text += f" {added} new, {removed} removed, {changed} changed."
+        text += f" {added} new, {removed} removed, {updated} updated."
     return text

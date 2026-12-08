@@ -3,13 +3,17 @@ from pathlib import Path
 
 from conftest import make_edition, make_entry
 
+from cew.changes import word_diff
 from cew.compare import compare_editions, same_text
+from cew.knowledge import track_companies
 from cew.models import Section
-from cew.report import ReportContext, entry_line, render_report, word_diff
+from cew.newsletter.config import load_settings
+from cew.newsletter.render import NewsletterInput, render_newsletter, render_report
 from cew.site import SiteInfo
 
 GOLDEN = Path(__file__).parent / "golden" / "2026-11-23.md"
 SITE = SiteInfo("quinn-p-mchugh/cny-employer-watch")
+SETTINGS = load_settings(Path(__file__).parent.parent / "newsletter.toml")
 
 
 def two_editions():
@@ -42,36 +46,43 @@ def test_compare_classifies_changes():
     old, new = two_editions()
     cmp = compare_editions(old, new)
     assert (cmp.added, cmp.removed, cmp.changed, cmp.moved) == (["D"], ["B"], ["A"], ["C"])
+    assert (cmp.updated, cmp.reworded) == (["C"], ["A"])  # C moved section (a fact); A only reworded
 
 
 def test_word_diff():
     assert word_diff("opens in 2026", "opens in 2027") == "opens in ~~2026~~ **2027**"
+    long = " ".join(["word"] * 30)
+    assert "…" in word_diff(long + " a", long + " b") and "…" not in word_diff(long + " a", long + " b", shorten=False)
 
 
-def test_entry_line():
-    entry = make_entry("FEDEX", "x", Section.LAYOFFS, county="Onondaga", workers_affected=22, warn_notice=True)
-    assert entry_line(entry) == "**Fedex** in Onondaga County: 22 workers affected, with a WARN notice filed."
+def report_input(new, old=None):
+    tracks = {t.latest.key: t for t in track_companies([e for e in (old, new) if e])}
+    return NewsletterInput(new, old, compare_editions(old, new), tracks, SITE, "report", "pdf")
 
 
-def test_report_sections_for_a_comparison():
+def test_report_is_the_newsletter_with_every_entry(monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     old, new = two_editions()
-    ctx = ReportContext(new, old, compare_editions(old, new), "new.pdf", "old.pdf")
-    report = render_report(ctx)
-    for heading in ("Added", "Dropped", "Updated"):
-        assert f"## {heading} since the last report" in report
-    for heading in ("## Moved to another part",):
-        assert heading in report
-    assert "A will open in **March** 2027." in report
+    inp = report_input(new, old)
+    report = render_report(inp, SETTINGS)
+    newsletter, _ = render_newsletter(inp, SETTINGS)
+    counts = "Since the state's report of November 23, 2026, 1 business is **🆕 New**, 1 is **🔄 Updated**"
+    assert counts in report and counts in newsletter  # one count, from one function
+    assert report.startswith("# The Test 2026 report, updated December 17, 2026\n\n[Previous report:")
+    for key in ("A", "C", "D"):
+        assert report.count(f'<span id="entry-{key.lower()}"></span>') == 1  # every entry, once
+    assert "A will open in **March** 2027." in report  # whole paragraph, changed words marked
+    assert "And " not in report.split("\n---\n")[0]  # no limits
     assert "—" not in report  # published as-is, so no em dashes
 
 
-def test_baseline_report_matches_golden_file(nov2026):
+def test_baseline_report_matches_golden_file(nov2026, monkeypatch):
     """Any change to the November report must be deliberate.
 
     To accept an intended change, run with UPDATE_GOLDEN=1 and review the diff.
     """
-    ctx = ReportContext(nov2026, None, compare_editions(None, nov2026), SITE.pdf_url(nov2026.edition_id))
-    report = render_report(ctx)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    report = render_report(report_input(nov2026), SETTINGS)
     if os.environ.get("UPDATE_GOLDEN"):
         GOLDEN.write_text(report, encoding="utf-8")
     assert report == GOLDEN.read_text(encoding="utf-8")

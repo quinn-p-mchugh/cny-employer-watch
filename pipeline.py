@@ -38,9 +38,9 @@ from cew.history import build_history, write_history_csv
 from cew.knowledge import profile_slugs, track_companies, write_knowledge
 from cew.models import Edition
 from cew.newsletter.config import Settings, load_settings
-from cew.newsletter.render import NewsletterInput, chart_gallery, render_newsletter, write_newsletter
+from cew.newsletter.render import NewsletterInput, chart_gallery, render_newsletter, render_report, write_newsletter
 from cew.parse import NotTheReportError, parse_pdf
-from cew.report import ReportContext, render_report
+from cew.report import maintainer_notes
 from cew.site import SiteInfo, footer_html, write_layout, write_site
 from cew.stats import one_line_summary
 from cew.table import table_link, write_table
@@ -219,38 +219,38 @@ def parse_archive(paths: Paths) -> tuple[list[Edition], list[str]]:
     return editions, problems
 
 
-def write_reports(paths: Paths, site: SiteInfo, editions: list[Edition]) -> tuple[dict[str, str], dict[str, str]]:
-    """Compare each edition with the one before it and write its report.
+def newsletter_input(site: SiteInfo, editions: list[Edition], index: int, charts: list, slugs: dict) -> NewsletterInput:
+    """Everything the newsletter and the full report are built from, for one edition.
+
+    Both use this, so they always describe an edition from the same data.
 
     Args:
-        paths: Repository folders.
-        site: Site locations, for PDF links.
-        editions: Editions, oldest first.
+        site: Site locations.
+        editions: Publishable editions, oldest first.
+        index: Which edition.
+        charts: Charts written for it.
+        slugs: Company page slugs by edition id, then entry key (see `profile_slugs`).
 
     Returns:
-        Report Markdown and one-line summaries, each by edition id.
+        The input.
     """
-    reports: dict[str, str] = {}
-    summaries: dict[str, str] = {}
-    previous: Edition | None = None
-    for edition in editions:
-        comparison = compare_editions(previous, edition)
-        ctx = ReportContext(
-            current=edition,
-            previous=previous,
-            comparison=comparison,
-            pdf_url=site.pdf_url(edition.edition_id),
-            previous_pdf_url=site.pdf_url(previous.edition_id) if previous else None,
-        )
-        reports[edition.edition_id] = render_report(ctx)
-        counts = (
-            (None, None, None)
-            if comparison.baseline
-            else (len(comparison.added), len(comparison.removed), len(comparison.changed))
-        )
-        summaries[edition.edition_id] = one_line_summary(edition, *counts)
-        previous = edition
-    return reports, summaries
+    edition = editions[index]
+    previous = editions[index - 1] if index else None
+    target = edition.edition_id
+    tracks = {t.latest.key: t for t in track_companies(editions[: index + 1]) if t.last_seen == target}
+    return NewsletterInput(
+        edition=edition,
+        previous=previous,
+        comparison=compare_editions(previous, edition),
+        tracks=tracks,
+        site=site,
+        report_url=f"{site.url}/editions/{target}.html",
+        pdf_url=site.pdf_url(target),
+        charts=charts,
+        next_edition=editions[index + 1] if index + 1 < len(editions) else None,
+        profiles=slugs.get(target, {}),
+        previous_profiles=slugs.get(previous.edition_id, {}) if previous else {},
+    )
 
 
 def remove_orphans(paths: Paths) -> None:
@@ -266,6 +266,7 @@ def remove_orphans(paths: Paths) -> None:
         *(paths.data / "editions").glob("*.json"),
         *(paths.root / "docs" / "editions").glob("*.md"),
         *(paths.root / "docs" / "tables").glob("*.html"),
+        *(paths.root / "docs" / "maintainers").glob("*.md"),
     ]
     for folder in paths.charts.glob("*") if paths.charts.exists() else []:
         if folder.is_dir() and folder.name not in archived and folder.name != VENDOR_DIR:
@@ -312,16 +313,24 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
     if not editions:
         print("No archived editions yet.")
         return
-    reports, summaries = write_reports(paths, site, editions)
     write_history_csv(build_history(editions), paths.root / "docs" / "data" / "entries.csv")
     settings = load_settings(paths.root / "newsletter.toml")
     slugs = profile_slugs(write_knowledge(paths.root, site, editions))
-    extras = {}
+    maintainers = paths.root / "docs" / "maintainers"
+    maintainers.mkdir(parents=True, exist_ok=True)
+    reports, summaries, extras = {}, {}, {}
     for i, ed in enumerate(editions):
         ctx = chart_context(editions[: i + 1], settings, slugs.get(ed.edition_id))
         write_table(paths.root / "docs", ed, ctx.comparison, ctx.profiles, footer_html(settings.pitch.site))
         charts = write_charts(paths.charts / ed.edition_id, ctx)
-        extras[ed.edition_id] = table_link(ed.edition_id) + site_markdown(charts, ed.edition_id)
+        inp = newsletter_input(site, editions, i, charts, slugs)
+        reports[ed.edition_id] = render_report(inp, settings)
+        c = inp.comparison
+        counts = (None, None, None) if c.baseline else (len(c.added), len(c.removed), len(c.updated))
+        summaries[ed.edition_id] = one_line_summary(ed, *counts)
+        (maintainers / f"{ed.edition_id}.md").write_text(maintainer_notes(ed), encoding="utf-8")
+        notes = f"\n[Notes for maintainers](../maintainers/{ed.edition_id}.html)\n"
+        extras[ed.edition_id] = table_link(ed.edition_id) + site_markdown(charts, ed.edition_id) + notes
     write_site(paths.root, site, editions, reports, summaries, extras)
     write_layout(paths.root / "docs", settings.pitch.site)
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
@@ -346,24 +355,10 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
         print(f"No publishable edition {target!r}; no newsletter written.")
         return None
     index = ids.index(target)
-    edition, previous = editions[index], editions[index - 1] if index else None
-    tracks = {t.latest.key: t for t in track_companies(editions[: index + 1]) if t.last_seen == target}
     settings = load_settings(paths.root / "newsletter.toml")
-    all_slugs = profile_slugs(track_companies(editions[: index + 1]))
-    slugs = all_slugs.get(target, {})
-    charts = write_charts(paths.charts / target, chart_context(editions[: index + 1], settings, slugs))
-    inp = NewsletterInput(
-        edition=edition,
-        previous=previous,
-        comparison=compare_editions(previous, edition),
-        tracks=tracks,
-        site=site,
-        report_url=f"{site.url}/editions/{target}.html",
-        pdf_url=site.pdf_url(target),
-        charts=charts,
-        profiles=slugs,
-        previous_profiles=all_slugs.get(previous.edition_id, {}) if previous else {},
-    )
+    slugs = profile_slugs(track_companies(editions))
+    charts = write_charts(paths.charts / target, chart_context(editions[: index + 1], settings, slugs.get(target, {})))
+    inp = newsletter_input(site, editions, index, charts, slugs)
     text, notes = render_newsletter(inp, settings)
     out = paths.newsletter / f"{target}.md"
     write_newsletter(out, text)

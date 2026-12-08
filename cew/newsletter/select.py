@@ -55,7 +55,7 @@ def entry_status(entry: Entry, comparison: Comparison) -> str:
         return "listed"
     if entry.key in comparison.added:
         return "new"
-    return "changed" if entry.key in comparison.changed else "listed"
+    return "changed" if entry.key in comparison.updated else "listed"
 
 
 def rank_value(entry: Entry, rank_by: str) -> float:

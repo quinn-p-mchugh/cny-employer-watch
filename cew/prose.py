@@ -215,3 +215,22 @@ def bold_name(sentence: str, entry: Entry) -> str:
     if shown in sentence:
         return sentence.replace(shown, f"**{shown}**", 1)
     return f"**{shown}**: {sentence}"
+
+
+def entry_anchor(entry: Entry) -> str:
+    """The id of an item's line on its report page, so other pages can link to it.
+
+    Keys are unique within a report, so the id is too.
+
+    Args:
+        entry: An item.
+
+    Returns:
+        For example "entry-ttm-technologies".
+
+    Examples:
+        >>> from cew.models import Entry, Section
+        >>> entry_anchor(Entry("TRADER JOE", "TRADER JOE'S", Section.EXPANSIONS, ""))
+        'entry-trader-joe'
+    """
+    return "entry-" + re.sub(r"[^a-z0-9]+", "-", entry.key.lower()).strip("-")

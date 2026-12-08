@@ -55,7 +55,7 @@ def summary_sentences(inp: NewsletterInput, ctx: ChartContext) -> list[str]:
         )
     else:
         sentences.append(
-            f"Since the last report, {len(c.added)} businesses were added to the list, {len(c.changed)} had "
+            f"Since the last report, {len(c.added)} businesses were added to the list, {len(c.updated)} had "
             f"updates and {len(c.removed)} dropped off. In all, it lists {len(opening)} businesses opening or "
             f"growing and {len(closing)} closing or cutting jobs."
         )

@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, field
+import re
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from cew.charts import ChartContext, ChartInfo
@@ -11,7 +12,7 @@ from cew.compare import Comparison
 from cew.knowledge import Track
 from cew.models import Edition, Section
 from cew.newsletter import openrouter
-from cew.newsletter.config import LEAD_CHART, Audience, Settings
+from cew.newsletter.config import LEAD_CHART, Audience, Settings, full_report_settings
 from cew.newsletter.digest import (
     Updates,
     about_section,
@@ -20,7 +21,9 @@ from cew.newsletter.digest import (
     candidates,
     changes_section,
     find_updates,
+    line_style,
     more_line,
+    rest_section,
     status_lines,
     survey_line,
 )
@@ -52,6 +55,8 @@ class NewsletterInput:
         report_url: Link to the full report for this edition.
         pdf_url: Link to the original PDF.
         charts: Charts written for this edition.
+        next_edition: The edition after this one, for the full report's links.
+        full_report: True when rendering the full report for the website.
         profiles: Company page slug by entry key, for this edition.
         previous_profiles: The same for the previous edition, for
             businesses that left the report.
@@ -65,6 +70,8 @@ class NewsletterInput:
     report_url: str
     pdf_url: str
     charts: list[ChartInfo] = field(default_factory=list)
+    next_edition: Edition | None = None
+    full_report: bool = False
     profiles: dict[str, str] = field(default_factory=dict)
     previous_profiles: dict[str, str] = field(default_factory=dict)
 
@@ -103,7 +110,7 @@ def glance(inp: NewsletterInput) -> list[str]:
     ]
     c = inp.comparison
     if not c.baseline:
-        counts = f"{len(c.added)} new, {len(c.changed)} updated, {len(c.removed)} dropped"
+        counts = f"{len(c.added)} new, {len(c.updated)} updated, {len(c.removed)} dropped"
         lines.append(f"- Since the last edition: {counts}.")
     return [*lines, ""]
 
@@ -214,7 +221,7 @@ def _block_lines(block, inp: NewsletterInput, audience: Audience, settings: Sett
         lines += [item_line(i, audience, as_of, settings.max_figures) for i in block.items]
     else:
         compare = not inp.comparison.baseline
-        lines += status_lines(block.items, audience.fields, as_of, updates, settings.marks, compare)
+        lines += status_lines(block.items, audience.fields, line_style(inp, settings, updates), compare)
     more = more_line(block.hidden, inp.report_url)
     return [*lines, *([""] if more and lines and not lines[-1].lstrip().startswith("- ") else []), *more, ""]
 
@@ -305,14 +312,21 @@ def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str
         Markdown lines.
     """
     lines = ["---", ""]
-    if settings.pitch.bottom.strip():
+    # On the website the site footer carries the pitch, so the full report leaves it out here.
+    if settings.pitch.bottom.strip() and not settings.full:
         lines += [settings.pitch.bottom.strip(), ""]
     lines += [fill(settings.footer, site_url=inp.site.url), ""]
     table = f"{inp.site.url}/tables/{inp.edition.edition_id}.html"
-    lines.append(
-        f"You can [search every business in this report]({table}), read [the full report]({inp.report_url}) "
-        f"or see [the state's original PDF]({inp.pdf_url})."
-    )
+    if settings.full:
+        lines.append(
+            f"You can [search, filter and sort every business in this report]({table}) "
+            f"or see [the state's original PDF]({inp.pdf_url})."
+        )
+    else:
+        lines.append(
+            f"You can [search every business in this report]({table}), read [the full report]({inp.report_url}) "
+            f"or see [the state's original PDF]({inp.pdf_url})."
+        )
     if writer.used_models:
         lines += [
             "",
@@ -338,11 +352,17 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         The Markdown draft and notes on what the AI step did.
     """
     writer = make_writer(settings, inp.site)
+    title = (
+        f"# The {inp.edition.edition_month} report, updated {long_date(inp.edition.edition_date)}"
+        if settings.full
+        else f"# {settings.name}: {inp.edition.edition_month}"
+    )
     lines = [
-        PASTE_NOTE,
+        *([] if settings.full else [PASTE_NOTE, ""]),
+        title,
         "",
-        f"# {settings.name}: {inp.edition.edition_month}",
-        "",
+        *report_nav(inp),
+        *browse_links(inp),
         f"*{settings.tagline} From the state's report updated {long_date(inp.edition.edition_date)}.*",
         "",
         *survey_line(settings.survey.top, settings.survey.url),
@@ -352,12 +372,96 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         writer.notes.append("No survey link: set `[survey] url` in newsletter.toml to add one at the top and end.")
     listed: set[str] = set()
     updates = find_updates(inp, settings.changes.redline)
-    for part in settings.order:
+    for part in report_order(settings):
         lines += _part(part, inp, settings, writer, listed, updates)
     lines += footer(inp, settings, writer)
+    if settings.full:
+        lines = with_contents(lines)
     if writer.client:
         writer.notes.append(f"{writer.client.requests_made} model requests used.")
     return "\n".join(lines), writer.notes
+
+
+def report_order(settings: Settings) -> tuple[str, ...]:
+    """The parts in order: the newsletter's, plus the full report's list of every other entry after "changes"."""
+    if not settings.full:
+        return settings.order
+    order = list(settings.order)
+    order.insert(order.index("changes") + 1 if "changes" in order else len(order), "rest")
+    return tuple(order)
+
+
+def report_nav(inp: NewsletterInput) -> list[str]:
+    """Links to the previous and next reports, for the full report on the website; none in the newsletter."""
+    if not inp.full_report:
+        return []
+    links = []
+    if inp.previous:
+        links.append(f"[Previous report: {long_date(inp.previous.edition_date)}]({inp.previous.edition_id}.html)")
+    links.append("[All reports](../)")
+    if inp.next_edition:
+        links.append(f"[Next report: {long_date(inp.next_edition.edition_date)}]({inp.next_edition.edition_id}.html)")
+    return [" | ".join(links), ""]
+
+
+def browse_links(inp: NewsletterInput) -> list[str]:
+    """Shortcuts into the searchable table, filtered, for the full report; none in the newsletter."""
+    if not inp.full_report:
+        return []
+    table = f"../tables/{inp.edition.edition_id}.html"
+    views = [
+        ("Hiring, with pay stated", "kind=Opening&pay=yes"),
+        ("Most new jobs", "kind=Opening&sort=jobs-desc"),
+        ("Layoffs and closings, newest first", "kind=Closing&sort=date-desc"),
+    ]
+    if not inp.comparison.baseline:
+        views += [("New since the last report", "status=New"), ("Updated since the last report", "status=Updated")]
+    return ["**Browse the table:** " + " | ".join(f"[{label}]({table}?{query})" for label, query in views), ""]
+
+
+def heading_id(heading: str) -> str:
+    """The id the website (kramdown) gives a heading, for links to it.
+
+    Examples:
+        >>> heading_id("Also changed since January 22, 2025")
+        'also-changed-since-january-22-2025'
+    """
+    text = re.sub(r"[^a-zA-Z0-9 -]", "", heading).strip().lower().replace(" ", "-")
+    return re.sub(r"^[^a-z]+", "", text) or "section"
+
+
+def with_contents(lines: list[str]) -> list[str]:
+    """Add "On this page", a list of links to the second-level headings, before the first one.
+
+    Args:
+        lines: The page's Markdown lines.
+
+    Returns:
+        The lines with the contents list added.
+    """
+    headings = [x[3:] for x in lines if x.startswith("## ")]
+    if len(headings) < 3:
+        return lines
+    first = next(n for n, x in enumerate(lines) if x.startswith("## "))
+    contents = ["**On this page:** " + " | ".join(f"[{h}](#{heading_id(h)})" for h in headings), ""]
+    return [*lines[:first], *contents, *lines[first:]]
+
+
+def render_report(inp: NewsletterInput, settings: Settings) -> str:
+    """The full report for the website: the newsletter with every entry and whole paragraphs.
+
+    It is the same renderer with `full_report_settings`, so the report and
+    the newsletter can never disagree. The site adds the charts after it.
+
+    Args:
+        inp: Newsletter input, with `full_report` set.
+        settings: The newsletter's settings.
+
+    Returns:
+        Markdown.
+    """
+    text, _ = render_newsletter(replace(inp, full_report=True), full_report_settings(settings))
+    return text
 
 
 def chosen_charts(inp: NewsletterInput, settings: Settings) -> list[ChartInfo]:
@@ -457,6 +561,7 @@ def _part(
         "about": lambda: about_section(inp, settings),
         "brief": lambda: brief_section(inp, settings, updates),
         "changes": lambda: changes_section(inp, settings, updates, listed),
+        "rest": lambda: rest_section(inp, settings, updates, listed),
         "summary": lambda: summary(inp, settings, writer),
         "intro": lambda: intro(inp, settings, writer),
         "howto": lambda: how_to_read(inp, settings),

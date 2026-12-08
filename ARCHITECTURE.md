@@ -39,12 +39,12 @@ flowchart TB
     end
 
     subgraph publish["5 · Publish"]
-        outputs["writes docs/ and data/:<br/>report.py · edition report<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, RSS<br/>knowledge.py · profiles, graph, llms.txt"]
+        outputs["writes docs/ and data/:<br/>report.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, RSS<br/>knowledge.py · profiles, graph, llms.txt"]
     end
 
     subgraph letter["6 · Newsletter"]
         direction LR
-        select["newsletter/select.py, digest.py,<br/>changes.py + sections.py<br/>pick entries, find changes, word them"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked"] --> render["render.py<br/>the draft"]
+        select["newsletter/select.py, digest.py,<br/>sections.py<br/>pick entries and word them;<br/>also the full report"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked"] --> render["render.py<br/>the draft"]
     end
 
     settings[("Plain-text settings<br/>config/*.toml · newsletter.toml · prompts/")]
@@ -90,7 +90,8 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cew/compare.py` | Added, removed, changed, renamed and moved entries |
 | `cew/stats.py` | Counts for tables and the feed |
 | `cew/prose.py` | Plain English from parsed data: readable names, dates, places and pay |
-| `cew/report.py` | Markdown report, one function per section |
+| `cew/report.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
+| `cew/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
 | `cew/history.py` | `docs/data/entries.csv` across all editions |
 | `cew/site.py` | GitHub Pages home page and RSS feed |
 | `cew/charts.py` | Accessible charts with drill-down links: PNG and interactive HTML |
@@ -98,7 +99,6 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cew/knowledge.py` | Company histories, profile pages, graph and `llms.txt` |
 | `cew/newsletter/config.py` | Reads and checks `newsletter.toml` |
 | `cew/newsletter/select.py` | Picks and formats each audience's entries |
-| `cew/newsletter/changes.py` | What changed in a business between two reports, fact by fact, in plain words |
 | `cew/newsletter/digest.py` | One line per business, subsections, "In 60 seconds" and "What changed" |
 | `cew/newsletter/sections.py` | Events, coming up, and the optional top stories and patterns |
 | `cew/newsletter/openrouter.py` | Lists free models and calls them |

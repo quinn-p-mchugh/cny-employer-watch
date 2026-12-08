@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -392,6 +392,9 @@ class Settings:
         intro_words: Intro word limit.
         llm: Model settings.
         audiences: Enabled audiences, in order.
+        full: True for the full report on the website: the same parts as
+            the newsletter, but every entry, whole paragraphs, and no AI
+            (see `full_report_settings`).
     """
 
     root: Path
@@ -428,6 +431,7 @@ class Settings:
     intro_words: int
     llm: LlmSettings
     audiences: tuple[Audience, ...] = field(default_factory=tuple)
+    full: bool = False
 
     def read_prompt(self, relative: str) -> str:
         """Read a prompt template.
@@ -439,6 +443,43 @@ class Settings:
             The template text.
         """
         return (self.root / relative).read_text(encoding="utf-8")
+
+
+NO_LIMIT = 1_000_000
+"""A limit no report reaches."""
+
+
+def full_report_settings(settings: Settings) -> Settings:
+    """The newsletter's settings for the full report: same parts, same order, no limits.
+
+    The full report is the newsletter with every entry and whole
+    paragraphs, so the two can never disagree. Only limits change here;
+    `full` tells the renderer to quote whole paragraphs and list every
+    entry, and AI paragraphs are off.
+
+    Args:
+        settings: The newsletter's settings.
+
+    Returns:
+        Settings for the full report.
+    """
+    no_caps = {"max_new": 0, "max_updated": 0, "max_listed": 0}
+    audiences = tuple(
+        replace(a, **no_caps, words=0, groups=tuple(replace(g, **no_caps) for g in a.groups))
+        for a in settings.audiences
+    )
+    return replace(
+        settings,
+        full=True,
+        max_new=NO_LIMIT,
+        max_updated=NO_LIMIT,
+        max_listed=NO_LIMIT,
+        audiences=audiences,
+        changes=replace(settings.changes, max_dropped=NO_LIMIT),
+        promises=replace(settings.promises, max_upcoming=NO_LIMIT, max_overdue=NO_LIMIT),
+        events=replace(settings.events, max_items=NO_LIMIT),
+        llm=replace(settings.llm, enabled=False),
+    )
 
 
 def _tuples(raw: dict) -> dict:

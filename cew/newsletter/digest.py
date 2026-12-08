@@ -6,7 +6,7 @@ mostly see its first words. Then comes what changed since the last report
 dollars), the report's own first sentence, and a date or next step.
 
 Items are marked "(new)" or "(updated)" after the town. An item counts as
-updated only when a fact changed (see `cew.newsletter.changes`), not when
+updated only when a fact changed (see `cew.changes`), not when
 the report merely reworded its paragraph.
 """
 
@@ -17,15 +17,16 @@ from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from cew.changes import change_text, deltas, is_pending, word_diff
 from cew.charts import is_recent
+from cew.compare import same_text
 from cew.dates import split_sentences
 from cew.events import stage_label
 from cew.models import Edition, Entry
-from cew.newsletter.changes import change_text, deltas, is_pending
 from cew.newsletter.config import StatusMarks
 from cew.newsletter.select import Item, in_window, item_date, matches, named_roles, rank_value
 from cew.newsletter.writer import fill
-from cew.prose import display_name, long_date, pay_phrase, readable_text
+from cew.prose import display_name, entry_anchor, long_date, pay_phrase, readable_text
 
 if TYPE_CHECKING:
     from cew.newsletter.config import Audience, Group, Settings
@@ -111,16 +112,15 @@ def find_updates(inp: NewsletterInput, redline: bool) -> Updates:
     if inp.previous is None or inp.comparison.baseline:
         return updates
     before = inp.previous.by_key()
+    updated = set(inp.comparison.updated)
     for entry in inp.edition.entries:
         old = before.get(inp.comparison.matches.get(entry.key, ""))
         if old is None:
             continue
         updates.previous[entry.key] = old
-        text = change_text(old, entry, redline)
-        if text:
-            updates.text[entry.key] = text
-        elif entry.key in inp.comparison.changed:
-            updates.wording_only.append(entry.key)
+        if entry.key in updated:
+            updates.text[entry.key] = change_text(old, entry, redline)
+    updates.wording_only = list(inp.comparison.reworded)
     return updates
 
 
@@ -227,39 +227,68 @@ def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str) -> lis
     return extra
 
 
-def line(
-    item: Item,
-    fields: tuple[str, ...],
-    as_of: str,
-    update: str = "",
-    marks: StatusMarks | None = None,
-    show_status: bool = True,
-) -> str:
-    """One business as a Markdown list line.
+@dataclass(frozen=True)
+class LineStyle:
+    """How lines are written: the newsletter's way, or the full report's.
 
-    Args:
-        item: The item; its status is "new", "updated" or "listed".
-        fields: What to show, from the audience.
+    Attributes:
         as_of: The report's date, ISO.
-        update: What changed since the last report, if anything.
-        marks: Emoji for the status; the word is always shown.
-        show_status: False when the line sits under a status label already.
-
-    Returns:
-        Two lines: the business and what a reader acts on, then the report's
-        own sentence quoted under it, for example
-        "- **Carvana (Cicero)**, 🆕 New: $17 to $35 an hour; 200 full-time jobs."
-        and, indented under it, "> Online used-car retailer Carvana plans ...".
+        marks: Status marks.
+        updates: Field-level changes since the last report.
+        full: True for the full report: quote whole paragraphs (with the
+            words that changed since the last report marked), give unchanged
+            businesses full lines, and anchor each line for links.
     """
-    e = item.entry
-    sentence = short_sentence(e)
-    parts = [update] if update else []
-    figs = figures(e, fields)
-    if figs:
-        text = "; ".join(figs)
-        parts.append(text[:1].upper() + text[1:] + ".")
-    parts += _extras(e, fields, " ".join([*parts, sentence]), as_of)
-    return _with_quote(f"- {_head(item, marks, show_status)}", parts, sentence)
+
+    as_of: str
+    marks: StatusMarks = field(default_factory=StatusMarks)
+    updates: Updates = field(default_factory=Updates)
+    full: bool = False
+
+    def quote(self, entry: Entry) -> str:
+        """The report's words for an entry: its first sentence, or in the full report its whole paragraph.
+
+        In the full report, a paragraph that changed since the last report
+        shows removed words struck through and added words in bold.
+        """
+        if not self.full:
+            return short_sentence(entry)
+        text = readable_text(entry.text, entry)
+        old = self.updates.previous.get(entry.key)
+        if old is None or same_text(old.text, entry.text):
+            return text
+        return word_diff(readable_text(old.text, old), text, shorten=False)
+
+    def line(self, item: Item, fields: tuple[str, ...], show_status: bool = True) -> str:
+        """One business as a Markdown list item.
+
+        Args:
+            item: The item; its status is "new", "updated" or "listed".
+            fields: What to show, from the audience.
+            show_status: False when the line sits under a status label already.
+
+        Returns:
+            Two lines: the business and what a reader acts on, then the report's
+            words quoted under it, for example
+            "- **Carvana (Cicero)**, 🆕 New: $17 to $35 an hour; 200 full-time jobs."
+            and, indented under it, "> Online used-car retailer Carvana plans ...".
+        """
+        e = item.entry
+        quote = self.quote(e)
+        update = self.updates.text.get(e.key, "") if item.status == "updated" else ""
+        parts = [update] if update else []
+        figs = figures(e, fields)
+        if figs:
+            text = "; ".join(figs)
+            parts.append(text[:1].upper() + text[1:] + ".")
+        parts += _extras(e, fields, " ".join([*parts, quote]), self.as_of)
+        anchor = f'<span id="{entry_anchor(e)}"></span>' if self.full else ""
+        return _with_quote(f"- {anchor}{_head(item, self.marks, show_status)}", parts, quote)
+
+
+def line(item: Item, fields: tuple[str, ...], as_of: str) -> str:
+    """One business as a newsletter line, with no changes to compare; see `LineStyle.line`."""
+    return LineStyle(as_of).line(item, fields)
 
 
 def _with_quote(head: str, parts: list[str], sentence: str) -> str:
@@ -278,26 +307,18 @@ def _head(item: Item, marks: StatusMarks | None, show_status: bool = True) -> st
     return head
 
 
-def status_lines(
-    items: list[Item],
-    fields: tuple[str, ...],
-    as_of: str,
-    updates: Updates,
-    marks: StatusMarks,
-    compare: bool,
-) -> list[str]:
+def status_lines(items: list[Item], fields: tuple[str, ...], style: LineStyle, compare: bool) -> list[str]:
     """A subsection's items under status labels, changes first.
 
     New and updated businesses get a full line each, under a bold "🆕 New"
-    or "🔄 Updated" label. Businesses with no change share one line of
-    names, since the reader has seen them before.
+    or "🔄 Updated" label. In the newsletter, businesses with no change
+    share one line of names, since the reader has seen them before; the
+    full report gives them full lines too.
 
     Args:
         items: The subsection's items, in order.
         fields: What each line shows.
-        as_of: The report's date, ISO.
-        updates: Field-level changes.
-        marks: Status marks; `marks.style` picks labels or parent bullets.
+        style: How lines are written; `style.marks.style` picks labels or parent bullets.
         compare: False on a first report, when nothing can be new or
             updated; every item then gets a full line and no label.
 
@@ -305,23 +326,23 @@ def status_lines(
         Markdown lines.
     """
     if not compare:
-        return [line(i, fields, as_of, marks=marks) for i in items]
-    if marks.style == "bullets":
-        return _status_bullets(items, fields, as_of, updates, marks)
+        return [style.line(i, fields) for i in items]
+    marks = style.marks
+    groups = [(s, [i for i in items if i.status == s]) for s in ("new", "updated", "listed")]
     lines: list[str] = []
-    for status in ("new", "updated"):
-        group = [i for i in items if i.status == status]
-        if group:
-            if lines:
-                lines.append("")
-            lines += [f"**{marks.tag(status)}**", ""]
-            lines += [line(i, fields, as_of, updates.text.get(i.entry.key, ""), marks, False) for i in group]
-    same = [i for i in items if i.status == "listed"]
-    if same:
-        names = _names(same)
-        if lines:
-            lines.append("")
-        lines.append(f"**{marks.tag('listed')}:** {names}.")
+    for status, group in groups:
+        if not group:
+            continue
+        if status == "listed" and not style.full:
+            text = f"**{marks.tag('listed')}:** {_names(group)}."
+            lines += [f"- {text}"] if marks.style == "bullets" else ([""] if lines else []) + [text]
+            continue
+        body = [style.line(i, fields, show_status=False) for i in group]
+        if marks.style == "bullets":
+            lines.append(f"- **{marks.tag(status)}**")
+            lines += ["  " + x if x else x for b in body for x in b.split("\n")]
+        else:
+            lines += [*([""] if lines else []), f"**{marks.tag(status)}**", "", *body]
     return lines
 
 
@@ -336,24 +357,6 @@ def _names(items: list[Item]) -> str:
         _linked(display_name(i.entry.company), i.url) + (f" ({where(i.entry)})" if where(i.entry) else "")
         for i in items
     )
-
-
-def _status_bullets(
-    items: list[Item], fields: tuple[str, ...], as_of: str, updates: Updates, marks: StatusMarks
-) -> list[str]:
-    """Each status as a parent bullet, with its businesses nested under it."""
-    lines: list[str] = []
-    for status in ("new", "updated"):
-        group = [i for i in items if i.status == status]
-        if group:
-            lines.append(f"- **{marks.tag(status)}**")
-            for i in group:
-                text = line(i, fields, as_of, updates.text.get(i.entry.key, ""), marks, False)
-                lines += ["  " + x for x in text.split("\n")]
-    same = [i for i in items if i.status == "listed"]
-    if same:
-        lines.append(f"- **{marks.tag('listed')}:** {_names(same)}.")
-    return lines
 
 
 @dataclass(frozen=True)
@@ -661,7 +664,7 @@ def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, 
     cfg = settings.changes
     if not cfg.enabled or inp.previous is None or inp.comparison.baseline:
         return []
-    as_of = inp.edition.edition_date
+    style = line_style(inp, settings, updates)
     by_key, before = inp.edition.by_key(), inp.previous.by_key()
     rest = [k for k in updates.text if k not in listed]
     gone = [before[k] for k in inp.comparison.removed if k in before]
@@ -671,26 +674,54 @@ def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, 
     if rest:
         lines += [f"### {settings.marks.tag('updated')}", ""]
         fields = ("jobs_new", "wage", "jobs_lost", "money", "expected")
-        lines += [
-            line(
-                Item(by_key[k], "updated", url=inp.profile_url(k)),
-                fields,
-                as_of,
-                updates.text[k],
-                settings.marks,
-                False,
-            )
-            for k in rest
-        ]
+        lines += [style.line(Item(by_key[k], "updated", url=inp.profile_url(k)), fields, False) for k in rest]
         lines.append("")
+        listed.update(rest)
     lines += _dropped_lines(inp, settings, gone)
     if updates.wording_only:
         n = len(updates.wording_only)
-        lines += [
-            f"*{n} more {'business' if n == 1 else 'businesses'} had wording changes only. "
-            f"[The full report]({inp.report_url}) marks every word that changed.*",
-            "",
-        ]
+        where_marked = (
+            "Their quotes in this report mark every word that changed."
+            if settings.full
+            else f"[The full report]({inp.report_url}) marks every word that changed."
+        )
+        lines += [f"*{n} more {'business' if n == 1 else 'businesses'} had wording changes only. {where_marked}*", ""]
+    return lines
+
+
+def line_style(inp: NewsletterInput, settings: Settings, updates: Updates) -> LineStyle:
+    """How this draft writes its lines: the newsletter's way, or the full report's."""
+    return LineStyle(inp.edition.edition_date, settings.marks, updates, settings.full)
+
+
+def rest_section(inp: NewsletterInput, settings: Settings, updates: Updates, listed: set[str]) -> list[str]:
+    """The full report's last list: every entry no part above showed, so the report lists them all.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings; only the full report has this part.
+        updates: Field-level changes.
+        listed: Keys already shown; updated in place.
+
+    Returns:
+        Markdown lines, or none in the newsletter or when every entry was shown.
+    """
+    if not settings.full:
+        return []
+    rest = [e for e in inp.edition.entries if e.key not in listed]
+    if not rest:
+        return []
+    items = [Item(e, _status(inp, updates, e.key), inp.tracks.get(e.key), inp.profile_url(e.key)) for e in rest]
+    fields = ("wage", "jobs_new", "jobs_existing", "jobs_lost", "warn", "money", "reason", "expected")
+    lines = [
+        "## Everything else in this report",
+        "",
+        "Entries that fit none of the sections above, often older news the report still carries.",
+        "",
+        *status_lines(items, fields, line_style(inp, settings, updates), not inp.comparison.baseline),
+        "",
+    ]
+    listed.update(e.key for e in rest)
     return lines
 
 
@@ -706,7 +737,10 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
         group = [e for e in gone if is_pending(e) == pending]
         if group:
             lines += [f"**{title}**", ""]
-            lines += [_dropped_line(inp, e, pending) for e in group[: cfg.max_dropped]]
+            for e in group[: cfg.max_dropped]:
+                text = _dropped_line(inp, e, pending)
+                # The full report quotes each dropped entry's last paragraph.
+                lines.append(f"{text}\n\n  > {readable_text(e.text, e)}" if settings.full else text)
             lines += more_line(len(group) - cfg.max_dropped, inp.report_url)
             lines.append("")
     return lines

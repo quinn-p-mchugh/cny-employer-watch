@@ -509,7 +509,7 @@ def changes_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
     tally: dict[str, Counter] = {}
     for key, panel, source in [
         *((k, "New", current) for k in c.added),
-        *((k, "Updated", current) for k in c.changed),
+        *((k, "Updated", current) for k in c.updated),
         *((k, "Dropped", previous) for k in c.removed),
     ]:
         tally.setdefault(source[key].category or "Other", Counter())[panel] += 1
@@ -529,7 +529,7 @@ def changes_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
 
     rows = [{"label": k, "panel": p.title, "value": tally[k][p.title], "href": link(k, p.title)}
             for k in order for p in panels]  # fmt: skip
-    title = f"{len(c.added)} new, {len(c.changed)} updated, {len(c.removed)} dropped since the last report"
+    title = f"{len(c.added)} new, {len(c.updated)} updated, {len(c.removed)} dropped since the last report"
     subtitle = f"Changes by industry since the report of {long_date(ctx.editions[-2].edition_date)}"
     lines = [
         f"{k}: {tally[k]['New']} new, {tally[k]['Updated']} updated, {tally[k]['Dropped']} dropped." for k in order

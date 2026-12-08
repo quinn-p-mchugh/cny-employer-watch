@@ -10,6 +10,7 @@ amounts, WARN notice, report section), so an update names what changed:
 
 from __future__ import annotations
 
+import difflib
 import re
 from dataclasses import dataclass
 
@@ -193,3 +194,41 @@ def is_pending(entry: Entry) -> bool:
         True for pending stages, or an unknown stage with a promised date.
     """
     return entry.stage in PENDING_STAGES or (not entry.stage and bool(entry.expected_when))
+
+
+UNCHANGED_RUN_LIMIT = 16
+"""Unchanged stretches longer than this many words are shortened in short diffs."""
+UNCHANGED_KEEP = 6
+"""Words kept at each end of a shortened unchanged stretch."""
+
+
+def word_diff(old: str, new: str, shorten: bool = True) -> str:
+    """Show word-level changes as Markdown: ~~removed~~ **added**.
+
+    Args:
+        old: Previous text.
+        new: Current text.
+        shorten: Cut long unchanged stretches to their ends with an ellipsis.
+            The full report shows whole paragraphs, so it passes False.
+
+    Returns:
+        The marked-up text.
+
+    Examples:
+        >>> word_diff("opens in 2026", "opens in 2027")
+        'opens in ~~2026~~ **2027**'
+    """
+    a = re.sub(r"\s+", " ", old).strip().split(" ")
+    b = re.sub(r"\s+", " ", new).strip().split(" ")
+    parts: list[str] = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes():
+        if op == "equal":
+            same = a[i1:i2]
+            if shorten and len(same) > UNCHANGED_RUN_LIMIT:
+                same = [*same[:UNCHANGED_KEEP], "…", *same[-UNCHANGED_KEEP:]]
+            parts.append(" ".join(same))
+        if op in ("delete", "replace"):
+            parts.append("~~" + " ".join(a[i1:i2]) + "~~")
+        if op in ("insert", "replace"):
+            parts.append("**" + " ".join(b[j1:j2]) + "**")
+    return " ".join(p for p in parts if p)

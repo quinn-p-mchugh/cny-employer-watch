@@ -25,12 +25,11 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from cew.changes import change_text, word_diff
 from cew.compare import compare_editions, same_text
 from cew.events import stage_label
 from cew.models import Edition, Entry, Section
-from cew.newsletter.changes import change_text
-from cew.prose import bold_name, display_name, long_date, readable_text
-from cew.report import entry_anchor, word_diff
+from cew.prose import bold_name, display_name, entry_anchor, long_date, readable_text
 from cew.site import SITE_DESCRIPTION, SITE_TITLE, SiteInfo
 
 GRAPH_FORMAT = "node-link"
