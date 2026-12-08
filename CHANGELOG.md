@@ -16,6 +16,7 @@
 - A promised date counts as passed only 14 days after it (`[promises] grace_days`), so a date the report has not caught up with yet is not called a broken promise. Inside that window a line says "Due November 18, 2026."
 - The newsletter names businesses that left because they happened, or are old news, in one line; the full report keeps a line and quote for each.
 - Charts write dates with short months ("Oct 1, 2026", "Oct 2026") to save room. Text, alt text, and quotes keep full month names.
+- `AGENTS.md`: instructions for AI coding agents (commands, checks, code and writing rules, with sources). `CLAUDE.md` imports it for Claude Code.
 - The website calendar leaves out dates older than `[charts] recent_years` before the report's year, as the sections do.
 - Scanned PDFs with no text layer are now refused as unsupported scans, instead of failing with "No 'Latest update on' date on page 1". See CONTRIBUTING.md, "Scanned PDFs".
 
