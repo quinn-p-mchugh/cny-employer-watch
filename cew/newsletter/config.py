@@ -330,6 +330,8 @@ class ChartSettings:
             and named in the subtitle.
         recent_years: Jobs figures count only from entries that mention a
             year this recent (1: this year or last).
+        calendar_groups: Row groups for dated entries no section shows,
+            by stage id (see `config/events.toml`), in display order.
         calendar_days_back: The calendar opens this many days before the report.
         calendar_days_ahead: ... and runs this many days after it. On the
             website, readers can drag or zoom to any date.
@@ -338,6 +340,7 @@ class ChartSettings:
     include: tuple[str, ...] = (LEAD_CHART,)
     megaproject_jobs: int = 5000
     recent_years: int = 1
+    calendar_groups: dict[str, tuple[str, ...]] = field(default_factory=dict)
     calendar_days_back: int = 90
     calendar_days_ahead: int = 365
 
@@ -346,6 +349,7 @@ def _charts(raw: dict) -> ChartSettings:
     """Build and check the `[charts]` table."""
     from cew.charts import CHARTS  # charts import Altair, which is slow to load
 
+    raw = {**raw, "calendar_groups": {k: tuple(v) for k, v in raw.get("calendar_groups", {}).items()}}
     settings = ChartSettings(**{k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()})
     unknown = set(settings.include) - set(CHARTS) - {LEAD_CHART, CALENDAR_CHART}
     if unknown:

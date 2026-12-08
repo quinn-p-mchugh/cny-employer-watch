@@ -239,7 +239,7 @@ def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkey
 
 def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     from cew.newsletter.digest import find_updates
-    from cew.newsletter.timeline import OTHER_LANE, image_rows, later_notes, site_rows, window
+    from cew.newsletter.timeline import image_rows, later_notes, site_rows, window
 
     inp = newsletter_input(nov2026)
     rows = site_rows(inp, SETTINGS, find_updates(inp, True))
@@ -247,7 +247,10 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     assert (first, last) == ("2026-08-25", "2027-11-23")  # calendar_days_back 90, calendar_days_ahead 365
     keys = {r["description"] for r in rows}
     assert len(keys) == len(rows) and len({r["label"] for r in rows}) == len(rows)  # each business once
-    assert OTHER_LANE in {r["lane"] for r in rows}  # entries no section shows are on it too
+    lanes = {r["lane"] for r in rows}
+    assert {"Openings and expansions", "Earlier layoffs and closings"} <= lanes  # entries no section shows
+    seven = next(r for r in rows if r["label"] == "7 Brew")
+    assert (seven["lane"], seven["when"]) == ("Openings and expansions", "Opened: September 14, 2026 · Oswego")
     assert min(r["start"] for r in rows) < first  # the website keeps dates outside the window
     shown = image_rows(rows, first, last)
     assert shown and all(first <= r["start"] <= r["end"] <= last for r in shown)
@@ -256,8 +259,10 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     joes = next(r for r in shown if r["label"] == "Trader Joe’s")  # "by the end of 2026": a deadline, not a day
     assert (joes["start"], joes["end"], joes["exact"]) == ("2026-11-23", "2026-12-31", False)
     assert next(r for r in shown if r["label"] == "FedEx")["exact"]
-    later = {**rows[0], "start": "2028-03-20", "end": "2028-06-20", "when": "Spring 2028 · Clay", "place": "Clay"}
+    later = {**rows[0], "start": "2028-03-20", "end": "2028-06-20", "date": "Spring 2028", "what": "Planned",
+             "lane": "Other projects", "place": "Clay", "status": ""}  # fmt: skip
     assert later_notes([*rows, later], last)[-2].startswith("- **Spring 2028:** ")
+    assert later_notes([*rows, later], last)[-2].endswith(" (Clay), planned (other projects).")
     assert later_notes(rows, "2099-01-01") == []
 
 

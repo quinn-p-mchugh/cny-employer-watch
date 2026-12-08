@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 
 from cew.charts import calendar_chart
 from cew.dates import earliest_date
+from cew.events import stage_label
 from cew.newsletter.config import full_report_settings
 from cew.newsletter.digest import Updates, blocks, candidates
 from cew.newsletter.sections import find_events
@@ -34,8 +35,8 @@ if TYPE_CHECKING:
 NAME_CHARS = 26
 """Row labels longer than this are cut with an ellipsis; the town goes after the date."""
 
-OTHER_LANE = "Other dated items"
-"""Row title for dated entries that no section shows (website only)."""
+OTHER_LANE = "Other news with a date"
+"""Row title for dated entries that no section shows and no `[charts] calendar_groups` group takes."""
 
 TITLE = "What happens when: job fairs, hiring, layoffs and projects"
 """The calendar's title."""
@@ -125,42 +126,62 @@ def section_items(inp: NewsletterInput, settings: Settings, updates: Updates) ->
     return pairs
 
 
-def other_items(inp: NewsletterInput, shown: set[str]) -> list[tuple[str, Item]]:
-    """Entries no section shows, for the website's complete calendar.
+def other_lane(stage: str, groups: dict[str, tuple[str, ...]]) -> str:
+    """The row group for an entry no section shows, by its stage.
+
+    Args:
+        stage: The entry's stage id, or "".
+        groups: `[charts] calendar_groups`: group title to stage ids.
+
+    Returns:
+        The first group listing the stage, else `OTHER_LANE`.
+    """
+    return next((title for title, stages in groups.items() if stage in stages), OTHER_LANE)
+
+
+def other_items(inp: NewsletterInput, shown: set[str], groups: dict[str, tuple[str, ...]]) -> list[tuple[str, Item]]:
+    """Entries no section shows, grouped by stage, groups in `calendar_groups` order.
 
     Args:
         inp: Newsletter input.
         shown: Keys already on the calendar.
+        groups: `[charts] calendar_groups`.
 
     Returns:
-        (lane, item) pairs, in report order.
+        (lane, item) pairs.
     """
-    return [
-        (OTHER_LANE, Item(e, entry_status(e, inp.comparison), url=inp.profile_url(e.key)))
+    order = [*groups, OTHER_LANE]
+    pairs = [
+        (other_lane(e.stage, groups), Item(e, entry_status(e, inp.comparison), url=inp.profile_url(e.key)))
         for e in inp.edition.entries
         if e.key not in shown
     ]
+    return sorted(pairs, key=lambda pair: order.index(pair[0]))
 
 
-def make_row(lane: str, item: Item, span: tuple[str, str, str]) -> dict:
+def make_row(lane: str, item: Item, span: tuple[str, str, str], what: str) -> dict:
     """One calendar row, as `calendar_chart` takes it.
 
     Args:
         lane: The row group's title.
         item: The item.
         span: (start, end, when), from `item_span` or an event.
+        what: What the date marks, such as "Opened" or "Proposed"; "" when
+            the group title already says (job fairs and events).
 
     Returns:
-        The row.
+        The row. Its "when" reads like "Opened: September 14, 2026 · Oswego".
     """
     start, end, when = span
     e = item.entry
     status = item.status if item.status in ("new", "updated") else ""
     name, place = display_name(e.company), where(e)
-    description = f"{name}{f' ({place})' if place else ''}, {when}" + (f", {status}." if status else ".")
+    dated = f"{what}: {when}" if what else when
+    description = f"{name}{f' ({place})' if place else ''}, {dated}" + (f", {status}." if status else ".")
     return {
         "lane": lane, "name": name, "place": place, "start": start, "end": end, "exact": start == end,
-        "when": f"{when} · {place}" if place else when, "status": status, "href": item.url,
+        "what": what, "date": when, "when": f"{dated} · {place}" if place else dated, "status": status,
+        "href": item.url,
         "description": description,
     }  # fmt: skip
 
@@ -181,21 +202,21 @@ def label_rows(rows: list[dict]) -> list[dict]:
     return rows
 
 
-def dated_rows(pairs: list[tuple[str, Item, tuple[str, str, str]]]) -> list[dict]:
+def dated_rows(pairs: list[tuple[str, Item, tuple[str, str, str], str]]) -> list[dict]:
     """Rows for the items that have a date, each business once, sorted by date within its group.
 
     Args:
-        pairs: (lane, item, span) for every candidate item, lanes in display order.
+        pairs: (lane, item, span, what) for every candidate item, lanes in display order.
 
     Returns:
         Labeled rows.
     """
     seen: set[str] = set()
     rows = []
-    for lane, item, span in pairs:
+    for lane, item, span, what in pairs:
         if span[1] and item.entry.key not in seen:
             seen.add(item.entry.key)
-            rows.append(make_row(lane, item, span))
+            rows.append(make_row(lane, item, span, what))
     lanes = list(dict.fromkeys(r["lane"] for r in rows))
     rows.sort(key=lambda r: (lanes.index(r["lane"]), r["end"]))
     return label_rows(rows)
@@ -208,17 +229,19 @@ def all_pairs(inp: NewsletterInput, settings: Settings, updates: Updates, comple
         inp: Newsletter input.
         settings: Settings whose limits decide which section items count.
         updates: Field-level changes.
-        complete: Add every other entry, under `OTHER_LANE`.
+        complete: Add every other entry, grouped by `[charts] calendar_groups`.
 
     Returns:
-        (lane, item, span) triples.
+        (lane, item, span, what) tuples; "what" is the item's stage in
+        words, or "" for events.
     """
     as_of = inp.edition.edition_date
-    pairs = [(settings.events.title, item, span) for item, span in event_items(inp, settings)]
-    pairs += [(lane, item, item_span(item, as_of)) for lane, item in section_items(inp, settings, updates)]
+    pairs = [(settings.events.title, item, span, "") for item, span in event_items(inp, settings)]
+    sections = section_items(inp, settings, updates)
     if complete:
-        shown = {item.entry.key for _, item, _ in pairs}
-        pairs += [(lane, item, item_span(item, as_of)) for lane, item in other_items(inp, shown)]
+        shown = {item.entry.key for _, item, _, _ in pairs} | {item.entry.key for _, item in sections}
+        sections += other_items(inp, shown, settings.charts.calendar_groups)
+    pairs += [(lane, item, item_span(item, as_of), stage_label(item.entry.stage)) for lane, item in sections]
     return pairs
 
 
@@ -279,7 +302,7 @@ def site_rows(inp: NewsletterInput, settings: Settings, updates: Updates) -> lis
 
 
 def later_line(row: dict) -> str:
-    """One later item as a list line: "- **Spring 2028:** [Name](link) (Town), projects, new.".
+    """One later item as a list line: "- **Spring 2028:** [Name](link) (Town), planned (other projects), new.".
 
     Args:
         row: A row from `make_row`.
@@ -287,10 +310,10 @@ def later_line(row: dict) -> str:
     Returns:
         A Markdown list line.
     """
-    when = row["when"].split(" · ")[0]
     place = f" ({row['place']})" if row["place"] else ""
+    what = f"{row['what'].lower()} ({row['lane'].lower()})" if row["what"] else row["lane"].lower()
     status = f", {row['status']}" if row["status"] else ""
-    return f"- **{when}:** {linked(row['name'], row['href'])}{place}, {row['lane'].lower()}{status}."
+    return f"- **{row['date']}:** {linked(row['name'], row['href'])}{place}, {what}{status}."
 
 
 def later_notes(rows: list[dict], last: str) -> list[str]:

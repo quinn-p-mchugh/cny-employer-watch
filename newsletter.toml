@@ -196,6 +196,7 @@ include = ["calendar"]
 # any date; the newsletter's image shows the entries in this window.
 calendar_days_back = 90
 calendar_days_ahead = 365
+
 # Projects promising more jobs than this (such as Micron's 9,000) are left
 # out of jobs charts and named instead, so one project doesn't dwarf the rest.
 megaproject_jobs = 5000
@@ -203,6 +204,15 @@ megaproject_jobs = 5000
 # (1 means this year or last), so old news the report still carries
 # doesn't inflate them.
 recent_years = 1
+
+[charts.calendar_groups]
+# Row groups on the calendar for dated entries that no section shows, by
+# stage (see config/events.toml), in this order. Entries with no stage, or
+# a stage not listed, go under "Other news with a date".
+"Openings and expansions" = ["opened", "opening_soon", "expanding", "hiring"]
+"Earlier layoffs and closings" = ["closed", "closing", "laid_off"]
+"Other projects" = ["proposed", "planned", "approved", "under_construction", "completed"]
+"Contracts, funding and sales" = ["funded", "acquired"]
 
 [intro]
 # The short version at the top.
