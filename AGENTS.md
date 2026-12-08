@@ -48,7 +48,7 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 
 **Ask the maintainer first**
 - Any change to what readers see: wording, labels, headings, sections, order, or chart design. Give the reason and the evidence with the proposal.
-- A new dependency or tool.
+- A new dependency or tool. Dependencies live in `pyproject.toml`; `requirements.txt` is generated from it (CONTRIBUTING.md, "Upgrading dependencies"). Never edit it by hand.
 - Changing a lint limit, a test's expectation, or the golden file beyond what the task asked for.
 - Merging to `main`.
 
