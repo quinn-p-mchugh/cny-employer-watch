@@ -21,7 +21,7 @@ python -m pytest -q tests/test_newsletter.py -k grace
 Then run every check CI runs before saying a change is done:
 
 ```bash
-ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
+ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && mypy && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
 ```
 
 When a change to the report is intended, refresh the golden file, then read the diff of `tests/golden/`:

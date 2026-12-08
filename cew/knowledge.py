@@ -24,6 +24,7 @@ import shutil
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 from cew.changes import change_text, word_diff
 from cew.compare import compare_editions, same_text
@@ -450,7 +451,9 @@ def _company_edges(track: Track, nodes: dict[str, dict], edges: list[dict]) -> N
         edges.append({"source": company, "target": _node(nodes, "union", e.union), "type": "represented_by"})
     for a in track.appearances:
         edition = _node(nodes, "edition", a.edition.edition_id, month=a.edition.edition_month)
-        edge = {"source": company, "target": edition, "type": "listed_in", "section": a.entry.section.value}
+        edge: dict[str, Any] = {
+            "source": company, "target": edition, "type": "listed_in", "section": a.entry.section.value
+        }  # fmt: skip
         if a.entry.workers_affected:
             edge["workers_affected"] = a.entry.workers_affected
         jobs = [f.value for f in a.entry.facts_of("jobs_new") if f.value]

@@ -5,7 +5,7 @@ from __future__ import annotations
 import tomllib
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from cew.dates import OVERDUE_GRACE_DAYS
 
@@ -373,7 +373,8 @@ def _charts(raw: dict) -> ChartSettings:
     from cew.charts import CHARTS  # charts import Altair, which is slow to load
 
     raw = {**raw, "calendar_groups": {k: tuple(v) for k, v in raw.get("calendar_groups", {}).items()}}
-    settings = ChartSettings(**{k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()})
+    fields: dict[str, Any] = {k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()}
+    settings = ChartSettings(**fields)
     unknown = set(settings.include) - set(CHARTS) - {LEAD_CHART, CALENDAR_CHART}
     if unknown:
         choices = [LEAD_CHART, CALENDAR_CHART, *CHARTS]
@@ -502,7 +503,7 @@ def full_report_settings(settings: Settings) -> Settings:
     Returns:
         Settings for the full report.
     """
-    no_caps = {"max_new": 0, "max_updated": 0, "max_listed": 0}
+    no_caps: dict[str, Any] = {"max_new": 0, "max_updated": 0, "max_listed": 0}
     audiences = tuple(
         replace(a, **no_caps, words=0, groups=tuple(replace(g, **no_caps) for g in a.groups))
         for a in settings.audiences
@@ -601,7 +602,8 @@ def load_settings(path: Path) -> Settings:
     if unknown:
         raise ConfigError(f"[layout] order: unknown sections {sorted(unknown)}; choose from {list(SECTION_NAMES)}.")
     llm_raw = raw.get("llm", {})
-    llm = LlmSettings(**{k: tuple(v) if isinstance(v, list) else v for k, v in llm_raw.items()})
+    llm_fields: dict[str, Any] = {k: tuple(v) if isinstance(v, list) else v for k, v in llm_raw.items()}
+    llm = LlmSettings(**llm_fields)
     audiences = tuple(a for a in (_audience(r) for r in raw.get("audience", [])) if a.enabled)
     return Settings(
         root=path.parent,

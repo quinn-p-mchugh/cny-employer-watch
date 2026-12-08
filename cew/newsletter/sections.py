@@ -331,7 +331,7 @@ def find_events(entries: list[Entry], keywords: tuple[str, ...]) -> list[Event]:
                 last = Event(entry, last.when, last.iso, f"{last.text} {text}")
                 events[-1] = last
                 continue
-            last = Event(entry, match.group(0) if end else "", end.isoformat() if end else "", text)
+            last = Event(entry, match.group(0) if match and end else "", end.isoformat() if end else "", text)
             events.append(last)
     return events
 

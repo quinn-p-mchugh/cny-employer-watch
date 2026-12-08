@@ -18,7 +18,7 @@ version = { attr = "cew.__version__" }
 
 [dependency-groups]
 # Tools for checks and tests, not needed to run the pipeline.
-dev = ["pytest==9.0.3", "ruff==0.8.4", "pydoclint==0.6.0", "pip-audit==2.10.1", "coverage==7.18.0"]
+dev = ["pytest==9.0.3", "ruff==0.8.4", "pydoclint==0.6.0", "pip-audit==2.10.1", "coverage==7.18.0", "mypy==2.4.1"]
 
 [tool.ruff]
 # Match CI (the dev group, locked in requirements.txt); a newer ruff checks different rules.
@@ -73,6 +73,12 @@ omit = ["tests/*"]
 [tool.coverage.report]
 show_missing = true
 skip_covered = true
+
+[tool.mypy]
+# Checks the type hints. Run: mypy (tests are not checked yet).
+files = ["cew", "pipeline.py", "scripts"]
+python_version = "3.12"
+warn_unused_ignores = true
 
 [tool.pydoclint]
 # Docstrings must describe every argument and the return value (Google

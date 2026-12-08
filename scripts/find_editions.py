@@ -30,6 +30,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -190,7 +191,7 @@ def triage(hits: list[tuple[str, bytes | None]], root: Path) -> list[dict]:
     known_files = {h["file"] for h in known.values()}
     known_texts = {h["text"] for h in known.values()}
     seen: dict[str, str] = {}
-    manifest = []
+    manifest: list[dict[str, Any]] = []
     for url, body in hits:
         if not body or not body.startswith(PDF_MAGIC):
             manifest.append({"url": url, "status": "not a PDF"})

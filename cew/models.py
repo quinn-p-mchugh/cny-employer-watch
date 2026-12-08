@@ -26,7 +26,7 @@ class Section(str, Enum):
     LABOR_DISPUTES = "labor_disputes"
 
     @property
-    def title(self) -> str:
+    def title(self) -> str:  # type: ignore[override]  # replaces str.title(), which sections never use
         """Human-readable section title used in reports."""
         return SECTION_TITLES[self]
 

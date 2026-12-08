@@ -63,7 +63,7 @@ python -c "from cew.nlp import parse; print([(t.text, t.lemma_, t.dep_, t.head.t
 ## Before a pull request
 
 ```bash
-ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
+ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && mypy && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
 ```
 
 CI runs the same checks, and runs the tests under [coverage.py](https://coverage.readthedocs.io/) to list the lines and branches no test runs. To see that list locally:

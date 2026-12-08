@@ -180,8 +180,8 @@ def _employs(entry: Entry) -> list[str]:
     Returns:
         A one-item list such as ["employs 51"], or an empty list.
     """
-    facts = [f for f in entry.facts_of("jobs_existing") if f.value]
-    return [f"employs {int(facts[0].value):,}"] if facts else []
+    values = [f.value for f in entry.facts_of("jobs_existing") if f.value]
+    return [f"employs {int(values[0]):,}"] if values else []
 
 
 def _money(entry: Entry) -> list[str]:
@@ -572,7 +572,8 @@ def _limited(ordered: list[Item], caps: dict[str, int], settings: Settings) -> t
     Returns:
         (kept items, how many more to mention in "And N more").
     """
-    kept, seen = [], Counter()
+    kept: list[Item] = []
+    seen: Counter[str] = Counter()
     for item in ordered:
         seen[item.status] += 1
         if seen[item.status] <= caps[item.status]:
