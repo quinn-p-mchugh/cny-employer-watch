@@ -19,7 +19,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from cew.changes import change_text, deltas, is_pending, word_diff
+from cew.changes import DONE_STAGES, change_text, deltas, is_pending, word_diff
 from cew.charts import is_recent
 from cew.compare import same_text
 from cew.dates import split_sentences
@@ -66,7 +66,7 @@ NEXT_STEP_PHRASES = (
 """A later sentence with one of these phrases says what a project waits on."""
 
 
-DONE = frozenset({"closed", "laid_off", "opened", "completed"})
+DONE = frozenset(DONE_STAGES)
 """Stages that mean the event already happened, whatever date the item gives."""
 
 

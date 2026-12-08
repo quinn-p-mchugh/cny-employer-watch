@@ -17,7 +17,7 @@ a { color: #1b64be; }
 svg a:focus-visible path, svg a:focus-visible rect { stroke: #191919; stroke-width: 3px; }
 img { max-width: 100%; height: auto; }
 .role-axis-label text { pointer-events: auto; cursor: pointer; }
-#chart { overflow-x: auto; }
+#chart, #chart.vega-embed { display: block; overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -30,13 +30,16 @@ img { max-width: 100%; height: auto; }
 <script src="../vendor/vega-1.9.0.js"></script>
 <script>
 // Axis labels that name a business open its page too, like its bar or point.
-const LABEL_LINKS = {"Marquardt Switches": "../../companies/marquardt-switches.html", "Rite Aid": "../../companies/rite-aid-2.html", "Crucible Industries, LLC": "../../companies/crucible-industries-llc.html", "Nordstrom Rack": "../../companies/nordstrom-rack.html", "Party City": "../../companies/party-city.html", "Stout Beard Brewing Co.": "../../companies/stout-beard-brewing-co.html", "Shirt World": "../../companies/shirt-world.html", "T.G.I. Fridays": "../../companies/t-g-i-fridays.html", "Zebb’s Deluxe Grill & Bar": "../../companies/zebb-deluxe-grill-bar.html", "Bimbo Bakeries USA, Inc.": "../../companies/bimbo-bakeries-usa-inc.html", "New York Correct Care Solutio…": "../../companies/new-york-correct-care-solutions-medical-services-p-c.html"};
+const LABEL_LINKS = {"Marquardt Switches": "../../companies/marquardt-switches.html", "Crucible Industries, LLC": "../../companies/crucible-industries-llc.html", "Nordstrom Rack": "../../companies/nordstrom-rack.html", "Party City": "../../companies/party-city.html", "Stout Beard Brewing Co.": "../../companies/stout-beard-brewing-co.html", "Shirt World": "../../companies/shirt-world.html", "T.G.I. Fridays": "../../companies/t-g-i-fridays.html", "Zebb’s Deluxe Grill & Bar": "../../companies/zebb-deluxe-grill-bar.html", "Bimbo Bakeries USA, Inc.": "../../companies/bimbo-bakeries-usa-inc.html", "New York Correct Care Solutio…": "../../companies/new-york-correct-care-solutions-medical-services-p-c.html"};
 // A drag that starts on a linked mark moves the chart; it should not also open the link.
 let pressed = null;
 const box = document.getElementById("chart");
 box.addEventListener("pointerdown", e => { pressed = [e.clientX, e.clientY]; }, true);
 box.addEventListener("click", e => {
-  if (pressed && Math.hypot(e.clientX - pressed[0], e.clientY - pressed[1]) > 5) {
+  const from = pressed;
+  pressed = null;
+  // e.detail is 0 for a keyboard activation, which has no pointer position.
+  if (e.detail !== 0 && from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 5) {
     e.stopPropagation(); e.preventDefault(); return;
   }
   const label = e.target.closest(".role-axis-label text");

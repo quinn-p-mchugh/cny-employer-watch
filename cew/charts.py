@@ -1136,14 +1136,31 @@ def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) 
     )
     ink = {"fill": alt.value(INK), "stroke": alt.value(None)}  # labels in plain dark text, whatever the date
     dates = base.mark_text(align="left", dx=9, fontSize=13, cursor="pointer", aria=False, **clip).encode(
-        x=alt.X("end:T", scale=scale), text="text:N", **ink
+        x=alt.X("end:T", scale=scale), text="text:N", **ink, **_in_view(interactive)
     )
-    today = alt.Chart().transform_calculate(today="now()").mark_rule(
+    # One rule per group: the group's rows collapse to one before "today" is added.
+    today = alt.Chart().transform_aggregate(rows="count()").transform_calculate(today="now()").mark_rule(
         color=TODAY_COLOR, strokeDash=[5, 4], strokeWidth=1.5, aria=False, **clip
     ).encode(x=alt.X("today:T", scale=scale))  # fmt: skip
     return alt.layer(today, span, dot.encode(x=x), dates).properties(
         width=WIDTH - LABEL_WIDTH - 60, height=alt.Step(ROW_HEIGHT)
     )
+
+
+def _in_view(interactive: bool) -> dict:
+    """On the draggable calendar, hide a date label whose start is left of the dates in view.
+
+    Such a label would show only its clipped tail (", 2026 · DeWitt").
+
+    Args:
+        interactive: Whether the chart can be dragged.
+
+    Returns:
+        Extra encodings for the date labels; none for the static image.
+    """
+    if not interactive:
+        return {}
+    return {"opacity": alt.condition("+toDate(datum.end) >= +domain('x')[0]", alt.value(1), alt.value(0))}
 
 
 def _calendar_key(interactive: bool) -> str:
@@ -1225,6 +1242,37 @@ def vendor_script(charts_root: Path) -> str:
     return name
 
 
+def linked_rows(spec: dict) -> list[dict]:
+    """Every data row with a link in a chart's spec, depth first, in chart order.
+
+    Args:
+        spec: The Vega-Lite spec.
+
+    Returns:
+        The rows.
+    """
+    found: list[dict] = []
+
+    def walk(node: object) -> None:
+        """Collect linked rows from part of the spec.
+
+        Args:
+            node: A dict, list, or value from the spec.
+        """
+        if isinstance(node, dict):
+            values = node.get("values")
+            if isinstance(values, list):
+                found.extend(row for row in values if isinstance(row, dict) and row.get("href"))
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(spec)
+    return found
+
+
 def drill_links(spec: dict) -> list[tuple[str, str]]:
     """Every drill-down link in a chart, with words describing its bar or point.
 
@@ -1237,30 +1285,34 @@ def drill_links(spec: dict) -> list[tuple[str, str]]:
     Returns:
         (text, url) pairs in chart order, without repeats or empty count bars.
     """
-    found: list[tuple[str, str]] = []
-
-    def walk(node: object) -> None:
-        """Collect every linked data row in a part of the spec, depth first.
-
-        Args:
-            node: A dict, list, or value from the spec.
-        """
-        if isinstance(node, dict):
-            for row in node.get("values", []) if isinstance(node.get("values"), list) else []:
-                # A zero in a count panel is an empty bar; an employer row with no stated figure still counts.
-                empty = row.get("panel") is not None and row.get("value") == 0
-                if isinstance(row, dict) and row.get("href") and not empty:
-                    name = row.get("company", row.get("label", ""))
-                    text = row.get("description") or f"{name}: {row.get('when', '')}"
-                    found.append((text.rstrip(": "), row["href"]))
-            for value in node.values():
-                walk(value)
-        elif isinstance(node, list):
-            for value in node:
-                walk(value)
-
-    walk(spec)
+    found = []
+    for row in linked_rows(spec):
+        # A zero in a count panel is an empty bar; an employer row with no stated figure still counts.
+        if row.get("panel") is not None and row.get("value") == 0:
+            continue
+        name = row.get("company", row.get("label", ""))
+        text = row.get("description") or f"{name}: {row.get('when', '')}"
+        found.append((text.rstrip(": "), row["href"]))
     return list(dict.fromkeys(found))
+
+
+def label_links(spec: dict) -> dict[str, str]:
+    """Links for axis labels that name exactly one linked row, so the page can link them.
+
+    A label that stands for several links (an industry in a chart with one
+    panel per kind of change) is left out, since no one link is right.
+
+    Args:
+        spec: The Vega-Lite spec.
+
+    Returns:
+        Label to link.
+    """
+    links: dict[str, set[str]] = {}
+    for row in linked_rows(spec):
+        if row.get("label"):
+            links.setdefault(str(row["label"]), set()).add(row["href"])
+    return {label: next(iter(hrefs)) for label, hrefs in links.items() if len(hrefs) == 1}
 
 
 def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str) -> str:
@@ -1287,7 +1339,7 @@ def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str) -> str
         else ""
     )
     spec_json = json.dumps(spec, ensure_ascii=False).replace("</", "<\\/")
-    label_links = json.dumps(dict(_label_links(spec)), ensure_ascii=False).replace("</", "<\\/")
+    labels_json = json.dumps(label_links(spec), ensure_ascii=False).replace("</", "<\\/")
     embed = _fluid_embed(spec_json, info) if info.fluid else f"draw({spec_json});"
     return f"""<!doctype html>
 <html lang="en">
@@ -1308,7 +1360,7 @@ a {{ color: #1b64be; }}
 svg a:focus-visible path, svg a:focus-visible rect {{ stroke: #191919; stroke-width: 3px; }}
 img {{ max-width: 100%; height: auto; }}
 .role-axis-label text {{ pointer-events: auto; cursor: pointer; }}
-#chart {{ overflow-x: auto; }}
+#chart, #chart.vega-embed {{ display: block; overflow-x: auto; }}
 </style>
 </head>
 <body>
@@ -1321,13 +1373,16 @@ img {{ max-width: 100%; height: auto; }}
 <script src="{e(library)}"></script>
 <script>
 // Axis labels that name a business open its page too, like its bar or point.
-const LABEL_LINKS = {label_links};
+const LABEL_LINKS = {labels_json};
 // A drag that starts on a linked mark moves the chart; it should not also open the link.
 let pressed = null;
 const box = document.getElementById("chart");
 box.addEventListener("pointerdown", e => {{ pressed = [e.clientX, e.clientY]; }}, true);
 box.addEventListener("click", e => {{
-  if (pressed && Math.hypot(e.clientX - pressed[0], e.clientY - pressed[1]) > 5) {{
+  const from = pressed;
+  pressed = null;
+  // e.detail is 0 for a keyboard activation, which has no pointer position.
+  if (e.detail !== 0 && from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 5) {{
     e.stopPropagation(); e.preventDefault(); return;
   }}
   const label = e.target.closest(".role-axis-label text");
@@ -1346,37 +1401,6 @@ function draw(spec) {{
 """
 
 
-def _label_links(spec: dict) -> list[tuple[str, str]]:
-    """Each row's label and link in a chart's data, so the page can link axis labels.
-
-    Args:
-        spec: The Vega-Lite spec.
-
-    Returns:
-        (label, url) pairs.
-    """
-    found: list[tuple[str, str]] = []
-
-    def walk(node: object) -> None:
-        """Collect labeled, linked rows from part of the spec, depth first.
-
-        Args:
-            node: A dict, list, or value from the spec.
-        """
-        if isinstance(node, dict):
-            for row in node.get("values", []) if isinstance(node.get("values"), list) else []:
-                if isinstance(row, dict) and row.get("label") and row.get("href"):
-                    found.append((str(row["label"]), row["href"]))
-            for value in node.values():
-                walk(value)
-        elif isinstance(node, list):
-            for value in node:
-                walk(value)
-
-    walk(spec)
-    return found
-
-
 def _fluid_embed(spec_json: str, info: ChartInfo) -> str:
     """Script that draws a chart as wide as the window, and redraws it when the window is resized.
 
@@ -1392,10 +1416,12 @@ def _fluid_embed(spec_json: str, info: ChartInfo) -> str:
     """
     room = 2 * FLUID_MARGIN + FLUID_LABEL_ROOM
     return f"""const spec = {spec_json};
+let shown = null;
 function fit() {{
   const view = spec.spec || spec;
   view.width = Math.max(240, document.documentElement.clientWidth - {room});
-  return draw(spec);
+  if (shown) shown.finalize();  // release the previous drawing's listeners and timers
+  return draw(spec).then(result => {{ shown = result || null; }});
 }}
 let resizing;
 window.addEventListener("resize", () => {{ clearTimeout(resizing); resizing = setTimeout(fit, 200); }});

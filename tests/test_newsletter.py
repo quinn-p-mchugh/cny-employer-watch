@@ -566,7 +566,7 @@ def test_gap_warning_names_the_dates():
 def test_calendar_page_links_names_and_fills_the_window(nov2026):
     from dataclasses import replace
 
-    from cew.charts import _label_links, chart_page
+    from cew.charts import chart_page, label_links
     from cew.newsletter.digest import find_updates
     from cew.newsletter.timeline import calendar, date_marks
 
@@ -575,7 +575,11 @@ def test_calendar_page_links_names_and_fills_the_window(nov2026):
     spec = chart.to_dict()
     page = chart_page(spec, info, "lib.js", "table.html")
     assert info.fluid and "view.width = Math.max(240, document.documentElement.clientWidth" in page
-    assert dict(_label_links(spec))["Trader Joe’s"].endswith("/companies/trader-joe.html")
+    assert label_links(spec)["Trader Joe’s"].endswith("/companies/trader-joe.html")
+    panels = {"data": {"values": [{"label": "Retail", "href": "a"}, {"label": "Retail", "href": "b"}]}}
+    assert label_links(panels) == {}  # one label, two links: none is right
     assert 'const label = e.target.closest(".role-axis-label text");' in page
     saab = next(e for e in nov2026.entries if e.key == "SAAB")
     assert date_marks(saab, ("2026-11-23", "2028-12-31", "By the end of 2028"), "2026-11-23") == "Due"
+    novanta = next(e for e in nov2026.entries if e.key == "NOVANTA CORPORATION")
+    assert date_marks(novanta, ("2027-03-31", "2027-03-31", "March 31, 2027"), "2026-11-23") == "Layoffs"
