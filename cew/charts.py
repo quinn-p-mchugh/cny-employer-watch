@@ -97,6 +97,9 @@ class ChartInfo:
         spec: The Vega-Lite spec, as written into the HTML page.
         notes: Markdown lines to print under the chart wherever it appears,
             such as calendar items later than the dates it shows.
+        fluid: On the website, size the chart to the window's width (less
+            `FLUID_MARGIN` on each side and room for its labels) instead of
+            its fixed width.
     """
 
     name: str
@@ -107,6 +110,7 @@ class ChartInfo:
     files: dict[str, Path] = field(default_factory=dict)
     spec: dict = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    fluid: bool = False
 
     @property
     def short_alt(self) -> str:
@@ -1028,7 +1032,7 @@ def trend_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None
     return _panels_chart(rows, panels, title, subtitle), info
 
 
-LANE_COLORS = ("#6f42c1", OPENINGS_COLOR, CLOSINGS_COLOR, "#2e7d32", SECONDARY_INK, "#8a6d00")
+LANE_COLORS = ("#6f42c1", OPENINGS_COLOR, CLOSINGS_COLOR, "#2e7d32", SECONDARY_INK, "#8a6d00", "#0b7285", "#b5179e")
 """Colors for the calendar's rows of business, in order. Each row is also titled, so color is never the only cue."""
 
 
@@ -1040,13 +1044,16 @@ def calendar_chart(
     A vague date ("spring 2027", "March 2027", "by the end of 2026") is a
     bar from the first to the last day it could mean; an exact day is a
     dot. Each item is labeled with its date in words and its status, so
-    neither the bar nor the color carries meaning alone.
+    neither the bar nor the color carries meaning alone. Each group has
+    its own date axis, so dates can be read anywhere on a long calendar.
+    Bars, dots, and date labels link to the company's page, and on the
+    website so do the names.
 
     Args:
         rows: One dict per item: "lane", "label" (unique), "start" and
             "end" (ISO), "exact" (a single known day), "when" (the date in
             words), "status" ("" or a word such as "new"), "href" (a link,
-            or "") and "description" (a sentence). Rows are drawn in the
+            or ""), and "description" (a sentence). Rows are drawn in the
             order given.
         start: First day shown when the chart opens, ISO.
         end: Last day shown when the chart opens, ISO.
@@ -1062,21 +1069,7 @@ def calendar_chart(
     lanes = list(dict.fromkeys(r["lane"] for r in rows))
     data = [{**r, "order": n, "text": r["when"] + (f" · {r['status']}" if r["status"] else "")}
             for n, r in enumerate(rows)]  # fmt: skip
-    scale = alt.Scale(domain=[start, end])
-    x = alt.X("start:T", title=None, scale=scale, axis=_calendar_axis())
-    y = alt.Y("label:N", sort=alt.EncodingSortField("order"), title=None)
-    color = alt.Color("lane:N", scale=alt.Scale(domain=lanes, range=list(LANE_COLORS[: len(lanes)])), legend=None)
-    base = alt.Chart().encode(y=y, color=color, href="href:N", description=alt.Description("description:N"))
-    clip = {"clip": True} if interactive else {}
-    span = base.transform_filter("!datum.exact").mark_bar(height=8, cornerRadius=4, **clip).encode(x=x, x2="end:T")
-    dot = base.transform_filter("datum.exact").mark_point(filled=True, size=90, opacity=1, **clip).encode(x=x)
-    label = base.mark_text(align="left", dx=8, fontSize=13, color=INK, aria=False, **clip).encode(
-        x=alt.X("end:T", scale=scale), text="text:N", color=alt.value(INK)
-    )
-    today = alt.Chart().transform_calculate(today="now()").mark_rule(
-        color=TODAY_COLOR, strokeDash=[5, 4], strokeWidth=1.5, aria=False, **clip
-    ).encode(x=alt.X("today:T", scale=scale))  # fmt: skip
-    layers = alt.layer(today, span, dot, label).properties(width=WIDTH - LABEL_WIDTH - 60, height=alt.Step(ROW_HEIGHT))
+    layers = _calendar_layers(lanes, start, end, interactive)
     if interactive:
         layers = layers.add_params(alt.selection_interval(bind="scales", encodings=["x"], name="move"))
     header = alt.Header(title=None, labelOrient="top", labelAnchor="start", labelAngle=0, labelFontSize=15,
@@ -1084,11 +1077,73 @@ def calendar_chart(
     chart = (
         layers.facet(row=alt.Row("lane:N", sort=lanes, header=header), data=alt.Data(values=data))
         .resolve_scale(y="independent")
+        .resolve_axis(x="independent")
         .properties(title=alt.TitleParams(title, subtitle=[subtitle, _calendar_key(interactive)]))
         .configure(**_theme())
     )  # fmt: skip
     lines = [f"{r['lane']}: {r['description']}" for r in rows]
-    return chart, _info("calendar", title, subtitle, lines, "Everyone", "Calendar")
+    info = _info("calendar", title, subtitle, lines, "Everyone", "Calendar")
+    info.fluid = interactive
+    return chart, info
+
+
+def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) -> alt.LayerChart:
+    """The calendar's layers for one group: today line, bars, dots, and date labels; names are the axis labels.
+
+    Every mark but the today line links to its company and shows its
+    sentence on hover; the page links the names (see `chart_page`). The tooltip also keeps the marks clickable when
+    the chart can be dragged: Vega-Lite otherwise leaves only the layer
+    holding the drag setting interactive.
+
+    Args:
+        lanes: Group titles in order, for colors.
+        start: First day shown when the chart opens, ISO.
+        end: Last day shown when the chart opens, ISO.
+        interactive: Whether the chart can be dragged and zoomed; marks
+            outside the dates shown are then hidden.
+
+    Returns:
+        The layers, to facet by group.
+    """
+    scale = alt.Scale(domain=[start, end])
+    x = alt.X("start:T", title=None, scale=scale, axis=_calendar_axis())
+    y = alt.Y("label:N", sort=alt.EncodingSortField("order"), title=None,
+              axis=alt.Axis(ticks=False, domain=False, labelPadding=8, labelFontSize=14))  # fmt: skip
+    lane_scale = alt.Scale(domain=lanes, range=list(LANE_COLORS[: len(lanes)]))
+    stroke = alt.Stroke("lane:N", scale=lane_scale, legend=None)
+    # Past items (ended before today) are hollow, items still ahead solid, as on the project timeline.
+    fill = alt.condition("datum.passed", alt.value(SURFACE), alt.Fill("lane:N", scale=lane_scale, legend=None))
+    base = (
+        alt.Chart()
+        .transform_calculate(passed="toDate(datum.end) < now()")
+        .encode(
+            y=y,
+            stroke=stroke,
+            fill=fill,
+            href="href:N",
+            tooltip=alt.Tooltip("description:N"),
+            description=alt.Description("description:N"),
+        )
+    )
+    clip = {"clip": True} if interactive else {}
+    span = (
+        base.transform_filter("!datum.exact")
+        .mark_bar(height=10, cornerRadius=5, strokeWidth=2, cursor="pointer", **clip)
+        .encode(x=x, x2="end:T")
+    )
+    dot = base.transform_filter("datum.exact").mark_point(
+        filled=True, size=100, strokeWidth=2, opacity=1, cursor="pointer", **clip
+    )
+    ink = {"fill": alt.value(INK), "stroke": alt.value(None)}  # labels in plain dark text, whatever the date
+    dates = base.mark_text(align="left", dx=9, fontSize=13, cursor="pointer", aria=False, **clip).encode(
+        x=alt.X("end:T", scale=scale), text="text:N", **ink
+    )
+    today = alt.Chart().transform_calculate(today="now()").mark_rule(
+        color=TODAY_COLOR, strokeDash=[5, 4], strokeWidth=1.5, aria=False, **clip
+    ).encode(x=alt.X("today:T", scale=scale))  # fmt: skip
+    return alt.layer(today, span, dot.encode(x=x), dates).properties(
+        width=WIDTH - LABEL_WIDTH - 60, height=alt.Step(ROW_HEIGHT)
+    )
 
 
 def _calendar_key(interactive: bool) -> str:
@@ -1101,7 +1156,10 @@ def _calendar_key(interactive: bool) -> str:
         The line.
     """
     move = " Drag sideways or scroll to see other dates." if interactive else ""
-    return f"Dashed line: today. Bars are seasons, months, or deadlines; dots are exact days.{move}"
+    return (
+        "Dashed line: today. Solid marks are still ahead; hollow ones have passed. Bars are seasons, months, "
+        f"or deadlines; dots are exact days.{move}"
+    )
 
 
 def _calendar_axis() -> alt.Axis:
@@ -1229,6 +1287,8 @@ def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str) -> str
         else ""
     )
     spec_json = json.dumps(spec, ensure_ascii=False).replace("</", "<\\/")
+    label_links = json.dumps(dict(_label_links(spec)), ensure_ascii=False).replace("</", "<\\/")
+    embed = _fluid_embed(spec_json, info) if info.fluid else f"draw({spec_json});"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1236,7 +1296,7 @@ def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str) -> str
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(info.title)}</title>
 <style>
-body {{ margin: 0; background: #ffffff; color: #191919; font: 16px/1.5 {FONT}; }}
+body {{ margin: 0 {FLUID_MARGIN if info.fluid else 0}px; background: #ffffff; color: #191919; font: 16px/1.5 {FONT}; }}
 .hint {{ margin: 4px 12px 8px; color: #555555; font-size: 14px; }}
 details {{ margin: 0 12px 12px; font-size: 14px; }}
 summary {{ cursor: pointer; color: #1b64be; min-height: 24px; }}
@@ -1247,6 +1307,8 @@ details li {{ margin: 4px 0; }}
 a {{ color: #1b64be; }}
 svg a:focus-visible path, svg a:focus-visible rect {{ stroke: #191919; stroke-width: 3px; }}
 img {{ max-width: 100%; height: auto; }}
+.role-axis-label text {{ pointer-events: auto; cursor: pointer; }}
+#chart {{ overflow-x: auto; }}
 </style>
 </head>
 <body>
@@ -1258,13 +1320,86 @@ img {{ max-width: 100%; height: auto; }}
 <noscript><img src="{e(info.name)}.png" alt="{e(info.alt)}"></noscript>
 <script src="{e(library)}"></script>
 <script>
-vegaEmbed("#chart", {spec_json}, {{renderer: "svg", actions: false, loader: {{target: "_top"}}}})
-  .catch(err => {{ document.getElementById("chart").innerHTML =
-    '<img src="{e(info.name)}.png" alt="{e(info.alt).replace("'", "&#39;")}">'; console.error(err); }});
+// Axis labels that name a business open its page too, like its bar or point.
+const LABEL_LINKS = {label_links};
+// A drag that starts on a linked mark moves the chart; it should not also open the link.
+let pressed = null;
+const box = document.getElementById("chart");
+box.addEventListener("pointerdown", e => {{ pressed = [e.clientX, e.clientY]; }}, true);
+box.addEventListener("click", e => {{
+  if (pressed && Math.hypot(e.clientX - pressed[0], e.clientY - pressed[1]) > 5) {{
+    e.stopPropagation(); e.preventDefault(); return;
+  }}
+  const label = e.target.closest(".role-axis-label text");
+  const href = label && LABEL_LINKS[label.textContent];
+  if (href) window.top.location.href = href;
+}}, true);
+function draw(spec) {{
+  return vegaEmbed("#chart", spec, {{renderer: "svg", actions: false, loader: {{target: "_top"}}}})
+    .catch(err => {{ document.getElementById("chart").innerHTML =
+      '<img src="{e(info.name)}.png" alt="{e(info.alt).replace("'", "&#39;")}">'; console.error(err); }});
+}}
+{embed}
 </script>
 </body>
 </html>
 """
+
+
+def _label_links(spec: dict) -> list[tuple[str, str]]:
+    """Each row's label and link in a chart's data, so the page can link axis labels.
+
+    Args:
+        spec: The Vega-Lite spec.
+
+    Returns:
+        (label, url) pairs.
+    """
+    found: list[tuple[str, str]] = []
+
+    def walk(node: object) -> None:
+        """Collect labeled, linked rows from part of the spec, depth first.
+
+        Args:
+            node: A dict, list, or value from the spec.
+        """
+        if isinstance(node, dict):
+            for row in node.get("values", []) if isinstance(node.get("values"), list) else []:
+                if isinstance(row, dict) and row.get("label") and row.get("href"):
+                    found.append((str(row["label"]), row["href"]))
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(spec)
+    return found
+
+
+def _fluid_embed(spec_json: str, info: ChartInfo) -> str:
+    """Script that draws a chart as wide as the window, and redraws it when the window is resized.
+
+    Faceted charts cannot use Vega-Lite's own "container" width, so the
+    plot's width is set from the window before drawing.
+
+    Args:
+        spec_json: The Vega-Lite spec as JSON.
+        info: The chart's words, for its name.
+
+    Returns:
+        JavaScript.
+    """
+    room = 2 * FLUID_MARGIN + FLUID_LABEL_ROOM
+    return f"""const spec = {spec_json};
+function fit() {{
+  const view = spec.spec || spec;
+  view.width = Math.max(240, document.documentElement.clientWidth - {room});
+  return draw(spec);
+}}
+let resizing;
+window.addEventListener("resize", () => {{ clearTimeout(resizing); resizing = setTimeout(fit, 200); }});
+fit(); // {info.name} fills the window"""
 
 
 def fixed_today(spec: dict, edition_date: str) -> dict:
@@ -1368,6 +1503,12 @@ def write_charts(folder: Path, ctx: ChartContext, extra: list[tuple] | None = No
     return written
 
 
+FLUID_MARGIN = 32
+"""Pixels kept clear on each side of a chart sized to the window."""
+
+FLUID_LABEL_ROOM = 520
+"""Pixels a window-sized calendar leaves for names on the left and date labels on the right."""
+
 IFRAME_EXTRA_HEIGHT = 240
 """Room for the title, subtitle, panel headers, and padding above the rows."""
 
@@ -1405,9 +1546,10 @@ def chart_embed(chart: ChartInfo, edition_id: str) -> list[str]:
     """
     height = max(len(chart.lines), 1) * ROW_HEIGHT + IFRAME_EXTRA_HEIGHT
     prefix = f"../charts/{edition_id}/{chart.name}"
+    width = "" if chart.fluid else "max-width:720px"
     return [
         f'<iframe src="{prefix}.html" title="{chart.title}" width="100%" height="{height}" '
-        'style="border:0;max-width:720px" loading="lazy"></iframe>',
+        f'style="border:0;{width}" loading="lazy"></iframe>',
         "",
         "In numbers:",
         "",

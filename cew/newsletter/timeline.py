@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING
 from cew.charts import calendar_chart
 from cew.dates import earliest_date
 from cew.events import stage_label
+from cew.models import Entry
 from cew.newsletter.config import full_report_settings
 from cew.newsletter.digest import Updates, blocks, candidates
 from cew.newsletter.sections import find_events
@@ -241,8 +242,33 @@ def all_pairs(inp: NewsletterInput, settings: Settings, updates: Updates, comple
     if complete:
         shown = {item.entry.key for _, item, _, _ in pairs} | {item.entry.key for _, item in sections}
         sections += other_items(inp, shown, settings.charts.calendar_groups)
-    pairs += [(lane, item, item_span(item, as_of), stage_label(item.entry.stage)) for lane, item in sections]
+    pairs += [(lane, item, span, date_marks(item.entry, span, as_of)) for lane, item, span in
+              ((lane, item, item_span(item, as_of)) for lane, item in sections)]  # fmt: skip
     return pairs
+
+
+DONE_STAGES = frozenset({"opened", "closed", "completed", "laid_off"})
+"""Stages that say something already happened."""
+
+
+def date_marks(entry: Entry, span: tuple[str, str, str], as_of: str) -> str:
+    """What an item's date marks, in a word or two, such as "Opened" or "Proposed".
+
+    A date still ahead on an entry whose stage says it already happened
+    ("opened", but "spring 2027") is a promise about something else, such
+    as a second location, so it reads "Due" rather than "Opened".
+
+    Args:
+        entry: The entry.
+        span: (start, end, when), from `item_span`.
+        as_of: The report's date, ISO.
+
+    Returns:
+        The words, or "" when the entry has no stage.
+    """
+    if entry.stage in DONE_STAGES and span[1] > as_of:
+        return "Due"
+    return stage_label(entry.stage)
 
 
 def overlaps(row: dict, first: str, last: str) -> bool:
