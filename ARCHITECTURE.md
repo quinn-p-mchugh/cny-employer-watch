@@ -44,7 +44,7 @@ flowchart TB
 
     subgraph letter["6 · Newsletter"]
         direction LR
-        select["newsletter/select.py<br/>+ sections.py<br/>pick and word entries"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked"] --> render["render.py<br/>the draft"]
+        select["newsletter/select.py, digest.py,<br/>changes.py + sections.py<br/>pick entries, find changes, word them"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked"] --> render["render.py<br/>the draft"]
     end
 
     settings[("Plain-text settings<br/>config/*.toml · newsletter.toml · prompts/")]
@@ -98,7 +98,9 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cew/knowledge.py` | Company histories, profile pages, graph and `llms.txt` |
 | `cew/newsletter/config.py` | Reads and checks `newsletter.toml` |
 | `cew/newsletter/select.py` | Picks and formats each audience's entries |
-| `cew/newsletter/sections.py` | Top stories, patterns and promises to watch |
+| `cew/newsletter/changes.py` | What changed in a business between two reports, fact by fact, in plain words |
+| `cew/newsletter/digest.py` | One line per business, subsections, "In 60 seconds" and "What changed" |
+| `cew/newsletter/sections.py` | Events, coming up, and the optional top stories and patterns |
 | `cew/newsletter/openrouter.py` | Lists free models and calls them |
 | `cew/newsletter/writer.py` | Asks for paragraphs and rejects ones that break the rules |
 | `cew/newsletter/plain.py` | Sentences built from the data alone, so the draft reads well without AI |

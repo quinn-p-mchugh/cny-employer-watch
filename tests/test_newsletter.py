@@ -94,37 +94,32 @@ def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, notes = render_newsletter(newsletter_input(nov2026), SETTINGS)
     assert "From the state's report updated November 23, 2026." in text
-    assert "## The short version\n\nThe state Department of Labor's latest report on Central New York lists 83" in text
-    assert "### Micron Technology Inc. plans to open in Clay" in text
-    assert "Lockheed Martin's plant in Salina" in text  # possessive kept in the report's sentence
-    assert "Online used-car retailer **Carvana** plans on opening" in text
-    assert "The report mentions 200 full-time jobs and pay of $17 to $35 an hour." in text
-    assert "## How to read this" in text and "A WARN notice is the advance warning" in text
+    assert "## In 60 seconds\n\n- **Hiring:** Micron Technology Inc., Clay: 9,000 direct jobs" in text
+    assert "- **Project:** Anheuser-Busch" in text  # Micron is not repeated
+    assert "(new)" not in text  # a first report has nothing to compare
+    assert "- **Carvana**, Cicero: $17 to $35 an hour; 200 full-time jobs. Online used-car retailer Carvana" in text
     body = text.split("\n---\n")[0]
     assert "MICRON TECHNOLOGY" not in body and "updated 2026-11-23" not in body  # no shouting names or ISO dates
     assert "—" not in text and " · " not in text.split("---")[0]
     assert "AI model" not in text
     assert any("OPENROUTER_API_KEY" in n for n in notes)
+    assert any("[survey] url" in n for n in notes)
 
 
 def test_draft_lists_each_company_once(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    lists = text[text.index("## Hiring") : text.index("## Coming up")]
-    assert "**Micron" not in lists  # already a story
-    assert lists.count("**TTM Technologies**") == 1
+    lists = text[text.index("## Hiring now") : text.index("## Coming up")]
+    assert lists.count("**Micron Technology Inc.**") == 1  # fits hiring and projects; listed once
 
 
 def test_draft_sections_follow_layout_order(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    headings = [
-        "## The short version", "## What's happening", "## The bigger picture", "## Hiring",
-        "## Layoffs", "## Projects and construction", "## Coming up", "## How to read this",
-    ]  # fmt: skip
+    headings = ["## In 60 seconds", "## Hiring now", "## Layoffs", "## Projects and construction", "## Coming up"]
     assert [text.index(h) for h in headings] == sorted(text.index(h) for h in headings)
-    assert "tariffs and trade (Fulton Thermal Corp.)" in text
-    assert "- **Hidden Level Inc.** in Syracuse was due March 2025." in text
+    assert "## What changed" not in text  # a first report has nothing to compare
+    assert "Promised dates that have passed" not in text  # max_overdue = 0
 
 
 def test_invented_names_are_rejected():
@@ -136,6 +131,9 @@ def test_invented_names_are_rejected():
 
 
 def test_draft_uses_good_paragraphs_and_skips_failing_models(nov2026, monkeypatch):
+    from dataclasses import replace
+
+    settings = replace(SETTINGS, audiences=tuple(replace(a, words=70) for a in SETTINGS.audiences))
     replies = [ModelError("x: HTTP 429"), "Openings outnumber closings this month.", "It adds 999 jobs."]
     fake = FakeClient(replies)
 
@@ -144,7 +142,7 @@ def test_draft_uses_good_paragraphs_and_skips_failing_models(nov2026, monkeypatc
         return writer
 
     monkeypatch.setattr(render, "make_writer", writer_with_fake)
-    text, notes = render_newsletter(newsletter_input(nov2026), SETTINGS)
+    text, notes = render_newsletter(newsletter_input(nov2026), settings)
     assert "Openings outnumber closings this month." in text
     assert "999" not in text
     assert any("HTTP 429" in n for n in notes)
@@ -220,7 +218,7 @@ def test_lead_chart_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monk
         tmp_path / "docs" / "charts" / "2026-11-23", ChartContext([nov2026], compare_editions(None, nov2026))
     )
     inp = replace(newsletter_input(nov2026), charts=charts)
-    text, _ = render_newsletter(inp, SETTINGS)
+    text, _ = render_newsletter(inp, replace(SETTINGS, order=(*SETTINGS.order, "charts")))
     assert "docs/charts/2026-11-23/sectors.png" in text
     assert "layoffs.png" not in text
     gallery = chart_gallery(inp, SETTINGS)
@@ -228,12 +226,15 @@ def test_lead_chart_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monk
     assert gallery.count("Alt text: ") == len(charts) - 1
 
 
-def test_job_seekers_grouped_by_industry_without_old_news(nov2026, monkeypatch):
+def test_hiring_now_comes_before_jobs_announced_and_skips_old_news(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    seekers = text[text.index("## Hiring") : text.index("## Layoffs")]
-    assert "*Most useful for job seekers, recruiters and career centers.*" in seekers
-    assert "**Manufacturing**\n\n- **TTM Technologies** opened" in seekers
+    seekers = text[text.index("## Hiring now") : text.index("## Layoffs")]
+    now = seekers[: seekers.index("### Jobs announced, hiring later")]
+    assert "**Trader Joe’s**, Camillus: $18 to $21 an hour, plus an additional $10 an hour." in now
+    assert "**Micron Technology Inc.**" in now  # its October 2026 job fair is recent
+    assert "**Carvana**" not in now and "Interstate 81" not in now  # no hiring yet; a 2024 job fair
+    assert "330 temporary construction jobs" in seekers
     assert "Trammell Crow" not in seekers
 
 
@@ -242,7 +243,8 @@ def test_building_section_skips_contracts_and_sales(nov2026, monkeypatch):
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     building = text[text.index("## Projects and construction") : text.index("## Coming up")]
     assert "Lotte" not in building and "SRC" not in building
-    assert "**Rescue Mission** will build" in building
+    assert "### Approved or under construction" in building
+    assert "Next step: Cor will apply for site approval of the hotel later in 2025." in building
 
 
 def test_readable_names_and_dates():
@@ -258,10 +260,25 @@ def test_figures_read_right(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     building = text[text.index("## Projects and construction") : text.index("## Coming up")]
-    assert "The report mentions $24.1 million." in building  # the project, not its $2.5 million tax break
-    coming = text[text.index("## Coming up") : text.index("## How to read this")]
-    assert "Spring 2027: **Super Imperial Market**" in coming  # due within six months of its start
+    assert "**Fairfield Inn & Suites**, Clay: $24.1 million." in building  # the project, not its tax break
+    coming = text[text.index("## Coming up") : text.index("\n---\n")]
+    assert "Spring 2027: **Gradiant Corp.**" in coming  # due within six months of its start
     assert "- And " in coming and "more, listed in [the full report](report)." in coming
+
+
+def test_line_keeps_possessive_in_the_reports_sentence():
+    from cew.models import Entry, Section
+    from cew.newsletter.digest import line
+    from cew.newsletter.select import Item
+
+    entry = Entry(
+        "LOCKHEED MARTIN", "LOCKHEED MARTIN", Section.EXPANSIONS,
+        "The Navy awarded LOCKHEED MARTIN'S plant in Salina a contract.", town="Salina",
+        name_as_printed="LOCKHEED MARTIN'S",
+    )  # fmt: skip
+    assert line(Item(entry, "new"), (), "2026-11-23") == (
+        "- **Lockheed Martin**, Salina (new): The Navy awarded Lockheed Martin's plant in Salina a contract."
+    )
 
 
 def test_pay_premium_is_added_not_offered_instead():
@@ -289,16 +306,6 @@ def test_layoffs_split_into_upcoming_and_recent_past(nov2026, monkeypatch):
     assert "Maurer Funeral Home" not in layoffs  # August 24, 91 days before the report
 
 
-def test_events_list_job_fairs_date_first(nov2026, monkeypatch):
-    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    events = text[text.index("## Job fairs and other events") : text.index("## What's happening")]
-    assert "- **October 21, 2026** (held): Bechtel Corp. will hold a job fair" in events
-    assert "(listed under **Micron Technology Inc.**)" in events
-    assert "- **October 3, 2026** (held): **Onondaga Community College**" in events
-    assert "June 5, 2024" not in events  # older than past_days
-
-
 def test_undated_event_sentence_joins_the_one_before():
     from conftest import make_entry
 
@@ -307,3 +314,36 @@ def test_undated_event_sentence_joins_the_one_before():
     entry = make_entry("X", "X held a job fair on June 5, 2026. The job fair was held at the CNY Works Career Center.")
     (event,) = find_events([entry], ("job fair",))
     assert event.iso == "2026-06-05" and event.text.endswith("CNY Works Career Center.")
+
+
+def test_what_changed_names_the_change_and_skips_wording_only():
+    from conftest import make_entry
+
+    from cew.models import Edition
+    from cew.newsletter.digest import changes_section, find_updates
+
+    def edition(day, entries):
+        return Edition(day, day, "x", 1, entries)
+
+    old = edition("2024-12-19", [
+        make_entry("PICKLE", "PICKLE will open in November 2024.", stage="opening_soon", expected_when="November 2024"),
+        make_entry("CAFE", "CAFE opened two more locations.", stage="opened"),
+        make_entry("BAGHDAD", "BAGHDAD will open January 30, 2024.", stage="opening_soon",
+                   expected_when="January 30, 2024"),
+        make_entry("NEXGEN", "NEXGEN closed its plant.", stage="closed"),
+    ])  # fmt: skip
+    new = edition("2025-01-22", [
+        make_entry("PICKLE", "PICKLE will open on January 9, 2025.", stage="opening_soon",
+                   expected_when="January 9, 2025"),
+        make_entry("CAFE", "CAFE opened two more stores.", stage="opened"),
+        make_entry("ONSEMI", "ONSEMI bought the former NEXGEN plant.", stage="acquired"),
+    ])  # fmt: skip
+    inp = NewsletterInput(new, old, compare_editions(old, new), {}, SiteInfo("o/r"), "report", "pdf")
+    updates = find_updates(inp, redline=True)
+    assert updates.text == {"PICKLE": "Expected date moved from ~~November 2024~~ to **January 9, 2025**."}
+    assert updates.wording_only == ["CAFE"]
+    text = "\n".join(changes_section(inp, SETTINGS, updates, set()))
+    assert "## What changed since December 19, 2024" in text
+    assert "1 more had wording changes only." in text
+    assert "**Never confirmed**\n\n- **Baghdad**: last listed as opening soon, due January 30, 2024." in text
+    assert "- **Nexgen**: last listed as closed. Now mentioned under **Onsemi**." in text

@@ -5,10 +5,14 @@ from __future__ import annotations
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from cew.models import Entry
 
 ITEM_FIELDS = frozenset({
     "place", "category", "jobs_new", "jobs_lost", "jobs_existing", "jobs_retained", "wage", "money",
-    "area", "address", "expected", "warn", "union", "status", "stage", "reason", "context", "role",
+    "area", "address", "expected", "warn", "union", "status", "stage", "reason", "context", "role", "next_step",
 })  # fmt: skip
 """Fields an audience's list lines can show."""
 
@@ -17,6 +21,94 @@ RANKINGS = frozenset({"jobs", "new_jobs", "money", "workers_affected"})
 
 class ConfigError(ValueError):
     """Raised when `newsletter.toml` has a setting the code cannot use."""
+
+
+WHEN_VALUES = frozenset({"", "upcoming", "past"})
+
+
+@dataclass(frozen=True)
+class Group:
+    """A subsection of an audience's section.
+
+    Attributes:
+        title: Its heading; "{days}" becomes the audience's `past_days`.
+        stages: Only items at these stages; empty for any.
+        phrases: Only items whose text contains one of these phrases, case
+            ignored; empty for any.
+        fact_kinds: Only items with a figure of one of these kinds; empty for any.
+        when: "upcoming" for items dated on or after the report's date,
+            "past" for the rest (latest first), or "" for any. Dated groups
+            are sorted by date.
+        max_items: Most items listed; 0 uses the audience's limit.
+        max_age_days: Above 0 to leave out items dated more than this many
+            days before the report, such as a job fair from two years ago.
+    """
+
+    title: str
+    stages: tuple[str, ...] = ()
+    phrases: tuple[str, ...] = ()
+    fact_kinds: tuple[str, ...] = ()
+    when: str = ""
+    max_items: int = 0
+    max_age_days: int = 0
+
+    def fits(self, entry: Entry, dated_upcoming: bool) -> bool:
+        """Whether an item belongs in this group.
+
+        Args:
+            entry: The item's entry.
+            dated_upcoming: Whether the item is dated on or after the report's date.
+
+        Returns:
+            True if every filter the group sets matches.
+        """
+        lowered = entry.text.lower()
+        if self.stages and entry.stage not in self.stages:
+            return False
+        if self.fact_kinds and not entry.facts_of(*self.fact_kinds):
+            return False
+        if self.phrases and not any(p.lower() in lowered for p in self.phrases):
+            return False
+        return not self.when or (self.when == "upcoming") == dated_upcoming
+
+
+@dataclass(frozen=True)
+class SurveySettings:
+    """A link to a reader survey, near the top and at the end of each issue.
+
+    Attributes:
+        url: The survey's address; leave empty for no survey lines.
+        top: Line under the title; "{url}" becomes the address.
+        bottom: Line at the end; "{url}" becomes the address.
+    """
+
+    url: str = ""
+    top: str = ""
+    bottom: str = ""
+
+
+@dataclass(frozen=True)
+class ChangeSettings:
+    """The "What changed" part: updates not shown above, and items that left the report.
+
+    Attributes:
+        enabled: Whether to include the part.
+        title: Its heading; "{since}" becomes the previous report's date.
+        redline: Strike through the old value and bold the new one
+            ("moved from ~~May~~ to **June**"). The words still say "from"
+            and "to", so the line reads right where the formatting is lost.
+        gap_days: When the previous report in the archive is more than this
+            many days older, the heading says reports are missing in between.
+        max_dropped: Most items listed under each kind of dropped item.
+        dropped_note: A line under the "Off the list" heading.
+    """
+
+    enabled: bool = True
+    title: str = "What changed since {since}"
+    redline: bool = True
+    gap_days: int = 45
+    max_dropped: int = 10
+    dropped_note: str = ""
 
 
 @dataclass(frozen=True)
@@ -35,7 +127,6 @@ class Audience:
         fields: What each list line shows, in order.
         rank_by: How entries are ordered, largest first.
         prompt: Prompt template file, relative to the repository root.
-        group_by: "category" to list entries under industry subheadings, or "".
         max_items: Most entries for this audience; 0 uses the newsletter's `max_items`.
         recent_only: Leave out entries whose latest mentioned year is older
             than `[charts] recent_years` allows (old news DOL still carries).
@@ -43,12 +134,14 @@ class Audience:
         stages: Only entries at these stages (see `config/events.toml`); empty for any.
         style: "sentences" (readable sentences, the default) or "list"
             (one compact line of figures per entry).
-        past_days: When above 0, split the section into upcoming and past
-            items by the item's date, and leave out items dated more than
-            this many days before the report. Undated items are kept only
-            when new or updated since the last report.
-        upcoming_title: Heading over items dated on or after the report's date.
-        past_title: Heading over the rest; "{days}" becomes `past_days`.
+        past_days: When above 0, leave out items dated more than this many
+            days before the report. Undated items are kept only when new or
+            updated since the last report.
+        groups: Subsections, in order. Each item goes under the first group
+            it fits; items that fit none are left out. Empty for no subsections.
+        note: A line under the heading, such as where to get help.
+        brief_label: Label of this section's bullet in "In 60 seconds";
+            empty uses the title.
     """
 
     id: str
@@ -62,15 +155,15 @@ class Audience:
     fields: tuple[str, ...] = ("place", "status")
     rank_by: str = "jobs"
     prompt: str = "prompts/audience.md"
-    group_by: str = ""
     max_items: int = 0
     recent_only: bool = False
     useful_for: str = ""
     stages: tuple[str, ...] = ()
     style: str = "sentences"
     past_days: int = 0
-    upcoming_title: str = "Upcoming"
-    past_title: str = "Past (last {days} days; earlier ones not included)"
+    groups: tuple[Group, ...] = ()
+    note: str = ""
+    brief_label: str = ""
 
 
 @dataclass(frozen=True)
@@ -192,7 +285,8 @@ def _charts(raw: dict) -> ChartSettings:
 
 
 SECTION_NAMES = (
-    "summary", "intro", "glance", "events", "charts", "stories", "themes", "audiences", "promises", "howto",
+    "brief", "summary", "intro", "glance", "events", "charts", "stories", "themes", "audiences", "changes",
+    "promises", "howto",
 )  # fmt: skip
 """Parts of the newsletter, for `[layout] order`."""
 
@@ -218,10 +312,14 @@ class Settings:
         stories: Top-story settings.
         promises: Promises-to-watch settings.
         events: Job fairs and events settings.
+        changes: "What changed" settings.
+        survey: Reader survey link.
+        brief_items: Most bullets in "In 60 seconds".
         themes_enabled: Whether to include the themes section.
         themes_prompt: Themes prompt template file.
         themes_words: Themes paragraph word limit.
-        order: Section order, from `SECTION_NAMES`.
+        order: Section order, from `SECTION_NAMES`, plus "audience:<id>" to
+            place one audience; "audiences" lists the ones not placed that way.
         how_to_read: Closing note on where the facts come from and how to read them.
         charts: Chart settings.
         intro_enabled: Whether to write an intro paragraph.
@@ -246,6 +344,9 @@ class Settings:
     stories: StorySettings
     promises: PromiseSettings
     events: EventSettings
+    changes: ChangeSettings
+    survey: SurveySettings
+    brief_items: int
     themes_enabled: bool
     themes_prompt: str
     themes_words: int
@@ -270,17 +371,24 @@ class Settings:
         return (self.root / relative).read_text(encoding="utf-8")
 
 
+def _tuples(raw: dict) -> dict:
+    """The table with its lists as tuples."""
+    return {k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()}
+
+
 def _audience(raw: dict) -> Audience:
     """Build and check one audience block."""
-    tuples = {k: tuple(v) for k, v in raw.items() if isinstance(v, list)}
-    audience = Audience(**{**raw, **tuples})
+    raw = dict(raw)
+    groups = tuple(Group(**_tuples(g)) for g in raw.pop("group", []))
+    audience = Audience(**{**_tuples(raw), "groups": groups})
+    for g in groups:
+        if g.when not in WHEN_VALUES:
+            raise ConfigError(f'Audience {audience.id!r}: group when must be "upcoming", "past" or empty.')
     unknown = set(audience.fields) - ITEM_FIELDS
     if unknown:
         raise ConfigError(f"Audience {audience.id!r}: unknown fields {sorted(unknown)}.")
     if audience.style not in ("sentences", "list"):
         raise ConfigError(f'Audience {audience.id!r}: style must be "sentences" or "list".')
-    if audience.group_by not in ("", "category"):
-        raise ConfigError(f'Audience {audience.id!r}: group_by must be "category" or empty.')
     if audience.rank_by not in RANKINGS:
         raise ConfigError(f"Audience {audience.id!r}: rank_by must be one of {sorted(RANKINGS)}.")
     return audience
@@ -302,7 +410,8 @@ def load_settings(path: Path) -> Settings:
     news, style, intro = raw["newsletter"], raw.get("style", {}), raw.get("intro", {})
     themes, layout = raw.get("themes", {}), raw.get("layout", {})
     order = tuple(layout.get("order", SECTION_NAMES))
-    unknown = set(order) - set(SECTION_NAMES)
+    audience_ids = {f"audience:{a['id']}" for a in raw.get("audience", [])}
+    unknown = set(order) - set(SECTION_NAMES) - audience_ids
     if unknown:
         raise ConfigError(f"[layout] order: unknown sections {sorted(unknown)}; choose from {list(SECTION_NAMES)}.")
     llm_raw = raw.get("llm", {})
@@ -323,7 +432,10 @@ def load_settings(path: Path) -> Settings:
         allowed_names=tuple(style.get("allowed_names", [])),
         stories=StorySettings(**raw.get("stories", {})),
         promises=PromiseSettings(**raw.get("promises", {})),
-        events=EventSettings(**{k: tuple(v) if isinstance(v, list) else v for k, v in raw.get("events", {}).items()}),
+        events=EventSettings(**_tuples(raw.get("events", {}))),
+        changes=ChangeSettings(**raw.get("changes", {})),
+        survey=SurveySettings(**raw.get("survey", {})),
+        brief_items=raw.get("brief", {}).get("max_items", 5),
         themes_enabled=themes.get("enabled", True),
         themes_prompt=themes.get("prompt", "prompts/themes.md"),
         themes_words=themes.get("words", 90),

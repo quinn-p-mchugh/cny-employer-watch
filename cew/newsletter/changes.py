@@ -1,0 +1,178 @@
+"""What changed in an entry between two reports, field by field.
+
+The report rewrites paragraphs often without changing anything a reader
+acts on: a word dropped, a typo fixed. Comparing whole paragraphs marks all
+of those as "updated". This module compares the facts the pipeline
+extracts instead (stage, promised date, jobs, workers affected, pay, dollar
+amounts, WARN notice, report section), so an update names what changed:
+"opening moved from November 2024 to January 9, 2025".
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from cew.events import stage_label
+from cew.models import Entry, Section
+from cew.prose import pay_phrase
+
+DONE_STAGES = {"opened": "Now open", "closed": "Now closed", "completed": "Now complete", "laid_off": "Layoffs done"}
+"""Stages that mean a promise was kept, with how to say so."""
+
+PENDING_STAGES = frozenset({"proposed", "planned", "approved", "under_construction", "opening_soon", "closing"})
+"""Stages that mean something has not happened yet."""
+
+
+@dataclass(frozen=True)
+class Delta:
+    """One field that changed.
+
+    Attributes:
+        field: "stage", "date", "jobs", "workers", "pay", "money", "warn" or "section".
+        was: The old value, in words ("" when there was none).
+        now: The new value, in words.
+    """
+
+    field: str
+    was: str
+    now: str
+
+
+def _largest(entry: Entry, kind: str) -> float:
+    """The largest figure of one kind, or 0."""
+    return max((f.value_max or f.value or 0 for f in entry.facts_of(kind)), default=0)
+
+
+def _largest_phrase(entry: Entry, kind: str) -> str:
+    """The phrase of the largest figure of one kind, or ""."""
+    facts = entry.facts_of(kind)
+    return max(facts, key=lambda f: f.value_max or f.value or 0).phrase if facts else ""
+
+
+def deltas(old: Entry, new: Entry) -> list[Delta]:
+    """Compare the facts of one business in two reports.
+
+    Args:
+        old: The entry in the previous report.
+        new: The entry in this report.
+
+    Returns:
+        What changed, most telling first. Empty when only wording changed.
+
+    Examples:
+        >>> from cew.models import Entry, Section
+        >>> a = Entry("A", "A", Section.EXPANSIONS, "", stage="opening_soon", expected_when="May 2026")
+        >>> b = Entry("A", "A", Section.EXPANSIONS, "", stage="opening_soon", expected_when="June 2026")
+        >>> deltas(a, b)
+        [Delta(field='date', was='May 2026', now='June 2026')]
+    """
+    found: list[Delta] = []
+    if old.section is not new.section:
+        found.append(Delta("section", old.section.title, new.section.title))
+    if old.stage and new.stage and old.stage != new.stage:
+        found.append(Delta("stage", stage_label(old.stage), stage_label(new.stage)))
+    done = new.stage in DONE_STAGES and old.stage != new.stage
+    if old.expected_when != new.expected_when and new.expected_when and not done:
+        found.append(Delta("date", old.expected_when, new.expected_when))
+    return found + _figure_deltas(old, new)
+
+
+def _figure_deltas(old: Entry, new: Entry) -> list[Delta]:
+    """Changes in jobs, workers affected, pay, dollar amounts and WARN notice."""
+    found: list[Delta] = []
+    if _largest(old, "jobs_new") != _largest(new, "jobs_new") and new.facts_of("jobs_new"):
+        found.append(Delta("jobs", _largest_phrase(old, "jobs_new"), _largest_phrase(new, "jobs_new")))
+    if new.section is Section.LAYOFFS and new.workers_affected and old.workers_affected != new.workers_affected:
+        was = f"{old.workers_affected:,}" if old.workers_affected else ""
+        found.append(Delta("workers", was, f"{new.workers_affected:,}"))
+    if pay_phrase(old) != pay_phrase(new) and pay_phrase(new):
+        found.append(Delta("pay", pay_phrase(old).removeprefix("pay of "), pay_phrase(new).removeprefix("pay of ")))
+    if _largest(old, "money") != _largest(new, "money") and new.facts_of("money"):
+        found.append(Delta("money", _largest_phrase(old, "money"), _largest_phrase(new, "money")))
+    if new.warn_notice and not old.warn_notice:
+        found.append(Delta("warn", "", "filed"))
+    return found
+
+
+LABELS = {
+    "section": "moved in the report",
+    "stage": "stage",
+    "date": "expected date",
+    "jobs": "jobs",
+    "workers": "workers affected",
+    "pay": "pay",
+    "money": "dollar figure",
+}
+
+
+def _from_to(was: str, now: str, redline: bool) -> str:
+    """The phrase "from X to Y", with X struck through and Y bold when `redline` is set."""
+    if redline:
+        return f"from ~~{was}~~ to **{now}**"
+    return f"from {was} to {now}"
+
+
+def delta_text(delta: Delta, old: Entry, redline: bool = True) -> str:
+    """One change in plain words.
+
+    The words carry the meaning ("from ... to ..."), so the sentence still
+    reads right when strikethrough is lost: pasted as plain text, or read
+    aloud by a screen reader, which usually does not announce it.
+
+    Args:
+        delta: The change.
+        old: The entry in the previous report, for what it promised.
+        redline: Strike through old values and bold new ones.
+
+    Returns:
+        A phrase starting with a capital letter, without a final period.
+
+    Examples:
+        >>> from cew.models import Entry, Section
+        >>> old = Entry("A", "A", Section.EXPANSIONS, "", expected_when="May 2026")
+        >>> delta_text(Delta("date", "May 2026", "June 2026"), old)
+        'Expected date moved from ~~May 2026~~ to **June 2026**'
+        >>> delta_text(Delta("stage", "Opening soon", "Opened"), old, redline=False)
+        'Now open (was due May 2026)'
+    """
+    if delta.field == "warn":
+        return "WARN notice now filed"
+    if delta.field == "stage" and delta.now in {stage_label(s) for s in DONE_STAGES}:
+        stage_id = next(s for s in DONE_STAGES if stage_label(s) == delta.now)
+        return DONE_STAGES[stage_id] + (f" (was due {old.expected_when})" if old.expected_when else "")
+    label = LABELS[delta.field]
+    if not delta.was:
+        return f"{label[:1].upper() + label[1:]} now given: {delta.now}"
+    verb = "moved" if delta.field in ("date", "section") else "changed"
+    if delta.field == "stage":
+        return f"Stage changed {_from_to(delta.was.lower(), delta.now.lower(), redline)}"
+    return f"{label[:1].upper() + label[1:]} {verb} {_from_to(delta.was, delta.now, redline)}"
+
+
+def change_text(old: Entry, new: Entry, redline: bool = True, limit: int = 2) -> str:
+    """What changed for one business, as a sentence, or "" when only wording changed.
+
+    Args:
+        old: The entry in the previous report.
+        new: The entry in this report.
+        redline: Strike through old values and bold new ones.
+        limit: Most changes named.
+
+    Returns:
+        For example "Date moved from ~~November 2024~~ to **January 9, 2025**."
+    """
+    texts = [delta_text(d, old, redline) for d in deltas(old, new)[:limit]]
+    texts = texts[:1] + [t[:1].lower() + t[1:] for t in texts[1:]]
+    return "; ".join(texts) + "." if texts else ""
+
+
+def is_pending(entry: Entry) -> bool:
+    """Whether an entry was last listed as not yet done ("will open", "proposed", "closing").
+
+    Args:
+        entry: An entry from the previous report.
+
+    Returns:
+        True for pending stages, or an unknown stage with a promised date.
+    """
+    return entry.stage in PENDING_STAGES or (not entry.stage and bool(entry.expected_when))

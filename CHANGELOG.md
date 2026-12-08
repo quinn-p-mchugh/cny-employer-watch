@@ -16,12 +16,23 @@
 
 ### Added
 
+- The newsletter is built around what changed since the last report. Each business is one line: name and town first, "(new)" or "(updated)", what changed, then pay, jobs, workers or dollars, DOL's first sentence, and a date or next step.
+- Field-level change detection (`cew/newsletter/changes.py`). An item counts as updated only when its stage, promised date, jobs, workers affected, pay, dollar figure, WARN notice or section changed, and the line names the change with the old value struck through ("Expected date moved from ~~November 2024~~ to **January 9, 2025**"). Wording-only edits are counted, not listed. `[changes] redline` turns the strikethrough off.
+- "In 60 seconds" at the top, and "What changed since ..." near the end: other updates, and businesses that left the report, split into "never confirmed" and the rest, with a link when a new entry names a dropped business (a plant's new owner, for example). Gaps in the archive are called out.
+- "Hiring now" (hiring, recruiting or a job fair within 90 days) before "Jobs announced, hiring later". Construction-only jobs are marked as temporary.
+- Projects split into "Approved or under construction" and "Proposed or planned", with the next step (a planning board review, a hearing) when the report gives one.
+- Where laid-off workers can get help, under the Layoffs heading: Rapid Response, Central New York career centers and the WARN dashboard.
+- `[survey]`: a reader survey link under the title and at the end.
+- `[[audience.group]]` subsections (by phrases, stages, figures or date, with an age limit), `note`, `brief_label`, and `audience:<id>` in `[layout] order` to place one section.
 - A "Job fairs and other events" block near the top of the newsletter: job fairs, public hearings and similar events, date first, upcoming before recently held. Keywords, the look-back window (60 days) and the note are set in `[events]` in `newsletter.toml`.
-- `past_days`, `upcoming_title` and `past_title` for newsletter sections. The Layoffs section is split into "Upcoming" and "Past", and leaves out layoffs dated more than 90 days before the report.
+- `past_days` for newsletter sections. The Layoffs section is split into "Upcoming" and "Past", and leaves out layoffs dated more than 90 days before the report.
 
 ### Changed
 
-- Section titles: "Who's hiring" is now "Hiring", "Who's cutting jobs or closing" is "Layoffs", and "What's being built or proposed" is "Projects and construction".
+- Section titles: "Who's hiring" is now "Hiring now", "Who's cutting jobs or closing" is "Layoffs", and "What's being built or proposed" is "Projects and construction".
+- Default layout: In 60 seconds, Hiring now, events, Layoffs, Projects, What changed, Coming up. Stories, themes, charts and "How to read this" are off by default but still available. AI paragraphs are off by default (`words = 0`).
+- Events list only upcoming ones by default (`past_days = 0`); a recent job fair puts the employer under "Hiring now". "Coming up" lists at most five dates and leaves passed dates to the website (`max_overdue = 0`).
+- `group_by` is replaced by `[[audience.group]]`.
 - Only the newest edition gets a newsletter draft. Older editions added later are archived and published on the site without one.
 - While a "Pipeline needs a look" issue is open, new problems are added to it as comments instead of opening another issue.
 - Company profiles that share a name show the town in their title ("Starbucks, Camillus").

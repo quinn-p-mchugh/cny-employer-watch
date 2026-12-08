@@ -1,0 +1,511 @@
+"""The scannable newsletter: one line per business, changes first.
+
+Each line starts with the business and its town, since readers of a list
+mostly see its first words. Then comes what changed since the last report
+(for updated items), the figures a reader acts on (pay, jobs, workers,
+dollars), the report's own first sentence, and a date or next step.
+
+Items are marked "(new)" or "(updated)" after the town. An item counts as
+updated only when a fact changed (see `cew.newsletter.changes`), not when
+the report merely reworded its paragraph.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+from typing import TYPE_CHECKING
+
+from cew.charts import is_recent
+from cew.dates import split_sentences
+from cew.events import stage_label
+from cew.models import Edition, Entry
+from cew.newsletter.changes import change_text, deltas, is_pending
+from cew.newsletter.select import Item, in_window, item_date, matches, named_roles, rank_value
+from cew.newsletter.writer import fill
+from cew.prose import display_name, long_date, pay_phrase, readable_text
+
+if TYPE_CHECKING:
+    from cew.newsletter.config import Audience, Group, Settings
+    from cew.newsletter.render import NewsletterInput
+
+SENTENCE_CHARS = 220
+"""The report's sentence on a line is cut at a word near this length."""
+
+NEXT_STEP_PHRASES = (
+    "planning board", "zoning board", "town board", "village board", "city council", "common council",
+    "public hearing", "site plan", "variance", "permit application", "building permit", "is reviewing",
+    "are reviewing", "under review",
+    "seeking approval", "will apply", "will vote", "approval",
+)  # fmt: skip
+"""A later sentence with one of these phrases says what a project waits on."""
+
+STATUS_RANK = {"new": 0, "updated": 1, "listed": 2}
+
+DONE = frozenset({"closed", "laid_off", "opened", "completed"})
+"""Stages that mean the event already happened, whatever date the item gives."""
+
+
+def is_upcoming(entry: Entry, as_of: str) -> bool:
+    """Whether an item is still ahead: dated on or after the report, and not already done.
+
+    "Closed its store in January 2025" in a January 22 report is dated
+    January 31 but has happened.
+    """
+    when = item_date(entry)
+    if when < as_of:
+        return False
+    return not (entry.stage in DONE and when[:7] == as_of[:7])
+
+
+def _too_old(entry: Entry, group: Group, as_of: str) -> bool:
+    """Whether an item is dated more than the group's `max_age_days` before the report.
+
+    For a group matched by phrases, the date of the matching sentence
+    counts: a job fair on October 21 is recent even when the project it
+    belongs to was promised for January.
+    """
+    if not group.max_age_days:
+        return False
+    from cew.newsletter.sections import find_events  # sections imports this module's neighbors
+
+    dated = [e.iso for e in find_events([entry], group.phrases) if e.iso] if group.phrases else []
+    when = max(dated, default="") or item_date(entry)
+    return bool(when) and when < (date.fromisoformat(as_of) - timedelta(days=group.max_age_days)).isoformat()
+
+
+@dataclass
+class Updates:
+    """Which businesses changed since the last report, and how.
+
+    Attributes:
+        text: Current key to a sentence saying what changed.
+        wording_only: Current keys whose paragraph changed but no fact did.
+        previous: Current key to the matching entry in the previous report.
+    """
+
+    text: dict[str, str] = field(default_factory=dict)
+    wording_only: list[str] = field(default_factory=list)
+    previous: dict[str, Entry] = field(default_factory=dict)
+
+    def status(self, key: str, added: list[str]) -> str:
+        """The item's status: "new", "updated" or "listed"."""
+        if key in added:
+            return "new"
+        return "updated" if key in self.text else "listed"
+
+
+def find_updates(inp: NewsletterInput, redline: bool) -> Updates:
+    """Compare every matched business with the previous report, fact by fact.
+
+    Args:
+        inp: Newsletter input.
+        redline: Strike through old values and bold new ones.
+
+    Returns:
+        The updates; empty on a first report.
+    """
+    updates = Updates()
+    if inp.previous is None or inp.comparison.baseline:
+        return updates
+    before = inp.previous.by_key()
+    for entry in inp.edition.entries:
+        old = before.get(inp.comparison.matches.get(entry.key, ""))
+        if old is None:
+            continue
+        updates.previous[entry.key] = old
+        text = change_text(old, entry, redline)
+        if text:
+            updates.text[entry.key] = text
+        elif entry.key in inp.comparison.changed:
+            updates.wording_only.append(entry.key)
+    return updates
+
+
+def where(entry: Entry) -> str:
+    """The town, or "X County", or ""."""
+    if entry.town:
+        return entry.town
+    return f"{entry.county} County" if entry.county else ""
+
+
+def _jobs_new(entry: Entry, limit: int) -> list[str]:
+    """New-jobs phrases, with construction jobs marked as temporary."""
+    phrases = []
+    for f in entry.facts_of("jobs_new")[:limit]:
+        phrase = f.phrase
+        if "construction" in phrase.lower() and "temporary" not in phrase.lower():
+            phrase = phrase.replace("construction", "temporary construction", 1)
+        phrases.append(phrase)
+    return phrases
+
+
+def _employs(entry: Entry) -> list[str]:
+    """Existing staff as "employs 51", from the first such figure."""
+    facts = [f for f in entry.facts_of("jobs_existing") if f.value]
+    return [f"employs {int(facts[0].value):,}"] if facts else []
+
+
+def _money(entry: Entry) -> list[str]:
+    """The largest dollar figure, usually the project's cost."""
+    facts = entry.facts_of("money")
+    return [max(facts, key=lambda f: f.value_max or f.value or 0).phrase] if facts else []
+
+
+FIGURES = {
+    "wage": lambda e, n: [pay_phrase(e).removeprefix("pay of ")] if e.facts_of("wage") else [],
+    "jobs_new": _jobs_new,
+    "jobs_existing": lambda e, n: _employs(e),
+    "jobs_lost": lambda e, n: [f"{e.workers_affected:,} workers affected"] if e.workers_affected else [],
+    "money": lambda e, n: _money(e),
+    "role": lambda e, n: named_roles(e)[:1],
+    "warn": lambda e, n: ["WARN notice filed"] if e.warn_notice else [],
+}
+"""How each figure field of an audience becomes phrases, in the order the audience lists them."""
+
+
+def figures(entry: Entry, fields: tuple[str, ...], limit: int = 2) -> list[str]:
+    """The figures a reader acts on, labeled by what they count.
+
+    Args:
+        entry: An entry.
+        fields: The audience's fields, in order; fields that are not
+            figures are skipped.
+        limit: Most phrases per field.
+
+    Returns:
+        Phrases such as "$17 to $35 an hour" or "employs 51", without repeats.
+    """
+    found = [p for name in fields if name in FIGURES for p in FIGURES[name](entry, limit) if p]
+    return list(dict.fromkeys(found))
+
+
+def short_sentence(entry: Entry, limit: int = SENTENCE_CHARS) -> str:
+    """The report's first sentence, readable, cut at a word boundary if long.
+
+    Args:
+        entry: An entry.
+        limit: Length to cut near.
+
+    Returns:
+        The sentence.
+    """
+    sentences = split_sentences(entry.text)
+    text = readable_text(sentences[0] if sentences else entry.text, entry)
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",;") + "…"
+
+
+def next_step(entry: Entry) -> str:
+    """A later sentence saying what a project waits on, such as a board review, or ""."""
+    for sentence in split_sentences(entry.text)[1:]:
+        if any(p in sentence.lower() for p in NEXT_STEP_PHRASES):
+            return readable_text(sentence, entry)
+    return ""
+
+
+def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str) -> list[str]:
+    """Reason, date and next step, when asked for and not already said."""
+    extra = []
+    if "reason" in fields and entry.reason and entry.reason not in said:
+        reason = entry.reason
+        for starter in ("due to ", "because of ", "as a result of ", "citing ", "amid ", "in response to "):
+            reason = reason.removeprefix(starter)
+        extra.append(f"Reason given: {reason}.")
+    if "expected" in fields and entry.expected_when and entry.expected_when not in said:
+        if entry.expected_date < as_of:
+            extra.append(f"Was due {entry.expected_when}; no update in the report yet.")
+        else:
+            extra.append(f"Expected {entry.expected_when}.")
+    if "next_step" in fields:
+        step = next_step(entry)
+        if step and step not in said:
+            extra.append(f"Next step: {step}")
+    return extra
+
+
+def line(item: Item, fields: tuple[str, ...], as_of: str, update: str = "") -> str:
+    """One business as a Markdown list line.
+
+    Args:
+        item: The item; its status is "new", "updated" or "listed".
+        fields: What to show, from the audience.
+        as_of: The report's date, ISO.
+        update: What changed since the last report, if anything.
+
+    Returns:
+        For example "- **Carvana**, Cicero (new): $17 to $35 an hour; 200
+        full-time jobs. Online used-car retailer Carvana plans ...".
+    """
+    e = item.entry
+    head = f"**{display_name(e.company)}**"
+    place = where(e)
+    if place:
+        head += f", {place}"
+    if item.status in ("new", "updated"):
+        head += f" ({item.status})"
+    parts = [update] if update else []
+    figs = figures(e, fields)
+    if figs:
+        text = "; ".join(figs)
+        parts.append(text[:1].upper() + text[1:] + ".")
+    sentence = short_sentence(e)
+    parts.append(sentence)
+    parts += _extras(e, fields, " ".join(parts), as_of)
+    return f"- {head}: " + " ".join(parts)
+
+
+@dataclass(frozen=True)
+class Block:
+    """A subsection's items, ready to list.
+
+    Attributes:
+        title: The heading, or "" for none.
+        items: Items to list.
+        hidden: How many more fit but were cut.
+    """
+
+    title: str
+    items: list[Item]
+    hidden: int = 0
+
+
+def candidates(inp: NewsletterInput, audience: Audience, settings: Settings, updates: Updates) -> list[Item]:
+    """Every item that fits an audience's filters and date window, before limits.
+
+    Args:
+        inp: Newsletter input.
+        audience: The audience.
+        settings: Newsletter settings.
+        updates: Field-level changes since the last report.
+
+    Returns:
+        Items in report order.
+    """
+    edition: Edition = inp.edition
+    year = int(edition.edition_date[:4])
+    items = [
+        Item(e, _status(inp, updates, e.key), inp.tracks.get(e.key))
+        for e in edition.entries
+        if matches(e, audience, settings)
+        and (not audience.recent_only or is_recent(e, year, settings.charts.recent_years))
+    ]
+    # in_window keeps undated items only when new or changed, by the old status names
+    return [i for i in items if in_window(_as_changed(i), audience, edition.edition_date)]
+
+
+def _status(inp: NewsletterInput, updates: Updates, key: str) -> str:
+    """An item's status; everything is "listed" on a first report."""
+    return "listed" if inp.comparison.baseline else updates.status(key, inp.comparison.added)
+
+
+def _as_changed(item: Item) -> Item:
+    """The item with "updated" spelled the way `in_window` expects."""
+    return Item(item.entry, "changed", item.track) if item.status == "updated" else item
+
+
+def _ordered(items: list[Item], group: Group | None, audience: Audience, as_of: str) -> list[Item]:
+    """Dated groups soonest (or latest) first; others new, updated, then the rest, largest first."""
+    if group and group.when == "upcoming":
+        return sorted(items, key=lambda i: item_date(i.entry))
+    if group and group.when == "past":
+        dated = sorted((i for i in items if item_date(i.entry)), key=lambda i: item_date(i.entry), reverse=True)
+        return dated + [i for i in items if not item_date(i.entry)]
+    return sorted(items, key=lambda i: (STATUS_RANK[i.status], -rank_value(i.entry, audience.rank_by)))
+
+
+def blocks(items: list[Item], audience: Audience, settings: Settings, as_of: str) -> list[Block]:
+    """Sort items into the audience's groups, order them and apply limits.
+
+    Args:
+        items: Candidate items.
+        audience: The audience.
+        settings: Newsletter settings.
+        as_of: The report's date, ISO.
+
+    Returns:
+        One block per group with items (one untitled block when the audience has no groups).
+    """
+    limit = audience.max_items or settings.max_items
+    if not audience.groups:
+        ordered = _ordered(items, None, audience, as_of)
+        return [Block("", ordered[:limit], max(0, len(ordered) - limit))] if ordered else []
+    placed: dict[int, list[Item]] = {}
+    for item in items:
+        upcoming = is_upcoming(item.entry, as_of)
+        index = next(
+            (
+                n
+                for n, g in enumerate(audience.groups)
+                if g.fits(item.entry, upcoming) and not _too_old(item.entry, g, as_of)
+            ),
+            None,
+        )
+        if index is not None:
+            placed.setdefault(index, []).append(item)
+    out = []
+    for n, group in enumerate(audience.groups):
+        if n in placed:
+            ordered = _ordered(placed[n], group, audience, as_of)
+            cap = group.max_items or limit
+            out.append(Block(fill(group.title, days=audience.past_days), ordered[:cap], max(0, len(ordered) - cap)))
+    return out
+
+
+def more_line(hidden: int, report_url: str) -> list[str]:
+    """A line saying how many more items the full report has, when a list was cut."""
+    return [f"- And {hidden} more in [the full report]({report_url})."] if hidden > 0 else []
+
+
+def brief_bullet(label: str, item: Item, fields: tuple[str, ...]) -> str:
+    """One "In 60 seconds" bullet: the label, the business and its figures."""
+    e = item.entry
+    place = f", {where(e)}" if where(e) else ""
+    figs = figures(e, fields, 1)[:2]
+    what = "; ".join(figs) if figs else (stage_label(e.stage) or "listed").lower()
+    return f"- **{label}:** {display_name(e.company)}{place}: {what}."
+
+
+def report_gap(inp: NewsletterInput, gap_days: int) -> int:
+    """Days between the previous report in the archive and this one, when more than `gap_days`, else 0."""
+    if inp.previous is None:
+        return 0
+    days = (date.fromisoformat(inp.edition.edition_date) - date.fromisoformat(inp.previous.edition_date)).days
+    return days if days > gap_days else 0
+
+
+def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) -> str:
+    """Counts of new, updated and dropped items since the last report, with a gap warning."""
+    c = inp.comparison
+    since = long_date(inp.previous.edition_date) if inp.previous else ""
+    text = (
+        f"Since the report of {since}: {len(c.added)} new, {len(updates.text)} updated, "
+        f"{len(c.removed)} off the list."
+    )
+    gap = report_gap(inp, settings.changes.gap_days)
+    if gap:
+        text += (
+            f" Reports from the {round(gap / 30.4)} months in between are not in our archive, "
+            "so these changes add up several reports."
+        )
+    return text
+
+
+def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) -> list[str]:
+    """The "In 60 seconds" part: what changed, then the top item of each section.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+        updates: Field-level changes.
+
+    Returns:
+        Markdown lines.
+    """
+    bullets = []
+    if not inp.comparison.baseline:
+        since = long_date(inp.previous.edition_date) if inp.previous else ""
+        bullets.append(f"- **Since {since}:** " + counts_sentence(inp, updates, settings).split(": ", 1)[1])
+    as_of = inp.edition.edition_date
+    used: set[str] = set()
+    for audience in settings.audiences:
+        found = blocks(candidates(inp, audience, settings, updates), audience, settings, as_of)
+        choices = [i for i in found[0].items if i.entry.key not in used] if found else []
+        if choices:
+            label = audience.brief_label or audience.title
+            top = min(choices, key=lambda i: (STATUS_RANK[i.status], -rank_value(i.entry, audience.rank_by)))
+            used.add(top.entry.key)
+            bullets.append(brief_bullet(label, top, audience.fields))
+    best = _biggest_update(inp, updates)
+    if best:
+        e = best
+        place = f", {where(e)}" if where(e) else ""
+        bullets.append(f"- **Biggest change:** {display_name(e.company)}{place}: {updates.text[e.key]}")
+    if not bullets:
+        return []
+    return ["## In 60 seconds", "", *bullets[: settings.brief_items], ""]
+
+
+def _biggest_update(inp: NewsletterInput, updates: Updates) -> Entry | None:
+    """The update that matters most: a stage change, then a date change, then the largest business."""
+    by_key = inp.edition.by_key()
+    ranked = []
+    for key in updates.text:
+        e, old = by_key[key], updates.previous[key]
+        kinds = {d.field for d in deltas(old, e)}
+        order = 0 if "stage" in kinds or "warn" in kinds else 1 if "date" in kinds else 2
+        ranked.append((order, -rank_value(e, "jobs"), e))
+    return min(ranked, key=lambda r: r[:2])[2] if ranked else None
+
+
+def _successor(inp: NewsletterInput, gone: Entry) -> str:
+    """A current entry that mentions a dropped business by name, such as a buyer of its plant."""
+    names = {gone.company.lower(), display_name(gone.company).lower(), (gone.name_as_printed or "").lower()} - {""}
+    for e in inp.edition.entries:
+        if e.key != gone.key and any(n in e.text.lower() for n in names):
+            return display_name(e.company)
+    return ""
+
+
+def _dropped_line(inp: NewsletterInput, e: Entry, pending: bool) -> str:
+    """One business that left the report."""
+    place = f", {where(e)}" if where(e) else ""
+    stage = stage_label(e.stage).lower()
+    due = f", due {e.expected_when}" if pending and e.expected_when else ""
+    text = f"last listed as {stage}{due}." if stage else "no stage given."
+    successor = _successor(inp, e)
+    if successor:
+        text += f" Now mentioned under **{successor}**."
+    return f"- **{display_name(e.company)}**{place}: {text}"
+
+
+def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, listed: set[str]) -> list[str]:
+    """The "What changed" part: updates not already shown above, and businesses that left the report.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+        updates: Field-level changes.
+        listed: Keys already shown in earlier parts.
+
+    Returns:
+        Markdown lines, or none on a first report.
+    """
+    cfg = settings.changes
+    if not cfg.enabled or inp.previous is None or inp.comparison.baseline:
+        return []
+    as_of = inp.edition.edition_date
+    lines = [f"## {fill(cfg.title, since=long_date(inp.previous.edition_date))}", ""]
+    lines += [counts_sentence(inp, updates, settings), ""]
+    by_key = inp.edition.by_key()
+    rest = [k for k in updates.text if k not in listed]
+    if rest or updates.wording_only:
+        lines += ["### Other updates", ""]
+        fields = ("jobs_new", "wage", "jobs_lost", "money", "expected")
+        lines += [line(Item(by_key[k], "updated"), fields, as_of, updates.text[k]) for k in rest]
+        if updates.wording_only:
+            lines.append(
+                f"- {len(updates.wording_only)} more had wording changes only. "
+                f"[The full report]({inp.report_url}) shows every word that changed."
+            )
+        lines.append("")
+    before = inp.previous.by_key()
+    gone = [before[k] for k in inp.comparison.removed if k in before]
+    if gone:
+        lines += ["### Off the list", ""]
+        if cfg.dropped_note:
+            lines += [cfg.dropped_note, ""]
+        for title, pending in (("Never confirmed", True), ("Happened, or old news", False)):
+            group = [e for e in gone if is_pending(e) == pending]
+            if group:
+                lines += [f"**{title}**", ""]
+                lines += [_dropped_line(inp, e, pending) for e in group[: cfg.max_dropped]]
+                lines += more_line(len(group) - cfg.max_dropped, inp.report_url)
+                lines.append("")
+    return lines
+
+
+def survey_line(text: str, url: str) -> list[str]:
+    """A survey line, or none when no survey address is set."""
+    return [fill(text, url=url), ""] if url and text else []

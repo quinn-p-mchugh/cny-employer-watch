@@ -30,6 +30,32 @@ employers. Past issues, every chart and a searchable list of every business are 
 # Optional: added at the very end, for example your Substack subscribe link.
 subscribe_line = ""
 
+[survey]
+# A reader survey (for example a Google Form), linked under the title and
+# at the end of every issue. Leave url empty for no survey lines.
+# {url} becomes the address.
+url = ""
+top = "*Two minutes to help: [tell us what would make this more useful to you]({url}).*"
+bottom = "What would make this more useful to you? [Tell us in one question]({url})."
+
+[brief]
+# "In 60 seconds": what changed since the last report, then the top item
+# of each section below, and the biggest change. The most bullets shown:
+max_items = 5
+
+[changes]
+# "What changed": updates not already shown in the sections above, and
+# businesses that left the report. {since} becomes the last report's date.
+enabled = true
+title = "What changed since {since}"
+# Show changed values as "moved from ~~May 2026~~ to **June 2026**". The
+# words "from" and "to" stay, so lines read right where strikethrough is lost.
+redline = true
+# Warn that reports are missing when the last archived one is older than this.
+gap_days = 45
+max_dropped = 10
+dropped_note = "Businesses the report no longer lists. That usually means the state considers the item old news, not that plans changed. \"Never confirmed\" means the last report still listed it as not yet done."
+
 [how_to_read]
 # A short note near the end explaining where the facts come from.
 # {edition_date} becomes the report's date; {site_url} the website address.
@@ -82,16 +108,21 @@ allowed_names = [
 
 [layout]
 # The parts of the newsletter, in order. Remove a name to leave a part out.
-#   summary    the short version: what this report says, in a paragraph
+#   brief      in 60 seconds: what changed, and the top item of each section
 #   events     job fairs, public hearings and other dated events (see [events])
+#   audience:<id>  one section below, such as "audience:hiring"
+#   audiences  every section below not placed by its id
+#   changes    what changed: other updates, and businesses that left the report
+#   promises   coming up: dates in the next few months
+#   summary    (optional) the short version, as a paragraph
 #   charts     the chart(s) chosen below
-#   stories    what's happening: the biggest developments as short stories
-#   themes     the bigger picture: patterns, and why businesses are closing
-#   audiences  the sections below (who's hiring, who's cutting, what's being built)
-#   promises   coming up, and promised dates that have passed
-#   howto      how to read this: where the facts come from
+#   stories    (optional) the biggest developments as short stories
+#   themes     (optional) the bigger picture: patterns, and why businesses are closing
+#   howto      (optional) how to read this: where the facts come from
 #   glance     (optional) a few counts as bullet points
-order = ["summary", "events", "charts", "stories", "themes", "audiences", "promises", "howto"]
+# Charts are linked from the footer; add "charts" to put the ones chosen
+# below in the draft.
+order = ["brief", "audience:hiring", "events", "audience:cutting", "audience:building", "changes", "promises"]
 
 [charts]
 # Charts in the newsletter, in order. Every chart is made for every report
@@ -144,8 +175,9 @@ words = 90
 
 [events]
 # Job fairs, public hearings and other dated events the report mentions,
-# date first, upcoming before recently held. A sentence counts as an event
-# when it contains one of the keywords (case ignored).
+# date first. A sentence counts as an event when it contains one of the
+# keywords (case ignored). A job fair already held is a sign the employer
+# is hiring, so it lands under "Hiring now" instead (see its phrases).
 enabled = true
 title = "Job fairs and other events"
 keywords = [
@@ -153,88 +185,134 @@ keywords = [
     "information session", "info session", "recruiting event", "recruitment event",
     "public hearing", "public meeting",
 ]
-# Events held up to this many days before the report are listed as held;
-# older ones are left out.
-past_days = 60
+# Above 0 to also list events held up to this many days before the report.
+past_days = 0
 max_items = 8
 # A line under the heading. {days} becomes past_days.
-note = "Dates and places are as the report gives them. Check with the employer or organizer before you go. Events held more than {days} days before the report are not included."
+note = "Dates and places are as the report gives them. Check with the employer or organizer before you go. The state also keeps a [Central New York career fair directory](https://dol.ny.gov/central-ny-regional-career-fair-directory)."
 
 [promises]
 # Coming up: dates within this many days, and promised dates already past.
+# max_overdue = 0 leaves the passed dates to the website.
 enabled = true
 upcoming_days = 180
-max_upcoming = 8
-max_overdue = 6
+max_upcoming = 5
+max_overdue = 0
 
-# The sections, one block each, in the order they appear.
+# The sections, one block each. Place them with "audience:<id>" in
+# [layout] order.
 #
 #   title       the section's heading
 #   useful_for  who it helps most, shown in italics under the heading
-#   focus       what the AI's guiding paragraph should help readers see
+#   note        a line under the heading, such as where to get help
+#   brief_label the label of this section's bullet in "In 60 seconds"
 #   sections    which part of the report to draw from: "expansions", "layoffs"
 #   fact_kinds  only items with one of these kinds of figures (see docs/DATA.md);
 #               leave empty for no filter
 #   categories  only these industries; leave empty for all
 #   stages      only items at these stages (see config/events.toml); empty for all
-#   fields      what to add after the report's own sentence: jobs_new,
-#               jobs_lost, wage, money, role, reason, expected
+#   fields      what each line shows, in this order, after the business and
+#               town: figures (wage, jobs_new, jobs_existing, jobs_lost, money,
+#               role, warn), then the report's own first sentence, then
+#               reason, expected (the promised date) and next_step (what a
+#               project waits on, such as a planning board review)
 #   rank_by     what puts an item near the top: "new_jobs", "jobs",
 #               "money" or "workers_affected"
-#   group_by    "category" to list items under industry headings
-#   style       "sentences" (readable, the default) or "list" (one compact line)
 #   recent_only true to leave out old news the report still carries
-#   past_days   above 0 to split the section into "Upcoming" and "Past" by
-#               each item's date, leaving out items older than this many days
-#               (undated items stay only if new or updated since last report)
-#   upcoming_title, past_title  headings for that split; {days} is past_days
+#   past_days   above 0 to leave out items dated more than this many days
+#               before the report (undated items stay only if new or updated)
+#   max_items   the most items per subsection
+#   words       above 0 for an AI-written paragraph under the heading
+#   focus       what that paragraph should help readers see
+#
+# Within a section, new items come first, then updated ones (with what
+# changed), then the rest, largest first.
+#
+# [[audience.group]] blocks split a section into subsections, in order. Each
+# item goes under the first group it fits; items that fit none are left out.
+#   title       the subsection heading; {days} becomes past_days
+#   phrases     only items whose text has one of these phrases (case ignored)
+#   stages      only items at these stages
+#   fact_kinds  only items with one of these kinds of figures
+#   when        "upcoming" (dated on or after the report, soonest first) or
+#               "past" (latest first)
+#   max_items   the most items in this subsection
+#   max_age_days  above 0 to leave out items dated more than this many days
+#               before the report
 
 [[audience]]
 id = "hiring"
-title = "Hiring"
+title = "Hiring now"
+brief_label = "Hiring"
 useful_for = "job seekers, recruiters and career centers"
 enabled = true
-words = 70
+words = 0
 focus = "which employers are adding jobs, in what kinds of work, how many, the pay when it's given, and when hiring starts"
 sections = ["expansions"]
-fact_kinds = ["jobs_new", "wage"]
-categories = []
-fields = ["jobs_new", "role", "wage", "expected"]
+fields = ["wage", "jobs_new", "role", "expected"]
 rank_by = "new_jobs"
-group_by = "category"
 recent_only = true
-max_items = 12
+max_items = 8
+
+[[audience.group]]
+title = ""
+phrases = [
+    "is hiring", "are hiring", "now hiring", "currently hiring", "started hiring", "begun hiring",
+    "began hiring", "start hiring", "begin hiring", "hiring to fill", "hiring for", "is recruiting",
+    "are recruiting", "job fair", "career fair", "hiring event", "accepting applications", "apply online",
+]
+# Leave out items dated more than this many days before the report: a job
+# fair or opening from long ago doesn't mean the employer is hiring now.
+max_age_days = 90
+
+[[audience.group]]
+title = "Jobs announced, hiring later"
+fact_kinds = ["jobs_new"]
+stages = ["proposed", "planned", "approved", "under_construction", "opening_soon", "expanding", "funded", "acquired", "hiring"]
 
 [[audience]]
 id = "cutting"
 title = "Layoffs"
+brief_label = "Layoff"
 useful_for = "people affected, recruiters looking for experienced workers, and career centers"
+note = "Laid off or about to be? The state's [Rapid Response team](https://dol.ny.gov/rapid-response-help-workers-facing-layoffs) helps with unemployment, retraining and finding work, and [Central New York's career centers](https://dol.ny.gov/nys-career-centers-central-new-york-p13cny-english), including CNY Works in Syracuse, are free. Larger layoffs show up first on the state's [WARN dashboard](https://dol.ny.gov/warn-dashboard)."
 enabled = true
-words = 70
+words = 0
 focus = "which employers are closing or laying people off, how many workers are affected, why, and when"
 sections = ["layoffs"]
-fact_kinds = []
-categories = []
-fields = ["jobs_lost", "reason", "expected"]
+fields = ["jobs_lost", "warn", "reason", "expected"]
 rank_by = "workers_affected"
-# Split into upcoming and past layoffs. Past ones dated more than this many
-# days before the report are left out; the "Past" heading says so.
+# Layoffs dated more than this many days before the report are left out;
+# the "Past" heading says so.
 past_days = 90
-upcoming_title = "Upcoming"
-past_title = "Past (last {days} days; earlier layoffs not included)"
+
+[[audience.group]]
+title = "Upcoming"
+when = "upcoming"
+
+[[audience.group]]
+title = "Past (last {days} days; earlier layoffs not included)"
+when = "past"
 
 [[audience]]
 id = "building"
 title = "Projects and construction"
+brief_label = "Project"
 useful_for = "contractors, real estate professionals and businesses looking for new customers"
 enabled = true
-words = 70
+words = 0
 focus = "which projects are proposed, approved, under construction or about to open, where, how big, and when"
 sections = ["expansions"]
 fact_kinds = ["money", "area_sqft", "acres", "housing_units", "rooms", "floors", "locations"]
-categories = []
-# Only projects at a building stage, not contracts or sales.
-stages = ["proposed", "planned", "approved", "under_construction", "opening_soon", "expanding", "completed"]
-fields = ["money", "expected"]
+fields = ["money", "jobs_new", "expected", "next_step"]
 rank_by = "money"
 recent_only = true
+max_items = 6
+
+[[audience.group]]
+title = "Approved or under construction"
+stages = ["approved", "under_construction", "opening_soon", "expanding"]
+
+[[audience.group]]
+title = "Proposed or planned (watch for hearings)"
+stages = ["proposed", "planned"]

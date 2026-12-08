@@ -220,6 +220,7 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
         key=lambda e: e.expected_date,
     )
     overdue = sorted((e for e in dated if e.expected_date < today.isoformat()), key=lambda e: e.expected_date)
+    overdue = overdue if p.max_overdue else []
     if not upcoming and not overdue:
         return []
     lines = ["## Coming up", ""]

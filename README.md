@@ -106,26 +106,32 @@ In words:
 
 ## What the newsletter contains
 
-A plain-language guide, about 1,800 words, in this order by default; `[layout] order` in `newsletter.toml` changes it.
+A scannable guide built around what changed since the last report, in this order by default; `[layout] order` in `newsletter.toml` changes it. Each business gets one line that starts with its name and town, then "(new)" or "(updated)", then what changed, then the figures a reader acts on (pay, jobs, workers affected, dollars), DOL's own first sentence, and a date or next step.
 
-1. **The short version:** a paragraph on the report as a whole.
-2. **Job fairs and other events:** job fairs, public hearings and similar events the report mentions, date first, upcoming before recently held. Events held more than 60 days before the report are left out (`[events]` in `newsletter.toml`).
-3. **Chart:** one by default, the sector scorecard on a first edition and "what changed" after that. The other charts are offered at the bottom of the draft issue, ready to paste in (see below).
-4. **What's happening:** the biggest developments, each told in a few sentences under a plain headline. If the AI step fails, DOL's own first sentences are used.
-5. **The bigger picture:** patterns across the report, and the reasons businesses give for closing or cutting jobs.
-6. **A section per reader** (below). Each item is written as sentences: what is happening, then figures and dates the first sentence leaves out.
-7. **Coming up:** openings, closings and layoffs due in the next six months, and promised dates that have passed without the report saying what happened.
-8. **How to read this:** where the facts come from, and what a WARN notice is.
+1. **In 60 seconds:** how many businesses are new, updated and off the list since the last report, the top hiring, layoff and project item, and the biggest change.
+2. **Hiring now:** employers the report says are hiring, recruiting or holding a job fair within the last 90 days, pay first. Then **Jobs announced, hiring later**, with construction-only jobs marked as temporary.
+3. **Job fairs and other events:** upcoming job fairs, public hearings and similar events, date first, with a link to the state's Central New York career fair directory.
+4. **Layoffs:** "Upcoming" and "Past" (90 days), with workers affected, WARN notice, reason and date, and where laid-off workers can get help.
+5. **Projects and construction:** "Approved or under construction" and "Proposed or planned", with the project's cost and its next step, such as a planning board review.
+6. **What changed since the last report:** other updates, each saying what changed, and the businesses that left the report, split into "never confirmed" (last listed as not yet done) and the rest.
+7. **Coming up:** at most five dates in the next six months.
+8. A footer with links to the searchable table, the full report and DOL's PDF, and a reader survey link when `[survey] url` is set.
+
+**How an update is found.** The report often rewords a paragraph without changing any fact. An item counts as updated only when its stage, promised date, new jobs, workers affected, pay, largest dollar figure, WARN notice or report section changed (`cew/newsletter/changes.py`). The line then names the change, for example "Expected date moved from ~~November 2024~~ to **January 9, 2025**". The words "from" and "to" stay, so the line still reads right if the strikethrough is lost when pasted or read aloud. `redline = false` in `[changes]` turns the strikethrough off. Wording-only edits are counted and left to the full report, which marks every changed word.
+
+**Gaps in the archive.** When the previous archived report is more than 45 days older (`gap_days`), the counts say reports in between are missing, since the changes then add up several reports.
+
+AI paragraphs are off by default (`words = 0` in each section). Stories, themes and charts are still available: add `stories`, `themes` or `charts` to `[layout] order`.
 
 ## Who the newsletter is for
 
-One newsletter, with a section for each group of readers. Each section's filters, fields and order are set in an `[[audience]]` block in `newsletter.toml`. A company is listed once, in the first part it fits (`repeat_companies` changes this):
+One newsletter, with a section for each group of readers. Each section's filters, fields, subsections (`[[audience.group]]`) and order are set in an `[[audience]]` block in `newsletter.toml`. A company is listed once, in the first part it fits (`repeat_companies` changes this):
 
 | Section | Most useful for | What it lists |
 |---|---|---|
-| Hiring | Job seekers, recruiters and career centers | Employers adding jobs, grouped by industry: how many, the roles named, pay when stated, when |
-| Layoffs | People affected, recruiters and career centers | Layoffs and closings under "Upcoming" and "Past": workers affected, the reason given, when. Past ones more than 90 days old (`past_days`) are left out |
-| Projects and construction | Contractors, real estate and businesses looking for customers | Projects from proposed to completed, largest investment first: where, how big, when |
+| Hiring now | Job seekers, recruiters and career centers | Employers hiring now, then jobs announced for later: pay, jobs, roles named, when |
+| Layoffs | People affected, recruiters and career centers | Layoffs and closings under "Upcoming" and "Past": workers affected, WARN notice, the reason given, when. Past ones more than 90 days old (`past_days`) are left out |
+| Projects and construction | Contractors, real estate and businesses looking for customers | Projects by stage, largest investment first: cost, jobs, when, next step |
 
 ## Setup (one time, about 15 minutes)
 
@@ -205,7 +211,7 @@ Everything below is plain text. Edit it on GitHub and the next run uses it.
 
 | File | Controls |
 |---|---|
-| `newsletter.toml` | Name, tagline, footer, counties, items per section, which parts and charts appear and in what order, top stories, what each list line shows, AI settings, tone, banned phrases, allowed names |
+| `newsletter.toml` | Name, tagline, footer, survey link, counties, items per section, subsections, which parts and charts appear and in what order, what each line shows, strikethrough for changes, AI settings, tone, banned phrases, allowed names |
 | `prompts/*.md` | What the AI is asked to write. `system.md` holds the rules for every paragraph. |
 | `config/facts.toml` | Which nouns and verbs make a number a jobs figure, money, pay, square feet and so on |
 | `config/categories.toml` | Industry categories and their keywords |

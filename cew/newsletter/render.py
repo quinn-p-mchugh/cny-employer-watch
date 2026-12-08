@@ -12,9 +12,20 @@ from cew.knowledge import Track
 from cew.models import Edition, Section
 from cew.newsletter import openrouter
 from cew.newsletter.config import LEAD_CHART, Audience, Settings
-from cew.newsletter.plain import how_to_read, item_sentence, section_lead, summary_sentences
+from cew.newsletter.digest import (
+    Updates,
+    blocks,
+    brief_section,
+    candidates,
+    changes_section,
+    find_updates,
+    line,
+    more_line,
+    survey_line,
+)
+from cew.newsletter.plain import how_to_read, section_lead, summary_sentences
 from cew.newsletter.sections import events_section, promises_section, stories_section, themes_section
-from cew.newsletter.select import Item, choose_items, item_line, model_data, rank_value, split_by_date
+from cew.newsletter.select import item_line, model_data
 from cew.newsletter.writer import Writer, fill
 from cew.prose import long_date
 from cew.site import SiteInfo
@@ -119,22 +130,51 @@ def make_writer(settings: Settings, site: SiteInfo) -> Writer:
 
 
 def audience_section(
-    inp: NewsletterInput, audience: Audience, settings: Settings, writer: Writer, listed: set[str]
+    inp: NewsletterInput,
+    audience: Audience,
+    settings: Settings,
+    writer: Writer,
+    listed: set[str],
+    updates: Updates | None = None,
 ) -> list[str]:
-    """One audience's heading, paragraph and list.
+    """One audience's heading, note, optional paragraph and lines.
 
     Args:
         inp: Newsletter input.
         audience: The audience.
         settings: Newsletter settings.
-        writer: Model writer.
-        listed: Keys listed under earlier audiences; updated in place.
+        writer: Model writer, for the optional paragraph (`words` above 0).
+        listed: Keys listed in earlier parts; skipped unless
+            `repeat_companies`, and updated in place.
+        updates: Field-level changes since the last report.
 
     Returns:
         Markdown lines, or none if no entry matches.
     """
-    items = choose_items(inp.edition, inp.comparison, audience, settings, inp.tracks, listed)
-    if not items:
+    updates = updates if updates is not None else find_updates(inp, settings.changes.redline)
+    items = candidates(inp, audience, settings, updates)
+    if not settings.repeat_companies:
+        items = [i for i in items if i.entry.key not in listed]
+    as_of = inp.edition.edition_date
+    found = blocks(items, audience, settings, as_of)
+    if not found:
+        return []
+    lines = [f"## {audience.title}", ""]
+    lead = section_lead(audience)
+    if lead:
+        lines += [lead, ""]
+    if audience.note:
+        lines += [fill(audience.note, days=audience.past_days), ""]
+    lines += _paragraph(inp, audience, settings, writer, [i for b in found for i in b.items])
+    for block in found:
+        lines += _block_lines(block, inp, audience, settings, updates)
+        listed.update(i.entry.key for i in block.items)
+    return lines
+
+
+def _paragraph(inp: NewsletterInput, audience: Audience, settings: Settings, writer: Writer, shown: list) -> list[str]:
+    """The optional AI paragraph under a section heading, when `words` is above 0."""
+    if not audience.words:
         return []
     prompt = fill(
         settings.read_prompt(audience.prompt),
@@ -143,63 +183,19 @@ def audience_section(
         focus=audience.focus,
         edition_month=inp.edition.edition_month,
     )
-    paragraph = writer.paragraph(audience.id, prompt, [model_data(i) for i in items], audience.words)
-    lines = [f"## {audience.title}", ""]
-    lead = section_lead(audience)
-    if lead:
-        lines += [lead, ""]
-    if paragraph:
-        lines += [paragraph, ""]
+    paragraph = writer.paragraph(audience.id, prompt, [model_data(i) for i in shown], audience.words)
+    return [paragraph, ""] if paragraph else []
+
+
+def _block_lines(block, inp: NewsletterInput, audience: Audience, settings: Settings, updates: Updates) -> list[str]:
+    """One subsection: its heading, lines and "And N more"."""
     as_of = inp.edition.edition_date
-    if audience.past_days:
-        upcoming, past = split_by_date(items, as_of)
-        for title, group in ((audience.upcoming_title, upcoming), (audience.past_title, past)):
-            if group:
-                lines += [f"### {fill(title, days=audience.past_days)}", ""]
-                lines += [_line(i, audience, as_of, settings.max_figures) for i in group]
-                lines.append("")
-    elif audience.group_by == "category":
-        lines += grouped_lines(items, audience, as_of, settings.max_figures)
+    lines = [f"### {block.title}", ""] if block.title else []
+    if audience.style == "list":
+        lines += [item_line(i, audience, as_of, settings.max_figures) for i in block.items]
     else:
-        lines += [_line(i, audience, as_of, settings.max_figures) for i in items]
-    return [*lines, ""]
-
-
-def _line(item: Item, audience: Audience, as_of: str, limit: int) -> str:
-    """One item in the audience's chosen style."""
-    if audience.style == "sentences":
-        return item_sentence(item, audience, as_of)
-    return item_line(item, audience, as_of, limit)
-
-
-def grouped_lines(items: list[Item], audience: Audience, as_of: str, limit: int) -> list[str]:
-    """List items under industry subheadings, so readers can find their field.
-
-    Groups are ordered by their largest stated jobs figure, then by size.
-
-    Args:
-        items: Chosen items, already ranked.
-        audience: The audience, for the fields to show.
-        as_of: The edition date.
-        limit: Most figures per field.
-
-    Returns:
-        Markdown lines.
-    """
-    groups: dict[str, list[Item]] = {}
-    for item in items:
-        groups.setdefault(item.entry.category or "Other", []).append(item)
-
-    def biggest(group: str) -> float:
-        return max(rank_value(i.entry, audience.rank_by) for i in groups[group])
-
-    order = sorted(groups, key=lambda g: (g == "Other", -biggest(g), -len(groups[g])))
-    lines: list[str] = []
-    for group in order:
-        lines += [f"**{group}**", ""]
-        lines += [_line(i, audience, as_of, limit) for i in groups[group]]
-        lines.append("")
-    return lines
+        lines += [line(i, audience.fields, as_of, updates.text.get(i.entry.key, "")) for i in block.items]
+    return [*lines, *more_line(block.hidden, inp.report_url), ""]
 
 
 def summary(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
@@ -299,6 +295,9 @@ def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str
             f"*The short summaries were drafted by an AI model ({', '.join(sorted(writer.used_models))}) "
             "from the report's figures and checked automatically; the lists come straight from the report.*",
         ]
+    survey = survey_line(settings.survey.bottom, settings.survey.url)
+    if survey:
+        lines += ["", *survey[:1]]
     if settings.subscribe_line:
         lines += ["", settings.subscribe_line]
     return [*lines, ""]
@@ -322,10 +321,14 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         "",
         f"*{settings.tagline} From the state's report updated {long_date(inp.edition.edition_date)}.*",
         "",
+        *survey_line(settings.survey.top, settings.survey.url),
     ]
+    if not settings.survey.url:
+        writer.notes.append("No survey link: set `[survey] url` in newsletter.toml to add one at the top and end.")
     listed: set[str] = set()
+    updates = find_updates(inp, settings.changes.redline)
     for part in settings.order:
-        lines += _part(part, inp, settings, writer, listed)
+        lines += _part(part, inp, settings, writer, listed, updates)
     lines += footer(inp, settings, writer)
     if writer.client:
         writer.notes.append(f"{writer.client.requests_made} model requests used.")
@@ -417,9 +420,17 @@ def chart_gallery(inp: NewsletterInput, settings: Settings) -> str:
     return "\n".join(lines)
 
 
-def _part(name: str, inp: NewsletterInput, settings: Settings, writer: Writer, listed: set[str]) -> list[str]:
+def _part(
+    name: str, inp: NewsletterInput, settings: Settings, writer: Writer, listed: set[str], updates: Updates
+) -> list[str]:
     """Render one part named in `[layout] order`."""
+    if name.startswith("audience:"):
+        chosen = [a for a in settings.audiences if a.id == name.removeprefix("audience:")]
+        return [text for a in chosen for text in audience_section(inp, a, settings, writer, listed, updates)]
+    placed = {p.removeprefix("audience:") for p in settings.order if p.startswith("audience:")}
     parts = {
+        "brief": lambda: brief_section(inp, settings, updates),
+        "changes": lambda: changes_section(inp, settings, updates, listed),
         "summary": lambda: summary(inp, settings, writer),
         "intro": lambda: intro(inp, settings, writer),
         "howto": lambda: how_to_read(inp, settings),
@@ -430,7 +441,10 @@ def _part(name: str, inp: NewsletterInput, settings: Settings, writer: Writer, l
         "promises": lambda: promises_section(inp, settings),
         "events": lambda: events_section(inp, settings),
         "audiences": lambda: [
-            line for a in settings.audiences for line in audience_section(inp, a, settings, writer, listed)
+            text
+            for a in settings.audiences
+            if a.id not in placed
+            for text in audience_section(inp, a, settings, writer, listed, updates)
         ],
     }
     return parts[name]()
