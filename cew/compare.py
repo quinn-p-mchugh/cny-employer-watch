@@ -114,7 +114,12 @@ def base_key(key: str) -> str:
 
 
 def _greedy_pairs(candidates: list[tuple[float, str, str]], matches: dict[str, str]) -> None:
-    """Accept candidate (score, new, old) pairs best first, each key used once."""
+    """Accept candidate (score, new, old) pairs best first, each key used once.
+
+    Args:
+        candidates: (score, new key, old key), any order.
+        matches: New key to old key; updated in place.
+    """
     used_old = set(matches.values())
     for _, new_key, old_key in sorted(candidates, reverse=True):
         if new_key not in matches and old_key not in used_old:
@@ -136,6 +141,11 @@ def match_entries(old: list[Entry], new: list[Entry]) -> dict[str, str]:
     matches = {e.key: e.key for e in new if e.key in old_by_key and same_text(e.text, old_by_key[e.key].text)}
 
     def unmatched() -> tuple[list[Entry], list[Entry]]:
+        """The entries not matched yet.
+
+        Returns:
+            (new entries, old entries) without a match.
+        """
         used = set(matches.values())
         return [e for e in new if e.key not in matches], [e for e in old if e.key not in used]
 

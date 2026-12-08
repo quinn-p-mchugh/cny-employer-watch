@@ -65,7 +65,14 @@ class EventRules:
 
 
 def _phrases(words: list[str]) -> re.Pattern[str]:
-    """Compile phrases into one whole-word, any-case pattern."""
+    """Compile phrases into one whole-word, any-case pattern.
+
+    Args:
+        words: Phrases.
+
+    Returns:
+        The pattern.
+    """
     return re.compile(r"(?<![\w-])(?:" + "|".join(map(re.escape, words)) + r")(?![\w-])", re.IGNORECASE)
 
 

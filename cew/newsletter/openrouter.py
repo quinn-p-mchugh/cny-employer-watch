@@ -72,6 +72,12 @@ def _text_only(model: dict[str, Any]) -> bool:
 
     Music, image and speech models (such as "lyria") also list text, so a
     model that outputs anything besides text is skipped.
+
+    Args:
+        model: A model from OpenRouter's list.
+
+    Returns:
+        True for text-only models.
     """
     architecture = model.get("architecture") or {}
     outputs = architecture.get("output_modalities") or ["text"]
@@ -150,7 +156,17 @@ def reasoning_ids(models: list[dict[str, Any]]) -> set[str]:
 
 
 def _post_json(url: str, body: dict, headers: dict[str, str], timeout: float) -> dict:
-    """POST JSON and decode the JSON reply."""
+    """POST JSON and decode the JSON reply.
+
+    Args:
+        url: The address.
+        body: The request, sent as JSON.
+        headers: Request headers.
+        timeout: Seconds to wait.
+
+    Returns:
+        The decoded reply.
+    """
     request = urllib.request.Request(
         url, data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json", **headers}
     )
@@ -159,7 +175,14 @@ def _post_json(url: str, body: dict, headers: dict[str, str], timeout: float) ->
 
 
 def _error_detail(error: urllib.error.HTTPError) -> str:
-    """Pull OpenRouter's error message out of an HTTP error, if it sent one."""
+    """Pull OpenRouter's error message out of an HTTP error, if it sent one.
+
+    Args:
+        error: The HTTP error.
+
+    Returns:
+        The message, or "".
+    """
     try:
         body = json.loads(error.read().decode("utf-8"))
         message = str((body.get("error") or {}).get("message", ""))[:160]
@@ -246,7 +269,15 @@ class Client:
         return self._content(model, reply)
 
     def _content(self, model: str, reply: dict) -> str:
-        """Pull the text out of a chat reply, or raise ModelError."""
+        """Pull the text out of a chat reply, or raise ModelError.
+
+        Args:
+            model: The model's id, for error messages.
+            reply: The decoded reply.
+
+        Returns:
+            The text.
+        """
         if "error" in reply:
             message = (reply["error"] or {}).get("message", "error")
             self.log.append(f"{model}: {message}")

@@ -177,7 +177,11 @@ class ChartContext:
 
 
 def _theme() -> dict:
-    """Vega-Lite config shared by every chart."""
+    """Vega-Lite config shared by every chart.
+
+    Returns:
+        The config, for `alt.Chart.configure`.
+    """
     return {
         "background": SURFACE,
         "font": FONT,
@@ -213,7 +217,14 @@ def plural(n: int, word: str) -> str:
 
 
 def _kind(section: Section) -> str:
-    """Panel name for a section."""
+    """Panel name for a section.
+
+    Args:
+        section: A report section.
+
+    Returns:
+        "Openings" or "Closings".
+    """
     return "Openings" if section is Section.EXPANSIONS else "Closings"
 
 
@@ -222,18 +233,39 @@ NAME_CHARS = 30
 
 
 def _name(entry: Entry) -> str:
-    """A company name in normal capitals, cut to fit a row label."""
+    """A company name in normal capitals, cut to fit a row label.
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        The name, at most `NAME_CHARS` long.
+    """
     name = display_name(entry.company)
     return name if len(name) <= NAME_CHARS else name[: NAME_CHARS - 1].rstrip(" ,") + "…"
 
 
 def _place(entry: Entry) -> str:
-    """Town, else county, else "Not stated"."""
+    """Town, else county, else "Not stated".
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        The place.
+    """
     return entry.town or entry.county or NOT_STATED
 
 
 def _business(entries: list[Entry]) -> list[Entry]:
-    """Entries in the openings and closings sections."""
+    """Entries in the openings and closings sections.
+
+    Args:
+        entries: Entries.
+
+    Returns:
+        The entries, without labor disputes.
+    """
     return [e for e in entries if e.section is not Section.LABOR_DISPUTES]
 
 
@@ -420,17 +452,43 @@ def _single_bars(rows: list[dict], title: str, subtitle: str, color: str = OPENI
 
 
 def _openings_or_closings(n: int) -> str:
-    """Count openings and closings in words: "1 opening or closing", "3 openings and closings"."""
+    """Count openings and closings in words: "1 opening or closing", "3 openings and closings".
+
+    Args:
+        n: The count.
+
+    Returns:
+        The phrase.
+    """
     return f"{n} opening or closing" if n == 1 else f"{n} openings and closings"
 
 
 def _layoffs_or_closings(n: int) -> str:
-    """Count layoffs in words: "1 layoff or closing", "21 layoffs and closings"."""
+    """Count layoffs in words: "1 layoff or closing", "21 layoffs and closings".
+
+    Args:
+        n: The count.
+
+    Returns:
+        The phrase.
+    """
     return f"{n} layoff or closing" if n == 1 else f"{n} layoffs and closings"
 
 
 def _info(name: str, title: str, subtitle: str, lines: list[str], audience: str, form: str) -> ChartInfo:
-    """Build a chart's words: alt text from its form, subtitle and lines."""
+    """Build a chart's words: alt text from its form, subtitle and lines.
+
+    Args:
+        name: The chart's name.
+        title: Its title.
+        subtitle: Its subtitle; the first line is used.
+        lines: Its numbers as sentences.
+        audience: Who it is mainly for.
+        form: What kind of chart it is, such as "Bar chart".
+
+    Returns:
+        The chart's words.
+    """
     first_line = subtitle.split("\n")[0].rstrip(".")
     first_line = first_line[:1].lower() + first_line[1:]  # keep month and place names capitalized
     alt_text = f"{form}: {first_line}. " + " ".join(lines)
@@ -438,6 +496,31 @@ def _info(name: str, title: str, subtitle: str, lines: list[str], audience: str,
 
 
 # ----------------------------------------------------------------- charts
+
+
+def _sector_tally(entries: list[Entry], counted: list[Entry]) -> tuple[dict[str, dict[str, int]], list[str]]:
+    """Openings, closings and jobs added and lost, by industry, with the smallest rolled into "Everything else".
+
+    Args:
+        entries: Openings and closings.
+        counted: Entries whose jobs figures count (see `filter_jobs`).
+
+    Returns:
+        (counts by industry and panel, industries to show in order).
+    """
+    counted_ids = set(map(id, counted))
+    by_cat: dict[str, dict[str, int]] = {}
+    for e in entries:
+        row = by_cat.setdefault(e.category or "Other", {"Openings": 0, "Closings": 0, "Jobs added": 0, "Jobs lost": 0})
+        row[_kind(e.section)] += 1
+        if id(e) in counted_ids:
+            row["Jobs added"] += jobs_added(e)
+            row["Jobs lost"] += jobs_lost(e) if e.section is Section.LAYOFFS else 0
+    ranked = sorted(by_cat, key=lambda c: (c == "Other", -(by_cat[c]["Openings"] + by_cat[c]["Closings"])))
+    if len(ranked) >= MAX_ROWS:
+        by_cat[OTHER] = {k: sum(by_cat[c][k] for c in ranked[MAX_ROWS - 1 :]) for k in by_cat[ranked[0]]}
+        return by_cat, [*ranked[: MAX_ROWS - 1], OTHER]
+    return by_cat, ranked
 
 
 def sectors_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
@@ -451,18 +534,7 @@ def sectors_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
     """
     entries = _business(ctx.edition.entries)
     jobs = filter_jobs(ctx, entries)
-    counted = set(map(id, jobs.counted))
-    by_cat: dict[str, dict[str, int]] = {}
-    for e in entries:
-        row = by_cat.setdefault(e.category or "Other", {"Openings": 0, "Closings": 0, "Jobs added": 0, "Jobs lost": 0})
-        row[_kind(e.section)] += 1
-        if id(e) in counted:
-            row["Jobs added"] += jobs_added(e)
-            row["Jobs lost"] += jobs_lost(e) if e.section is Section.LAYOFFS else 0
-    ranked = sorted(by_cat, key=lambda c: (c == "Other", -(by_cat[c]["Openings"] + by_cat[c]["Closings"])))
-    shown = ranked[: MAX_ROWS - 1] + ([OTHER] if len(ranked) >= MAX_ROWS else [])
-    if len(ranked) >= MAX_ROWS:
-        by_cat[OTHER] = {k: sum(by_cat[c][k] for c in ranked[MAX_ROWS - 1 :]) for k in by_cat[ranked[0]]}
+    by_cat, shown = _sector_tally(entries, jobs.counted)
     panels = [
         Panel("Openings", OPENINGS_COLOR, "opening"),
         Panel("Closings", CLOSINGS_COLOR, "closing"),
@@ -526,6 +598,15 @@ def changes_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
     ]
 
     def link(category: str, panel: str) -> str:
+        """The table, filtered to one bar's entries.
+
+        Args:
+            category: The bar's industry.
+            panel: "New", "Updated" or "Dropped".
+
+        Returns:
+            A relative URL; dropped entries link to the previous report's table.
+        """
         if panel == "Dropped":
             return ctx.table_url(ctx.editions[-2].edition_id, category=category)
         return ctx.table_url(category=category, status=panel)
@@ -696,6 +777,14 @@ def layoffs_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
         return None
 
     def when(e: Entry) -> tuple[str, str]:
+        """A layoff's date: when it happened, else when it is due.
+
+        Args:
+            e: A layoff entry.
+
+        Returns:
+            (ISO date, date as printed); ("", "") when it gives none.
+        """
         return (e.event_date, e.event_when) if e.event_date else (e.expected_date, e.expected_when)
 
     dated = sorted((e for e in layoffs if when(e)[0]), key=lambda e: when(e)[0], reverse=True)
@@ -785,6 +874,34 @@ def reasons_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
     return _single_bars(rows, title, subtitle, CLOSINGS_COLOR), info
 
 
+def _employer_bars(
+    ctx: ChartContext, entries: list[Entry], value: Callable[[Entry], int], noun: str, color: str, heading: str
+) -> alt.Chart:
+    """One panel of labeled bars, one per employer, each linked to its profile.
+
+    Args:
+        ctx: Chart context, for profile links.
+        entries: Employers, in display order.
+        value: Each employer's figure.
+        noun: What the figure counts, such as "new job".
+        color: Bar color.
+        heading: The panel's title.
+
+    Returns:
+        The panel.
+    """
+    rows = [{"label": _name(e), "value": value(e), "text": f"{value(e):,}", "href": ctx.profile_url(e),
+             "description": f"{display_name(e.company)}: {plural(value(e), noun)}"} for e in entries]  # fmt: skip
+    base = alt.Chart(alt.Data(values=rows), title=alt.TitleParams(heading, fontSize=15, anchor="start"))
+    y = alt.Y("label:N", sort=[r["label"] for r in rows], title=None)
+    x = alt.X("value:Q", title=None, axis=None, scale=alt.Scale(domainMin=0))
+    bars = base.mark_bar(height=18, cornerRadiusEnd=4, color=color, cursor="pointer").encode(
+        href=alt.Href("href:N"), y=y, x=x, description=alt.Description("description:N"), tooltip=["label:N", "text:N"]
+    )
+    text = base.mark_text(align="left", dx=6, fontSize=14, color=INK, aria=False).encode(y=y, x=x, text="text:N")
+    return (bars + text).properties(width=WIDTH - LABEL_WIDTH, height=ROW_HEIGHT * max(len(rows), 1))
+
+
 def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
     """The employers adding and cutting the most jobs, as stated.
 
@@ -802,28 +919,11 @@ def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | 
     if not adding and not cutting:
         return None
 
-    def bars(entries: list[Entry], value: Callable[[Entry], int], noun: str, color: str, heading: str) -> alt.Chart:
-        rows = [{"label": _name(e), "value": value(e), "text": f"{value(e):,}", "href": ctx.profile_url(e),
-                 "description": f"{display_name(e.company)}: {plural(value(e), noun)}"} for e in entries]  # fmt: skip
-        order = [r["label"] for r in rows]
-        base = alt.Chart(alt.Data(values=rows), title=alt.TitleParams(heading, fontSize=15, anchor="start"))
-        y = alt.Y("label:N", sort=order, title=None)
-        x = alt.X("value:Q", title=None, axis=None, scale=alt.Scale(domainMin=0))
-        b = base.mark_bar(height=18, cornerRadiusEnd=4, color=color, cursor="pointer").encode(
-            href=alt.Href("href:N"),
-            y=y,
-            x=x,
-            description=alt.Description("description:N"),
-            tooltip=["label:N", "text:N"],
-        )
-        t = base.mark_text(align="left", dx=6, fontSize=14, color=INK, aria=False).encode(y=y, x=x, text="text:N")
-        return (b + t).properties(width=WIDTH - LABEL_WIDTH, height=ROW_HEIGHT * max(len(rows), 1))
-
     parts = []
     if adding:
-        parts.append(bars(adding, jobs_added, "new job", OPENINGS_COLOR, "Adding the most jobs"))
+        parts.append(_employer_bars(ctx, adding, jobs_added, "new job", OPENINGS_COLOR, "Adding the most jobs"))
     if cutting:
-        parts.append(bars(cutting, jobs_lost, "lost job", CLOSINGS_COLOR, "Cutting the most jobs"))
+        parts.append(_employer_bars(ctx, cutting, jobs_lost, "lost job", CLOSINGS_COLOR, "Cutting the most jobs"))
     note = jobs.note(ctx.megaproject_jobs)
     title = "The biggest moves, by jobs added or cut"
     subtitle = "The largest jobs figure the report gives for each business" + (f"\n{note}." if note else "")
@@ -992,13 +1092,24 @@ def calendar_chart(
 
 
 def _calendar_key(interactive: bool) -> str:
-    """The calendar's second subtitle line: what the dashed line means, and on the website how to move."""
+    """The calendar's second subtitle line: what the dashed line means, and on the website how to move.
+
+    Args:
+        interactive: True for the website's version.
+
+    Returns:
+        The line.
+    """
     move = " Drag sideways or scroll to see other dates." if interactive else ""
     return f"Dashed line: today. Bars are seasons, months or deadlines; dots are exact days.{move}"
 
 
 def _calendar_axis() -> alt.Axis:
-    """The calendar's date axis: month over year, so labels fit the narrow plot, with light grid lines."""
+    """The calendar's date axis: month over year, so labels fit the narrow plot, with light grid lines.
+
+    Returns:
+        The axis.
+    """
     return alt.Axis(
         labelExpr="[timeFormat(datum.value, '%b'), timeFormat(datum.value, '%Y')]",
         labelAngle=0, tickCount=5, grid=True, gridColor="#e7e7e7", labelOverlap=True,
@@ -1071,6 +1182,11 @@ def drill_links(spec: dict) -> list[tuple[str, str]]:
     found: list[tuple[str, str]] = []
 
     def walk(node: object) -> None:
+        """Collect every linked data row in a part of the spec, depth first.
+
+        Args:
+            node: A dict, list or value from the spec.
+        """
         if isinstance(node, dict):
             for row in node.get("values", []) if isinstance(node.get("values"), list) else []:
                 # A zero in a count panel is an empty bar; an employer row with no stated figure still counts.

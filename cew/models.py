@@ -13,7 +13,13 @@ from typing import Any
 
 
 class Section(str, Enum):
-    """A section of the DOL report. Values are stable JSON identifiers."""
+    """A section of the DOL report. Values are stable JSON identifiers.
+
+    Attributes:
+        EXPANSIONS: Expansions, openings and recalls.
+        LAYOFFS: Layoffs and closings.
+        LABOR_DISPUTES: Labor disputes and union activity.
+    """
 
     EXPANSIONS = "expansions"
     LAYOFFS = "layoffs"

@@ -44,12 +44,28 @@ class Delta:
 
 
 def _largest(entry: Entry, kind: str) -> float:
-    """The largest figure of one kind, or 0."""
+    """The largest figure of one kind, or 0.
+
+    Args:
+        entry: An entry.
+        kind: A fact kind, such as "jobs_new".
+
+    Returns:
+        The figure.
+    """
     return max((f.value_max or f.value or 0 for f in entry.facts_of(kind)), default=0)
 
 
 def _largest_phrase(entry: Entry, kind: str) -> str:
-    """The phrase of the largest figure of one kind, or ""."""
+    """The phrase of the largest figure of one kind, or "".
+
+    Args:
+        entry: An entry.
+        kind: A fact kind, such as "money".
+
+    Returns:
+        The phrase.
+    """
     facts = entry.facts_of(kind)
     return max(facts, key=lambda f: f.value_max or f.value or 0).phrase if facts else ""
 
@@ -83,7 +99,15 @@ def deltas(old: Entry, new: Entry) -> list[Delta]:
 
 
 def _figure_deltas(old: Entry, new: Entry) -> list[Delta]:
-    """Changes in jobs, workers affected, pay, dollar amounts and WARN notice."""
+    """Changes in jobs, workers affected, pay, dollar amounts and WARN notice.
+
+    Args:
+        old: The entry in the previous report.
+        new: The entry in this report.
+
+    Returns:
+        What changed, in display order.
+    """
     found: list[Delta] = []
     if _largest(old, "jobs_new") != _largest(new, "jobs_new") and new.facts_of("jobs_new"):
         found.append(Delta("jobs", _largest_phrase(old, "jobs_new"), _largest_phrase(new, "jobs_new")))
@@ -111,14 +135,32 @@ LABELS = {
 
 
 def _from_to(was: str, now: str, redline: bool) -> str:
-    """The phrase "from X to Y", with X struck through and Y bold when `redline` is set."""
+    """The phrase "from X to Y", with X struck through and Y bold when `redline` is set.
+
+    Args:
+        was: The old value.
+        now: The new value.
+        redline: Strike through and bold.
+
+    Returns:
+        The phrase.
+    """
     if redline:
         return f"from ~~{was}~~ to **{now}**"
     return f"from {was} to {now}"
 
 
 def _done_text(old: Entry, new: Entry | None, done: str) -> str:
-    """How a business reached a done stage: "Went from planned to open on June 22, 2026"."""
+    """How a business reached a done stage: "Went from planned to open on June 22, 2026".
+
+    Args:
+        old: The entry in the previous report.
+        new: The entry in this report, for the date it happened; None for no date.
+        done: The state reached, such as "open".
+
+    Returns:
+        The phrase, without a final period.
+    """
     was = stage_label(old.stage).lower() or "listed"
     due = f" (due {old.expected_when})" if old.expected_when else ""
     when = ""

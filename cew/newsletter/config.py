@@ -129,7 +129,14 @@ class StatusMarks:
     style: str = "labels"
 
     def tag(self, status: str) -> str:
-        """The mark and word for a status: "🆕 New", "🔄 Updated", "➖ Off the list"."""
+        """The mark and word for a status: "🆕 New", "🔄 Updated", "➖ Off the list".
+
+        Args:
+            status: "new", "updated", "dropped" or "listed".
+
+        Returns:
+            The mark, a space and the word.
+        """
         mark, word = {
             "new": (self.new, "New"),
             "updated": (self.updated, "Updated"),
@@ -346,7 +353,17 @@ class ChartSettings:
 
 
 def _charts(raw: dict) -> ChartSettings:
-    """Build and check the `[charts]` table."""
+    """Build and check the `[charts]` table.
+
+    Args:
+        raw: The `[charts]` table.
+
+    Returns:
+        The chart settings.
+
+    Raises:
+        ConfigError: If a setting is invalid.
+    """
     from cew.charts import CHARTS  # charts import Altair, which is slow to load
 
     raw = {**raw, "calendar_groups": {k: tuple(v) for k, v in raw.get("calendar_groups", {}).items()}}
@@ -500,12 +517,29 @@ def full_report_settings(settings: Settings) -> Settings:
 
 
 def _tuples(raw: dict) -> dict:
-    """The table with its lists as tuples."""
+    """The table with its lists as tuples.
+
+    Args:
+        raw: A TOML table.
+
+    Returns:
+        A copy with lists turned into tuples.
+    """
     return {k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()}
 
 
 def _audience(raw: dict) -> Audience:
-    """Build and check one audience block."""
+    """Build and check one audience block.
+
+    Args:
+        raw: One `[[audience]]` table.
+
+    Returns:
+        The audience.
+
+    Raises:
+        ConfigError: If a setting is invalid.
+    """
     raw = dict(raw)
     groups = tuple(Group(**_tuples(g)) for g in raw.pop("group", []))
     audience = Audience(**{**_tuples(raw), "groups": groups})
@@ -523,7 +557,17 @@ def _audience(raw: dict) -> Audience:
 
 
 def _marks(raw: dict) -> StatusMarks:
-    """Build and check `[status_marks]`."""
+    """Build and check `[status_marks]`.
+
+    Args:
+        raw: The `[status_marks]` table.
+
+    Returns:
+        The status marks.
+
+    Raises:
+        ConfigError: If a setting is invalid.
+    """
     marks = StatusMarks(**raw)
     if marks.style not in ("labels", "bullets"):
         raise ConfigError('[status_marks] style must be "labels" or "bullets".')

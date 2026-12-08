@@ -122,7 +122,15 @@ def stories_section(inp: NewsletterInput, settings: Settings, writer: Writer, li
 
 
 def _counts(entries: list[Entry], attr: str) -> dict[str, int]:
-    """Count entries by an attribute, most common first, skipping blanks."""
+    """Count entries by an attribute, most common first, skipping blanks.
+
+    Args:
+        entries: Entries.
+        attr: The attribute, such as "reason_theme".
+
+    Returns:
+        Counts by value.
+    """
     return dict(Counter(getattr(e, attr) for e in entries if getattr(e, attr)).most_common())
 
 
@@ -248,12 +256,28 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
 
 
 def more_line(hidden: int, report_url: str) -> list[str]:
-    """A line saying how many more items the full report has, when a list was cut."""
+    """A line saying how many more items the full report has, when a list was cut.
+
+    Args:
+        hidden: How many were cut.
+        report_url: The full report's address.
+
+    Returns:
+        A one-line list, or an empty list when nothing was cut.
+    """
     return [f"- And {hidden} more in [the full report]({report_url})."] if hidden > 0 else []
 
 
 def _listed_for(inp: NewsletterInput, entry: Entry) -> str:
-    """How long the archive has listed an entry, when it is more than one edition."""
+    """How long the archive has listed an entry, when it is more than one edition.
+
+    Args:
+        inp: Newsletter input, for company histories.
+        entry: An entry.
+
+    Returns:
+        A phrase such as "; it has been listed since May 1, 2025", or "".
+    """
     track = inp.tracks.get(entry.key)
     if track and len(track.appearances) > 1:
         return f"; it has been listed since {long_date(track.first_seen[:10])}"
@@ -310,7 +334,15 @@ def find_events(entries: list[Entry], keywords: tuple[str, ...]) -> list[Event]:
 
 
 def _event_line(event: Event, held: bool) -> str:
-    """One event: the date first, then what and where."""
+    """One event: the date first, then what and where.
+
+    Args:
+        event: The event.
+        held: Whether it was already held.
+
+    Returns:
+        A Markdown list line.
+    """
     name = display_name(event.entry.company)
     text = bold_name(event.text, event.entry) if name in event.text else f"{event.text} (listed under **{name}**)"
     if not event.when:

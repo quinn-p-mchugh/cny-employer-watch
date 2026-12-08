@@ -51,7 +51,15 @@ CDX_QUERIES = [
 
 
 def get(url: str, timeout: int = 90) -> bytes | None:
-    """GET a URL, returning None on 404 or after three failed tries."""
+    """GET a URL, returning None on 404 or after three failed tries.
+
+    Args:
+        url: The address.
+        timeout: Seconds to wait for a reply.
+
+    Returns:
+        The body, or None.
+    """
     for attempt in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -67,7 +75,11 @@ def get(url: str, timeout: int = 90) -> bytes | None:
 
 
 def dol_candidates() -> list[str]:
-    """Every dated DOL upload path the report could have used."""
+    """Every dated DOL upload path the report could have used.
+
+    Returns:
+        URLs, oldest month first.
+    """
     today = date.today()
     return [
         DOL.format(year=y, month=m, suffix=s)
@@ -79,7 +91,11 @@ def dol_candidates() -> list[str]:
 
 
 def wayback_candidates() -> list[str]:
-    """Wayback Machine copies of report files and the report page, one per distinct capture."""
+    """Wayback Machine copies of report files and the report page, one per distinct capture.
+
+    Returns:
+        Wayback Machine URLs for the original files.
+    """
     urls: list[str] = []
     for query in CDX_QUERIES:
         params = {**query, "output": "json", "fl": "timestamp,original,statuscode", "collapse": "digest"}
@@ -93,7 +109,16 @@ def wayback_candidates() -> list[str]:
 
 
 def classify(path: Path, known_files: set[str], known_texts: set[str]) -> tuple[str, str]:
-    """Return (status, update date) for a downloaded PDF."""
+    """Return (status, update date) for a downloaded PDF.
+
+    Args:
+        path: The downloaded file.
+        known_files: SHA-256 hashes of archived files.
+        known_texts: Text fingerprints of archived files.
+
+    Returns:
+        (status, update date); status is "new" or says why the file is skipped.
+    """
     data = path.read_bytes()
     if sha256(data) in known_files:
         return "already archived (same file)", ""
@@ -110,15 +135,13 @@ def classify(path: Path, known_files: set[str], known_texts: set[str]) -> tuple[
     return "new", update
 
 
-def main() -> None:
-    """Probe, download, classify and copy new editions to inbox/."""
-    root = Path(__file__).resolve().parent.parent
-    work = root / "backfill-downloads"
-    work.mkdir(exist_ok=True)
-    known = fingerprints(root / "archive")
-    known_files = {h["file"] for h in known.values()}
-    known_texts = {h["text"] for h in known.values()}
+def download_all() -> list[tuple[str, bytes | None]]:
+    """Probe DOL's upload folders and download every Wayback Machine capture.
 
+    Returns:
+        (url, body) for every DOL file found and every capture; body is
+        None when a download failed.
+    """
     candidates = dol_candidates()
     print(f"Probing {len(candidates)} DOL paths", flush=True)
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -126,8 +149,46 @@ def main() -> None:
     print(f"DOL hits: {len(dol_hits)}", flush=True)
     wayback = wayback_candidates()
     print(f"Downloading {len(wayback)} Wayback captures", flush=True)
-    hits = dol_hits + [(u, get(u)) for u in wayback]
+    return dol_hits + [(u, get(u)) for u in wayback]
 
+
+def keep_if_new(entry: dict, path: Path, body: bytes, root: Path, known_texts: set[str]) -> None:
+    """Copy a new edition to inbox/, unless another download already had the same text.
+
+    Args:
+        entry: The file's manifest entry; updated in place.
+        path: The downloaded file.
+        body: Its bytes.
+        root: The repository root.
+        known_texts: Text fingerprints already archived or kept; updated in place.
+    """
+    text = text_fingerprint(path)
+    if text in known_texts:
+        entry["status"] = "duplicate text of another download"
+        return
+    known_texts.add(text)
+    url = entry["url"]
+    source = "dol" if "dol.ny.gov/system" in url and "web.archive" not in url else "wayback"
+    target = root / "inbox" / f"{entry['update_date']}-{source}-{sha256(body)[:8]}.pdf"
+    target.write_bytes(body)
+    entry["inbox"] = target.name
+
+
+def triage(hits: list[tuple[str, bytes | None]], root: Path) -> list[dict]:
+    """Classify every download and copy new editions to inbox/.
+
+    Args:
+        hits: (url, body) pairs from `download_all`.
+        root: The repository root.
+
+    Returns:
+        One manifest entry per download, saying what was done with it.
+    """
+    work = root / "backfill-downloads"
+    work.mkdir(exist_ok=True)
+    known = fingerprints(root / "archive")
+    known_files = {h["file"] for h in known.values()}
+    known_texts = {h["text"] for h in known.values()}
     seen: dict[str, str] = {}
     manifest = []
     for url, body in hits:
@@ -144,18 +205,16 @@ def main() -> None:
         status, update = classify(path, known_files, known_texts)
         entry = {"url": url, "status": status, "update_date": update, "bytes": len(body)}
         if status == "new":
-            text = text_fingerprint(path)
-            if text in known_texts:
-                entry["status"] = "duplicate text of another download"
-            else:
-                known_texts.add(text)
-                source = "dol" if "dol.ny.gov/system" in url and "web.archive" not in url else "wayback"
-                target = root / "inbox" / f"{update}-{source}-{digest[:8]}.pdf"
-                target.write_bytes(body)
-                entry["inbox"] = target.name
+            keep_if_new(entry, path, body, root, known_texts)
         manifest.append(entry)
         print(json.dumps(entry), flush=True)
+    return manifest
 
+
+def main() -> None:
+    """Probe, download, classify and copy new editions to inbox/, then write backfill-manifest.json."""
+    root = Path(__file__).resolve().parent.parent
+    manifest = triage(download_all(), root)
     manifest.sort(key=lambda e: (e.get("update_date") or "9999", e["url"]))
     (root / "backfill-manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     added = [e for e in manifest if e.get("inbox")]

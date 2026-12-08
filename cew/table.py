@@ -23,14 +23,28 @@ PAGE_TITLE = "Every business"
 
 
 def _when(entry: Entry) -> tuple[str, str]:
-    """The entry's date for sorting and as printed: promised date, else event date."""
+    """The entry's date for sorting and as printed: promised date, else event date.
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        (ISO date, date as printed); ("", "") when it gives none.
+    """
     if entry.expected_date:
         return entry.expected_date, entry.expected_when
     return entry.event_date, entry.event_when
 
 
 def _jobs(entry: Entry) -> tuple[int, str]:
-    """A signed jobs figure for sorting, and its text."""
+    """A signed jobs figure for sorting, and its text.
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        (jobs added, or minus workers affected; the figure as text).
+    """
     if entry.section is Section.LAYOFFS:
         n = jobs_lost(entry)
         return -n, (f"{n:,} affected" if n else "")
@@ -39,7 +53,14 @@ def _jobs(entry: Entry) -> tuple[int, str]:
 
 
 def reason_theme_label(entry: Entry) -> str:
-    """The reason theme as the reasons chart labels it, or "" if no reason is given."""
+    """The reason theme as the reasons chart labels it, or "" if no reason is given.
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        The label.
+    """
     return entry.reason_theme or ("Other reason" if entry.reason else "")
 
 
@@ -94,7 +115,14 @@ def row_html(entry: Entry, status: str = "", profile: str = "") -> str:
 
 
 def _options(values: list[str]) -> str:
-    """<option> elements for a filter, after an "All" option."""
+    """<option> elements for a filter, after an "All" option.
+
+    Args:
+        values: The filter's values.
+
+    Returns:
+        HTML.
+    """
     return '<option value="">All</option>' + "".join(
         f'<option value="{html.escape(v)}">{html.escape(v)}</option>' for v in values
     )
@@ -205,7 +233,15 @@ SCRIPT = """
 
 
 def _sort_header(label: str, key: str | None) -> str:
-    """A column header, with a sort button when the column can be sorted."""
+    """A column header, with a sort button when the column can be sorted.
+
+    Args:
+        label: The column's heading.
+        key: The sort key, or None if the column cannot be sorted.
+
+    Returns:
+        A <th> element.
+    """
     if not key:
         return f'<th scope="col">{label}</th>'
     return f'<th scope="col"><button type="button" data-key="{key}">{label}</button></th>'

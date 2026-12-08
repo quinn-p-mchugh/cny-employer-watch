@@ -94,7 +94,15 @@ def slugify(key: str) -> str:
 
 
 def _new_track(key: str, used: set[str]) -> Track:
-    """Start a track with a slug not used yet."""
+    """Start a track with a slug not used yet.
+
+    Args:
+        key: The first entry key of the company.
+        used: Slugs already taken; the new one is added.
+
+    Returns:
+        An empty track with its slug.
+    """
     slug, n = slugify(key), 2
     while slug in used:
         slug, n = f"{slugify(key)}-{n}", n + 1
@@ -162,17 +170,39 @@ Link = Callable[[Edition], str]
 
 
 def _fact_lines(entry: Entry) -> list[str]:
-    """One line per classified figure, such as "- **Building size:** 80,000-square-foot"."""
+    """One line per classified figure, such as "- **Building size:** 80,000-square-foot".
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        Markdown list lines.
+    """
     return [f"- **{FACT_LABELS[f.kind].capitalize()}:** {f.phrase}" for f in entry.facts if f.kind in FACT_LABELS]
 
 
 def edition_heading(edition: Edition) -> str:
-    """A report's name in words, such as "The November 2026 report (November 23, 2026)"."""
+    """A report's name in words, such as "The November 2026 report (November 23, 2026)".
+
+    Args:
+        edition: An edition.
+
+    Returns:
+        The heading text.
+    """
     return f"The {edition.edition_month} report ({long_date(edition.edition_date)})"
 
 
 def _entry_link(link: Link, appearance: Appearance) -> str:
-    """The address of a company's own line in a report page, or ""."""
+    """The address of a company's own line in a report page, or "".
+
+    Args:
+        link: Address of each edition's page.
+        appearance: The company in one report.
+
+    Returns:
+        The address with the entry's anchor.
+    """
     url = link(appearance.edition)
     return f"{url}#{entry_anchor(appearance.entry)}" if url else ""
 
@@ -233,7 +263,15 @@ def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
 
 
 def _timeline(track: Track, link: Link) -> list[str]:
-    """Each report that lists the company, with its text or what changed."""
+    """Each report that lists the company, with its text or what changed.
+
+    Args:
+        track: The company's entries.
+        link: Address of each edition's page.
+
+    Returns:
+        Markdown lines, one heading and paragraph per report.
+    """
     lines: list[str] = []
     previous: Entry | None = None
     for a in track.appearances:
@@ -256,7 +294,15 @@ def _timeline(track: Track, link: Link) -> list[str]:
 
 
 def _status(track: Track, latest_edition: str) -> str:
-    """How long the archive has listed the company, and whether it still does."""
+    """How long the archive has listed the company, and whether it still does.
+
+    Args:
+        track: The company's entries.
+        latest_edition: Id of the newest edition.
+
+    Returns:
+        One sentence.
+    """
     first = long_date(track.first_seen[:10])
     count = len(track.appearances)
     listed = f"Listed in {count} reports since {first}." if count > 1 else f"First listed on {first}."
@@ -279,6 +325,15 @@ def profile_titles(tracks: list[Track]) -> dict[str, str]:
     """
 
     def where(t: Track, detail: int) -> str:
+        """Where a company is, in more detail at each level.
+
+        Args:
+            t: The company's track.
+            detail: 1 for the town (or county), 2 to add the street address.
+
+        Returns:
+            The place, or "".
+        """
         e = t.latest
         parts = [e.town or (f"{e.county} County" if e.county else "")]
         if detail > 1:
@@ -347,14 +402,30 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
 
 
 def _node(nodes: dict[str, dict], kind: str, label: str, **attrs: object) -> str:
-    """Add a node once and return its id."""
+    """Add a node once and return its id.
+
+    Args:
+        nodes: Nodes by id; updated in place.
+        kind: Node type, such as "county".
+        label: Its name.
+        **attrs: More fields for the node.
+
+    Returns:
+        The node id, such as "county:onondaga".
+    """
     node_id = f"{kind}:{slugify(label)}"
     nodes.setdefault(node_id, {"id": node_id, "type": kind, "label": label, **attrs})
     return node_id
 
 
 def _company_edges(track: Track, nodes: dict[str, dict], edges: list[dict]) -> None:
-    """Add a company's node and its edges to places, category, union and editions."""
+    """Add a company's node and its edges to places, category, union and editions.
+
+    Args:
+        track: The company's entries.
+        nodes: Nodes by id; updated in place.
+        edges: Edges; updated in place.
+    """
     e = track.latest
     company = f"company:{track.slug}"
     nodes[company] = {

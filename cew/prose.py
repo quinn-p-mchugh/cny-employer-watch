@@ -44,7 +44,15 @@ def known_acronyms(path: Path = NAMES_CONFIG) -> frozenset[str]:
 
 
 def _title_word(word: str, first: bool) -> str:
-    """Title-case one word of an all-caps name."""
+    """Title-case one word of an all-caps name.
+
+    Args:
+        word: The word.
+        first: Whether it starts the name.
+
+    Returns:
+        The word in title case.
+    """
     core = word.rstrip(".,")
     tail = word[len(core) :]
     letters = re.sub(r"[^A-Za-z]", "", core)
@@ -229,6 +237,12 @@ REASON_STARTERS = ("due to ", "because of ", "as a result of ", "citing ", "amid
 def reason_phrase(reason: str) -> str:
     """A reason without its starter words, for "Reason given: ...".
 
+    Args:
+        reason: A reason as the report gives it.
+
+    Returns:
+        The reason, without its starter.
+
     Examples:
         >>> reason_phrase("due to recent tariffs")
         'recent tariffs'
@@ -242,6 +256,13 @@ def reason_phrase(reason: str) -> str:
 def linked(text: str, url: str) -> str:
     """Text as a Markdown link when there is an address.
 
+    Args:
+        text: The link text.
+        url: The address, or "" for no link.
+
+    Returns:
+        Markdown.
+
     Examples:
         >>> linked("Acme", "acme.html"), linked("Acme", "")
         ('[Acme](acme.html)', 'Acme')
@@ -250,7 +271,14 @@ def linked(text: str, url: str) -> str:
 
 
 def where(entry: Entry) -> str:
-    """The entry's town, or "X County", or ""."""
+    """The entry's town, or "X County", or "".
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        The place.
+    """
     if entry.town:
         return entry.town
     return f"{entry.county} County" if entry.county else ""

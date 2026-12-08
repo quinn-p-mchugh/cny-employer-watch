@@ -127,7 +127,15 @@ class NumberSpan:
 
 
 def _is_number_word(doc: Doc, i: int) -> bool:
-    """True if token `i` can continue a run of number words ("one hundred and five")."""
+    """True if token `i` can continue a run of number words ("one hundred and five").
+
+    Args:
+        doc: The parsed sentence.
+        i: A token index.
+
+    Returns:
+        True if it can continue the run.
+    """
     if i >= len(doc):
         return False
     word = doc[i].lower_
@@ -220,7 +228,15 @@ def anchor_token(doc: Doc, start: int, end: int) -> Token:
 
 
 def _text_after(doc: Doc, span: NumberSpan) -> str:
-    """Lower-case text right after a number, without a joining hyphen."""
+    """Lower-case text right after a number, without a joining hyphen.
+
+    Args:
+        doc: The parsed sentence.
+        span: The number's tokens.
+
+    Returns:
+        The text.
+    """
     if span.end >= len(doc):
         return ""
     start = doc[span.end].idx
@@ -228,7 +244,16 @@ def _text_after(doc: Doc, span: NumberSpan) -> str:
 
 
 def _end_of_words(doc: Doc, start: int, words: str) -> int:
-    """Index after the tokens from `start` that spell `words` (hyphens aside)."""
+    """Index after the tokens from `start` that spell `words` (hyphens aside).
+
+    Args:
+        doc: The parsed sentence.
+        start: The first token index.
+        words: The words to match.
+
+    Returns:
+        The index after the match, or `start` when the words do not follow.
+    """
     target = len(words.replace("-", "").replace(" ", ""))
     end, seen = start, 0
     while end < len(doc) and seen < target:
@@ -238,7 +263,16 @@ def _end_of_words(doc: Doc, start: int, words: str) -> int:
 
 
 def _is_address(doc: Doc, span: NumberSpan, rules: Rules) -> bool:
-    """True when capitalized words then a street word follow ("5600 Newport Road")."""
+    """True when capitalized words then a street word follow ("5600 Newport Road").
+
+    Args:
+        doc: The parsed sentence.
+        span: The number's tokens.
+        rules: Classification rules, for street words.
+
+    Returns:
+        True if the number is a house number.
+    """
     for token in doc[span.end : span.end + ADDRESS_LOOKAHEAD]:
         if token.lower_ in rules.street_words and token.text[:1].isupper():
             return True
@@ -248,7 +282,15 @@ def _is_address(doc: Doc, span: NumberSpan, rules: Rules) -> bool:
 
 
 def _is_code(doc: Doc, span: NumberSpan) -> bool:
-    """True for a number glued to letters, such as "5G" or "3D"."""
+    """True for a number glued to letters, such as "5G" or "3D".
+
+    Args:
+        doc: The parsed sentence.
+        span: The number's tokens.
+
+    Returns:
+        True if the number is part of a code.
+    """
     last = doc[span.end - 1]
     return not last.whitespace_ and span.end < len(doc) and doc[span.end].is_alpha
 
@@ -401,38 +443,70 @@ def classify(doc: Doc, span: NumberSpan, section: Section, rules: Rules) -> Fact
         The fact.
     """
     qualifier, start = find_qualifier(doc, span.start)
-    after = _text_after(doc, span)
     sentence = span.anchor.sent.text.strip()
     fact = Fact(kind="other", value=span.value, value_max=span.value_max, qualifier=qualifier, sentence=sentence)
-    end = span.end
     if span.money:
-        before = {t.lower_ for t in doc[max(0, start - 4) : start]} | {doc[max(0, start - 2) : start].text.lower()}
-        is_wage = after.startswith(rules.wage_after) or bool(before & rules.wage_before)
-        fact.kind, fact.unit = ("wage" if is_wage else "money"), "USD"
-        if is_wage:
-            end = min(len(doc), end + 2)
+        end = _classify_money(doc, span, start, fact, rules)
     else:
-        quantity = next((k for k, units in rules.quantities.items() if after.startswith(units)), None)
-        noun = counted_noun(span.anchor)
-        if quantity:
-            fact.kind, fact.unit = quantity, quantity
-            unit = next(u for u in rules.quantities[quantity] if after.startswith(u))
-            end = _end_of_words(doc, span.end, unit)
-        else:
-            kind = noun_kind(noun, rules)
-            verb = governing_verb(noun if noun is not None else span.anchor)
-            fact.verb = verb.lemma_.lower() if verb is not None else ""
-            fact.unit = noun.lemma_.lower() if noun is not None else ""
-            if kind == "jobs" and is_size_modifier(doc, span, noun):
-                fact.kind = "jobs_existing"
-            elif kind == "jobs" or (kind is None and _is_people_object(noun or span.anchor, verb, rules)):
-                fact.kind = jobs_kind(noun, verb, qualifier, section, rules)
-            elif kind:
-                fact.kind = kind
-            if noun is not None and 0 <= noun.i - end < ADDRESS_LOOKAHEAD:
-                end = noun.i + 1
+        end = _classify_count(doc, span, fact, section, rules)
     fact.phrase = _lower_sentence_start(doc, start, span.start, doc[start:end].text)
     return fact
+
+
+def _classify_money(doc: Doc, span: NumberSpan, start: int, fact: Fact, rules: Rules) -> int:
+    """Label a dollar amount as pay (a wage) or money, from the words around it.
+
+    Args:
+        doc: Parsed text.
+        span: The number.
+        start: Index of the phrase's first token, qualifier included.
+        fact: The fact; its kind and unit are set here.
+        rules: Word lists.
+
+    Returns:
+        The index after the phrase; a wage takes its rate words ("an hour") too.
+    """
+    after = _text_after(doc, span)
+    before = {t.lower_ for t in doc[max(0, start - 4) : start]} | {doc[max(0, start - 2) : start].text.lower()}
+    is_wage = after.startswith(rules.wage_after) or bool(before & rules.wage_before)
+    fact.kind, fact.unit = ("wage" if is_wage else "money"), "USD"
+    return min(len(doc), span.end + 2) if is_wage else span.end
+
+
+def _classify_count(doc: Doc, span: NumberSpan, fact: Fact, section: Section, rules: Rules) -> int:
+    """Label a count: a quantity such as acres, a kind of jobs, or another counted noun.
+
+    Args:
+        doc: Parsed text.
+        span: The number.
+        fact: The fact; its kind, unit and verb are set here.
+        section: The entry's report section, for the kind of jobs.
+        rules: Word lists.
+
+    Returns:
+        The index after the phrase, including its unit or noun.
+    """
+    after = _text_after(doc, span)
+    quantity = next((k for k, units in rules.quantities.items() if after.startswith(units)), None)
+    if quantity:
+        fact.kind, fact.unit = quantity, quantity
+        unit = next(u for u in rules.quantities[quantity] if after.startswith(u))
+        return _end_of_words(doc, span.end, unit)
+    noun = counted_noun(span.anchor)
+    kind = noun_kind(noun, rules)
+    verb = governing_verb(noun if noun is not None else span.anchor)
+    fact.verb = verb.lemma_.lower() if verb is not None else ""
+    fact.unit = noun.lemma_.lower() if noun is not None else ""
+    if kind == "jobs" and is_size_modifier(doc, span, noun):
+        fact.kind = "jobs_existing"
+    elif kind == "jobs" or (kind is None and _is_people_object(noun or span.anchor, verb, rules)):
+        fact.kind = jobs_kind(noun, verb, fact.qualifier, section, rules)
+    elif kind:
+        fact.kind = kind
+    end = span.end
+    if noun is not None and 0 <= noun.i - end < ADDRESS_LOOKAHEAD:
+        end = noun.i + 1
+    return end
 
 
 def _lower_sentence_start(doc: Doc, start: int, number_start: int, phrase: str) -> str:
@@ -478,6 +552,14 @@ def _is_people_object(target: Token, verb: Token | None, rules: Rules) -> bool:
 
     Only direct objects and subjects count, so "recruit in 26 of its
     departments" is not read as 26 jobs.
+
+    Args:
+        target: The number or its noun.
+        verb: The governing verb, or None.
+        rules: Classification rules, for people-only verbs.
+
+    Returns:
+        True if it counts people.
     """
     return (
         verb is not None
@@ -505,7 +587,14 @@ def name_offsets(text: str, company: str) -> set[int]:
 
 
 def _may_start_number(token: Token) -> bool:
-    """Cheap test for tokens worth passing to `read_number`."""
+    """Cheap test for tokens worth passing to `read_number`.
+
+    Args:
+        token: A token.
+
+    Returns:
+        True if the token may begin a number.
+    """
     return token.like_num or token.text == "$" or token.lower_ in VAGUE_AMOUNTS or token.lower_ == "a"
 
 

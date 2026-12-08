@@ -10,10 +10,11 @@ from pathlib import Path
 from cew.charts import ChartContext, ChartInfo, chart_embed
 from cew.compare import Comparison
 from cew.knowledge import Track
-from cew.models import Edition, Section
+from cew.models import Edition, Entry, Section
 from cew.newsletter import openrouter
 from cew.newsletter.config import LEAD_CHART, Audience, Settings, full_report_settings
 from cew.newsletter.digest import (
+    Block,
     Updates,
     about_section,
     blocks,
@@ -197,7 +198,18 @@ def audience_section(
 
 
 def _paragraph(inp: NewsletterInput, audience: Audience, settings: Settings, writer: Writer, shown: list) -> list[str]:
-    """The optional AI paragraph under a section heading, when `words` is above 0."""
+    """The optional AI paragraph under a section heading, when `words` is above 0.
+
+    Args:
+        inp: Newsletter input.
+        audience: The section.
+        settings: Newsletter settings.
+        writer: Model writer.
+        shown: The items the section lists, sent to the model.
+
+    Returns:
+        Markdown lines: the paragraph, or none.
+    """
     if not audience.words:
         return []
     prompt = fill(
@@ -211,8 +223,21 @@ def _paragraph(inp: NewsletterInput, audience: Audience, settings: Settings, wri
     return [paragraph, ""] if paragraph else []
 
 
-def _block_lines(block, inp: NewsletterInput, audience: Audience, settings: Settings, updates: Updates) -> list[str]:
-    """One subsection: its heading, lines and "And N more"."""
+def _block_lines(
+    block: Block, inp: NewsletterInput, audience: Audience, settings: Settings, updates: Updates
+) -> list[str]:
+    """One subsection: its heading, lines and "And N more".
+
+    Args:
+        block: The subsection.
+        inp: Newsletter input.
+        audience: Its section.
+        settings: Newsletter settings.
+        updates: Field-level changes.
+
+    Returns:
+        Markdown lines.
+    """
     as_of = inp.edition.edition_date
     lines = [f"### {block.title}", ""] if block.title else []
     if audience.style == "list":
@@ -289,9 +314,24 @@ LARGEST_COUNT = 5
 
 
 def _largest(inp: NewsletterInput) -> list[dict]:
-    """The entries with the biggest jobs figures, for the intro."""
+    """The entries with the biggest jobs figures, for the intro.
 
-    def size(e):
+    Args:
+        inp: Newsletter input.
+
+    Returns:
+        Up to `LARGEST_COUNT` entries as dicts, for the model.
+    """
+
+    def size(e: Entry) -> float:
+        """An entry's largest jobs figure.
+
+        Args:
+            e: An entry.
+
+        Returns:
+            The figure, or 0.
+        """
         return max((f.value_max or f.value or 0 for f in e.facts if f.is_jobs), default=0)
 
     top = sorted(inp.edition.entries, key=size, reverse=True)[:LARGEST_COUNT]
@@ -381,7 +421,14 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
 
 
 def report_order(settings: Settings) -> tuple[str, ...]:
-    """The parts in order: the newsletter's, plus the full report's list of every other entry after "changes"."""
+    """The parts in order: the newsletter's, plus the full report's list of every other entry after "changes".
+
+    Args:
+        settings: Newsletter settings.
+
+    Returns:
+        Part names in order.
+    """
     if not settings.full:
         return settings.order
     order = list(settings.order)
@@ -390,7 +437,15 @@ def report_order(settings: Settings) -> tuple[str, ...]:
 
 
 def report_nav(inp: NewsletterInput, settings: Settings) -> list[str]:
-    """Links to the previous and next reports, for the full report on the website; none in the newsletter."""
+    """Links to the previous and next reports, for the full report on the website; none in the newsletter.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings; only the full report has links.
+
+    Returns:
+        Markdown lines.
+    """
     if not settings.full:
         return []
     links = []
@@ -403,7 +458,15 @@ def report_nav(inp: NewsletterInput, settings: Settings) -> list[str]:
 
 
 def browse_links(inp: NewsletterInput, settings: Settings) -> list[str]:
-    """Shortcuts into the searchable table, filtered, for the full report; none in the newsletter."""
+    """Shortcuts into the searchable table, filtered, for the full report; none in the newsletter.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings; only the full report has links.
+
+    Returns:
+        Markdown lines.
+    """
     if not settings.full:
         return []
     table = f"../tables/{inp.edition.edition_id}.html"
@@ -419,6 +482,12 @@ def browse_links(inp: NewsletterInput, settings: Settings) -> list[str]:
 
 def heading_id(heading: str) -> str:
     """The id the website (kramdown) gives a heading, for links to it.
+
+    Args:
+        heading: A heading's text, without the leading #s.
+
+    Returns:
+        The id.
 
     Examples:
         >>> heading_id("Also changed since January 22, 2025")
@@ -565,7 +634,19 @@ def chart_gallery(inp: NewsletterInput, settings: Settings) -> str:
 def _part(
     name: str, inp: NewsletterInput, settings: Settings, writer: Writer, listed: set[str], updates: Updates
 ) -> list[str]:
-    """Render one part named in `[layout] order`."""
+    """Render one part named in `[layout] order`.
+
+    Args:
+        name: A part name, or "audience:<id>".
+        inp: Newsletter input.
+        settings: Newsletter settings.
+        writer: Model writer.
+        listed: Keys already shown; parts add theirs.
+        updates: Field-level changes.
+
+    Returns:
+        The part's Markdown lines.
+    """
     if name.startswith("audience:"):
         chosen = [a for a in settings.audiences if a.id == name.removeprefix("audience:")]
         return [text for a in chosen for text in audience_section(inp, a, settings, writer, listed, updates)]

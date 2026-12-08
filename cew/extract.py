@@ -103,7 +103,11 @@ def landmarks(path: Path = PLACES_CONFIG) -> dict[str, str]:
 
 @cache
 def _known_place_pattern() -> re.Pattern[str]:
-    """Match a known place after "in", "of", "at" or "near", not followed by another name."""
+    """Match a known place after "in", "of", "at" or "near", not followed by another name.
+
+    Returns:
+        The compiled pattern; group 1 is the place.
+    """
     names = "|".join(re.escape(n) for n in sorted(known_places(), key=len, reverse=True))
     return re.compile(
         r"\b(?:in|of|at|near)\s+(?:the\s+|downtown\s+)?(?:(?i:town|village|city|hamlet)\s+of\s+)?"
@@ -220,12 +224,26 @@ def word_to_int(token: str) -> int | None:
 
 
 def _letters(token: str) -> str:
-    """Return only the ASCII letters in a token."""
+    """Return only the ASCII letters in a token.
+
+    Args:
+        token: A word as printed.
+
+    Returns:
+        The letters.
+    """
     return re.sub(r"[^A-Za-z]", "", token)
 
 
 def _is_caps(token: str) -> bool:
-    """Check whether a token can be part of an upper-case company name."""
+    """Check whether a token can be part of an upper-case company name.
+
+    Args:
+        token: A word as printed.
+
+    Returns:
+        True if it is upper case or a joining symbol.
+    """
     if token == "&":
         return True
     if not _CAPS_TOKEN.match(token):
@@ -235,7 +253,15 @@ def _is_caps(token: str) -> bool:
 
 
 def _trim_run(run: list[str], at_sentence_start: bool) -> list[str]:
-    """Strip leading clause-ending numbers ("18," "2026,"), dangling "&" and a sentence-initial "A"."""
+    """Strip leading clause-ending numbers ("18," "2026,"), dangling "&" and a sentence-initial "A".
+
+    Args:
+        run: Upper-case words in a row.
+        at_sentence_start: Whether the run starts a sentence.
+
+    Returns:
+        The trimmed words.
+    """
     while run and _letters(run[0]) == "" and (run[0].endswith(",") or run[0] == "&"):
         run.pop(0)
     while run and run[-1] == "&":
@@ -246,7 +272,15 @@ def _trim_run(run: list[str], at_sentence_start: bool) -> list[str]:
 
 
 def _is_name(name: str, run_length: int) -> bool:
-    """Decide whether a trimmed upper-case run is a company name."""
+    """Decide whether a trimmed upper-case run is a company name.
+
+    Args:
+        name: The trimmed run, joined.
+        run_length: How many words it has.
+
+    Returns:
+        True if it reads as a company name.
+    """
     if not name or len(_letters(name)) < MIN_NAME_LETTERS:
         return False
     if name.strip(".,") in NOT_COMPANY_NAMES:

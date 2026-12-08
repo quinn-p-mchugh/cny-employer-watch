@@ -336,6 +336,42 @@ def chart_context(editions: list[Edition], settings: Settings, profiles: dict[st
     )
 
 
+def build_edition(
+    paths: Paths, site: SiteInfo, settings: Settings, editions: list[Edition], index: int, slugs: dict
+) -> tuple[str, str, str]:
+    """Write one edition's table, charts and maintainers' notes, and render its report page.
+
+    Args:
+        paths: Repository folders.
+        site: Site locations.
+        settings: Newsletter settings.
+        editions: Publishable editions, oldest first.
+        index: Which edition.
+        slugs: Company page slugs by edition id, then entry key.
+
+    Returns:
+        (report Markdown, one-line summary for the feed, Markdown to add
+        after the report: the table link, the charts the report doesn't
+        show in place, and the maintainers' notes link).
+    """
+    ed = editions[index]
+    inp = edition_input(paths, site, settings, editions, index, slugs)
+    footer = footer_html(settings.pitch.site)
+    write_table(paths.root / "docs", ed, inp.comparison, slugs.get(ed.edition_id, {}), footer)
+    c = inp.comparison
+    counts = (None, None, None) if c.baseline else (len(c.added), len(c.removed), len(c.updated))
+    maintainers = paths.root / "docs" / "maintainers"
+    maintainers.mkdir(parents=True, exist_ok=True)
+    (maintainers / f"{ed.edition_id}.md").write_text(maintainer_notes(ed), encoding="utf-8")
+    shown = {
+        chart.name for chart in chosen_charts(inp, settings)
+    }  # in the report already, where the newsletter has them
+    more_charts = [chart for chart in inp.charts if chart.name not in shown]
+    notes = f"\n[Notes for maintainers](../maintainers/{ed.edition_id}.html)\n"
+    extra = table_link(ed.edition_id) + site_markdown(more_charts, ed.edition_id) + notes
+    return render_report(inp, settings), one_line_summary(ed, *counts), extra
+
+
 def cmd_build(paths: Paths, site: SiteInfo) -> None:
     """Rebuild all derived files from the archive.
 
@@ -352,23 +388,11 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
     write_history_csv(build_history(editions), paths.root / "docs" / "data" / "entries.csv")
     settings = load_settings(paths.root / "newsletter.toml")
     slugs = profile_slugs(write_knowledge(paths.root, site, editions))
-    maintainers = paths.root / "docs" / "maintainers"
-    maintainers.mkdir(parents=True, exist_ok=True)
     reports, summaries, extras = {}, {}, {}
     for i, ed in enumerate(editions):
-        inp = edition_input(paths, site, settings, editions, i, slugs)
-        write_table(
-            paths.root / "docs", ed, inp.comparison, slugs.get(ed.edition_id, {}), footer_html(settings.pitch.site)
+        reports[ed.edition_id], summaries[ed.edition_id], extras[ed.edition_id] = build_edition(
+            paths, site, settings, editions, i, slugs
         )
-        reports[ed.edition_id] = render_report(inp, settings)
-        c = inp.comparison
-        counts = (None, None, None) if c.baseline else (len(c.added), len(c.removed), len(c.updated))
-        summaries[ed.edition_id] = one_line_summary(ed, *counts)
-        (maintainers / f"{ed.edition_id}.md").write_text(maintainer_notes(ed), encoding="utf-8")
-        notes = f"\n[Notes for maintainers](../maintainers/{ed.edition_id}.html)\n"
-        shown = {c.name for c in chosen_charts(inp, settings)}  # already in the report, where the newsletter has them
-        more_charts = [c for c in inp.charts if c.name not in shown]
-        extras[ed.edition_id] = table_link(ed.edition_id) + site_markdown(more_charts, ed.edition_id) + notes
     write_site(paths.root, site, editions, reports, summaries, extras)
     write_layout(paths.root / "docs", settings.pitch.site)
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")

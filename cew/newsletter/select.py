@@ -139,12 +139,29 @@ def in_window(item: Item, audience: Audience, as_of: str) -> bool:
 
 
 def _phrases(entry: Entry, kinds: tuple[str, ...], limit: int) -> str:
-    """Join the phrases of an entry's facts of some kinds, at most `limit` of them."""
+    """Join the phrases of an entry's facts of some kinds, at most `limit` of them.
+
+    Args:
+        entry: An entry.
+        kinds: Fact kinds.
+        limit: Most phrases.
+
+    Returns:
+        The phrases, joined.
+    """
     return "; ".join(f.phrase for f in entry.facts_of(*kinds)[:limit])
 
 
 def _expected(entry: Entry, as_of: str) -> str:
-    """Describe the promised date, noting when it has passed."""
+    """Describe the promised date, noting when it has passed.
+
+    Args:
+        entry: An entry.
+        as_of: The report's date, ISO.
+
+    Returns:
+        The phrase, or "".
+    """
     if not entry.expected_when:
         return ""
     passed = " (date has passed)" if entry.expected_date < as_of else ""
