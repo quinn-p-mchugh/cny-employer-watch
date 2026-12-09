@@ -43,7 +43,7 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 
 **Always**
 - Run the checks above, and show their output.
-- If output changes, run `build` and `newsletter`, and commit the regenerated files with the code.
+- If output changes, run `build` and `newsletter`, and commit the regenerated files with the code. `tests/test_pipeline.py` fails until you do.
 - Update README.md, ARCHITECTURE.md, and CHANGELOG.md in the same change when behavior changes. Keep the changelog for people, grouped as Added, Changed, and Fixed under an Unreleased heading ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
 **Ask the maintainer first**
