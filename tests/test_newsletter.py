@@ -600,3 +600,21 @@ def test_promised_date_counts_as_passed_only_after_the_grace_period():
     assert is_overdue("2026-11-18", "2026-11-23", grace_days=0)
     assert not is_overdue("", "2026-11-23")
     assert PromiseSettings().grace_days == 14
+
+
+def test_event_lines_put_the_date_first_and_name_the_business():
+    """Upcoming, already held, and undated events, including one whose text does not name the business."""
+    from conftest import make_entry
+
+    from cew.newsletter.sections import Event, _event_line
+
+    e = make_entry("micron", "Micron will hold a job fair.", company="Micron")
+    assert _event_line(Event(e, "march 3, 2027", "2027-03-03", "Micron will hold a job fair."), held=False) == (
+        "- **March 3, 2027**: **Micron** will hold a job fair."
+    )
+    assert _event_line(Event(e, "October 21, 2026", "2026-10-21", "Micron held a job fair."), held=True) == (
+        "- **October 21, 2026** (held): **Micron** held a job fair."
+    )
+    assert _event_line(Event(e, "", "", "A hearing is planned."), held=False) == (
+        "- **Date not given:** A hearing is planned. (listed under **Micron**)"
+    )
