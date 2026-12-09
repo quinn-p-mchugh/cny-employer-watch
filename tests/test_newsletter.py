@@ -21,7 +21,7 @@ BANNED = SETTINGS.banned_phrases
 
 def test_settings_load_every_audience():
     assert [a.id for a in SETTINGS.audiences] == ["hiring", "cutting", "building"]
-    assert all(a.style == "sentences" and a.useful_for for a in SETTINGS.audiences)
+    assert all(a.useful_for for a in SETTINGS.audiences)
     for audience in SETTINGS.audiences:
         assert (ROOT / audience.prompt).exists()
 
@@ -171,7 +171,7 @@ def test_client_reports_api_errors(monkeypatch):
 
 
 def test_prompt_files_exist():
-    for name in ("system.md", "intro.md", "audience.md"):
+    for name in ("system.md", "audience.md"):
         assert (Path(ROOT) / "prompts" / name).read_text().strip()
 
 
@@ -600,3 +600,21 @@ def test_promised_date_counts_as_passed_only_after_the_grace_period():
     assert is_overdue("2026-11-18", "2026-11-23", grace_days=0)
     assert not is_overdue("", "2026-11-23")
     assert PromiseSettings().grace_days == 14
+
+
+def test_event_lines_put_the_date_first_and_name_the_business():
+    """Upcoming, already held, and undated events, including one whose text does not name the business."""
+    from conftest import make_entry
+
+    from cew.newsletter.sections import Event, _event_line
+
+    e = make_entry("micron", "Micron will hold a job fair.", company="Micron")
+    assert _event_line(Event(e, "march 3, 2027", "2027-03-03", "Micron will hold a job fair."), held=False) == (
+        "- **March 3, 2027**: **Micron** will hold a job fair."
+    )
+    assert _event_line(Event(e, "October 21, 2026", "2026-10-21", "Micron held a job fair."), held=True) == (
+        "- **October 21, 2026** (held): **Micron** held a job fair."
+    )
+    assert _event_line(Event(e, "", "", "A hearing is planned."), held=False) == (
+        "- **Date not given:** A hearing is planned. (listed under **Micron**)"
+    )

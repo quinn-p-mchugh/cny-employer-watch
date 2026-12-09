@@ -162,7 +162,7 @@ def split_entries(paragraphs: list[str]) -> SplitResult:
         if section is None or not paragraph:
             continue
         previous = result.entries[-1] if result.entries else None
-        if continues_previous(previous, paragraph, section):
+        if previous is not None and continues_previous(previous, paragraph, section):
             previous.text = join_lines([previous.text, paragraph])
             continue
         if section is Section.LABOR_DISPUTES and not extract.find_company(paragraph):

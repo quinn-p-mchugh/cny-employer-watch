@@ -63,10 +63,16 @@ python -c "from cew.nlp import parse; print([(t.text, t.lemma_, t.dep_, t.head.t
 ## Before a pull request
 
 ```bash
-ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && python -m pytest -q
+ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && mypy && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
 ```
 
-CI runs the same checks. Output that may be published must not contain em dashes; the tests check the report and the newsletter.
+CI runs the same checks, and runs the tests under [coverage.py](https://coverage.readthedocs.io/) to list the lines and branches no test runs. To see that list locally:
+
+```bash
+coverage run -m pytest -q && coverage report
+```
+
+There is no minimum: use the list to find untested code worth a test, not to chase a number. Output that may be published must not contain em dashes; the tests check the report and the newsletter.
 
 ## Code style
 
@@ -77,4 +83,12 @@ CI runs the same checks. Output that may be published must not contain em dashes
 
 ## Upgrading dependencies
 
-Versions are pinned in `requirements.txt` so results do not change between runs. When upgrading spaCy, upgrade `en_core_web_sm` to the matching release. Then run the tests and read the golden-file diff: a new model can change which numbers are classified.
+Dependencies are listed once, in `pyproject.toml`: what the pipeline needs under `[project] dependencies`, and tools for checks and tests under `[dependency-groups] dev`. `requirements.txt` is generated from it. It pins every package, including the ones those depend on, with hashes, so results do not change between runs and a tampered download is refused ([pip: repeatable installs](https://pip.pypa.io/en/stable/topics/repeatable-installs/)). Do not edit it by hand.
+
+To add, remove, or upgrade a dependency, edit `pyproject.toml`, then regenerate the lock file with [uv](https://docs.astral.sh/uv/) (`pip install uv`):
+
+```bash
+uv pip compile pyproject.toml --group dev --generate-hashes --universal --python-version 3.12 -o requirements.txt
+```
+
+To upgrade everything the pins allow, add `--upgrade`. When upgrading spaCy, upgrade `en_core_web_sm` to the matching release. Then run the tests and read the golden-file diff: a new model can change which numbers are classified.

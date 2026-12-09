@@ -21,7 +21,7 @@ python -m pytest -q tests/test_newsletter.py -k grace
 Then run every check CI runs before saying a change is done:
 
 ```bash
-ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && python -m pytest -q
+ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && mypy && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
 ```
 
 When a change to the report is intended, refresh the golden file, then read the diff of `tests/golden/`:
@@ -48,7 +48,7 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 
 **Ask the maintainer first**
 - Any change to what readers see: wording, labels, headings, sections, order, or chart design. Give the reason and the evidence with the proposal.
-- A new dependency or tool.
+- A new dependency or tool. Dependencies live in `pyproject.toml`; `requirements.txt` is generated from it (CONTRIBUTING.md, "Upgrading dependencies"). Never edit it by hand.
 - Changing a lint limit, a test's expectation, or the golden file beyond what the task asked for.
 - Merging to `main`.
 

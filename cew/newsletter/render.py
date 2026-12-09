@@ -7,10 +7,10 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from cew.charts import ChartContext, ChartInfo, chart_embed
+from cew.charts import ChartInfo, chart_embed
 from cew.compare import Comparison
 from cew.knowledge import Track
-from cew.models import Edition, Entry, Section
+from cew.models import Edition
 from cew.newsletter import openrouter
 from cew.newsletter.config import LEAD_CHART, Audience, Settings, full_report_settings
 from cew.newsletter.digest import (
@@ -28,13 +28,12 @@ from cew.newsletter.digest import (
     status_lines,
     survey_line,
 )
-from cew.newsletter.plain import how_to_read, section_lead, summary_sentences
-from cew.newsletter.sections import events_section, promises_section, stories_section, themes_section
-from cew.newsletter.select import item_line, model_data
+from cew.newsletter.plain import section_lead
+from cew.newsletter.sections import events_section, promises_section
+from cew.newsletter.select import model_data
 from cew.newsletter.writer import Writer, fill
 from cew.prose import long_date
 from cew.site import SiteInfo
-from cew.stats import edition_stats
 
 PASTE_NOTE = (
     "<!-- Paste-ready draft. To use it: open this file on GitHub (or the issue that links it), "
@@ -86,32 +85,6 @@ class NewsletterInput:
         """
         slug = (self.previous_profiles if previous else self.profiles).get(key)
         return f"{self.site.url}/companies/{slug}.html" if slug else ""
-
-
-def glance(inp: NewsletterInput) -> list[str]:
-    """The fixed "At a glance" lines, from counts alone.
-
-    Args:
-        inp: Newsletter input.
-
-    Returns:
-        Markdown lines.
-    """
-    s = edition_stats(inp.edition)
-    lines = [
-        "## At a glance",
-        "",
-        f"- {s.count(Section.EXPANSIONS)} openings, expansions, and recalls; "
-        f"{s.count(Section.LAYOFFS)} layoffs and closings.",
-        f"- {s.layoff_workers_stated} workers affected by layoffs, where the report gives a number "
-        f"({s.layoff_entries_with_number} of {s.layoff_entries} entries).",
-        f"- {s.warn_notices} WARN notices (the state's advance notice of large layoffs).",
-    ]
-    c = inp.comparison
-    if not c.baseline:
-        counts = f"{len(c.added)} new, {len(c.updated)} updated, {len(c.removed)} dropped"
-        lines.append(f"- Since the last edition: {counts}.")
-    return [*lines, ""]
 
 
 def make_writer(settings: Settings, site: SiteInfo) -> Writer:
@@ -238,104 +211,11 @@ def _block_lines(
     Returns:
         Markdown lines.
     """
-    as_of = inp.edition.edition_date
     lines = [f"### {block.title}", ""] if block.title else []
-    if audience.style == "list":
-        lines += [item_line(i, audience, as_of, settings.max_figures) for i in block.items]
-    else:
-        compare = not inp.comparison.baseline
-        lines += status_lines(block.items, audience.fields, line_style(inp, settings, updates), compare)
+    compare = not inp.comparison.baseline
+    lines += status_lines(block.items, audience.fields, line_style(inp, settings, updates), compare)
     more = more_line(block.hidden, inp.report_url)
     return [*lines, *([""] if more and lines and not lines[-1].lstrip().startswith("- ") else []), *more, ""]
-
-
-def summary(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
-    """The short version: what this edition says about the local economy.
-
-    The model rewrites the data-built sentences into a guiding paragraph;
-    if it fails, the sentences themselves are used, so this part is never empty.
-
-    Args:
-        inp: Newsletter input.
-        settings: Newsletter settings.
-        writer: Model writer.
-
-    Returns:
-        Markdown lines.
-    """
-    if not settings.intro_enabled:
-        return []
-    editions = [e for e in (inp.previous, inp.edition) if e]
-    ctx = ChartContext(editions, inp.comparison, settings.charts.megaproject_jobs, settings.charts.recent_years)
-    sentences = summary_sentences(inp, ctx)
-    prompt = fill(
-        settings.read_prompt(settings.intro_prompt),
-        edition_month=inp.edition.edition_month,
-        edition_date=long_date(inp.edition.edition_date),
-    )
-    data = {"facts": sentences, "largest_items": _largest(inp)}
-    text = writer.paragraph("summary", prompt, data, settings.intro_words) or " ".join(sentences)
-    return ["## The short version", "", text, ""]
-
-
-def intro(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
-    """The AI-written opening paragraph, if enabled and it succeeds.
-
-    Args:
-        inp: Newsletter input.
-        settings: Newsletter settings.
-        writer: Model writer.
-
-    Returns:
-        Markdown lines.
-    """
-    if not settings.intro_enabled:
-        return []
-    s, c = edition_stats(inp.edition), inp.comparison
-    data = {
-        "openings_and_expansions": s.count(Section.EXPANSIONS),
-        "layoffs_and_closings": s.count(Section.LAYOFFS),
-        "workers_affected_by_layoffs_as_stated": s.layoff_workers_stated,
-        "warn_notices": s.warn_notices,
-        "first_edition_compared": c.baseline,
-        "new_entries": [inp.edition.by_key()[k].company for k in c.added][:15] if not c.baseline else [],
-        "largest_items": _largest(inp),
-    }
-    prompt = fill(
-        settings.read_prompt(settings.intro_prompt),
-        edition_month=inp.edition.edition_month,
-        edition_date=inp.edition.edition_date,
-    )
-    text = writer.paragraph("intro", prompt, data, settings.intro_words)
-    return [text, ""] if text else []
-
-
-LARGEST_COUNT = 5
-
-
-def _largest(inp: NewsletterInput) -> list[dict]:
-    """The entries with the biggest jobs figures, for the intro.
-
-    Args:
-        inp: Newsletter input.
-
-    Returns:
-        Up to `LARGEST_COUNT` entries as dicts, for the model.
-    """
-
-    def size(e: Entry) -> float:
-        """An entry's largest jobs figure.
-
-        Args:
-            e: An entry.
-
-        Returns:
-            The figure, or 0.
-        """
-        return max((f.value_max or f.value or 0 for f in e.facts if f.is_jobs), default=0)
-
-    top = sorted(inp.edition.entries, key=size, reverse=True)[:LARGEST_COUNT]
-    return [{"company": e.company, "section": e.section.title, "figures": e.job_mentions} for e in top if size(e)]
 
 
 def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
@@ -650,27 +530,14 @@ def _part(
     if name.startswith("audience:"):
         chosen = [a for a in settings.audiences if a.id == name.removeprefix("audience:")]
         return [text for a in chosen for text in audience_section(inp, a, settings, writer, listed, updates)]
-    placed = {p.removeprefix("audience:") for p in settings.order if p.startswith("audience:")}
     parts = {
         "about": lambda: about_section(inp, settings),
         "brief": lambda: brief_section(inp, settings, updates),
         "changes": lambda: changes_section(inp, settings, updates, listed),
         "rest": lambda: rest_section(inp, settings, updates, listed),
-        "summary": lambda: summary(inp, settings, writer),
-        "intro": lambda: intro(inp, settings, writer),
-        "howto": lambda: how_to_read(inp, settings),
-        "glance": lambda: glance(inp),
         "charts": lambda: charts_section(inp, settings),
-        "stories": lambda: stories_section(inp, settings, writer, listed),
-        "themes": lambda: themes_section(inp, settings, writer),
         "promises": lambda: promises_section(inp, settings),
         "events": lambda: events_section(inp, settings),
-        "audiences": lambda: [
-            text
-            for a in settings.audiences
-            if a.id not in placed
-            for text in audience_section(inp, a, settings, writer, listed, updates)
-        ],
     }
     return parts[name]()
 

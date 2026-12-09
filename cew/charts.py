@@ -40,6 +40,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlencode
 
 import altair as alt
@@ -79,7 +80,6 @@ MAX_ROWS = 12
 """Most rows in one chart; the rest fold into "Everything else" or are left out."""
 
 OTHER = "Everything else"
-NOT_STATED = "Not stated"
 
 
 @dataclass
@@ -111,11 +111,6 @@ class ChartInfo:
     spec: dict = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
     fluid: bool = False
-
-    @property
-    def short_alt(self) -> str:
-        """Brief alt text for places that print `lines` right under the image."""
-        return f"{self.title}. {self.alt.split('. ')[0]}. The numbers follow in text."
 
 
 @dataclass(frozen=True)
@@ -247,18 +242,6 @@ def _name(entry: Entry) -> str:
     """
     name = display_name(entry.company)
     return name if len(name) <= NAME_CHARS else name[: NAME_CHARS - 1].rstrip(" ,") + "…"
-
-
-def _place(entry: Entry) -> str:
-    """Town, else county, else "Not stated".
-
-    Args:
-        entry: An entry.
-
-    Returns:
-        The place.
-    """
-    return entry.town or entry.county or NOT_STATED
 
 
 def _business(entries: list[Entry]) -> list[Entry]:
@@ -551,7 +534,7 @@ def sectors_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
         "Jobs added": {"kind": "Opening", "sort": "jobs-desc"},
         "Jobs lost": {"kind": "Closing", "sort": "jobs-asc"},
     }
-    rows = [
+    rows: list[dict[str, Any]] = [
         {"label": c, "panel": p.title, "value": by_cat[c][p.title],
          "href": ctx.table_url(category="" if c == OTHER else c, **links[p.title])}
         for c in shown for p in panels
@@ -653,7 +636,7 @@ def _timeline(
     upcoming = sorted((e for e in entries if e.expected_date >= now), key=lambda e: e.expected_date)
     passed = sorted((e for e in entries if e.expected_date < now), key=lambda e: e.expected_date, reverse=True)
     entries = sorted((upcoming + passed)[:MAX_ROWS], key=lambda e: e.expected_date)
-    rows = []
+    rows: list[dict[str, Any]] = []
     for e in entries:
         past = e.expected_date < today.isoformat()
         stage = stage_label(e.stage) or ("Opening" if e.section is Section.EXPANSIONS else "Closing")
@@ -706,7 +689,7 @@ TODAY_COLOR = "#767676"
 """Mid gray: 4.5:1 on white for the label, light enough that the line does not hide text it crosses."""
 
 
-def today_line(label: bool = True) -> alt.LayerChart:
+def today_line(label: bool = True) -> alt.LayerChart | alt.FacetChart:
     """A dashed vertical line at today's date, labeled with the date.
 
     "Today" is when the chart is drawn: the reader's date on the site, the
@@ -795,7 +778,7 @@ def layoffs_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | No
     dated = sorted((e for e in layoffs if when(e)[0]), key=lambda e: when(e)[0], reverse=True)
     undated = sorted((e for e in layoffs if not when(e)[0]), key=lambda e: -jobs_lost(e))
     layoffs = (dated + undated)[:MAX_ROWS]
-    rows = []
+    rows: list[dict[str, Any]] = []
     for e in layoffs:
         n = jobs_lost(e)
         parts = [when(e)[1] or "date not stated", plural(n, "worker") if n else "number not stated"]
@@ -895,8 +878,10 @@ def _employer_bars(
     Returns:
         The panel.
     """
-    rows = [{"label": _name(e), "value": value(e), "text": f"{value(e):,}", "href": ctx.profile_url(e),
-             "description": f"{display_name(e.company)}: {plural(value(e), noun)}"} for e in entries]  # fmt: skip
+    rows: list[dict[str, Any]] = [
+        {"label": _name(e), "value": value(e), "text": f"{value(e):,}", "href": ctx.profile_url(e),
+         "description": f"{display_name(e.company)}: {plural(value(e), noun)}"} for e in entries
+    ]  # fmt: skip
     base = alt.Chart(alt.Data(values=rows), title=alt.TitleParams(heading, fontSize=15, anchor="start"))
     y = alt.Y("label:N", sort=[r["label"] for r in rows], title=None)
     x = alt.X("value:Q", title=None, axis=None, scale=alt.Scale(domainMin=0))
@@ -959,7 +944,7 @@ def counties_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | N
     shown = sorted(totals, key=lambda c: (c == "County not stated", -totals[c], c))
     counts = Counter((e.county or "County not stated", _kind(e.section)) for e in entries)
     panels = [Panel("Openings", OPENINGS_COLOR, "opening"), Panel("Closings", CLOSINGS_COLOR, "closing")]
-    rows = [
+    rows: list[dict[str, Any]] = [
         {"label": c, "panel": p.title, "value": counts[(c, p.title)],
          "href": ctx.table_url(county="Not stated" if c == "County not stated" else c, kind=p.title.removesuffix("s"))}
         for c in shown for p in panels
@@ -984,7 +969,7 @@ def pipeline_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | N
         The chart and its words, or None if no entry has a pipeline stage.
     """
     counts = Counter(e.stage for e in ctx.edition.in_section(Section.EXPANSIONS))
-    rows = [
+    rows: list[dict[str, Any]] = [
         {
             "label": s.label,
             "value": n,
@@ -1113,7 +1098,7 @@ def calendar_chart(
     return chart, info
 
 
-def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) -> alt.LayerChart:
+def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) -> alt.LayerChart | alt.FacetChart:
     """The calendar's layers for one group: today line, bars, dots, and date labels; names are the axis labels.
 
     Every mark but the today line links to its company and shows its
@@ -1153,7 +1138,7 @@ def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) 
             description=alt.Description("description:N"),
         )
     )
-    clip = {"clip": True} if interactive else {}
+    clip: dict[str, Any] = {"clip": True} if interactive else {}
     span = (
         base.transform_filter("!datum.exact")
         .mark_bar(height=10, cornerRadius=5, strokeWidth=2, cursor="pointer", **clip)
@@ -1258,7 +1243,7 @@ def vendor_script(charts_root: Path) -> str:
         The file name, such as "vega-1.9.0.post1.js".
     """
     folder = charts_root / VENDOR_DIR
-    name = f"vega-{vlc.__version__}.js"
+    name = f"vega-{vlc.__version__}.js"  # type: ignore[attr-defined]  # set at runtime; missing from its type stubs
     path = folder / name
     if not path.exists():
         folder.mkdir(parents=True, exist_ok=True)

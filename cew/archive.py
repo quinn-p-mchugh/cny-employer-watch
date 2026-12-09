@@ -48,11 +48,16 @@ def edition_sort_key(edition_id: str) -> tuple[str, int]:
     Returns:
         (date, reissue number), with 1 for the original.
 
+    Raises:
+        ValueError: If the id spans more than one line, which no file name does.
+
     Examples:
         >>> sorted(["2026-11-23-2", "2026-11-23", "2026-12-17"], key=edition_sort_key)
         ['2026-11-23', '2026-11-23-2', '2026-12-17']
     """
     match = _REISSUE.match(edition_id)
+    if match is None:
+        raise ValueError(f"Not an edition id: {edition_id!r}")
     date_part, number = match.group(1), match.group(2)
     if number and len(date_part) == len("2026-11-23"):
         return date_part, int(number)

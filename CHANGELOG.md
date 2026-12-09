@@ -46,6 +46,13 @@
 
 ### Changed
 
+- Python 3.12 or later is required (`requires-python`, ruff's target), matching what CI tests. It was 3.11, which nothing tested.
+- CI checks type hints with `mypy` (`cew/`, `pipeline.py`, `scripts/`). Its 88 first findings were missing annotations and gaps in libraries' type information, not bugs; they were fixed without changing output.
+- CI measures test coverage, including branches, and lists what no test runs (86% at the start). There is no minimum.
+- Tests now cover downloading the report from DOL (direct PDF, a page linking to it, and both failures), `pipeline.py fetch`, OpenRouter requests and error messages, and job fair lines, with the network replaced by stand-ins. Coverage is 91%; what remains untested is mostly `pipeline.py`'s commands, which every watch run exercises.
+- CI checks the locked packages for known vulnerabilities with `pip-audit`, on every push and each Monday. The first run found one in pytest 8.3.4 (PYSEC-2026-1845, a shared temporary folder on Unix); pytest is now 9.0.3.
+- GitHub Actions are pinned to commit SHAs, with the version in a comment, as GitHub's security guide advises. Dependabot opens a pull request each month when one has a new release.
+- Dependencies are listed once, in `pyproject.toml` (dev tools in `[dependency-groups] dev`, which now includes `pydoclint`). `requirements.txt` is a generated lock file that pins every package with hashes. See CONTRIBUTING.md, "Upgrading dependencies".
 - Code style is enforced in CI: every function and class has a Google-style docstring with its arguments and return value (`pydoclint`, and `tests/test_docstrings.py` for private and nested ones), and functions stay under 25 statements (`ruff`). Six long functions were split; nine nested helpers and about a hundred docstrings were completed.
 - The full report on the website is now the newsletter in full, built by the same code: every entry, whole paragraphs with changed words marked, no limits. It adds previous and next report links, an "On this page" list, shortcuts into the filtered table, and every chart. The old report's parts (added, dropped, and updated lists, county table, glance counts) are replaced by the newsletter's. Maintainers' notes move to `docs/maintainers/<edition>.md`.
 - "Updated" means a fact changed, everywhere: newsletter, full report, charts, table filter, and RSS feed all count from `Comparison.updated`. Wording-only changes are `Comparison.reworded`. The November 2026 report now shows 7 updated, not 17.
@@ -59,6 +66,7 @@
 
 ### Removed
 
+- The first newsletter design's parts: "The short version", the intro, "At a glance", top stories, themes, "How to read this", the all-sections `audiences` part, and the compact "list" line style. The current layout used none of them. Their settings (`[intro]`, `[stories]`, `[themes]`, `[how_to_read]`, `max_figures`, an audience's `style`, each stage's `headline` in `config/events.toml`) and prompts (`intro.md`, `story.md`, `themes.md`) are gone too, about 150 statements in all. Output is unchanged.
 - The June, August, and October 2024 editions from `archive/`. They were photocopier scans with no text, so they could not be parsed.
 
 ### Changed

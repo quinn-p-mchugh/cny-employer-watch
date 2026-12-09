@@ -129,7 +129,7 @@ A scannable guide built around what changed since the last report, in this order
 
 **Gaps in the archive.** When the previous archived report is more than 45 days older (`gap_days`), the counts say reports in between are missing, since the changes then add up several reports.
 
-AI paragraphs are off by default (`words = 0` in each section). Stories, themes, and charts are still available: add `stories`, `themes`, or `charts` to `[layout] order`.
+AI paragraphs are off by default (`words = 0` in each section). `[layout] order` in `newsletter.toml` lists the parts and their order.
 
 ## Who the newsletter is for
 
@@ -247,6 +247,8 @@ To make a section for a new audience, copy an `[[audience]]` block in `newslette
 - `docs/llms.txt`: an index of these files for AI tools ([llms.txt convention](https://llmstxt.org)).
 
 ## Running locally
+
+Needs Python 3.12 or later. CI and the workflows run 3.12.
 
 ```bash
 pip install -r requirements.txt

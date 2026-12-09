@@ -4,7 +4,7 @@ dynamic = ["version"]
 description = "Archive, compare, and turn into a newsletter NYS DOL's Central NY Expansions, Contractions and Labor Disputes report."
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "pdfplumber==0.11.10",
     "altair==6.3.0",
@@ -16,14 +16,15 @@ dependencies = [
 [tool.setuptools.dynamic]
 version = { attr = "cew.__version__" }
 
-[project.optional-dependencies]
-dev = ["pytest==8.3.4", "ruff==0.8.4"]
+[dependency-groups]
+# Tools for checks and tests, not needed to run the pipeline.
+dev = ["pytest==9.0.3", "ruff==0.8.4", "pydoclint==0.6.0", "pip-audit==2.10.1", "coverage==7.18.0", "mypy==2.4.1"]
 
 [tool.ruff]
-# Match CI (requirements.txt); a newer ruff checks different rules.
+# Match CI (the dev group, locked in requirements.txt); a newer ruff checks different rules.
 required-version = "==0.8.4"
 line-length = 120
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = [
@@ -62,6 +63,22 @@ max-statements = 25
 testpaths = ["tests", "cew"]
 pythonpath = ["."]
 addopts = "--doctest-modules"
+
+[tool.coverage.run]
+# Which lines and branches the tests run: `coverage run -m pytest`, then `coverage report`.
+branch = true
+source = ["."]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.mypy]
+# Checks the type hints. Run: mypy (tests are not checked yet).
+files = ["cew", "pipeline.py", "scripts"]
+python_version = "3.12"
+warn_unused_ignores = true
 
 [tool.pydoclint]
 # Docstrings must describe every argument and the return value (Google

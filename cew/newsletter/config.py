@@ -5,7 +5,7 @@ from __future__ import annotations
 import tomllib
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from cew.dates import OVERDUE_GRACE_DAYS
 
@@ -197,8 +197,6 @@ class Audience:
             than `[charts] recent_years` allows (old news DOL still carries).
         useful_for: Who the section helps most, shown in italics under its heading.
         stages: Only entries at these stages (see `config/events.toml`); empty for any.
-        style: "sentences" (readable sentences, the default) or "list"
-            (one compact line of figures per entry).
         past_days: When above 0, leave out items dated more than this many
             days before the report. Undated items are kept only when new or
             updated since the last report.
@@ -228,7 +226,6 @@ class Audience:
     recent_only: bool = False
     useful_for: str = ""
     stages: tuple[str, ...] = ()
-    style: str = "sentences"
     past_days: int = 0
     groups: tuple[Group, ...] = ()
     note: str = ""
@@ -261,25 +258,6 @@ class LlmSettings:
     temperature: float = 0.3
     timeout_seconds: int = 90
     system_prompt: str = "prompts/system.md"
-
-
-@dataclass(frozen=True)
-class StorySettings:
-    """Top stories: the edition's biggest developments, told in a few sentences each.
-
-    Attributes:
-        enabled: Whether to include the section.
-        count: How many stories.
-        min_layoff_stories: Stories kept for layoffs or closings, if any exist.
-        words: Word limit per story.
-        prompt: Story prompt template file.
-    """
-
-    enabled: bool = True
-    count: int = 4
-    min_layoff_stories: int = 1
-    words: int = 70
-    prompt: str = "prompts/story.md"
 
 
 @dataclass(frozen=True)
@@ -373,7 +351,8 @@ def _charts(raw: dict) -> ChartSettings:
     from cew.charts import CHARTS  # charts import Altair, which is slow to load
 
     raw = {**raw, "calendar_groups": {k: tuple(v) for k, v in raw.get("calendar_groups", {}).items()}}
-    settings = ChartSettings(**{k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()})
+    fields: dict[str, Any] = {k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()}
+    settings = ChartSettings(**fields)
     unknown = set(settings.include) - set(CHARTS) - {LEAD_CHART, CALENDAR_CHART}
     if unknown:
         choices = [LEAD_CHART, CALENDAR_CHART, *CHARTS]
@@ -382,8 +361,7 @@ def _charts(raw: dict) -> ChartSettings:
 
 
 SECTION_NAMES = (
-    "about", "brief", "summary", "intro", "glance", "events", "charts", "stories", "themes", "audiences", "changes",
-    "promises", "howto",
+    "about", "brief", "events", "charts", "changes", "promises",
 )  # fmt: skip
 """Parts of the newsletter, for `[layout] order`."""
 
@@ -400,7 +378,6 @@ class Settings:
         max_new: Most new businesses per subsection.
         max_updated: Most updated businesses per subsection.
         max_listed: Most unchanged businesses per subsection.
-        max_figures: Most figures shown per field of a list line.
         repeat_companies: Whether a company may be listed under several audiences.
         footer: Closing text; "{site_url}" is filled in.
         subscribe_line: Optional line after the footer.
@@ -408,7 +385,6 @@ class Settings:
         banned_phrases: Phrases that make a paragraph be rejected.
         allowed_names: Capitalized words a paragraph may use even when the
             data does not contain them.
-        stories: Top-story settings.
         promises: Promises-to-watch settings.
         events: Job fairs and events settings.
         changes: "What changed" settings.
@@ -419,16 +395,9 @@ class Settings:
         about: A short note under the title on what the newsletter is and
             how to read the statuses; "{new}", "{updated}", "{dropped}" and
             "{site_url}" are filled in.
-        themes_enabled: Whether to include the themes section.
-        themes_prompt: Themes prompt template file.
-        themes_words: Themes paragraph word limit.
         order: Section order, from `SECTION_NAMES`, plus "audience:<id>" to
-            place one audience; "audiences" lists the ones not placed that way.
-        how_to_read: Closing note on where the facts come from and how to read them.
+            place one section.
         charts: Chart settings.
-        intro_enabled: Whether to write an intro paragraph.
-        intro_prompt: Intro prompt template file.
-        intro_words: Intro word limit.
         llm: Model settings.
         audiences: Enabled audiences, in order.
         full: True for the full report on the website: the same parts as
@@ -443,14 +412,12 @@ class Settings:
     max_new: int
     max_updated: int
     max_listed: int
-    max_figures: int
     repeat_companies: bool
     footer: str
     subscribe_line: str
     tone: str
     banned_phrases: tuple[str, ...]
     allowed_names: tuple[str, ...]
-    stories: StorySettings
     promises: PromiseSettings
     events: EventSettings
     changes: ChangeSettings
@@ -459,15 +426,8 @@ class Settings:
     marks: StatusMarks
     pitch: PitchSettings
     about: str
-    themes_enabled: bool
-    themes_prompt: str
-    themes_words: int
     order: tuple[str, ...]
-    how_to_read: str
     charts: ChartSettings
-    intro_enabled: bool
-    intro_prompt: str
-    intro_words: int
     llm: LlmSettings
     audiences: tuple[Audience, ...] = field(default_factory=tuple)
     full: bool = False
@@ -502,7 +462,7 @@ def full_report_settings(settings: Settings) -> Settings:
     Returns:
         Settings for the full report.
     """
-    no_caps = {"max_new": 0, "max_updated": 0, "max_listed": 0}
+    no_caps: dict[str, Any] = {"max_new": 0, "max_updated": 0, "max_listed": 0}
     audiences = tuple(
         replace(a, **no_caps, words=0, groups=tuple(replace(g, **no_caps) for g in a.groups))
         for a in settings.audiences
@@ -555,8 +515,6 @@ def _audience(raw: dict) -> Audience:
     unknown = set(audience.fields) - ITEM_FIELDS
     if unknown:
         raise ConfigError(f"Audience {audience.id!r}: unknown fields {sorted(unknown)}.")
-    if audience.style not in ("sentences", "list"):
-        raise ConfigError(f'Audience {audience.id!r}: style must be "sentences" or "list".')
     if audience.rank_by not in RANKINGS:
         raise ConfigError(f"Audience {audience.id!r}: rank_by must be one of {sorted(RANKINGS)}.")
     return audience
@@ -593,15 +551,15 @@ def load_settings(path: Path) -> Settings:
         ConfigError: If a setting is invalid.
     """
     raw = tomllib.loads(path.read_text(encoding="utf-8"))
-    news, style, intro = raw["newsletter"], raw.get("style", {}), raw.get("intro", {})
-    themes, layout = raw.get("themes", {}), raw.get("layout", {})
+    news, style, layout = raw["newsletter"], raw.get("style", {}), raw.get("layout", {})
     order = tuple(layout.get("order", SECTION_NAMES))
     audience_ids = {f"audience:{a['id']}" for a in raw.get("audience", [])}
     unknown = set(order) - set(SECTION_NAMES) - audience_ids
     if unknown:
         raise ConfigError(f"[layout] order: unknown sections {sorted(unknown)}; choose from {list(SECTION_NAMES)}.")
     llm_raw = raw.get("llm", {})
-    llm = LlmSettings(**{k: tuple(v) if isinstance(v, list) else v for k, v in llm_raw.items()})
+    llm_fields: dict[str, Any] = {k: tuple(v) if isinstance(v, list) else v for k, v in llm_raw.items()}
+    llm = LlmSettings(**llm_fields)
     audiences = tuple(a for a in (_audience(r) for r in raw.get("audience", [])) if a.enabled)
     return Settings(
         root=path.parent,
@@ -611,14 +569,12 @@ def load_settings(path: Path) -> Settings:
         max_new=news.get("max_new", 10),
         max_updated=news.get("max_updated", 5),
         max_listed=news.get("max_listed", 8),
-        max_figures=news.get("max_figures", 3),
         repeat_companies=news.get("repeat_companies", False),
         footer=news.get("footer", ""),
         subscribe_line=news.get("subscribe_line", ""),
         tone=style.get("tone", "plain"),
         banned_phrases=tuple(style.get("banned_phrases", ["—"])),
         allowed_names=tuple(style.get("allowed_names", [])),
-        stories=StorySettings(**raw.get("stories", {})),
         promises=PromiseSettings(**raw.get("promises", {})),
         events=EventSettings(**_tuples(raw.get("events", {}))),
         changes=ChangeSettings(**raw.get("changes", {})),
@@ -627,15 +583,8 @@ def load_settings(path: Path) -> Settings:
         marks=_marks(raw.get("status_marks", {})),
         pitch=PitchSettings(**raw.get("pitch", {})),
         about=raw.get("about", {}).get("text", ""),
-        themes_enabled=themes.get("enabled", True),
-        themes_prompt=themes.get("prompt", "prompts/themes.md"),
-        themes_words=themes.get("words", 90),
         order=order,
-        how_to_read=raw.get("how_to_read", {}).get("text", ""),
         charts=_charts(raw.get("charts", {})),
-        intro_enabled=intro.get("enabled", True),
-        intro_prompt=intro.get("prompt", "prompts/intro.md"),
-        intro_words=intro.get("words", 90),
         llm=llm,
         audiences=audiences,
     )
