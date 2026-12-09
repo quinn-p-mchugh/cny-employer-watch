@@ -65,6 +65,7 @@
 
 ### Removed
 
+- The first newsletter design's parts: "The short version", the intro, "At a glance", top stories, themes, "How to read this", the all-sections `audiences` part, and the compact "list" line style. The current layout used none of them. Their settings (`[intro]`, `[stories]`, `[themes]`, `[how_to_read]`, `max_figures`, an audience's `style`, each stage's `headline` in `config/events.toml`) and prompts (`intro.md`, `story.md`, `themes.md`) are gone too, about 150 statements in all. Output is unchanged.
 - The June, August, and October 2024 editions from `archive/`. They were photocopier scans with no text, so they could not be parsed.
 
 ### Changed

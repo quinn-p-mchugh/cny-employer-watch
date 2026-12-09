@@ -6,21 +6,18 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 
 from cew.compare import Comparison
-from cew.dates import DATE_PATTERN, is_overdue, period_end, split_sentences
+from cew.dates import DATE_PATTERN, period_end, split_sentences
 from cew.events import stage_label
 from cew.knowledge import Track
 from cew.models import Entry
 from cew.newsletter.config import Audience, Settings
 
 STATUS_ORDER = {"new": 0, "updated": 1, "listed": 2}
-STATUS_LABELS = {"new": "New", "updated": "Updated"}
 CONTEXT_CHARS = 240
 """The context sentence under a list line is cut to about this length."""
 
 SUMMARY_CHARS = 450
 """Entry text sent to the model is cut to this length."""
-
-AREA_KINDS = ("area_sqft", "acres", "housing_units", "rooms", "feet", "floors")
 
 
 @dataclass(frozen=True)
@@ -136,98 +133,6 @@ def in_window(item: Item, audience: Audience, as_of: str) -> bool:
     if not when:
         return item.status in ("new", "updated")
     return when >= (date.fromisoformat(as_of) - timedelta(days=audience.past_days)).isoformat()
-
-
-def _phrases(entry: Entry, kinds: tuple[str, ...], limit: int) -> str:
-    """Join the phrases of an entry's facts of some kinds, at most `limit` of them.
-
-    Args:
-        entry: An entry.
-        kinds: Fact kinds.
-        limit: Most phrases.
-
-    Returns:
-        The phrases, joined.
-    """
-    return "; ".join(f.phrase for f in entry.facts_of(*kinds)[:limit])
-
-
-def _expected(entry: Entry, as_of: str) -> str:
-    """Describe the promised date, noting when it has passed.
-
-    Args:
-        entry: An entry.
-        as_of: The report's date, ISO.
-
-    Returns:
-        The phrase, or "".
-    """
-    if not entry.expected_when:
-        return ""
-    passed = " (date has passed)" if is_overdue(entry.expected_date, as_of) else ""
-    return f"expected {entry.expected_when}{passed}"
-
-
-def field_text(name: str, item: Item, as_of: str, limit: int) -> str:
-    """Format one field of a list line.
-
-    Args:
-        name: A field from `ITEM_FIELDS` other than "place" and "status".
-        item: The item.
-        as_of: The edition's date, to tell past promises from future ones.
-        limit: Most figures to show.
-
-    Returns:
-        The text, or "" when the entry has nothing for this field.
-    """
-    e = item.entry
-    if name == "jobs_lost" and e.workers_affected:
-        return f"{e.workers_affected} workers affected"
-    simple = {
-        "category": e.category if e.category != "Other" else "",
-        "address": "; ".join(e.addresses),
-        "expected": _expected(e, as_of),
-        "warn": "WARN notice filed" if e.warn_notice else "",
-        "union": e.union,
-        "stage": stage_label(e.stage),
-        "reason": e.reason,
-        "role": "; ".join(named_roles(e)[:limit]),
-        "money": _phrases(e, ("money",), limit),
-        "area": _phrases(e, AREA_KINDS, limit),
-    }
-    if name in simple:
-        return simple[name]
-    return _phrases(e, (name,), limit)
-
-
-def item_line(item: Item, audience: Audience, as_of: str, limit: int = 3) -> str:
-    """Format an item as a Markdown list line.
-
-    Args:
-        item: The item.
-        audience: Its audience, for the fields to show.
-        as_of: The edition's date.
-        limit: Most figures per field.
-
-    Returns:
-        For example "- New: **CARVANA** (Liverpool, Onondaga): 200 full-time jobs; $17 to $35 an hour".
-    """
-    e = item.entry
-    label = STATUS_LABELS.get(item.status) if "status" in audience.fields else None
-    line = "- " + (f"{label}: " if label else "") + f"**{e.company}**"
-    place = ", ".join(p for p in (e.town, e.county) if p)
-    if "place" in audience.fields and place:
-        line += f" ({place})"
-    skip = {"place", "status", "context"}
-    context = context_sentence(e) if "context" in audience.fields else ""
-    if e.reason and e.reason in context:
-        skip.add("reason")  # already said in the context sentence
-    details = [field_text(f, item, as_of, limit) for f in audience.fields if f not in skip]
-    details = [d for d in details if d]
-    line += ": " + "; ".join(details) if details else ""
-    if context:
-        line += f"  \n  *{context}*"
-    return line
 
 
 GENERIC_JOB_WORDS = frozenset({

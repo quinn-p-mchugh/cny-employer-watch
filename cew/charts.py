@@ -80,7 +80,6 @@ MAX_ROWS = 12
 """Most rows in one chart; the rest fold into "Everything else" or are left out."""
 
 OTHER = "Everything else"
-NOT_STATED = "Not stated"
 
 
 @dataclass
@@ -112,11 +111,6 @@ class ChartInfo:
     spec: dict = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
     fluid: bool = False
-
-    @property
-    def short_alt(self) -> str:
-        """Brief alt text for places that print `lines` right under the image."""
-        return f"{self.title}. {self.alt.split('. ')[0]}. The numbers follow in text."
 
 
 @dataclass(frozen=True)
@@ -248,18 +242,6 @@ def _name(entry: Entry) -> str:
     """
     name = display_name(entry.company)
     return name if len(name) <= NAME_CHARS else name[: NAME_CHARS - 1].rstrip(" ,") + "…"
-
-
-def _place(entry: Entry) -> str:
-    """Town, else county, else "Not stated".
-
-    Args:
-        entry: An entry.
-
-    Returns:
-        The place.
-    """
-    return entry.town or entry.county or NOT_STATED
 
 
 def _business(entries: list[Entry]) -> list[Entry]:

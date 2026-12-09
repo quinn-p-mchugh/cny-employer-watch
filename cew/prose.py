@@ -203,22 +203,6 @@ def pay_phrase(entry: Entry, limit: int = 2) -> str:
     return "pay of " + join_words(base, "or") + "".join(f", plus {a}" for a in added)
 
 
-def place_phrase(entry: Entry) -> str:
-    """Where an entry is, for a sentence: " in Cicero", " in Oswego County", or "".
-
-    Args:
-        entry: An entry.
-
-    Returns:
-        The phrase, with a leading space.
-    """
-    if entry.town:
-        return f" in {entry.town}"
-    if entry.county:
-        return f" in {entry.county} County"
-    return ""
-
-
 def bold_name(sentence: str, entry: Entry) -> str:
     """Bold the company's name in a sentence, or lead with it if it is missing.
 

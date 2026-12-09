@@ -1,206 +1,21 @@
-"""Newsletter parts beyond the audience lists: top stories, themes, and promises."""
+"""Newsletter parts beyond the audience sections: job fairs and events, and coming up."""
 
 from __future__ import annotations
 
-from collections import Counter
 from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from cew.charts import is_recent
 from cew.dates import DATE_PATTERN, earliest_date, is_overdue, period_end, split_sentences
-from cew.events import stage_headline, stage_label
-from cew.models import Entry, Section
-from cew.newsletter.select import STATUS_ORDER, Item, entry_status, model_data
+from cew.events import stage_label
+from cew.models import Entry
+from cew.newsletter.select import entry_status
 from cew.newsletter.writer import fill
-from cew.prose import bold_name, display_name, join_words, long_date, name_and_place, place_phrase, readable_text
+from cew.prose import bold_name, display_name, long_date, name_and_place, readable_text
 
 if TYPE_CHECKING:
     from cew.newsletter.config import Settings
     from cew.newsletter.render import NewsletterInput
-    from cew.newsletter.writer import Writer
-
-FALLBACK_SENTENCES = 2
-"""DOL sentences used when a story cannot be written."""
-
-MONEY_PER_JOB = 100_000
-"""For ranking stories: $100,000 of investment counts like one job."""
-
-
-def story_size(entry: Entry) -> float:
-    """How big a development is, for choosing top stories.
-
-    Args:
-        entry: An entry.
-
-    Returns:
-        The largest jobs figure plus the largest dollar figure in jobs-equivalent.
-    """
-    jobs = max((f.value_max or f.value or 0 for f in entry.facts if f.is_jobs), default=0)
-    money = max((f.value or 0 for f in entry.facts_of("money")), default=0)
-    return max(jobs, entry.workers_affected or 0) + money / MONEY_PER_JOB
-
-
-def choose_stories(inp: NewsletterInput, settings: Settings) -> list[Item]:
-    """Pick the edition's top stories.
-
-    New and changed entries come first, then the largest. Old news DOL
-    still carries is left out. At least `min_layoff_stories` are layoffs
-    or closings, when any exist.
-
-    Args:
-        inp: Newsletter input.
-        settings: Newsletter settings.
-
-    Returns:
-        The stories, biggest first.
-    """
-    year = int(inp.edition.edition_date[:4])
-    entries = [
-        e
-        for e in inp.edition.entries
-        if (not settings.counties or e.county in settings.counties) and is_recent(e, year, settings.charts.recent_years)
-    ]
-    items = [Item(e, entry_status(e, inp.comparison), inp.tracks.get(e.key)) for e in entries]
-    items.sort(key=lambda i: (STATUS_ORDER[i.status], -story_size(i.entry)))
-    count = settings.stories.count
-    layoffs = [i for i in items if i.entry.section is Section.LAYOFFS][: settings.stories.min_layoff_stories]
-    others = [i for i in items if i not in layoffs][: max(0, count - len(layoffs))]
-    return sorted(others + layoffs, key=lambda i: -story_size(i.entry))
-
-
-def story_headline(entry: Entry) -> str:
-    """A plain headline for a story, such as "Trader Joe's plans to open in Camillus".
-
-    Args:
-        entry: The story's entry.
-
-    Returns:
-        The headline, from the stage's template in `config/events.toml`.
-    """
-    return stage_headline(entry.stage, display_name(entry.company), place_phrase(entry))
-
-
-def fallback_story(entry: Entry) -> str:
-    """The report's own first sentences, with names made readable, when no model writes the story.
-
-    Args:
-        entry: The story's entry.
-
-    Returns:
-        The sentences.
-    """
-    sentences = split_sentences(entry.text)[:FALLBACK_SENTENCES]
-    return readable_text(" ".join(sentences), entry)
-
-
-def stories_section(inp: NewsletterInput, settings: Settings, writer: Writer, listed: set[str]) -> list[str]:
-    """The biggest developments, each with a plain headline and a short story.
-
-    Args:
-        inp: Newsletter input.
-        settings: Newsletter settings.
-        writer: Model writer.
-        listed: Keys already shown; the stories' keys are added.
-
-    Returns:
-        Markdown lines.
-    """
-    if not settings.stories.enabled:
-        return []
-    stories = choose_stories(inp, settings)
-    lines = ["## What's happening", ""]
-    prompt = settings.read_prompt(settings.stories.prompt)
-    for item in stories:
-        e = item.entry
-        data = {**model_data(item), "company": display_name(e.company), "text": readable_text(e.text, e)}
-        text = writer.paragraph(f"story {e.company}", prompt, data, settings.stories.words) or fallback_story(e)
-        lines += [f"### {story_headline(e)}", "", text, ""]
-        if not settings.repeat_companies:
-            listed.add(e.key)
-    return lines
-
-
-def _counts(entries: list[Entry], attr: str) -> dict[str, int]:
-    """Count entries by an attribute, most common first, skipping blanks.
-
-    Args:
-        entries: Entries.
-        attr: The attribute, such as "reason_theme".
-
-    Returns:
-        Counts by value.
-    """
-    return dict(Counter(getattr(e, attr) for e in entries if getattr(e, attr)).most_common())
-
-
-def themes_data(inp: NewsletterInput) -> dict:
-    """The patterns across an edition, for the patterns paragraph.
-
-    Args:
-        inp: Newsletter input.
-
-    Returns:
-        A JSON-ready dict of counts and examples.
-    """
-    expansions = inp.edition.in_section(Section.EXPANSIONS)
-    layoffs = inp.edition.in_section(Section.LAYOFFS)
-    reasons = [
-        {"company": display_name(e.company), "reason": e.reason, "theme": e.reason_theme} for e in layoffs if e.reason
-    ]
-    return {
-        "openings_by_industry": _counts(expansions, "category"),
-        "closings_by_industry": _counts(layoffs, "category"),
-        "openings_by_stage": {stage_label(k): v for k, v in _counts(expansions, "stage").items()},
-        "closings_by_stage": {stage_label(k): v for k, v in _counts(layoffs, "stage").items()},
-        "reasons_given_for_closings": reasons,
-        "entries_by_county": _counts(inp.edition.entries, "county"),
-    }
-
-
-def reasons_paragraph(reasons: list[dict]) -> str:
-    """The reasons businesses gave for closing or cutting jobs, as one paragraph.
-
-    Args:
-        reasons: From `themes_data`.
-
-    Returns:
-        Markdown, or "" if no reason was given.
-    """
-    if not reasons:
-        return ""
-    by_theme: dict[str, list[str]] = {}
-    for r in reasons:
-        if r["theme"]:  # a reason with no theme ("the closing of its shipping center") explains little
-            by_theme.setdefault(r["theme"], []).append(r["company"])
-    if not by_theme:
-        return ""
-    parts = [f"{theme.lower()} ({join_words(names)})" for theme, names in by_theme.items()]
-    return f"**Why businesses say they are closing or cutting jobs:** {join_words(parts)}."
-
-
-def themes_section(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
-    """Patterns across the edition, and the reasons given for closings.
-
-    Args:
-        inp: Newsletter input.
-        settings: Newsletter settings.
-        writer: Model writer.
-
-    Returns:
-        Markdown lines.
-    """
-    if not settings.themes_enabled:
-        return []
-    data = themes_data(inp)
-    prompt = fill(settings.read_prompt(settings.themes_prompt), edition_month=inp.edition.edition_month)
-    paragraph = writer.paragraph("themes", prompt, data, settings.themes_words)
-    reasons = reasons_paragraph(data["reasons_given_for_closings"])
-    if not paragraph and not reasons:
-        return []
-    lines = ["## The bigger picture", ""]
-    lines += [x for part in (paragraph, reasons) if part for x in (part, "")]
-    return lines
 
 
 def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:

@@ -21,7 +21,7 @@ BANNED = SETTINGS.banned_phrases
 
 def test_settings_load_every_audience():
     assert [a.id for a in SETTINGS.audiences] == ["hiring", "cutting", "building"]
-    assert all(a.style == "sentences" and a.useful_for for a in SETTINGS.audiences)
+    assert all(a.useful_for for a in SETTINGS.audiences)
     for audience in SETTINGS.audiences:
         assert (ROOT / audience.prompt).exists()
 
@@ -171,7 +171,7 @@ def test_client_reports_api_errors(monkeypatch):
 
 
 def test_prompt_files_exist():
-    for name in ("system.md", "intro.md", "audience.md"):
+    for name in ("system.md", "audience.md"):
         assert (Path(ROOT) / "prompts" / name).read_text().strip()
 
 

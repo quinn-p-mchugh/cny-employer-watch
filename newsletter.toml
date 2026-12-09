@@ -5,9 +5,8 @@
 #
 # How the newsletter is written: every fact, name, and figure comes from the
 # state's report. The pipeline turns each item into plain sentences on its
-# own. A free AI model (through OpenRouter) then writes the connecting
-# paragraphs: the short version at the top, a few short stories, and one
-# guiding paragraph per section. Each paragraph is checked, and any that
+# own. A free AI model (through OpenRouter) can write one guiding paragraph
+# per section (`words` above 0). Each paragraph is checked, and any that
 # uses a number or name not in the report is thrown out. If the AI step
 # fails, the newsletter still reads well without those paragraphs.
 
@@ -22,8 +21,6 @@ counties = []
 max_new = 10
 max_updated = 5
 max_listed = 8
-# Used by sections in the compact "list" style: the most figures per line.
-max_figures = 3
 # false: a business appears only once, in the first part it fits, so readers
 # don't see it repeated. true: it can appear in several sections.
 repeat_companies = false
@@ -104,17 +101,6 @@ gap_days = 45
 max_dropped = 10
 dropped_note = "Businesses the report no longer lists. That usually means the state considers the item old news, not that plans changed. \"Never confirmed\" means the last report still listed it as not yet done."
 
-[how_to_read]
-# A short note near the end explaining where the facts come from.
-# {edition_date} becomes the report's date; {site_url} the website address.
-text = """\
-Every item here comes from the state Department of Labor's report on Central New York employers, \
-updated {edition_date}. The report describes each business in a short paragraph; this newsletter \
-keeps its facts and puts them in plain words. Job counts, pay, and dollar amounts are the ones the \
-report gives. Many items give no figures, so totals undercount. A WARN notice is the advance \
-warning New York requires before larger layoffs and closings. To check anything, or to see every \
-item, visit {site_url}."""
-
 [llm]
 # Set to false to send drafts without AI-written paragraphs.
 enabled = true
@@ -160,15 +146,9 @@ allowed_names = [
 #   brief      in 60 seconds: what changed, and the top item of each section
 #   events     job fairs, public hearings, and other dated events (see [events])
 #   audience:<id>  one section below, such as "audience:hiring"
-#   audiences  every section below not placed by its id
 #   changes    also changed: other updates, and businesses that left the report
 #   promises   coming up: dates in the next few months
-#   summary    (optional) the short version, as a paragraph
 #   charts     the chart(s) chosen below
-#   stories    (optional) the biggest developments as short stories
-#   themes     (optional) the bigger picture: patterns, and why businesses are closing
-#   howto      (optional) how to read this: where the facts come from
-#   glance     (optional) a few counts as bullet points
 order = ["about", "brief", "charts", "audience:hiring", "events", "audience:cutting", "audience:building", "changes", "promises"]
 
 [charts]
@@ -213,29 +193,6 @@ recent_years = 1
 "Earlier layoffs and closings" = ["closed", "closing", "laid_off"]
 "Other projects" = ["proposed", "planned", "approved", "under_construction", "completed"]
 "Contracts, funding, and sales" = ["funded", "acquired"]
-
-[intro]
-# The short version at the top.
-enabled = true
-prompt = "prompts/intro.md"
-words = 90
-
-[stories]
-# What's happening: the report's biggest developments, each told in a few
-# sentences under a plain headline. Old news is left out.
-enabled = true
-count = 4
-# Keep at least this many stories about layoffs or closings, when there are any.
-min_layoff_stories = 1
-words = 70
-prompt = "prompts/story.md"
-
-[themes]
-# The bigger picture: patterns across the report, and the reasons businesses
-# give for closing or cutting jobs.
-enabled = true
-prompt = "prompts/themes.md"
-words = 90
 
 [events]
 # Job fairs, public hearings, and other dated events the report mentions,
